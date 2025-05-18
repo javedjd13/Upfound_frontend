@@ -1,17 +1,11 @@
-import React from 'react'
+import React from "react";
 
-import './App.css'
+import "./App.css";
 
 function App() {
- 
-
   return (
-    <>
-<div className='text-red-600'>
-  Hello
-</div>
-    </>
-  )
+    <div className="w-screen min-h-screen font-inter  overflow-x-hidden"></div>
+  );
 }
 
-export default App
+export default App;
