@@ -36,7 +36,7 @@ const HomeNav = () => {
           {/* ------- log in btn ----- */}
 
           <button
-            onClick={() => navigate("/signup ")}
+            onClick={() => navigate("/signup")}
             className="px-6 py-2  border rounded-[10px] border-black-100 bg-black-100 text-white-100 "
           >
             Sign Up
