@@ -122,7 +122,7 @@ const CreateProfile2Form = () => {
             id="primary-interest"
             value={formData.interest}
             onChange={handleChange}
-            className="w-full border border-white-400 rounded py-2 px-3"
+            className="form-input w-full border border-white-400 rounded py-2 px-3"
             required
           />
 
@@ -138,7 +138,7 @@ const CreateProfile2Form = () => {
             id="status"
             value={formData.status}
             onChange={handleChange}
-            className="w-full border border-white-400 rounded py-2 px-3"
+            className="form-input w-full border border-white-400 rounded py-2 px-3"
             required
           />
 
@@ -149,12 +149,12 @@ const CreateProfile2Form = () => {
       {/* --------- btns ----------- */}
 
       <div
-        className={`flex items-center w-full justify-between mt-8
+        className={`flex items-center w-full justify-between mt-8 text-xl
                     `}
       >
         <button
           onClick={() => navigate("/community")}
-          className={`  flex items-center justify-center hover:scale-105 transition-all duration-300 px-12 py-2 w-max skip-btn
+          className={`  cta-btn flex items-center justify-center  px-12 py-2 w-max 
                       
                         `}
         >
@@ -163,7 +163,7 @@ const CreateProfile2Form = () => {
 
         <button
           onClick={handleSubmit}
-          className={`orange-btn  flex items-center justify-center hover:scale-105 transition-all duration-300 px-12 py-2 w-max
+          className={`cta-btn  flex items-center justify-center  px-12 py-2 w-max
                          
                           `}
         >

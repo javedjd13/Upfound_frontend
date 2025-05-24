@@ -52,7 +52,7 @@ const OtpForm = () => {
                 boxShadow: "inset 0px -1px 0px rgba(255, 255, 255, 0.18)",
               }}
               className="w-[40px] lg:w-[60px] bg-white-100 rounded-[0.5rem] text-richblack-5 text-lg aspect-square text-center outline-none focus:outline-2
-                                            focus:outline-white-500"
+                                            focus:outline-white-500 border border-gray-400"
             />
           )}
           containerStyle={{
@@ -70,7 +70,7 @@ const OtpForm = () => {
         <div className={`flex items-center w-full justify-center mt-2`}>
           <button
             onClick={verifyPhoneNumber}
-            className={` orange-btn flex items-center justify-center hover:scale-105 transition-all duration-300 px-12 py-2 w-full `}
+            className={` cta-btn text-xl flex items-center justify-center px-12 py-2 w-full `}
           >
             Sign In
           </button>

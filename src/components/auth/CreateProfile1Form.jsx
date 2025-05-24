@@ -73,7 +73,7 @@ const CreateProfile1Form = () => {
             id="name"
             value={formData.name}
             onChange={handleChange}
-            className="w-full border border-white-400 rounded py-2 px-3"
+            className=" form-input w-full border border-white-400 rounded py-2 px-3"
             required
           />
 
@@ -90,7 +90,7 @@ const CreateProfile1Form = () => {
             id="phone-number"
             value={formData.phoneNumber}
             onChange={handleChange}
-            className="w-full border border-white-400rounded py-2 px-3"
+            className="form-input w-full border border-white-400rounded py-2 px-3"
             required
           />
 
@@ -109,7 +109,7 @@ const CreateProfile1Form = () => {
             id="email-id"
             value={formData.email}
             onChange={handleChange}
-            className="w-full border border-white-400 rounded py-2 px-3"
+            className="form-input w-full border border-white-400 rounded py-2 px-3"
             required
           />
 
@@ -126,7 +126,7 @@ const CreateProfile1Form = () => {
             id="location"
             value={formData.location}
             onChange={handleChange}
-            className="w-full border border-white-400 rounded py-2 px-3"
+            className="form-input w-full border border-white-400 rounded py-2 px-3"
             required
           />
 
@@ -138,7 +138,7 @@ const CreateProfile1Form = () => {
         <div className={`flex items-center w-full justify-center mt-8`}>
           <button
             type="submit"
-            className={` orange-btn flex items-center justify-center hover:scale-105 transition-all duration-300 px-12 py-2 w-full `}
+            className={` cta-btn text-xl flex items-center justify-center  px-12 py-2 w-full `}
           >
             Next
           </button>

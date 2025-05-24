@@ -95,7 +95,7 @@ const SignUpForm = () => {
             id="phone-number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full border rounded py-2 px-3"
+            className="form-input w-full border rounded py-2 px-3"
             required
           />
 
@@ -110,7 +110,7 @@ const SignUpForm = () => {
           <div className={`flex items-center w-full justify-center mt-2`}>
             <button
               type="submit"
-              className={` orange-btn flex items-center justify-center hover:scale-105 transition-all duration-300 px-12 py-2 w-full `}
+              className={` cta-btn text-xl flex items-center justify-center  px-12 py-2 w-full `}
             >
               Create Account
             </button>
