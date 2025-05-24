@@ -159,6 +159,9 @@ const Community = () => {
         <Banner />
       </div>
 
+
+      {/* ------ JObSeeker MOdal ------- */}
+
       <AnimatePresence>
         {showModal && (
           <JobseekerModal

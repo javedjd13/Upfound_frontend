@@ -33,7 +33,7 @@ const Layout = () => {
             width: sidebarOpen ? 300 : path === "/community" ? 140 : 240,
           }}
           transition={{ duration: 0.3, type: "tween" }}
-          className={` min-h-screen 
+          className={` min-h-screen bg-blue-400 w-[240px]
             ${
               path === "community" ? "140px" : "240px"
             }
