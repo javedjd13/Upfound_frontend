@@ -1,5 +1,5 @@
 import React from "react";
-import { Route , Routes } from "react-router";
+import { Route, Routes } from "react-router";
 import Home from "./pages/Home";
 import SignUp from "./pages/auth/SignUp";
 import VerifyPhone from "./pages/auth/VerifyPhone";
@@ -14,7 +14,6 @@ import Community from "./pages/Community";
 import { useState } from "react";
 
 function App() {
-
   const [showModal, setShowModal] = useState(true);
 
   const handleYes = () => {
@@ -29,7 +28,7 @@ function App() {
   return (
     <div className="max-w-screen min-h-screen font-inter  overflow-x-hidden text-black-100">
       {/* <JobseekerModal isOpen={showModal} onClose={handleClose} onYes={handleYes} /> */}
-      {/* <Navbar/>
+      {/* <Navbar/> check
       <Sidebar/> */}
       <Routes>
         <Route path="/" element={<Home />} />
