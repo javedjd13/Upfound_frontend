@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import CreatePost from "../components/community/CreatePost";
 import Banner from "../components/community/Banner";
 import user from "../assets/user.png";
 import postImg from "../assets/post-img.png";
 import { useState } from "react";
 import SinglePost from "../components/community/SinglePost";
+import { AnimatePresence } from "framer-motion";
+import { useNavigate } from "react-router";
+
+import JobseekerModal from "../components/modals/JobseekerModal";
 
 const postsData = {
   Popular: [
@@ -76,7 +80,36 @@ const postsData = {
 };
 
 const Community = () => {
+
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Popular");
+
+  const [showModal, setShowModal] = useState(false);
+
+  //     setTimeout(()=> {
+  //       // Here , write a logic of check user is first time visitor
+  // setShowModal(true);
+  //     }, 3000)
+
+  useEffect(() => {
+    // Here , write a logic of check user is first time visitor
+    setTimeout(() => {
+      setShowModal(true);
+    }, 3000);
+
+    return () => clearTimeout();
+  }, []);
+
+  const handleYes = () => {
+    setShowModal(false);
+    // console.log("User is interested in career opportunities");
+    // Add your logic here
+    navigate("/jobs")
+  };
+
+  const handleClose = () => {
+    setShowModal(false);
+  };
 
   return (
     <div className="w-full flex gap-x-14  overflow-x-hidden py-6">
@@ -125,6 +158,16 @@ const Community = () => {
       <div className="w-[270px] h-[700px]">
         <Banner />
       </div>
+
+      <AnimatePresence>
+        {showModal && (
+          <JobseekerModal
+            isOpen={showModal}
+            onClose={handleClose}
+            onYes={handleYes}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

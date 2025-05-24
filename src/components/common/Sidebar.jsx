@@ -43,7 +43,7 @@ const Sidebar = () => {
   };
 
   return (
-    <div className="fixed top-20 h-[calc(100vh-84px)] z-[1300]  shadow-lg flex flex-col  bg-white-100">
+    <div className="fixed top-20 h-[calc(100vh-90px)] z-[1300]  shadow-lg flex flex-col  bg-white-100">
       {/* -------- sidebar overflow for menu ------ */}
       {/* <motion.div
         initial={{ x: -200 }}

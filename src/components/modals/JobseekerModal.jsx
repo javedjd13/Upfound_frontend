@@ -1,10 +1,22 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const JobseekerModal = ({ isOpen, onClose, onYes }) => {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center  bg-black/60  modal">
-      <div className="flex flex-col gap-y-6 bg-white rounded-[48px]  px-14 py-8 text-center max-w-[600px] w-full modal-shadow">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
+    >
+      <motion.div
+        initial={{ scale: 0.8, opacity: 0, y: -30 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.8, opacity: 0, y: -30 }}
+        transition={{ duration: 0.2, ease: "easeInOut" }}
+        className="flex flex-col gap-y-6 bg-white rounded-[48px]  px-14 py-8 text-center max-w-[600px] w-full modal-shadow"
+      >
         <h2 className="text-xl font-bold">Hello there!</h2>
         <p className="text-3xl font-bold ">
           Are you someone looking to start your next career opportunity?
@@ -23,8 +35,8 @@ const JobseekerModal = ({ isOpen, onClose, onYes }) => {
             No
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
