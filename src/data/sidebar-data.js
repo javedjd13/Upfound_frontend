@@ -1,9 +1,9 @@
-import Home from '../assets/icons/home.svg';
-import Community from "../assets/icons/community.svg";
-import Company from "../assets/icons/company.svg";
-import Jobs from "../assets/icons/jobs.svg";
-import Notification from "../assets/icons/notification-black.svg";
-import Message from "../assets/icons/message-black.svg";
+// import Home from '../assets/icons/home.svg';
+// import Community from "../assets/icons/community.svg";
+// import Company from "../assets/icons/company.svg";
+// import Jobs from "../assets/icons/jobs.svg";
+// import Notification from "../assets/icons/notification-black.svg";
+// import Message from "../assets/icons/message-black.svg";
 
 import { BiSolidHomeCircle } from "react-icons/bi";
 
@@ -21,7 +21,7 @@ export const sidebarData = [
     dropdown: [
       {
         title: "Home1",
-        path: "/home1",
+        path: "/",
       },
     ],
   },
@@ -32,11 +32,11 @@ export const sidebarData = [
     dropdown: [
       {
         title: "community1",
-        path: "/",
+        path: "/community",
       },
       {
         title: "community2",
-        path: "/",
+        path: "/community",
       },
     ],
   },
@@ -47,11 +47,11 @@ export const sidebarData = [
     dropdown: [
       {
         title: "company1",
-        path: "/",
+        path: "/companies",
       },
       {
         title: "company2",
-        path: "/",
+        path: "/companies",
       },
     ],
   },
@@ -62,11 +62,11 @@ export const sidebarData = [
     dropdown: [
       {
         title: "job1",
-        path: "/",
+        path: "/jobs",
       },
       {
         title: "job2",
-        path: "/",
+        path: "/jobs",
       },
     ],
   },
@@ -77,11 +77,11 @@ export const sidebarData = [
     dropdown: [
       {
         title: "notification1",
-        path: "/",
+        path: "/notifications",
       },
       {
         title: "notification2",
-        path: "/",
+        path: "/notifications",
       },
     ],
   },
@@ -92,11 +92,11 @@ export const sidebarData = [
     dropdown: [
       {
         title: "message1",
-        path: "/",
+        path: "/messages",
       },
       {
         title: "message2",
-        path: "/",
+        path: "/messages",
       },
     ],
   },

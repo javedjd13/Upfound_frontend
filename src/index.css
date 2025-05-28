@@ -9,19 +9,22 @@
   --color-white-300: #fdfcfc;
   --color-white-400: #afafaf;
   --color-white-500: #d4d4d4;
-  --color-offwhite-bg: #F8F9FA;
+  --color-white-600: #F8F9FA;
+  --color-offwhite-bg:#F8F9FA ;
   --color-black-100: #000000;
   --color-black-200: #262626;
   --color-black-300: #454545;
   --color-black-400: #333333;
-  --color-black-500: #F8F9FA;
   --color-lightgray-text: #464646;
   --color-lightgray-icon: #afafaf;
   --color-lightgray-100: #a0a2a9;
+  --color-lightgray-200: #D9D9D9;
   --color-filter-btn: #a2a2a2;
   --color-hover-active: #e3764b;
   --color-shadow-shade-100: #9b9b9b;
   --color-hover-pink-100: #F5E7E2;
+  --color-profile-border: #0C8CE8;
+  --color-link: #3E07D7;
 
   --breakpoint-xxxl: 1490px;
   --breakpoint-xxl: 1390px;
@@ -43,6 +46,8 @@ button {
   align-items: center;
   cursor: pointer;
 }
+
+
 
 .form-input{
   outline: none;

@@ -8,10 +8,14 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { useNavigate } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { setSidebarOpen } from "../../redux/slices/handleSlice";
+import { useLocation } from "react-router";
 // import { HiBuildingOffice2 } from "react-icons/hi2";
 
 const Sidebar = () => {
   // const {sidebarOpen} = useSelector((state)=> state.handle)
+
+  const location = useLocation();
+  const path  = location.pathname; 
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
@@ -80,19 +84,31 @@ const Sidebar = () => {
               <div key={idx} className="flex flex-col">
                 <div
                   onClick={() =>
+                    
                     item.dropdown.length !== 0 &&
                     isOpen &&
                     toggleDropDown(item.title.toLowerCase())
                   }
-                  className="flex justify-between py-3 px-3 w-full rounded-[7px] bg-white-100 hover:bg-hover-pink-100 transition-all duration-200 cursor-pointer h-[52px]"
+                  className="flex justify-between py-1 px-2 w-full rounded-[7px] bg-white-100 hover:bg-hover-pink-100 transition-all duration-200 cursor-pointer h-[52px]"
                 >
-                  <div className="flex gap-x-3  rounded-[7px]  ">
-                    <div className="">
-                      <IconComponent className="text-[26px]" />
+                  <div className="flex gap-x-3  items-center  rounded-[7px]  ">
+                    <div className=" py-2 px-1" onClick={()=> 
+                     { navigate(item.path)
+                      setIsOpen(true);
+                      dispatch(setSidebarOpen(true));
+                    }
+                      }>
+                      <IconComponent className={`
+                      text-[26px]
+                      ${
+                        path === item.path ? "text-black-100" : "text-lightgray-icon"
+                      }
+                        `}/>
                     </div>
                     <AnimatePresence initial={false}>
                       {isOpen && (
-                        <motion.span
+                        <motion.a
+                        href={item.path}
                           initial={{ opacity: 0 }}
                           animate={{
                             opacity: 1,
@@ -104,7 +120,7 @@ const Sidebar = () => {
                           className="text-lg  "
                         >
                           {item.title}
-                        </motion.span>
+                        </motion.a>
                       )}
                     </AnimatePresence>
 

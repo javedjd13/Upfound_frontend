@@ -112,7 +112,7 @@ const Community = () => {
   };
 
   return (
-    <div className="w-full flex gap-x-14  overflow-x-hidden py-6">
+    <div className="w-full flex gap-x-8  overflow-x-hidden py-6 ">
       {/* ------ main community part ----- */}
       <div className="w-[900px] flex flex-col gap-y-6">
         {/* ----------- Create Post ---------- */}
