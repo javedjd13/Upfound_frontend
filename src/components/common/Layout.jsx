@@ -52,7 +52,7 @@ const Layout = () => {
         `}
         >
           {path === "/jobs" && (
-            <div className="h-[58px] bg-white-100 border-b border-lightgray-200"></div>
+            <div className="h-[57px] bg-white-100 border-b border-lightgray-200"></div>
           )}
         </motion.div>
 
