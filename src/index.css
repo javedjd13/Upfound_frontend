@@ -59,6 +59,23 @@ button {
   padding-block: 12px;
 }
 
+.profile-label{
+  color:#414141;
+  font-size:14px;
+  font-weight:600;
+}
+
+.profile-input{
+  border:1px solid #afafaf;
+  border-radius: 7px;
+  padding-inline:12px;
+  padding-block: 8px;
+  color:#575757;
+  font-size: 12px; 
+  font-weight: 600;
+  outline: none;
+}
+
 .label-text{
   font-size: 18px;
   font-weight: 600;

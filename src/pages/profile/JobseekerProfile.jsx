@@ -37,13 +37,13 @@ const JobseekerProfile = () => {
   const [activeTab , setActiveTab] = useState("Overview");
 
   return (
-    <div className="border-2 border-red-500 w-[1100px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
-      <div className="w-[full  border-2 border-purple-400 flex flex-col gap-y-8 ">
+    <div className=" w-[1100px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
+      <div className="w-[full   flex flex-col gap-y-8 ">
         {/* ------ top part ----- */}
 
         <div className=" flex gap-x-6 justify-between">
           {/* ----- left side ------ */}
-          <div className=" rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex gap-x-6 items-center  px-12 py-4 w-[65%]  ">
+          <div className=" rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex gap-x-6 items-center  px-12 py-4 w-[65%]  border border-lightgray-200">
             {/* ---- profile pic ---- */}
 
             <div className="w-[185px] h-[185px] p-2 border-6 border-profile-border rounded-full">
@@ -135,7 +135,7 @@ const JobseekerProfile = () => {
           </div>
 
           {/* ---- right side ---- */}
-          <div className="w-[340px]  rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex flex-col px-4">
+          <div className="w-[340px]  rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex flex-col px-4 border border-lightgray-200">
             {/* --- views part ---- */}
 
             <div className="flex  py-2 w-full text-lg border-b border-lightgray-200  ">
@@ -194,7 +194,10 @@ const JobseekerProfile = () => {
 
         {/* ----- bottom part ----- */}
 
-        <div className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-6 flex flex-col gap-y-4">
+        <div
+          className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-6 flex flex-col gap-y-4 border border-lightgray-200
+        "
+        >
           {/* ------ tab ------ */}
           <div className="flex gap-x-10  border-b border-lightgray-200 ">
             {tabs.map((tab) => (
