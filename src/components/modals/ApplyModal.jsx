@@ -4,10 +4,12 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { FiUpload } from "react-icons/fi";
 import { SiTicktick } from "react-icons/si";
+import Loader from "../common/Loader";
 
 const ApplyModal = ({ isOpen, onClose }) => {
   const { startupId, jobId } = useParams();
   const [status, setStatus] = useState("processing");
+  const [isLoading, setIsLoading] = useState(false);
 
   const [file, setFile] = useState(null);
   const [message, setMessage] = useState();
@@ -39,6 +41,7 @@ const ApplyModal = ({ isOpen, onClose }) => {
   };
 
   const handleSubmit = async (e) => {
+
     e.preventDefault();
     if (!interest) {
       setError((prev) => ({ ...prev, interest: "Interest field is required." }));
@@ -63,21 +66,28 @@ const ApplyModal = ({ isOpen, onClose }) => {
     formData.append("startupId", startupId);
     formData.append("jobId", jobId);
     try {
-      const res = await fetch("http://localhost:5000/apply-job", {
-        method: "POST",
-        body: formData,
-      });
+      setIsLoading(true);
+      // const res = await fetch("http://localhost:5000/apply-job", {
+      //   method: "POST",
+      //   body: formData,
+      // });
 
-      const result = await res.json();
-      if (res.ok) {
-        setMessage("Application submitted successfully!");
-        setStatus("submitted");
-      } else {
-        setMessage(result.message || "Application failed.");
-      }
+      setMessage("Application submitted successfully!");
+
+      // const result = await res.json();
+      // if (res.ok) {
+      //   setMessage("Application submitted successfully!");
+      //   setStatus("submitted");
+      // } else {
+      //   setMessage(result.message || "Application failed.");
+      // }
+      setIsLoading(false);
     } catch (error) {
-      console.error(error);
-      setMessage("Application failed. Try again.");
+
+      setMessage("Application failed. Please try again.");
+
+      // console.error(error);
+      
     }
   };
 
@@ -117,7 +127,7 @@ const ApplyModal = ({ isOpen, onClose }) => {
                   name="interest"
                   id="interest"
                   value={interest}
-                  className="w-full h-[120px] border border-lightgray-text bg-white-200 rounded-lg px-4 text-sm focus:outline-none focus:border-blue-500 py-2"
+                  className="w-full h-[120px] border border-lightgray-text bg-white-200 rounded-lg px-4 text-sm  py-2 outline-none"
                   onChange={(e) => {
                     setInterest(e.target.value);
                     setError((prev) => ({ ...prev, interest: "" }));
@@ -190,9 +200,15 @@ const ApplyModal = ({ isOpen, onClose }) => {
               <div className="flex items-center justify-center ">
                 <button
                   type="submit"
-                  className="cta-btn py-3 px-16 text-center"
+                  className="cta-btn py-3 px-4 mmk text-center w-[80%] flex items-center justify-center"
                 >
-                  Submit Application
+                  {
+                    isLoading ? (
+                      <div className="mini-spinner"></div>
+                    ) : (
+                      "Submit Application"
+                    )
+                  }
                 </button>
               </div>
             </form>
