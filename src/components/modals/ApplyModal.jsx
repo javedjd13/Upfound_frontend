@@ -1,0 +1,213 @@
+import React from "react";
+import { useParams } from "react-router";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { FiUpload } from "react-icons/fi";
+import { SiTicktick } from "react-icons/si";
+
+const ApplyModal = ({ isOpen, onClose }) => {
+  const { startupId, jobId } = useParams();
+  const [status, setStatus] = useState("processing");
+
+  const [file, setFile] = useState(null);
+  const [message, setMessage] = useState();
+  const [interest, setInterest] = useState("");
+  const [error, setError] = useState({
+    interest: "",
+    file: "",
+  });
+
+  const handleFileChange = async (e) => {
+    const uploadedFile = e.target.files[0];
+    setError((prev) => ({ ...prev, file: "" }));
+
+    if (!uploadedFile) return;
+
+    const allowedTypes = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "text/plain",
+    ];
+
+    if (!allowedTypes.includes(uploadedFile.type)) {
+      setMessage("Invalid file type. Only PDF, DOC, DOCX, and TXT allowed.");
+      return;
+    }
+
+    setFile(uploadedFile);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!interest) {
+      setError((prev) => ({ ...prev, interest: "Interest field is required." }));
+      return;
+    }else {
+      setError((prev) => ({ ...prev, interest: "" }));
+    }  
+    if (!file) {
+      setError((prev) => ({ ...prev, file: "Resume file is required." }));
+      return;
+    }else{
+      setError((prev) => ({ ...prev, file: "" }));
+    }
+   
+    setError({ interest: "", file: "" });
+    setMessage("Uploading...");
+    setStatus("submitted");
+    // 👉 Replace with your backend endpoint
+    const formData = new FormData();
+    formData.append("resume", file);
+    formData.append("interest", interest);
+    formData.append("startupId", startupId);
+    formData.append("jobId", jobId);
+    try {
+      const res = await fetch("http://localhost:5000/apply-job", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        setMessage("Application submitted successfully!");
+        setStatus("submitted");
+      } else {
+        setMessage(result.message || "Application failed.");
+      }
+    } catch (error) {
+      console.error(error);
+      setMessage("Application failed. Try again.");
+    }
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
+    >
+      <motion.div
+        initial={{ scale: 0.8, opacity: 0, y: -30 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.8, opacity: 0, y: -30 }}
+        transition={{ duration: 0.2, ease: "easeInOut" }}
+        onClick={(e) => e.stopPropagation()}
+        className=" bg-white rounded-[30px] text-center w-[425px]  modal-shadow"
+      >
+        {status !== "submitted" ? (
+          <div className=" flex flex-col g w-full">
+            <div className="rounded-t-[30px] bg-black-100 text-white-100 text-2xl font-medium py-7 px-6 flex items-center justify-center">
+              <p>Apply To This Role</p>
+            </div>
+            <form
+              onSubmit={handleSubmit}
+              className="w-full pt-8 pb-12 px-6 flex flex-col gap-y-3"
+            >
+              {/* ------- interest -- */}
+
+              <label className="flex flex-col gap-y-2">
+                <p className="font-semibold text-[15px]" id="interest">
+                  What interests you about working for this company?
+                </p>
+                <textarea
+                  type="text"
+                  name="interest"
+                  id="interest"
+                  value={interest}
+                  className="w-full h-[120px] border border-lightgray-text bg-white-200 rounded-lg px-4 text-sm focus:outline-none focus:border-blue-500 py-2"
+                  onChange={(e) => {
+                    setInterest(e.target.value);
+                    setError((prev) => ({ ...prev, interest: "" }));
+                  }}
+                />
+                {error.interest && (
+                  <p className="text-sm text-red-500">{error.interest}</p>
+                )}
+              </label>
+
+              {/* ------- resume upload -- */}
+              <label
+                htmlFor="file-upload"
+                className=" border-2 border-dashed border-lightgray-100 h-[160px] cursor-pointer flex flex-col gap-y-2 justify-center items-center"
+              >
+                {file ? (
+                  <div className="flex flex-col justify-center items-center gap-y-2">
+                    <p className="text-sm text-gray-700">
+                      <strong>Selected file:</strong> {file.name}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col justify-center items-center gap-y-2">
+                    <span className="text-2xl text-lightgray-100">
+                      <FiUpload />
+                    </span>
+
+                    <span className="text-base text-blue-800 font-medium">
+                      Upload your updated Resume, CV
+                    </span>
+                  </div>
+                )}
+                {error.file && (
+                  <p className="text-sm text-red-500">{error.file}</p>
+                )}
+                {message && (
+                  <p
+                    className={`text-sm ${
+                      message.includes("success")
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {message}
+                  </p>
+                )}
+
+                {/* {error && (
+                  <p
+                    className={`text-sm ${
+                      errors.includes("success")
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {message}
+                  </p>
+                )} */}
+
+                <input
+                  id="file-upload"
+                  type="file"
+                  accept=".pdf,.doc,.docx,.txt"
+                  className="hidden"
+                  onChange={handleFileChange}
+                />
+              </label>
+
+              {/* ---- submit btn --- */}
+              <div className="flex items-center justify-center ">
+                <button
+                  type="submit"
+                  className="cta-btn py-3 px-16 text-center"
+                >
+                  Submit Application
+                </button>
+              </div>
+            </form>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-y-4 py-10 px-6  items-center">
+            <span className="text-4xl text-green-600">
+              <SiTicktick />
+            </span>
+            <span className="text-lg font-bold text-balck">Your application has been submitted</span>
+          </div>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+};
+
+export default ApplyModal;

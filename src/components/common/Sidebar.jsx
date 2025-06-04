@@ -15,7 +15,12 @@ const Sidebar = () => {
   // const {sidebarOpen} = useSelector((state)=> state.handle)
 
   const location = useLocation();
-  const path  = location.pathname; 
+  let path  = location.pathname; 
+
+  if(path.includes("/jobs") || path.includes("/startups")) {
+    path = "/jobs/popular"
+  }
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
@@ -25,6 +30,10 @@ const Sidebar = () => {
     console.log("In toggle : ", title);
     setOpenDropdown((prev) => (prev === title ? null : title));
   };
+
+  const jobPages =
+    location.pathname.includes("/jobs") ||
+    location.pathname.includes("/startup");
 
   // Reset dropdown when sidebar closes
   useEffect(() => {
@@ -91,7 +100,7 @@ const Sidebar = () => {
                   }
                   className="flex justify-between py-1 px-2 w-full rounded-[7px] bg-white-100 hover:bg-hover-pink-100 transition-all duration-200 cursor-pointer h-[52px]"
                 >
-                  <div className="flex gap-x-3  items-center  rounded-[7px]  ">
+                  <div className="flex gap-x-3  items-center rounded-[7px]  ">
                     <div className=" py-2 px-1" onClick={()=> 
                      { navigate(item.path)
                       setIsOpen(true);
@@ -101,7 +110,7 @@ const Sidebar = () => {
                       <IconComponent className={`
                       text-[26px]
                       ${
-                        path === item.path ? "text-black-100" : "text-lightgray-icon"
+                        path === item.path  ? "text-black-100" : "text-lightgray-icon"
                       }
                         `}/>
                     </div>
@@ -132,7 +141,7 @@ const Sidebar = () => {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 }}
-                      className={`text-2xl ${
+                      className={`text-2xl flex items-center ${
                         openDropdown === item.title.toLowerCase()
                           ? "rotate-180"
                           : "rotate-0"

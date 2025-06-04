@@ -57,7 +57,7 @@ export const sidebarData = [
   },
   {
     title: "Jobs",
-    path: "/jobs",
+    path: "/jobs/popular",
     icon: MdOutlineWork,
     dropdown: [
       {

@@ -1,14 +1,35 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import { jobData } from "../data/jobs-data";
 import Select, { components } from "react-select";
 import SingleJobCard from "../components/jobs/SingleJobCard";
 import StartupJobCard from "../components/jobs/StartupJobCard";
-import { useSelector } from "react-redux";
+import { useSelector , useDispatch } from "react-redux";
+import { setCompanyTab } from "../redux/slices/handleSlice";
+import { startupData } from "../data/startup-data";
+import { useParams } from "react-router";
+import { useNavigate } from "react-router";
+import { Outlet } from "react-router";
+
+
 
 const Jobs = () => {
-  const [selectedTab, setSelectedTab] = useState("popular");
-  const { sidebarOpen } = useSelector((state) => state.handle);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate()
+  // const [selectedTab, setSelectedTab] = useState("popular");
+  const { sidebarOpen, companyTab } = useSelector((state) => state.handle);
+
+  const { startupId } = useParams();
+
+  // useEffect(() => {
+  //   if (startupId) {
+  //     dispatch(setCompanyTab("startup"));
+  //   }
+  // }, []);
+
+
+  
 
   const [filters, setFilters] = useState({
     remoteOnly: false,
@@ -33,6 +54,8 @@ const Jobs = () => {
 
 
   const filteredJobs = jobData.filter((job) => {
+
+      if (job.category !== companyTab) return false;
     if (filters.remoteOnly && !job.isRemote) return false;
     // if (filters.easyApply && !job.easyApply) return false;
     if (filters.salary) {
@@ -71,23 +94,26 @@ const Jobs = () => {
   });
 
 
-
   const category = [
     {
       title: "Popular Jobs",
       value: "popular",
+      path: "/jobs",
     },
     {
       title: "New Jobs",
       value: "new",
+      path: "/jobs/new",
     },
     {
       title: "Jobs Based on Your Profile",
       value: "profileBased",
+      path: "/jobs/based_profile",
     },
     {
       title: "Explore Start Ups",
       value: "startup",
+      path: "/startups",
     },
   ];
 
@@ -125,33 +151,6 @@ const Jobs = () => {
     },
   ];
 
-  const experienceLevel = [
-    {
-      id: 1,
-      title: "Fresher",
-      value: "fresher",
-    },
-    {
-      id: 2,
-      title: "Experience (0 - 1 yr)",
-      value: "0-1yr",
-    },
-    {
-      id: 3,
-      title: "Experience (1 - 2 yr)",
-      value: "1-2yr",
-    },
-    {
-      id: 4,
-      title: "Experience (2 - 4 yr)",
-      value: "2-4yr",
-    },
-    {
-      id: 5,
-      title: "Experience (more than 5 yr)",
-      value: "moreThan5yr",
-    },
-  ];
   const skillOptions = [
     { value: "Figma", label: "Figma" },
     { value: "React", label: "React" },
@@ -223,16 +222,20 @@ const Jobs = () => {
       ${sidebarOpen ? "" : ""}
     `}
     >
+      {/* setSelectedTab(item.value) */}
       {/* --------- tabs ------ */}
 
       <div className=" flex pl-34 gap-x-14 pt-6  border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text">
         {category.map((item, idx) => (
           <button
             key={idx}
-            onClick={() => setSelectedTab(item.value)}
+            onClick={() =>{ 
+              dispatch(setCompanyTab(item.value));
+              navigate(item.path)
+            } }
             className={` border-b-4
                      ${
-                       item.value === selectedTab
+                       item.value === companyTab
                          ? "border-orange-100"
                          : "border-white"
                      }
@@ -409,13 +412,10 @@ const Jobs = () => {
           
           `}
       >
-        {selectedTab === "startup"
-          ? jobData.map((job) => <StartupJobCard key={job.id} data={job} />)
-          : jobData.map((job) => <SingleJobCard key={job.id} data={job} />)}
+        
+     <Outlet/>
 
-        {/* {jobData.map((job) => (
-          <SingleJobCard key={job.id} data={job} />
-        ))} */}
+      
       </div>
     </div>
   );

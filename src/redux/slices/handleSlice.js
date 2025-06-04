@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   sidebarOpen: false,
+ companyTab: "popular",
 };
 
 const handleSlice = createSlice({
@@ -14,6 +15,10 @@ const handleSlice = createSlice({
     setSidebarOpen(state, value) {
       state.sidebarOpen = value.payload;
     },
+
+    setCompanyTab(state, value) {
+      state.companyTab = value.payload;
+    },
     // setLoading(state, value) {
     //   state.loading = value.payload;
     // },
@@ -23,6 +28,6 @@ const handleSlice = createSlice({
   },
 });
 
-export const { setSidebarOpen } = handleSlice.actions;
+export const { setSidebarOpen , setCompanyTab} = handleSlice.actions;
 
 export default handleSlice.reducer;

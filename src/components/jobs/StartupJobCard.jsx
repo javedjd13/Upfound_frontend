@@ -1,18 +1,22 @@
 import React, { useState } from "react";
-import companyLogo from "../../assets/upfound-logo.svg";
+import companyLogo from "../../assets/company.png";
 import { IoBookmark } from "react-icons/io5";
 import { IoBookmarkOutline } from "react-icons/io5";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useNavigate } from "react-router";
+
 
 const StartupJobCard = ({ data }) => {
 
   const navigate = useNavigate();
   const [saveStartup, setSaveStartup] = useState(true);
 
-  const [openCompanyModal , setOpenCompanyModal] = useState(false);
+  
+
+  console.log(data);
 
   const year = 2024;
+
 
   return (
     <div className="h-[234px] py-4 px-4 rounded-[20px] border border-lightgray-100 flex flex-col gap-y-2 justify-between bg-white-100 ">
@@ -29,7 +33,7 @@ const StartupJobCard = ({ data }) => {
             <div className="w-[72px] h-[72px] ">
               <img
                 src={companyLogo}
-                alt={data.company}
+                alt={data.companyName}
                 className="w-full h-full aspect-square object-cover rounded-[3px]"
               />
             </div>
@@ -37,9 +41,9 @@ const StartupJobCard = ({ data }) => {
             {/* ----- company name and job name --- */}
 
             <div className="flex flex-col  text-black-100">
-              <h1 className="text-[26px] font-medium ">{data.company}</h1>
-              <h2 className="text-[22px] font-medium">{data.role}</h2>
-              <h2 className="text-lg font-medium">{data.location}</h2>
+              <h1 className="text-[26px] font-medium ">{data.companyName}</h1>
+              <h2 className="text-base font-medium">{data.companyType}</h2>
+              <h2 className="text-base font-medium text-lightgray-text">{`${data.city}, ${data.country}`}</h2>
             </div>
           </div>
         </div>
@@ -66,7 +70,7 @@ const StartupJobCard = ({ data }) => {
         {/* here we write startup stage  */}
         <p>A growth stage start up!</p>
 
-        {/* here we write the year of founded */}
+       
         <p>{`Founded in ${year}`}</p>
       </div>
 
@@ -75,16 +79,18 @@ const StartupJobCard = ({ data }) => {
       <div className="flex justify-between items-center text-lg">
         {/* here i have to write open positions in a starups  */}
         <p className="text-lightgray-text font-medium">
-          Open Positions : <span>24</span>
+          Open Positions : <span>{data.jobs.length}</span>
         </p>
-
+        {/* navigate(`/jobs/${jobId}`); */}
         <span
           className="font-bold text-orange-100 underline cursor-pointer"
-          onClick={() => setOpenCompanyModal(true)}
+          onClick={() => navigate(`/startups/${data.id}/overview`)}
         >
           Know More
         </span>
       </div>
+
+
     </div>
   );
 };

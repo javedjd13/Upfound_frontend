@@ -1,32 +1,19 @@
 import React from 'react'
-import companyLogo from '../../assets/upfound-logo.svg'
+import companyLogo from '../../assets/company.png'
 import { dateFormatter } from '../../utils/dateFormatter';
 import { useNavigate } from 'react-router';
 
 
-// id: 1,
-// company: "Sublime Labs LLC",
-// category: "popular", // NEW
-// role: "UI/UX Designer",
-// location: "Remote",
-// experience: "2-4yr",
-// salary: "1 - 3 LPA",
-// qualifications: ["Bachelors degree", "Masters degree", "Portfolio"],
-// summary:
-//   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod...",
-// isRemote: true,
-// easyApply: true,
-// companyRating: 4,
-// skills: ["Figma", "UI Design"],
-// aiFit: 70,
-// datePosted: "2025-05-22T00:00:00Z",
-// },
 
 
-
-const SingleJobCard = ({data}) => {
+const SingleJobCard = ({data , startupData}) => {
 
 const navigate = useNavigate();
+const startupDataBasedOnJob = startupData.filter((startup) =>
+  startup.jobs.some((job) => job.id === data.id)
+)[0];
+
+console.log("Filtered Startup Data:", startupDataBasedOnJob);
 
 
   return (
@@ -52,7 +39,7 @@ const navigate = useNavigate();
 
             {/* ----- company name and job name --- */}
 
-            <div className="flex flex-col  text-black-100">
+            <div className="flex flex-col  text-black-100 capitalize">
               <h1 className="text-[26px] font-medium ">{data.company}</h1>
               <h2 className="text-[22px] font-medium">{data.role}</h2>
             </div>
@@ -65,7 +52,7 @@ const navigate = useNavigate();
               {data.experience}
             </p>
             <p className="pl-2 pr-4 border-r border-b-lightgray-200">
-              {data.salary}
+              {`${data.minSalary}-${data.maxSalary} LPA`}
             </p>
             <p className="pl-2">{data.location}</p>
           </div>
@@ -88,6 +75,7 @@ const navigate = useNavigate();
         <p className='flex flex-col text-lightgray-text'>
           <span className='font-bold'>Job Summary:</span>
           <span>{data.summary.length > 120 ? data.summary.substring(0,120) : data.summary}</span>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, voluptates deleniti maxime d
         </p>
       </div>
 
@@ -99,7 +87,7 @@ const navigate = useNavigate();
             <span className='font-bold text-green-400'>{data.aiFit}%</span> AI Fit Score
            </p>
 
-           <span className='font-bold text-orange-100 underline cursor-pointer' onClick={()=> navigate("/")}>
+           <span className='font-bold text-orange-100 underline cursor-pointer' onClick={()=> navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)}>
                  View Details
            </span>
      </div>
