@@ -26,12 +26,13 @@ import Startups from "./pages/jobs/Startups";
 import StartupContainer from "./pages/startup/StartupContainer";
 import CompanyOverview from "./pages/startup/CompanyOverview";
 import StartupJobs from "./pages/startup/StartupJobs";
-import CultureAndBenefits from "./pages/startup/CultureAndBenefits";   
+import CultureAndBenefits from "./pages/startup/CultureAndBenefits";
 
-// import CompanyOverview from "./components/startup/CompanyOverview";
-// import StartupJobs from "./components/startup/StartupJobs";
-// import CultureAndBenefits from "./components/startup/CultureAndBenefits";
-
+import YourJobContainer from "./pages/your-jobs/YourJobContainer";
+import MyApplication from "./pages/your-jobs/MyApplication";
+import MyInterviews from "./pages/your-jobs/MyInterviews";
+import JobsAlert from "./pages/your-jobs/JobsAlert";
+import SavedJobs from "./pages/your-jobs/SavedJobs";
 
 function App() {
   const user = "jobseeker";
@@ -93,25 +94,22 @@ function App() {
             />
           </Route>
 
-          {/* <Route path="/jobs" element={<Jobs />}>
-            <Route index element={<CompanyOverview />} />/
-          </Route> */}
+          {/* ----------- Your Jobs Pages ------ */}
 
-          {/* <Route path="/jobs/:startupId" element={<Jobs />} /> */}
-          {/* <Route path="/jobs/:startupId/:jobId" element={<Jobs />} /> */}
+          {/* <Route element={<YourJobContainer />} /> */}
 
-          {/* <Route path="/jobs/:startupId" element={<Jobs />}>
-            <Route index element={<CompanyOverview />} />
-            <Route path="/jobs/:startupId/jobs" element={<StartupJobs />} />
+          <Route element={<YourJobContainer />}>
             <Route
-              path="/jobs/:startupId/startupJobs/:jobId"
-              element={<StartupJobs />}
+              path="/your-jobs/my-applications"
+              element={<MyApplication />}
             />
+            <Route path="/your-jobs/saved-jobs" element={<SavedJobs />} />
+            <Route path="/your-jobs/my-interviews" element={<MyInterviews />} />
             <Route
-              path="/jobs/:startupId/jcultureAndBenefits"
-              element={<CultureAndBenefits />}
+              path="/your-jobs/job-alerts-settings"
+              element={<JobsAlert />}
             />
-          </Route> */}
+          </Route>
         </Route>
       </Routes>
     </div>

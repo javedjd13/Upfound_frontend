@@ -144,9 +144,12 @@ const Navbar = () => {
                   transition={{ duration: 0.25, ease: "easeInOut" }}
                   className="absolute top-[60px] right-0 z-50 bg-white border border-gray-300 rounded-lg shadow-lg mmd:w-[180px] w-[150px] flex flex-col items-center py-2 text-sm text-black"
                 >
-                  <span className="hover:bg-gray-100 transition-all duration-200 cursor-pointer px-4 py-2 w-full text-center">
+                  <Link
+                    to="/your-jobs/my-applications"
+                    className="hover:bg-gray-100 transition-all duration-200 cursor-pointer px-4 py-2 w-full text-center"
+                  >
                     My Application
-                  </span>
+                  </Link>
                   <span className="hover:bg-gray-100 transition-all duration-200 cursor-pointer px-4 py-2 w-full text-center">
                     Logout
                   </span>

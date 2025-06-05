@@ -138,6 +138,13 @@ button {
   );
 }
 
+.container-shadow{
+  box-shadow: -4px 4px 30px 2 rgba(0, 0, 0, 0.6);
+}
+.card-shadow{
+  box-shadow: 2px 2px 12px 0 rgba(0, 0, 0, 0.2);
+}
+
 
 
 .mini-spinner {
