@@ -22,7 +22,7 @@ const JobseekerProfile = () => {
     searchViews: 24,
     portfolioLink: "www.behnace.net/johndoe/work",
     secondaryLink: "www.behnace.net/johndoe/work",
-    aboutMe:
+    bio:
       "I am a B.Tech graduate  eager to contribute technical skills and a passion for innovation to a dynamic startup environment. I am looking for opportunities to apply my knowledge and learn from the ground up. Beyond the tech world, I find inspiration and clarity in trekking adventures, fostering a resilient and problem-solving mindset. I am excited to connect with forward-thinking teams and contribute to impactful projects",
 
     institute: "University of Mumbai",

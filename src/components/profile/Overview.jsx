@@ -10,7 +10,7 @@ const Overview = ({data}) => {
       <div className="flex flex-col gap-y-1">
         <span className="text-base font-semibold"> About Me</span>
         <span className="text-justify font-medium text-sm text-lightgray-text">
-          {data.aboutMe}
+          {data.bio}
         </span>
       </div>
 
