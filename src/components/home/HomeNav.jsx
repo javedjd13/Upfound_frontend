@@ -2,9 +2,8 @@ import React from "react";
 import Upfound from "../../assets/upfound.png";
 import { useNavigate } from "react-router";
 
-const HomeNav = () => {
-
-  const navigate = useNavigate();
+const HomeNav = ({ setShowLoginModal }) => {
+  // const navigate = useNavigate();
 
   return (
     <div>
@@ -23,23 +22,23 @@ const HomeNav = () => {
 
         {/* ------ auth btns ------ */}
 
-        <div className="flex items-center gap-x-4 ">
+        <div className="flex items-center gap-x-8 ">
           {/* ------- log in btn ----- */}
 
           <button
-            onClick={() => navigate("/login")}
-            className="px-6 py-2  border rounded-[10px] border-lightgray-icon bg-white-100 "
+            onClick={() => setShowLoginModal(true)}
+            className="px-6 py-3  border rounded-[10px] border-lightgray-icon bg-white-100 "
           >
-            Log In
+            Looking for your next role?
           </button>
 
           {/* ------- log in btn ----- */}
 
           <button
-            onClick={() => navigate("/signup")}
-            className="px-6 py-2  border rounded-[10px] border-black-100 bg-black-100 text-white-100 "
+            onClick={() => setShowLoginModal(true)}
+            className="px-6 py-3  border rounded-[10px] border-black-100 bg-black-100 text-white-100 "
           >
-            Sign Up
+            Looking to hire talent?
           </button>
         </div>
       </nav>
