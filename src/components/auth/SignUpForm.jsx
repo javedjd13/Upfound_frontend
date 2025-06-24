@@ -1,12 +1,19 @@
 import React, { useState } from "react";
 import google from "../../assets/icons/google-icon.svg";
 import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
+import { useLocation } from "react-router";
 
 const SignUpForm = () => {
+  // ✅ Redux State
+  const user = useSelector((state) => state.handle.user);
 
- const navigate = useNavigate();
+  const navigate = useNavigate();
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
+
+  const location = useLocation();
+  const path = location.pathname;
 
   // ✅ Phone Number Validation Function
   const validate = () => {
@@ -26,26 +33,21 @@ const SignUpForm = () => {
     return true;
   };
 
-
   //Signup with google
-  const googlehandler = () => {
-
-  }
+  const googlehandler = () => {};
 
   // ✅ Submit Handler - for signup
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Submit function mei gaya")
+    console.log("Submit function mei gaya");
     if (!validate()) return;
 
-   console.log("Phone number: " , phone);
+    console.log("Phone number: ", phone);
 
     // sending data to backend logic here -----
 
     navigate("/verify-phone", { state: phone });
-  
-
   };
 
   return (
@@ -54,7 +56,7 @@ const SignUpForm = () => {
 
       <div className="flex flex-col gap-y-3 items-center text-center ">
         <h1 className="text-[34px] font-bold leading-[42px]">
-          Sign in to Upfound
+          {path === "/signup" ? " Sign up to Upfound" : " Log in to Upfound"}
         </h1>
 
         <h2 className="text-lg text-orange-200 font-semibold">
@@ -70,7 +72,9 @@ const SignUpForm = () => {
           className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 px-6 rounded-[5px] hover:scale-105 transition-all duration-300"
         >
           <img src={google} alt="google icon" className="w-[28px] h-[28px]" />
-          <span className="text-xl font-semibold">Sign in with Google</span>
+          <span className="text-xl font-semibold">
+            {path === "/signup" ? "Sign up with Google" : "Log in with Google"}
+          </span>
         </button>
       </div>
 
@@ -112,7 +116,11 @@ const SignUpForm = () => {
               type="submit"
               className={` cta-btn text-xl flex items-center justify-center  px-12 py-2 w-full `}
             >
-              Create Account
+             {
+              path === "/signup"
+                ? "Create Account"
+                : "Log in to your account"
+             }
             </button>
           </div>
 
@@ -133,12 +141,21 @@ const SignUpForm = () => {
       {/* ------ desc2 ---- */}
 
       <p className="text-center text-base font-semibold  leading-[23px]">
-        Already have an account?{" "}
+        {path === "/signup"
+          ? "Already have an account? "
+          : "Don't have an account? "}
+
         <span
-          onClick={() => navigate("/login")}
+          onClick={() => {
+            if (path === "/signup") {
+              navigate("/login");
+            } else {
+              navigate("/signup");
+            }
+          }}
           className="underline cursor-pointer"
         >
-          Log in.
+          {path === "/signup" ? "Log in" : "Sign up"}
         </span>
       </p>
     </div>

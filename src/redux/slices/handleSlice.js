@@ -1,6 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { s } from "framer-motion/client";
 
 const initialState = {
+
+  user: 'jobseeker', // or 'recruiter'
   sidebarOpen: false,
  companyTab: "popular",
 };
@@ -19,6 +22,10 @@ const handleSlice = createSlice({
     setCompanyTab(state, value) {
       state.companyTab = value.payload;
     },
+
+    setUser(state, value) {
+      state.user = value.payload;
+    },
     // setLoading(state, value) {
     //   state.loading = value.payload;
     // },
@@ -28,6 +35,6 @@ const handleSlice = createSlice({
   },
 });
 
-export const { setSidebarOpen , setCompanyTab} = handleSlice.actions;
+export const { setSidebarOpen , setCompanyTab , setUser } = handleSlice.actions;
 
 export default handleSlice.reducer;

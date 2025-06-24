@@ -15,7 +15,12 @@ const OtpForm = () => {
   const verifyPhoneNumber = () => {
     if(!otp) return;
     console.log("OTP: ", otp);
-    navigate("/create-profile1")
+
+    //Here first we will verify the otp with backend
+    //If otp is verified then we will navigate to create profile page after checking user is first time or not
+    //If user is first time then we will navigate to create profile page else we will navigate to community page
+    //For now we will just navigate to create profile page
+    navigate("/create-profile1");
 
   }
 

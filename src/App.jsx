@@ -34,9 +34,11 @@ import MyInterviews from "./pages/your-jobs/MyInterviews";
 import JobsAlert from "./pages/your-jobs/JobsAlert";
 import SavedJobs from "./pages/your-jobs/SavedJobs";
 
+
 function App() {
   const user = "jobseeker";
   const location = useLocation();
+
 
   useEffect(() => {
     window.scrollTo({
@@ -45,7 +47,7 @@ function App() {
   }, [location.pathname]);
 
   return (
-    <div className="max-w-screen min-h-screen font-inter  overflow-x-hidden text-black-100">
+    <div className="max-w-screen min-h-screen font-urbanist overflow-x-hidden text-black-100">
       {/* <JobseekerModal isOpen={showModal} onClose={handleClose} onYes={handleYes} /> */}
       {/* <Navbar/> check
       <Sidebar/> */}
@@ -54,6 +56,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/login" element={<SignUp />} />
         <Route path="/verify-phone" element={<VerifyPhone />} />
         <Route path="/create-profile1" element={<CreateProfile1 />} />
         <Route path="/create-profile2" element={<CreateProfile2 />} />
@@ -112,6 +115,9 @@ function App() {
           </Route>
         </Route>
       </Routes>
+
+
+     
     </div>
   );
 }

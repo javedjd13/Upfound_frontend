@@ -5,8 +5,11 @@ import { useState } from "react";
 import { FiUpload } from "react-icons/fi";
 import { SiTicktick } from "react-icons/si";
 import Loader from "../common/Loader";
+import { useNavigate } from "react-router";
 
 const ApplyModal = ({ isOpen, onClose }) => {
+
+  const navigate = useNavigate();
   const { startupId, jobId } = useParams();
   const [status, setStatus] = useState("processing");
   const [isLoading, setIsLoading] = useState(false);
@@ -82,6 +85,7 @@ const ApplyModal = ({ isOpen, onClose }) => {
       //   setMessage(result.message || "Application failed.");
       // }
       setIsLoading(false);
+      // navigate("/your-jobs/my-applications");
     } catch (error) {
 
       setMessage("Application failed. Please try again.");
@@ -214,7 +218,9 @@ const ApplyModal = ({ isOpen, onClose }) => {
             </form>
           </div>
         ) : (
-          <div className="flex flex-col gap-y-4 py-10 px-6  items-center">
+          <div 
+          onClick={()=> navigate("/your-jobs/my-applications") }
+          className="flex flex-col gap-y-4 py-10 px-6  items-center cursor-pointer">
             <span className="text-4xl text-green-600">
               <SiTicktick />
             </span>

@@ -1,16 +1,20 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 import { motion } from "framer-motion";
 import { Outlet, useParams } from "react-router";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router";
+import DeleteModal from "../modals/DeleteModal";
 
 const Layout = () => {
   const location = useLocation();
 
   const path = location.pathname;
   const {startupId} = useParams();
+
+
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   // console.log(path);
 
   //fetching for job pages
@@ -22,7 +26,7 @@ const Layout = () => {
   return (
     <div className="w-full ">
       {/* ------ Navbar & Sidebar ----- */}
-      <Navbar />
+      <Navbar  setShowDeleteModal={setShowDeleteModal}/>
       <Sidebar />
       {/* ----- main content ----- */}
       <div
@@ -82,6 +86,10 @@ const Layout = () => {
           <Outlet />
         </div>
       </div>
+
+      {
+        showDeleteModal && <DeleteModal setShowDeleteModal={setShowDeleteModal} />
+      }
     </div>
   );
 };

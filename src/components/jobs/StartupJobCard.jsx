@@ -5,21 +5,16 @@ import { IoBookmarkOutline } from "react-icons/io5";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useNavigate } from "react-router";
 
-
 const StartupJobCard = ({ data }) => {
-
   const navigate = useNavigate();
   const [saveStartup, setSaveStartup] = useState(true);
-
-  
 
   console.log(data);
 
   const year = 2024;
 
-
   return (
-    <div className="h-[234px] py-4 px-4 rounded-[20px] border border-lightgray-100 flex flex-col gap-y-2 justify-between bg-white-100 ">
+    <div className="min-h-[234px] py-4 px-4 rounded-[20px] border border-lightgray-100 flex flex-col gap-y-4 justify-between bg-white-100 ">
       {/* ----- top part ---- */}
       <div className="flex justify-between w-full ">
         {/* ----- left side ---- */}
@@ -30,7 +25,7 @@ const StartupJobCard = ({ data }) => {
           <div className="flex gap-x-4  items-center">
             {/* ----- company logo ---- */}
 
-            <div className="w-[72px] h-[72px] ">
+            <div className="w-[80px] h-[80px] ">
               <img
                 src={companyLogo}
                 alt={data.companyName}
@@ -46,6 +41,7 @@ const StartupJobCard = ({ data }) => {
               <h2 className="text-base font-medium text-lightgray-text">{`${data.city}, ${data.country}`}</h2>
             </div>
           </div>
+          
         </div>
 
         {/* ----- menu options ----- */}
@@ -66,22 +62,38 @@ const StartupJobCard = ({ data }) => {
 
       {/* ---- middle part ----- */}
 
-      <div className="flex flex-col text-lg font-medium text-lightgray-text">
+      <div className="flex flex-col gap-y-2 text-lg font-medium text-lightgray-text">
         {/* here we write startup stage  */}
-        <p>A growth stage start up!</p>
+        <p className=" font-semibold">
+          Company Stage :{" "}
+          <span className="text-sm font-medium">Growth Stage</span>
+        </p>
 
-       
-        <p>{`Founded in ${year}`}</p>
+        <p className=" font-semibold">
+          {`Founded in ${year}`}
+        </p>
+
+        <p className=" font-semibold">
+          Open positions : <span>{data.jobs.length}</span>
+        </p>
+
+
+        <div className="flex flex-col gap-y-1">
+          <p className="font-semibold ">
+            Company Overview
+          </p>
+          <p className="text-sm font-normal">
+            {data.aboutCompany.length > 160 ? data.aboutCompany.substring(0,160) : data.aboutCompany}
+          </p>
+        </div>
+
+      
       </div>
 
       {/* ----- bottom part ----- */}
 
-      <div className="flex justify-between items-center text-lg">
-        {/* here i have to write open positions in a starups  */}
-        <p className="text-lightgray-text font-medium">
-          Open Positions : <span>{data.jobs.length}</span>
-        </p>
-        {/* navigate(`/jobs/${jobId}`); */}
+      <div className="flex justify-end items-center text-lg">
+        
         <span
           className="font-bold text-orange-100 underline cursor-pointer"
           onClick={() => navigate(`/startups/${data.id}/overview`)}
@@ -89,8 +101,6 @@ const StartupJobCard = ({ data }) => {
           Know More
         </span>
       </div>
-
-
     </div>
   );
 };

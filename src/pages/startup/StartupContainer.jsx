@@ -6,8 +6,9 @@ import { Outlet } from "react-router";
 import { useNavigate , useLocation} from "react-router";
 import { useState } from "react";
 import ApplyModal from "../../components/modals/applyModal";
+import CompleteProfile from "../../components/modals/CompleteProfile";
 import {toast} from "react-hot-toast";
-// import { s } from "framer-motion/client";
+
 
 const StartupContainer = () => {
 
@@ -17,6 +18,7 @@ const StartupContainer = () => {
     //here based on params we call api for startup
     const {startupId ,  jobId} = useParams();
     const [openApplyModal, setOpenApplyModal] = useState(false);
+    const [completeProfile , setCompleteProfile] = useState(false);
 
     let jobData = "";
 
@@ -89,6 +91,19 @@ const StartupContainer = () => {
 
     }
 
+    const applyHandler = (jobId) => {
+
+      // here first we have to check job seeker profile is completed or not
+      //if not completed
+
+        // setCompleteProfile(true);
+
+      //if completed 
+
+      setOpenApplyModal(true);
+
+    }
+
   return (
     <div className=" pt-6 pb-12 w-[98%]  bg-offwhite-bg  ">
       <div className="bg-white rounded-2xl w-full pt-16 pb-10  overflow-auto  relative border border-lightgray-200">
@@ -119,7 +134,7 @@ const StartupContainer = () => {
               {/* ----- share or apply btn ----- */}
               {jobId ? (
                 <button
-                  onClick={() => setOpenApplyModal(true)}
+                  onClick={() => applyHandler(jobId)}
                   className="cta-btn py-2 px-4 "
                 >
                   Apply
@@ -186,6 +201,12 @@ const StartupContainer = () => {
           onClose={() => setOpenApplyModal(false)}
         />
       )}
+
+      {
+        completeProfile && (
+          <CompleteProfile setCompleteProfile={setCompleteProfile}/>
+        )
+      }
     </div>
   );
 };

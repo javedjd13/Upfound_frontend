@@ -1,4 +1,9 @@
+// city is not in array form , single rhengi
+
 export const startupData = [
+
+
+
   {
     id: 1,
     companyName: "Sublime Labs LLC",

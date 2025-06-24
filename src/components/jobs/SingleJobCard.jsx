@@ -29,10 +29,10 @@ console.log("Filtered Startup Data:", startupDataBasedOnJob);
           <div className="flex gap-x-4  items-center">
             {/* ----- company logo ---- */}
 
-            <div className="w-[60px] h-[60px] ">
+            <div className="w-[80px] h-[80px] ">
               <img
                 src={companyLogo}
-                alt={data.company}
+                alt={data.companyName}
                 className="w-full h-full aspect-square object-cover rounded-[3px]"
               />
             </div>
@@ -40,21 +40,33 @@ console.log("Filtered Startup Data:", startupDataBasedOnJob);
             {/* ----- company name and job name --- */}
 
             <div className="flex flex-col  text-black-100 capitalize">
-              <h1 className="text-[26px] font-medium ">{data.company}</h1>
-              <h2 className="text-[22px] font-medium">{data.role}</h2>
+              <h1 className="text-[26px] font-semibold ">
+                {startupDataBasedOnJob.companyName}
+              </h1>
+              <h2 className="text-xl font-medium ">{data.role}</h2>
+
+              {/* //Here we have to mention city and country  */}
+              <p className="text-lg font-medium">Mumbai , India</p>
             </div>
           </div>
 
           {/* ------ basic details 1 ----- */}
 
-          <div className="flex text-lightgray-text font-normal text-lg">
+          <div className="flex text-lightgray-text font-medium text-lg">
             <p className="border-r border-b-lightgray-200 pr-4">
               {data.experience}
             </p>
             <p className="pl-2 pr-4 border-r border-b-lightgray-200">
-              {`${data.minSalary}-${data.maxSalary} LPA`}
+              {`${data.minSalary} - ${data.maxSalary} LPA`}
             </p>
-            <p className="pl-2">{data.location}</p>
+
+            <p className="pl-2 pr-4 border-r border-b-lightgray-200">
+             {data.location}
+            </p>
+
+            <p className="pl-2   border-b-lightgray-200 capitalize">
+              {data.employmentType}
+            </p>
           </div>
         </div>
 
@@ -68,30 +80,39 @@ console.log("Filtered Startup Data:", startupDataBasedOnJob);
       {/* ----- middle part ----- */}
       <div className="flex flex-col gap-y-2 text-lg text-lightgray-text ">
         <p className="flex gap-x-2">
-          <span className='font-bold'>Qualificatiions:</span>
-         <span className='font-normal'>{data.qualifications.join(", ")}</span>
+          <span className="font-bold">Qualificatiions:</span>
+          <span className="font-normal">{data.qualifications.join(", ")}</span>
         </p>
 
-        <p className='flex flex-col text-lightgray-text'>
-          <span className='font-bold'>Job Summary:</span>
-          <span>{data.summary.length > 120 ? data.summary.substring(0,120) : data.summary}</span>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, voluptates deleniti maxime d
+        <p className="flex flex-col text-lightgray-text">
+          <span className="font-bold">Job Summary:</span>
+          <span>
+            {data.summary.length > 120
+              ? data.summary.substring(0, 120)
+              : data.summary}
+          </span>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          Reprehenderit, voluptates deleniti maxime d
         </p>
       </div>
 
+      {/* ------ bottom part ------ */}
 
-     {/* ------ bottom part ------ */}
+      <div className="flex justify-between text-lg  items-center">
+        <p className="text-lightgray-text">
+          <span className="font-bold text-green-500">70%</span> AI Fit
+          Score
+        </p>
 
-     <div className='flex justify-between text-lg  items-center'>
-           <p className='text-lightgray-text'>
-            <span className='font-bold text-green-400'>{data.aiFit}%</span> AI Fit Score
-           </p>
-
-           <span className='font-bold text-orange-100 underline cursor-pointer' onClick={()=> navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)}>
-                 View Details
-           </span>
-     </div>
-
+        <span
+          className="font-bold text-orange-100 underline cursor-pointer"
+          onClick={() =>
+            navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)
+          }
+        >
+          View Details
+        </span>
+      </div>
     </div>
   );
 }

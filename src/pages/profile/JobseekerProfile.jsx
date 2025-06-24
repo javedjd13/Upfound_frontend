@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import { FaSquareFull } from "react-icons/fa6";
 import profilePhoto from "../../assets/profile.png";
-import { FiEdit } from "react-icons/fi";
+// import { FiEdit } from "react-icons/fi";
 import Overview from "../../components/profile/Overview";
 import Profile from "../../components/profile/Profile";
 import Resume from "../../components/profile/Resume";
 import Preferences from "../../components/profile/Preferences";
 import Culture from "../../components/profile/Culture";
+import { MdEdit } from "react-icons/md";
+import { IoAddOutline } from "react-icons/io5";
+import { s } from "framer-motion/client";
 
 const JobseekerProfile = () => {
   const user = {
@@ -22,19 +25,25 @@ const JobseekerProfile = () => {
     searchViews: 24,
     portfolioLink: "www.behnace.net/johndoe/work",
     secondaryLink: "www.behnace.net/johndoe/work",
-    bio:
-      "I am a B.Tech graduate  eager to contribute technical skills and a passion for innovation to a dynamic startup environment. I am looking for opportunities to apply my knowledge and learn from the ground up. Beyond the tech world, I find inspiration and clarity in trekking adventures, fostering a resilient and problem-solving mindset. I am excited to connect with forward-thinking teams and contribute to impactful projects",
-
+    bio: "I am a B.Tech graduate  eager to contribute technical skills and a passion for innovation to a dynamic startup environment. I am looking for opportunities to apply my knowledge and learn from the ground up. Beyond the tech world, I find inspiration and clarity in trekking adventures, fostering a resilient and problem-solving mindset. I am excited to connect with forward-thinking teams and contribute to impactful projects",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
     institute: "University of Mumbai",
     desiredRole: ["Software Designer", "UI Developer"],
     desiredSalary: "",
     desiredLocation: "Mumbai , India",
+    preferences: [
+      "Actively looking for opportunities",
+      "Remote",
+      "Growth Stage",
+      "Contract",
+    ],
+    cultures: ["Senior Position", "My Goals", "Team", "In Office"],
     openToWork: true,
   };
 
   const tabs = ["Overview", "Profile", "Resume", "Preferences", "Culture"];
 
-  const [activeTab , setActiveTab] = useState("Overview");
+  const [activeTab, setActiveTab] = useState("Overview");
 
   return (
     <div className=" w-[1100px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
@@ -46,17 +55,35 @@ const JobseekerProfile = () => {
           <div className=" rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex gap-x-6 items-center  px-12 py-4 w-[65%]  border border-lightgray-200">
             {/* ---- profile pic ---- */}
 
-            <div className="w-[185px] h-[185px] p-2 border-6 border-profile-border rounded-full">
-              <img
-                src={user.profileImage}
-                alt={user.name}
-                className="w-full h-full object-cover"
-              />
+            <div className="flex flex-col gap-y-2">
+              <div className="w-[175px] h-[175px]  rounded-full ">
+                <img
+                  src={user.profileImage ? user.profileImage : profilePhoto}
+                  alt={user.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="flex justify-between gap-x-4 items-center text-lightgray-text text-base">
+                <p className="flex items-center gap-x-1">
+                  Edit{" "}
+                  <span>
+                    <MdEdit />
+                  </span>
+                </p>
+
+                <p className="flex items-center gap-x-1">
+                  Add{" "}
+                  <span>
+                    <IoAddOutline />
+                  </span>
+                </p>
+              </div>
             </div>
 
             {/* ----- basic details ------ */}
 
-            <div className="flex flex-col ">
+            <div className="flex flex-col  w-full ">
               <h1 className="text-4xl font-bold pb-2 ">{user.name}</h1>
 
               <div className="flex py-2 border-t border-lightgray-200 ">
@@ -93,7 +120,7 @@ const JobseekerProfile = () => {
 
                 {/* ---- right detail ---- */}
 
-                <div className="flex flex-col gap-y-3 pl-3 w-[30%]">
+                <div className="flex flex-col gap-y-3 pl-3 w-[40%]">
                   <li className="flex items-center gap-x-2">
                     <span className="text-lightgray-200 text-sm">
                       <FaSquareFull />
@@ -122,15 +149,6 @@ const JobseekerProfile = () => {
                   </li>
                 </div>
               </div>
-
-              <div className="mt-4 flex justify-end text-lightgray-text">
-                <span
-                  onClick={() => console.log("Edit function")}
-                  className="cursor-pointer"
-                >
-                  <FiEdit />
-                </span>
-              </div>
             </div>
           </div>
 
@@ -146,11 +164,10 @@ const JobseekerProfile = () => {
                 </span>
               </li>
 
-              <li className="flex flex-col items-center w-full px-2">
-                <span className="font-semibold">{user.searchViews}</span>
-                <span className="font-normal text-lightgray-text">
-                  Search Views
-                </span>
+              <li className="flex flex-col justify-center items-center w-full px-2">
+                <button className=" text-[12px] py-2 px-4 w-full bg-orange-100 rounded-[7px] text-white">
+                  Community Profile
+                </button>
               </li>
             </div>
 
@@ -161,23 +178,31 @@ const JobseekerProfile = () => {
                 <span className="font-normal text-lightgray-text">
                   Portfolio Link:
                 </span>
-                <a href={user.portfolioLink} className="text-link underline">
-                  {user.portfolioLink}
-                </a>
+                {user.portfolioLink ? (
+                  <a href={user.portfolioLink} className="text-link underline">
+                    {user.portfolioLink}
+                  </a>
+                ) : (
+                  <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
+                )}
               </li>
 
               <li className="flex flex-col gap-y-1  w-full px-2 font-extralight">
                 <span className="font-normal text-lightgray-text">
                   Secondary Link:
                 </span>
-                <a href={user.secondaryLink} className="text-link underline">
-                  {user.secondaryLink}
-                </a>
+                {user.secondaryLink ? (
+                  <a href={user.secondaryLink} className="text-link underline">
+                    {user.secondaryLink}
+                  </a>
+                ) : (
+                  <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
+                )}
               </li>
 
               {/* ----- post ---- */}
 
-              <div className="flex mt-2 gap-x-3 justify-between ">
+              {/* <div className="flex mt-2 gap-x-3 justify-between ">
                 <input
                   type="text"
                   placeholder="Got something to say?"
@@ -187,7 +212,7 @@ const JobseekerProfile = () => {
                 <button className="cta-btn py-1 px-2 text-sm w-max">
                   Start a Post
                 </button>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
@@ -220,7 +245,9 @@ const JobseekerProfile = () => {
           {/* ----- tab based component ---- */}
 
           <div className="border border-lightgray-200 rounded-[20px] pt-6 pb-10 px-6">
-            {activeTab === "Overview" && <Overview data={user} />}
+            {activeTab === "Overview" && (
+              <Overview data={user} setActiveTab={setActiveTab} />
+            )}
             {activeTab === "Profile" && <Profile />}
             {activeTab === "Resume" && <Resume />}
             {activeTab === "Preferences" && <Preferences />}

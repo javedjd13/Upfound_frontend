@@ -43,9 +43,9 @@ const JobContainer = () => {
 
   const [filters, setFilters] = useState({
     remoteOnly: false,
-    easyApply: false,
+    // easyApply: false,
     experience: "",
-    companyRating: "",
+    // companyRating: "",
     salary: "",
     skills: "",
   });
@@ -113,20 +113,20 @@ const JobContainer = () => {
     },
   ];
 
-  const companyRating = [
-    {
-      title: "3+",
-      value: "3",
-    },
-    {
-      title: "4+",
-      value: "4",
-    },
-    {
-      title: "5",
-      value: "5",
-    },
-  ];
+  // const companyRating = [
+  //   {
+  //     title: "3+",
+  //     value: "3",
+  //   },
+  //   {
+  //     title: "4+",
+  //     value: "4",
+  //   },
+  //   {
+  //     title: "5",
+  //     value: "5",
+  //   },
+  // ];
 
   const skillOptions = [
     { value: "Figma", label: "Figma" },
@@ -149,9 +149,9 @@ const JobContainer = () => {
 
     setFilters({
       remoteOnly: false,
-      easyApply: false,
+      // easyApply: false,
       experience: "",
-      companyRating: "",
+      // companyRating: "",
       salary: "",
       skills: "",
     });
@@ -296,7 +296,7 @@ const JobContainer = () => {
 
           {/* ------ Company Rating ------ */}
 
-          <select
+          {/* <select
             className={`border border-lightgray-100 rounded-[7px] cursor-pointer  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
             onClick={(e) =>
               setFilters((prev) => ({ ...prev, companyRating: e.target.value }))
@@ -308,7 +308,7 @@ const JobContainer = () => {
                 {item.title}
               </option>
             ))}
-          </select>
+          </select> */}
 
           {/* ------ Skills ------ */}
 

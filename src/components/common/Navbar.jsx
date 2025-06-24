@@ -11,7 +11,7 @@ import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
 
-const Navbar = () => {
+const Navbar = ({setShowDeleteModal}) => {
   //Profile image will come from api
   //Also name of user
 
@@ -142,16 +142,20 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className="absolute top-[60px] right-0 z-50 bg-white border border-gray-300 rounded-lg shadow-lg mmd:w-[180px] w-[150px] flex flex-col items-center py-2 text-sm text-black"
+                  className="absolute top-[60px] right-0 z-50 bg-white border border-gray-300 rounded-lg shadow-lg mmd:w-[180px] w-[180px] flex flex-col items-center py-2 text-lg text-black"
                 >
                   <Link
-                    to="/your-jobs/my-applications"
-                    className="hover:bg-gray-100 transition-all duration-200 cursor-pointer px-4 py-2 w-full text-center"
+                    to="/profile"
+                    className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full "
                   >
-                    My Application
+                    My profile
                   </Link>
-                  <span className="hover:bg-gray-100 transition-all duration-200 cursor-pointer px-4 py-2 w-full text-center">
-                    Logout
+                  <span className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full ">
+                    Sign out
+                  </span>
+
+                  <span onClick={() => setShowDeleteModal(true)} className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full ">
+                    Delete Account
                   </span>
                 </motion.div>
               )}

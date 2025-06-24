@@ -66,7 +66,7 @@ const CreateProfile1Form = () => {
       <form onSubmit={handleSubmit} className="flex flex-col gap-y-2  w-full">
         {/* ------- name ----- */}
         <label htmlFor="name">
-          <p className="label-text">Name</p>
+          <p className="label-text">Name*</p>
           <input
             type="text"
             name="name"
@@ -83,7 +83,7 @@ const CreateProfile1Form = () => {
         {/* ------ phone number ------ */}
 
         <label htmlFor="phone-number">
-          <p className="label-text">Phone Number</p>
+          <p className="label-text">Phone Number*</p>
           <input
             type="tel"
             name="phoneNumber"
@@ -102,7 +102,7 @@ const CreateProfile1Form = () => {
         {/* ------ email id ------ */}
 
         <label htmlFor="email-id">
-          <p className="label-text">Email ID</p>
+          <p className="label-text">Email ID*</p>
           <input
             type="email"
             name="email"
@@ -119,7 +119,7 @@ const CreateProfile1Form = () => {
         {/* ------ location ------ */}
 
         <label htmlFor="location">
-          <p className="label-text">Location</p>
+          <p className="label-text">Location*</p>
           <input
             type="text"
             name="location"

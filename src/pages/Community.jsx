@@ -104,7 +104,7 @@ const Community = () => {
     setShowModal(false);
     // console.log("User is interested in career opportunities");
     // Add your logic here
-    navigate("/jobs")
+    navigate("/jobs/popular");
   };
 
   const handleClose = () => {

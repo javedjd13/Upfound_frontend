@@ -1,7 +1,19 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useDispatch } from "react-redux";
+import { setUser } from "../../redux/slices/handleSlice"; // Adjust the import path
+import { useNavigate } from "react-router";
 
 const LoginModal = ({ setShowLoginModal }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleUserType = (userType) => {
+    dispatch(setUser(userType));
+    setShowLoginModal(false);
+    navigate("/signup");
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -18,12 +30,24 @@ const LoginModal = ({ setShowLoginModal }) => {
         onClick={(e) => e.stopPropagation()}
         className="flex flex-col gap-y-6 items-center bg-white rounded-[48px]  px-6 py-8 text-center w-[464px] modal-shadow"
       >
-        <h2 className="text-[34px] font-bold">Login/Signup as a Jobseeker or Recruiter</h2>
+        <h2 className="text-[34px] font-bold text-center">
+          Login/Signup as a Jobseeker or Recruiter
+        </h2>
 
-        <div className="flex flex-col gap-y-4 border w-[80%]">
-          <button className="cta-btn py-2 px-8">Jobseeker</button>
+        <div className="flex flex-col gap-y-8  w-[80%]">
+          <button
+            onClick={() => handleUserType("jobseeker")}
+            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold"
+          >
+            Jobseeker
+          </button>
 
-          <button>Recruiter</button>
+          <button
+            onClick={() => handleUserType("recruiter")}
+            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold"
+          >
+            Recruiter
+          </button>
         </div>
       </motion.div>
     </motion.div>
