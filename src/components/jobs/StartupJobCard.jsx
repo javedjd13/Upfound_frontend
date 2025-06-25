@@ -7,7 +7,7 @@ import { useNavigate } from "react-router";
 
 const StartupJobCard = ({ data }) => {
   const navigate = useNavigate();
-  const [saveStartup, setSaveStartup] = useState(true);
+  // const [saveStartup, setSaveStartup] = useState(true);
 
   console.log(data);
 
@@ -47,12 +47,12 @@ const StartupJobCard = ({ data }) => {
         {/* ----- menu options ----- */}
 
         <div className=" flex gap-x-4 cursor-pointer">
-          <span
+          {/* <span
             onClick={() => setSaveStartup(!saveStartup)}
             className="text-2xl"
           >
             {saveStartup ? <IoBookmark /> : <IoBookmarkOutline />}
-          </span>
+          </span> */}
 
           <span className="text-xl">
             <BsThreeDotsVertical />

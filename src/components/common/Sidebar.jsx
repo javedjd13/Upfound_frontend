@@ -56,7 +56,7 @@ const Sidebar = () => {
   };
 
   return (
-    <div className="fixed top-20 h-[calc(100vh-90px)] z-[1300]  shadow-lg flex flex-col  bg-white-100">
+    <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">
       {/* -------- sidebar overflow for menu ------ */}
       {/* <motion.div
         initial={{ x: -200 }}
@@ -82,7 +82,7 @@ const Sidebar = () => {
         initial={{ width: 65 }}
         animate={{ width: isOpen ? 265 : 65 }}
         transition={{ duration: 0.5, type: "tween" }}
-        className={`h-full  w-[240px]  shadow-lg border-1 border-lightgray-icon fixed top-20 z-[1100]  bg-white-100 text-lg 
+        className={`h-full  w-[240px]  shadow-lg border-1 border-lightgray-icon fixed top-18 z-[1100]  bg-white-100 text-lg 
           
           `}
       >

@@ -30,7 +30,7 @@ const Layout = () => {
       <Sidebar />
       {/* ----- main content ----- */}
       <div
-        className={`flex mt-21 
+        className={`flex mt-16 pt-4
       ${
         path === "/community"
           ? "gap-x-2"

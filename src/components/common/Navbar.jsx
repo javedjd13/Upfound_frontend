@@ -27,7 +27,7 @@ const Navbar = ({setShowDeleteModal}) => {
   return (
     <div className="bg-black-100 text-white-100 fixed top-0 right-0 left-0 z-[1500]">
       {/* -------- container ---------- */}
-      <nav className="smd:w-11/12 w-[94%] mx-auto flex justify-between py-4">
+      <nav className="smd:w-11/12 w-[94%] mx-auto flex justify-between py-2">
         {/* ----- logo ----- */}
 
         <Link to="/" className="w-[55px]">
@@ -40,14 +40,14 @@ const Navbar = ({setShowDeleteModal}) => {
 
         {/* ------ Search bar ----- */}
 
-        <div className="xlg:w-[580px] xmd:w-[400px] w-[350px] relative ">
+        <div className="xlg:w-[580px] xmd:w-[400px] w-[350px] relative  flex items-center ">
           <span className="absolute text-lightgray-text text-lg left-[20px] top-[18px]">
             <CiSearch />
           </span>
           <input
             type="text"
             placeholder="Search jobs, discover your community, find companies"
-            className="outline-none rounded-3xl  text-[12px] text-lightgray-text bg-white-200  w-full py-4 pl-14 pr-4 "
+            className="outline-none rounded-3xl  text-[12px] text-lightgray-text bg-white-200  w-full py-3 pl-14 pr-4 "
             //add search bar function
           />
         </div>

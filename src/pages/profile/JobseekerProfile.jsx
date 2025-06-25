@@ -244,7 +244,7 @@ const JobseekerProfile = () => {
 
           {/* ----- tab based component ---- */}
 
-          <div className="border border-lightgray-200 rounded-[20px] pt-6 pb-10 px-6">
+          <div className="rounded-[20px] pt-6 pb-10 px-6">
             {activeTab === "Overview" && (
               <Overview data={user} setActiveTab={setActiveTab} />
             )}

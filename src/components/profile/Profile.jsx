@@ -97,7 +97,7 @@ const Profile = () => {
   });
 
   return (
-    <form className="flex flex-col gap-y-4">
+    <form className="flex flex-col gap-y-4 ">
       <div className="flex gap-x-7">
         {/* ---- bio / left side---- */}
         <div className="flex flex-col gap-y-3">
@@ -138,7 +138,6 @@ const Profile = () => {
 
         <div className="flex flex-col gap-y-3 w-full">
           {/* ----- first column----- */}
-
           <div className="flex gap-x-2 justify-between items-center">
             {/* ---- first name --- */}
 
@@ -238,9 +237,7 @@ const Profile = () => {
               </span>
             </div>
           </div>
-
           {/* ----- second column----- */}
-
           <div className="flex gap-x-2 justify-between items-center">
             {/* ---- email --- */}
 
@@ -384,9 +381,7 @@ const Profile = () => {
               )}
             </div>
           </div>
-
           {/* ----- third column ---- */}
-
           <div className="flex gap-x-2 justify-between items-center">
             {/* ---- Education --- */}
 
@@ -464,11 +459,10 @@ const Profile = () => {
               )}
             </div>
           </div>
-
           {/* ----- fourth column ----- */}
           <div className="flex gap-x-2 justify-between">
             {/* Desired Roles (Tags) */}
-            <div className="flex flex-col gap-y-1 w-[60%]">
+            <div className="flex flex-col gap-y-1 w-[70%]">
               <label className="profile-label">Select Your Desired Roles</label>
 
               <input
@@ -496,84 +490,28 @@ const Profile = () => {
               </div>
             </div>
 
-            {/* ----- year of experience ----- */}
-            <div className="flex flex-col gap-y-1 w-[35%]">
-              <label className="profile-label">Years of experience</label>
+            {/* ------- status ---- */}
+
+            <div className="flex flex-col gap-y-1 w-[28%]">
+              <label className="profile-label">Status</label>
               <select
-                {...register("experience", {
-                  required: "Experience is required",
-                })}
+                {...register("status", { required: "Status is required" })}
                 className="profile-input font-sans"
+                defaultValue=""
               >
-                <option value="">Experience Level</option>
-                {experienceYear.map((item, idx) => (
-                  <option key={idx} value={item.value}>
-                    {item.label}
-                  </option>
-                ))}
+                <option value="" disabled>
+                  Select status
+                </option>
+                <option value="Fresher">Fresher</option>
+                <option value="Experienced">Experienced</option>
               </select>
-              {errors.experienceYear && (
+              {errors.status && (
                 <span className="text-red-500 text-[12px]">
-                  {errors.experienceYear.message}
+                  {errors.status.message}
                 </span>
               )}
             </div>
-          </div>
-
-          {/* ----- fifth column ------- */}
-
-          <div className="">
-            {/* skills (Tags) */}
-
-            <div className="flex gap-x-2 justify-between items-center">
-              <div className="flex flex-col gap-y-1 w-[70%]">
-                <label className="profile-label">Add Your Skills</label>
-
-                <input
-                  onKeyDown={(e) => handleKeyDown(e, skills, setSkills)}
-                  placeholder="Type and press enter"
-                  className="profile-input"
-                />
-
-                <div className="flex flex-wrap gap-2 py-1 px-2 ">
-                  {skills.map((skill, index) => (
-                    <p
-                      key={index}
-                      className="text-[12px] px-1 py-1 rounded-[7px] cursor-pointer flex gap-x-1 items-center border border-orange-100 bg-orange-50 text-lightgray-text "
-                    >
-                      {skill}
-                      <span onClick={() => removeTag(skill, skills, setSkills)}>
-                        <IoIosClose />
-                      </span>
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              {/* ------- status ---- */}
-
-              <div className="flex flex-col gap-y-1 w-[25%]">
-                <label className="profile-label">Status</label>
-                <select
-                  {...register("status", { required: "Status is required" })}
-                  className="profile-input font-sans"
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Select status
-                  </option>
-                  <option value="Fresher">Fresher</option>
-                  <option value="Experienced">Experienced</option>
-                </select>
-                {errors.status && (
-                  <span className="text-red-500 text-[12px]">
-                    {errors.status.message}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
+          </div>{" "}
           {/* ---- optional column -- */}
           {statusValue === "Experienced" && (
             <div className=" flex flex-col gap-y-6">
@@ -763,9 +701,60 @@ const Profile = () => {
               </button>
             </div>
           )}
+          {/* ----- fifth column ------- */}
+          <div className="">
+            {/* skills (Tags) */}
 
+            <div className="flex gap-x-2  w-full">
+              <div className="flex flex-col gap-y-1 w-full">
+                <label className="profile-label">Add Your Skills</label>
+
+                <input
+                  onKeyDown={(e) => handleKeyDown(e, skills, setSkills)}
+                  placeholder="Type and press enter"
+                  className="profile-input"
+                />
+
+                <div className="flex flex-wrap gap-2 py-1 px-2 ">
+                  {skills.map((skill, index) => (
+                    <p
+                      key={index}
+                      className="text-[12px] px-1 py-1 rounded-[7px] cursor-pointer flex gap-x-1 items-center border border-orange-100 bg-orange-50 text-lightgray-text "
+                    >
+                      {skill}
+                      <span onClick={() => removeTag(skill, skills, setSkills)}>
+                        <IoIosClose />
+                      </span>
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {/* ----- year of experience ----- */}
+              {/* <div className="flex flex-col gap-y-1 w-[28%]">
+                <label className="profile-label">Years of experience</label>
+                <select
+                  {...register("experience", {
+                    required: "Experience is required",
+                  })}
+                  className="profile-input font-sans"
+                >
+                  <option value="">Experience Level</option>
+                  {experienceYear.map((item, idx) => (
+                    <option key={idx} value={item.value}>
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
+                {errors.experience && (
+                  <span className="text-red-500 text-[12px]">
+                    {errors.experience.message}
+                  </span>
+                )}
+              </div> */}
+            </div>
+          </div>
           {/* ----- sixth column ---- */}
-
           <div className="flex gap-x-2 justify-between items-center">
             {/* ----certificate--- */}
 

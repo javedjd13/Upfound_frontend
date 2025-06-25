@@ -34,17 +34,25 @@ import MyInterviews from "./pages/your-jobs/MyInterviews";
 import JobsAlert from "./pages/your-jobs/JobsAlert";
 import SavedJobs from "./pages/your-jobs/SavedJobs";
 
+import { useSelector } from "react-redux";
+
 
 function App() {
-  const user = "jobseeker";
+
+    const user = useSelector((state) => state.handle.user);
+  // const user = "jobseeker";
+
+  console.log("user:" , user)
   const location = useLocation();
 
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 10,
-    });
-  }, [location.pathname]);
+  // user: localStorage.getItem("user")
+  //   ? JSON.parse(localStorage.getItem("user"))
+  //   : null,
+    useEffect(() => {
+      window.scrollTo({
+        top: 10,
+      });
+    }, [location.pathname]);
 
   return (
     <div className="max-w-screen min-h-screen font-urbanist overflow-x-hidden text-black-100">
