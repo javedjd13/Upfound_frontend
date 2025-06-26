@@ -19,7 +19,8 @@ const Layout = () => {
 
   //fetching for job pages
   const jobPages = location.pathname.includes("/jobs") && !location.pathname.includes("/startups"); ;
-  const startupPages = location.pathname.includes("/startups");
+  const startupPages = location.pathname.includes("/startups") || location.pathname.includes("/your-startup") ;
+  
 
   const { sidebarOpen } = useSelector((state) => state.handle);
 
@@ -30,7 +31,7 @@ const Layout = () => {
       <Sidebar />
       {/* ----- main content ----- */}
       <div
-        className={`flex mt-16 pt-4
+        className={`flex mt-16 pt-4 
       ${
         path === "/community"
           ? "gap-x-2"
@@ -38,7 +39,7 @@ const Layout = () => {
           ? "gap-x-0 "
           : "gap-x-10 "
       }
-      ${jobPages  || startupPages && !startupId ? "bg-white-100" : "bg-offwhite-bg"}
+      ${jobPages  || startupPages && !startupId ? "bg-offwhite-bg" : "bg-offwhite-bg"}
         `}
       >
         {/* ---- extra div for moving animation---- */}
@@ -68,7 +69,7 @@ const Layout = () => {
         {/* ------ outlet component ---- */}
 
         <div
-          className={` overflow-x-hidden  w-full  bg-offwhite-bg 
+          className={` overflow-x-hidden  w-full  bg-offwhite-bg  
             ${jobPages || startupPages ? "pr-0" : "pr-8"}
 
             ${

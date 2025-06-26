@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import OTPInput from "react-otp-input";
 import { useNavigate } from "react-router";
 
+
 const OtpForm = () => {
   const location = useLocation();
   const phoneNumber = location.state;

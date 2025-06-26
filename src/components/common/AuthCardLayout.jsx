@@ -33,7 +33,9 @@ const AuthCardLayout = ({ children }) => {
               <span
                 onClick={() => {
                   navigate("/signup");
+                  localStorage.setItem("user", JSON.stringify("recruiter"));
                   dispatch(setUser("recruiter"));
+                  
                 }}
                 className="text-orange-200 underline cursor-pointer"
               >
@@ -47,6 +49,7 @@ const AuthCardLayout = ({ children }) => {
               <span
                 onClick={() => {
                   navigate("/signup");
+                  localStorage.setItem("user", JSON.stringify("jobseeker"));
                   dispatch(setUser("jobseeker"));
                 }}
                 className="text-orange-200 underline cursor-pointer"

@@ -12,8 +12,9 @@ import { IoPeopleSharp } from "react-icons/io5";
 import { MdOutlineWork } from "react-icons/md";
 import { IoNotifications } from "react-icons/io5";
 import { BiSolidMessageMinus } from "react-icons/bi";
+import { MdSpaceDashboard } from "react-icons/md";
 
-export const sidebarData = [
+export const jobseekerSidebarData = [
   {
     title: "Home",
     path: "/",
@@ -67,6 +68,108 @@ export const sidebarData = [
       {
         title: "job2",
         path: "/jobs",
+      },
+    ],
+  },
+  {
+    title: "Notifications",
+    path: "/notifications",
+    icon: IoNotifications,
+    dropdown: [
+      {
+        title: "notification1",
+        path: "/notifications",
+      },
+      {
+        title: "notification2",
+        path: "/notifications",
+      },
+    ],
+  },
+  {
+    title: "Messages",
+    path: "/messages",
+    icon: BiSolidMessageMinus,
+    dropdown: [
+      {
+        title: "message1",
+        path: "/messages",
+      },
+      {
+        title: "message2",
+        path: "/messages",
+      },
+    ],
+  },
+];
+
+export const recruiterSidebarData = [
+  {
+    title: "Home",
+    path: "/",
+    icon: BiSolidHomeCircle,
+    dropdown: [
+      {
+        title: "Home1",
+        path: "/",
+      },
+    ],
+  },
+
+  {
+    title: "Dashboard",
+    path: "/dashboard",
+    icon: MdSpaceDashboard,
+    dropdown: [
+      {
+        title: "Dashboard1",
+        path: "/dashboard1",
+      },
+    ],
+  },
+  {
+    title: "Your Start Up",
+    path: "/your-startup",
+    icon: HiMiniBuildingOffice2,
+    dropdown: [
+      {
+        title: "your-startup1",
+        path: "/your-startup1",
+      },
+      {
+        title: "your-startup2",
+        path: "/your-startup2",
+      },
+    ],
+  },
+  {
+    title: "Community",
+    path: "/community",
+    icon: IoPeopleSharp,
+    dropdown: [
+      {
+        title: "community1",
+        path: "/community",
+      },
+      {
+        title: "community2",
+        path: "/community",
+      },
+    ],
+  },
+
+  {
+    title: "Job Center",
+    path: "/job-center",
+    icon: MdOutlineWork,
+    dropdown: [
+      {
+        title: "job-center1",
+        path: "/job-center1",
+      },
+      {
+        title: "job-center2",
+        path: "/job-center2",
       },
     ],
   },

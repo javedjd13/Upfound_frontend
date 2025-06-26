@@ -47,7 +47,7 @@ const JobseekerProfile = () => {
 
   return (
     <div className=" w-[1100px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
-      <div className="w-[full   flex flex-col gap-y-8 ">
+      <div className="w-full   flex flex-col gap-y-8 ">
         {/* ------ top part ----- */}
 
         <div className=" flex gap-x-6 justify-between">

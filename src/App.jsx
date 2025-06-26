@@ -34,6 +34,13 @@ import MyInterviews from "./pages/your-jobs/MyInterviews";
 import JobsAlert from "./pages/your-jobs/JobsAlert";
 import SavedJobs from "./pages/your-jobs/SavedJobs";
 
+
+// --------------- recruiters flow ------------------------
+
+// import CompanyForm from "./components/your-startup/CompanyForm";
+import YourStartup from "./pages/your-startup/YourStartup";
+import DashboardContainer from "./pages/dashboard/DashboardContainer";
+
 import { useSelector } from "react-redux";
 
 
@@ -45,9 +52,7 @@ function App() {
   console.log("user:" , user)
   const location = useLocation();
 
-  // user: localStorage.getItem("user")
-  //   ? JSON.parse(localStorage.getItem("user"))
-  //   : null,
+ 
     useEffect(() => {
       window.scrollTo({
         top: 10,
@@ -121,11 +126,28 @@ function App() {
               element={<JobsAlert />}
             />
           </Route>
+
+          <Route path="/your-startup" element={<YourStartup />} />
+
+          {/* ----- Recruiter Dashboard ------ */}
+
+          <Route element={<DashboardContainer/>}>
+            {/* <Route
+              path="/startups/:startupId/overview"
+              element={<CompanyOverview />}
+            /> */}
+            {/* <Route path="/startups/:startupId/jobs" element={<StartupJobs />} /> */}
+            {/* <Route
+              path="/startups/:startupId/jobs/:jobId"
+              element={<StartupJobs />}
+            /> */}
+            {/* <Route
+              path="/startups/:startupId/cultureandbenefits"
+              element={<CultureAndBenefits />}
+            /> */}
+          </Route>
         </Route>
       </Routes>
-
-
-     
     </div>
   );
 }

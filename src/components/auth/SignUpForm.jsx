@@ -6,7 +6,7 @@ import { useLocation } from "react-router";
 
 const SignUpForm = () => {
   // ✅ Redux State
-  const user = useSelector((state) => state.handle.user);
+  const user= useSelector((state) => state.handle.user);
 
   const navigate = useNavigate();
   const [phone, setPhone] = useState("");

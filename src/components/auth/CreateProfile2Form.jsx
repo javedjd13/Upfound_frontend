@@ -189,6 +189,7 @@ import { useForm, useFieldArray } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
+import { useSelector } from "react-redux";
 
 const primaryInterestOptions = [
   "Design",
@@ -202,6 +203,8 @@ const CreateProfile2Form = () => {
   const location = useLocation();
   const previousData = location.state;
   const navigate = useNavigate();
+
+  const user = useSelector((state) => state.handle.user);
 
   useEffect(() => {
     if (!previousData) {
@@ -306,61 +309,82 @@ const CreateProfile2Form = () => {
           )} */}
         </div>
 
+        {/* -- about yourself ----- */}
+
+        {user === "recruiter" && (
+          <label htmlFor="about">
+            <p className="label-text">About Yourself</p>
+            <textarea
+              id="about"
+              className="w-full border border-white-400 rounded py-2 px-3 h-24 resize-none"
+              {...register("about")}
+            />
+          </label>
+        )}
+
         {/* Tagline */}
         <label htmlFor="tagline">
-          <p className="label-text">Tagline*</p>
+          <p className="label-text">Tagline</p>
           <textarea
             id="tagline"
-            className="w-full border border-white-400 rounded py-2 px-3 h-24 resize-none"
-            {...register("tagline", { required: "Tagline is required" })}
+            className={`w-full border border-white-400 rounded py-1 px-3  resize-none
+              ${
+                user === "recruiter" ? "" : "h-24"
+              }
+              `}
+            {...register("tagline")}
           />
-          {errors.tagline && (
+          {/* {errors.tagline && (
             <p className="text-red-500 text-sm">{errors.tagline.message}</p>
-          )}
+          )} */}
         </label>
 
         {/* Primary Interest Dropdown */}
-        <label htmlFor="interest">
-          <p className="label-text font-urbanist ">Primary Interest</p>
-          <select
-            id="interest"
-            className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
-            defaultValue=""
-            {...register("interest")}
-          >
-            <option value="" disabled className="">
-              Primary Interest
-            </option>
-            {primaryInterestOptions.map((option) => (
-              <option key={option} className="" value={option}>
-                {option}
+        {user === "jobseeker" && (
+          <label htmlFor="interest">
+            <p className="label-text font-urbanist ">Primary Interest</p>
+            <select
+              id="interest"
+              className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
+              defaultValue=""
+              {...register("interest")}
+            >
+              <option value="" disabled className="">
+                Primary Interest
               </option>
-            ))}
-          </select>
-          {errors.interest && (
-            <p className="text-red-500 text-sm">{errors.interest.message}</p>
-          )}
-        </label>
+              {primaryInterestOptions.map((option) => (
+                <option key={option} className="" value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            {errors.interest && (
+              <p className="text-red-500 text-sm">{errors.interest.message}</p>
+            )}
+          </label>
+        )}
 
         {/* Status Dropdown */}
-        <label htmlFor="status">
-          <p className="label-text">Status*</p>
-          <select
-            id="status"
-            className="form-select w-full border border-white-400 rounded py-3 px-3 drop"
-            defaultValue=""
-            {...register("status", { required: "Status is required" })}
-          >
-            <option value="" disabled>
-              Status
-            </option>
-            <option value="Fresher">Fresher</option>
-            <option value="Experienced">Experienced</option>
-          </select>
-          {errors.status && (
-            <p className="text-red-500 text-sm">{errors.status.message}</p>
-          )}
-        </label>
+        {user === "jobseeker" && (
+          <label htmlFor="status">
+            <p className="label-text">Status*</p>
+            <select
+              id="status"
+              className="form-select w-full border border-white-400 rounded py-3 px-3 drop"
+              defaultValue=""
+              {...register("status", { required: "Status is required" })}
+            >
+              <option value="" disabled>
+                Status
+              </option>
+              <option value="Fresher">Fresher</option>
+              <option value="Experienced">Experienced</option>
+            </select>
+            {errors.status && (
+              <p className="text-red-500 text-sm">{errors.status.message}</p>
+            )}
+          </label>
+        )}
 
         {/* Work Experience - Conditional & Dynamic */}
         {statusValue === "Experienced" && (

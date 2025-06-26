@@ -10,6 +10,7 @@ const LoginModal = ({ setShowLoginModal }) => {
 
   const handleUserType = (userType) => {
     dispatch(setUser(userType));
+    localStorage.setItem("user", JSON.stringify(userType));
     setShowLoginModal(false);
     navigate("/signup");
   };

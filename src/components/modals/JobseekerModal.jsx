@@ -8,6 +8,7 @@ const JobseekerModal = ({ isOpen, onClose, onYes }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      onClick={onClose}
       className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
     >
       <motion.div
@@ -15,6 +16,7 @@ const JobseekerModal = ({ isOpen, onClose, onYes }) => {
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.8, opacity: 0, y: -30 }}
         transition={{ duration: 0.2, ease: "easeInOut" }}
+        onClick={(e) => e.stopPropagation()}
         className="flex flex-col gap-y-6 bg-white rounded-[48px]  px-14 py-8 text-center max-w-[600px] w-full modal-shadow"
       >
         <h2 className="text-xl font-bold">Hello there!</h2>

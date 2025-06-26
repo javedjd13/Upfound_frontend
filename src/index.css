@@ -57,7 +57,7 @@ button {
 }
 
 
-input:focus{
+textarea, input:focus{
   outline: none;
 }
 

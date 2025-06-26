@@ -7,8 +7,9 @@ import { useState } from "react";
 import SinglePost from "../components/community/SinglePost";
 import { AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router";
-
+import { useSelector } from "react-redux";
 import JobseekerModal from "../components/modals/JobseekerModal";
+import RecruiterModal from "../components/modals/RecruiterModal";
 
 const postsData = {
   Popular: [
@@ -80,8 +81,9 @@ const postsData = {
 };
 
 const Community = () => {
-
   const navigate = useNavigate();
+  const user = useSelector((state) => state.handle.user);
+
   const [activeTab, setActiveTab] = useState("Popular");
 
   const [showModal, setShowModal] = useState(false);
@@ -159,16 +161,19 @@ const Community = () => {
         <Banner />
       </div>
 
-
       {/* ------ JObSeeker MOdal ------- */}
 
       <AnimatePresence>
-        {showModal && (
+        {showModal && user === "jobseeker" && (
           <JobseekerModal
             isOpen={showModal}
             onClose={handleClose}
             onYes={handleYes}
           />
+        )}
+
+        {showModal && user === "recruiter" && (
+          <RecruiterModal isOpen={showModal}  setShowModal={setShowModal}/>
         )}
       </AnimatePresence>
     </div>
