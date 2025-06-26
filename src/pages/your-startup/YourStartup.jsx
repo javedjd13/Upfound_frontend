@@ -33,7 +33,7 @@ const YourStartup = () => {
         {/* ----- container ----- */}
 
         <div
-          className={` pt-4  
+          className={` pt-4  border
           ${sidebarOpen ? "w-[97%]" : "w-[88%]"}
               `}
         >
