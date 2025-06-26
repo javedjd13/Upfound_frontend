@@ -16,9 +16,9 @@ const ApplyModal = ({ isOpen, onClose }) => {
 
   const [file, setFile] = useState(null);
   const [message, setMessage] = useState();
-  const [interest, setInterest] = useState("");
+  const [roleInterest, setRoleInterest] = useState("");
   const [error, setError] = useState({
-    interest: "",
+    roleInterest: "",
     file: "",
   });
 
@@ -46,11 +46,11 @@ const ApplyModal = ({ isOpen, onClose }) => {
   const handleSubmit = async (e) => {
 
     e.preventDefault();
-    if (!interest) {
-      setError((prev) => ({ ...prev, interest: "Interest field is required." }));
+    if (!roleInterest) {
+      setError((prev) => ({ ...prev, roleInterest: "roleInterest field is required." }));
       return;
     }else {
-      setError((prev) => ({ ...prev, interest: "" }));
+      setError((prev) => ({ ...prev, roleInterest: "" }));
     }  
     if (!file) {
       setError((prev) => ({ ...prev, file: "Resume file is required." }));
@@ -59,13 +59,13 @@ const ApplyModal = ({ isOpen, onClose }) => {
       setError((prev) => ({ ...prev, file: "" }));
     }
    
-    setError({ interest: "", file: "" });
+    setError({ roleInterest: "", file: "" });
     setMessage("Uploading...");
     setStatus("submitted");
     // 👉 Replace with your backend endpoint
     const formData = new FormData();
     formData.append("resume", file);
-    formData.append("interest", interest);
+    formData.append("roleInterest", roleInterest);
     formData.append("startupId", startupId);
     formData.append("jobId", jobId);
     try {
@@ -120,25 +120,25 @@ const ApplyModal = ({ isOpen, onClose }) => {
               onSubmit={handleSubmit}
               className="w-full pt-8 pb-12 px-6 flex flex-col gap-y-3"
             >
-              {/* ------- interest -- */}
+              {/* ------- roleInterest -- */}
 
               <label className="flex flex-col gap-y-2">
-                <p className="font-semibold text-[15px]" id="interest">
-                  What interests you about working for this company?
+                <p className="font-semibold text-[15px]" id="roleInterest">
+                  What roleInterests you about working for this company?
                 </p>
                 <textarea
                   type="text"
-                  name="interest"
-                  id="interest"
-                  value={interest}
+                  name="roleInterest"
+                  id="roleInterest"
+                  value={roleInterest}
                   className="w-full h-[120px] border border-lightgray-text bg-white-200 rounded-lg px-4 text-sm  py-2 outline-none"
                   onChange={(e) => {
-                    setInterest(e.target.value);
-                    setError((prev) => ({ ...prev, interest: "" }));
+                    setRoleInterest(e.target.value);
+                    setError((prev) => ({ ...prev, roleInterest: "" }));
                   }}
                 />
-                {error.interest && (
-                  <p className="text-sm text-red-500">{error.interest}</p>
+                {error.roleInterest && (
+                  <p className="text-sm text-red-500">{error.roleInterest}</p>
                 )}
               </label>
 

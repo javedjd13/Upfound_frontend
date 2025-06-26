@@ -28,6 +28,11 @@ const Profile = () => {
     },
   });
 
+
+  const Month = [
+    
+  ]
+
   const [desiredRole, setDesiredRole] = useState([]);
   const [skills, setSkills] = useState([]);
 
@@ -828,9 +833,11 @@ const Profile = () => {
       {/* ---- btns --- */}
 
       <div className="flex justify-end gap-x-4 ">
+
         <button className="cta-btn py-2 px-4">Save</button>
 
         <button className="cta-btn py-2 px-4">Edit</button>
+
       </div>
     </form>
   );

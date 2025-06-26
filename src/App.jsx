@@ -34,7 +34,6 @@ import MyInterviews from "./pages/your-jobs/MyInterviews";
 import JobsAlert from "./pages/your-jobs/JobsAlert";
 import SavedJobs from "./pages/your-jobs/SavedJobs";
 
-
 // --------------- recruiters flow ------------------------
 
 // import CompanyForm from "./components/your-startup/CompanyForm";
@@ -48,21 +47,18 @@ import CandidateDatabase from "./pages/dashboard/CandidateDatabase";
 
 import { useSelector } from "react-redux";
 
-
 function App() {
-
-    const user = useSelector((state) => state.handle.user);
+  const user = useSelector((state) => state.handle.user);
   // const user = "jobseeker";
 
-  console.log("user:" , user)
+  console.log("user:", user);
   const location = useLocation();
 
- 
-    useEffect(() => {
-      window.scrollTo({
-        top: 10,
-      });
-    }, [location.pathname]);
+  useEffect(() => {
+    window.scrollTo({
+      top: 10,
+    });
+  }, [location.pathname]);
 
   return (
     <div className="max-w-screen min-h-screen font-urbanist overflow-x-hidden text-black-100">
@@ -141,11 +137,22 @@ function App() {
 
             <Route path="/dashboard/team-details" element={<TeamDetails />} />
 
-            <Route path="/dashboard/manage-posted-jobs" element={<ManagePostJob />} />
+            <Route
+              path="/dashboard/manage-posted-jobs"
+              element={<ManagePostJob />}
+            />
+
+            <Route
+              path="/dashboard/manage-posted-jobs/:managePostJobId/responses"
+              element={<ManagePostJob />}
+            />
 
             <Route path="/dashboard/post-jobs" element={<PostJob />} />
 
-            <Route path="/dashboard/candidate-database" element={<CandidateDatabase />} />
+            <Route
+              path="/dashboard/candidate-database"
+              element={<CandidateDatabase />}
+            />
           </Route>
         </Route>
       </Routes>

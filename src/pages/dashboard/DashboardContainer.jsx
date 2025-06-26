@@ -1,18 +1,29 @@
-import React from 'react'
-import { useState } from 'react';
+import React from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { useLocation } from 'react-router';
+import { useLocation } from "react-router";
 import { Outlet } from "react-router";
-import { useSelector } from 'react-redux';
+import { useSelector } from "react-redux";
 
 const DashboardContainer = () => {
-
-
   const location = useLocation();
   const navigate = useNavigate();
-  const currentTab = location.pathname.split("/").pop();
+
+  let currentTab;
+
   const [selectedTab, setSelectedTab] = useState(currentTab || "your-profile");
   const { sidebarOpen } = useSelector((state) => state.handle);
+
+  useEffect(() => {
+    if (location.pathname.includes("/manage-posted-jobs")) {
+      setSelectedTab("manage-posted-jobs");
+    } else {
+      currentTab = location.pathname.split("/").pop();
+      setSelectedTab(currentTab ? currentTab : "your-profile");
+    }
+  }, [location.pathname]);
+
+  console.log(currentTab);
 
   const category = [
     {
@@ -42,25 +53,23 @@ const DashboardContainer = () => {
     },
   ];
 
-  console.log("selectedTab: " , selectedTab)
-
+  console.log("selectedTab: ", selectedTab);
 
   return (
     <div
-      className={`w-full h-full  bg-offwhite-bg pb-12 border 
+      className={`w-full h-full  bg-offwhite-bg pb-12 
         ${sidebarOpen ? "" : ""}
       `}
     >
-     
       {/* --------- tabs ------ */}
 
-      <div className=" flex pl-34 gap-x-14 pt-6  border border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text ">
+      <div className=" flex pl-34 gap-x-14 pt-6  border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text ">
         {category.map((item, idx) => (
           <button
             key={idx}
             onClick={() => {
               setSelectedTab(item.value);
-          
+
               navigate(item.path);
             }}
             className={` border-b-4
@@ -76,15 +85,13 @@ const DashboardContainer = () => {
         ))}
       </div>
 
-
-
       {/* ------- all filtered jobs ------ */}
 
-      <div className="w-full ">
+      <div className="w-full py-10">
         <Outlet />
       </div>
     </div>
   );
-}
+};
 
-export default DashboardContainer
+export default DashboardContainer;

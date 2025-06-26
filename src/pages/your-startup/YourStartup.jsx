@@ -9,7 +9,7 @@ const YourStartup = () => {
       <div className="w-full h-full ">
         <div
           className={`flex pl-34 pr-24 gap-x-14  border-b border-lightgray-200 bg-white-100  justify-end text-base font-bold
-            ${saveDetails ? "pt-2 pb-[10px]" : "pt-14"}
+            ${saveDetails ? "pt-3 pb-[6px]" : "pt-14"}
             `}
         >
           {/* --- btn grp ---- */}
@@ -33,7 +33,7 @@ const YourStartup = () => {
         {/* ----- container ----- */}
 
         <div
-          className={` pt-4  border
+          className={` pt-4  
           ${sidebarOpen ? "w-[97%]" : "w-[88%]"}
               `}
         >
