@@ -128,7 +128,7 @@ const Sidebar = () => {
                         className={`
                       text-[26px]
                       ${
-                        path === item.path
+                        item.valueMatch.includes(path)
                           ? "text-black-100"
                           : "text-lightgray-icon"
                       }

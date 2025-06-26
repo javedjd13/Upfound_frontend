@@ -40,6 +40,11 @@ import SavedJobs from "./pages/your-jobs/SavedJobs";
 // import CompanyForm from "./components/your-startup/CompanyForm";
 import YourStartup from "./pages/your-startup/YourStartup";
 import DashboardContainer from "./pages/dashboard/DashboardContainer";
+import YourProfile from "./pages/dashboard/YourProfile";
+import TeamDetails from "./pages/dashboard/TeamDetails";
+import ManagePostJob from "./pages/dashboard/ManagePostJob";
+import PostJob from "./pages/dashboard/PostJob";
+import CandidateDatabase from "./pages/dashboard/CandidateDatabase";
 
 import { useSelector } from "react-redux";
 
@@ -131,20 +136,16 @@ function App() {
 
           {/* ----- Recruiter Dashboard ------ */}
 
-          <Route element={<DashboardContainer/>}>
-            {/* <Route
-              path="/startups/:startupId/overview"
-              element={<CompanyOverview />}
-            /> */}
-            {/* <Route path="/startups/:startupId/jobs" element={<StartupJobs />} /> */}
-            {/* <Route
-              path="/startups/:startupId/jobs/:jobId"
-              element={<StartupJobs />}
-            /> */}
-            {/* <Route
-              path="/startups/:startupId/cultureandbenefits"
-              element={<CultureAndBenefits />}
-            /> */}
+          <Route element={<DashboardContainer />}>
+            <Route path="/dashboard/your-profile" element={<YourProfile />} />
+
+            <Route path="/dashboard/team-details" element={<TeamDetails />} />
+
+            <Route path="/dashboard/manage-posted-jobs" element={<ManagePostJob />} />
+
+            <Route path="/dashboard/post-jobs" element={<PostJob />} />
+
+            <Route path="/dashboard/candidate-database" element={<CandidateDatabase />} />
           </Route>
         </Route>
       </Routes>

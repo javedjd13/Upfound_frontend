@@ -18,6 +18,7 @@ export const jobseekerSidebarData = [
   {
     title: "Home",
     path: "/",
+    valueMatch: ["/"],
     icon: BiSolidHomeCircle,
     dropdown: [
       {
@@ -29,6 +30,7 @@ export const jobseekerSidebarData = [
   {
     title: "Community",
     path: "/community",
+    valueMatch: ["/community"],
     icon: IoPeopleSharp,
     dropdown: [
       {
@@ -44,6 +46,7 @@ export const jobseekerSidebarData = [
   {
     title: "Companies",
     path: "/companies",
+    valueMatch: ["/comapnies"],
     icon: HiMiniBuildingOffice2,
     dropdown: [
       {
@@ -59,6 +62,12 @@ export const jobseekerSidebarData = [
   {
     title: "Jobs",
     path: "/jobs/popular",
+    valueMatch: [
+      "/jobs/popular",
+      "/jobs/new",
+      "/jobs/based_profile",
+      "/jobs/startups",
+    ],
     icon: MdOutlineWork,
     dropdown: [
       {
@@ -74,6 +83,7 @@ export const jobseekerSidebarData = [
   {
     title: "Notifications",
     path: "/notifications",
+    valueMatch: ["/notifications"],
     icon: IoNotifications,
     dropdown: [
       {
@@ -89,6 +99,7 @@ export const jobseekerSidebarData = [
   {
     title: "Messages",
     path: "/messages",
+    valueMatch: ["/messages"],
     icon: BiSolidMessageMinus,
     dropdown: [
       {
@@ -107,6 +118,7 @@ export const recruiterSidebarData = [
   {
     title: "Home",
     path: "/",
+    valueMatch: ["/"],
     icon: BiSolidHomeCircle,
     dropdown: [
       {
@@ -118,7 +130,14 @@ export const recruiterSidebarData = [
 
   {
     title: "Dashboard",
-    path: "/dashboard",
+    path: "/dashboard/your-profile",
+    valueMatch: [
+      "/dashboard/your-profile",
+      "/dashboard/team-details",
+      "/dashboard/manage-posted-jobs",
+      "/dashboard/post-jobs",
+      "/dashboard/candidate-database",
+    ],
     icon: MdSpaceDashboard,
     dropdown: [
       {
@@ -130,6 +149,7 @@ export const recruiterSidebarData = [
   {
     title: "Your Start Up",
     path: "/your-startup",
+    valueMatch: ["/your-startup", ,],
     icon: HiMiniBuildingOffice2,
     dropdown: [
       {
@@ -145,6 +165,7 @@ export const recruiterSidebarData = [
   {
     title: "Community",
     path: "/community",
+    valueMatch: ["/community"],
     icon: IoPeopleSharp,
     dropdown: [
       {
@@ -161,6 +182,7 @@ export const recruiterSidebarData = [
   {
     title: "Job Center",
     path: "/job-center",
+    valueMatch: ["/job-center"],
     icon: MdOutlineWork,
     dropdown: [
       {
@@ -176,6 +198,7 @@ export const recruiterSidebarData = [
   {
     title: "Notifications",
     path: "/notifications",
+    valueMatch: ["/notifications"],
     icon: IoNotifications,
     dropdown: [
       {
@@ -191,6 +214,7 @@ export const recruiterSidebarData = [
   {
     title: "Messages",
     path: "/messages",
+    valueMatch: ["/messages"],
     icon: BiSolidMessageMinus,
     dropdown: [
       {
