@@ -10,10 +10,15 @@ import { useNavigate } from "react-router";
 import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
+import { useSelector } from "react-redux";
 
 const Navbar = ({setShowDeleteModal}) => {
+
   //Profile image will come from api
   //Also name of user
+
+
+    // const user = useSelector((state) => state.handle.user);
 
   const navigate = useNavigate();
 
@@ -154,9 +159,9 @@ const Navbar = ({setShowDeleteModal}) => {
                     Sign out
                   </span>
 
-                  <span onClick={() => setShowDeleteModal(true)} className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full ">
+                  {/* <span onClick={() => setShowDeleteModal(true)} className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full ">
                     Delete Account
-                  </span>
+                  </span> */}
                 </motion.div>
               )}
             </AnimatePresence>

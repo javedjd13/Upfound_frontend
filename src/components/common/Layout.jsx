@@ -1,103 +1,79 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 import { motion } from "framer-motion";
-import { Outlet, useParams } from "react-router";
+import { Outlet, useParams, useLocation } from "react-router";
 import { useSelector } from "react-redux";
-import { useLocation } from "react-router";
 import DeleteModal from "../modals/DeleteModal";
 
 const Layout = () => {
   const location = useLocation();
+  const { startupId } = useParams();
+  const { sidebarOpen } = useSelector((state) => state.handle);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const path = location.pathname;
-  const {startupId} = useParams();
 
+  // 👉 Define clear page type flags
+  const isJobPage = path.includes("/jobs") && !path.includes("/startups");
+  const isStartupPage = path.includes("/startups");
+  const isRecruiterHeaderPage =
+    path.includes("/your-startup") || path.includes("/dashboard");
+  const isCommunityPage = path === "/community";
 
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  // console.log(path);
+  // 👉 Calculate sidebar width based on page and sidebar state
+  const sidebarWidth = useMemo(() => {
+    if (sidebarOpen) return isJobPage ? 310 : 300;
+    if (isCommunityPage) return 140;
+    if (startupId) return 170;
+    return 240;
+  }, [sidebarOpen, isJobPage, isCommunityPage, startupId]);
 
-  //fetching for job pages
-  const jobPages = location.pathname.includes("/jobs") && !location.pathname.includes("/startups"); ;
-  const startupPages = location.pathname.includes("/startups")  ;
-
-  const recruiterHeader =
-    location.pathname.includes("/your-startup") ||
-    location.pathname.includes("/dashboard");
-  
-
-  const { sidebarOpen } = useSelector((state) => state.handle);
+  // 👉 Calculate content width based on sidebar
+  const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
 
   return (
-    <div className="w-full ">
-      {/* ------ Navbar & Sidebar ----- */}
+    <div className="w-full">
+      {/* 👉 Top Navbar and Sidebar */}
       <Navbar setShowDeleteModal={setShowDeleteModal} />
       <Sidebar />
-      {/* ----- main content ----- */}
+
+      {/* 👉 Main layout container */}
       <div
-        className={`flex mt-14 pt-4 
-      ${
-        path === "/community"
-          ? "gap-x-2"
-          : jobPages || startupPages || recruiterHeader
-          ? "gap-x-0 "
-          : "gap-x-10 "
-      }
-      ${
-        jobPages || (startupPages && !startupId)
-          ? "bg-offwhite-bg"
-          : "bg-offwhite-bg"
-      }
-        `}
+        className={`flex mt-14 pt-4 gap-x-${
+          isCommunityPage
+            ? "2"
+            : isJobPage || isStartupPage || isRecruiterHeaderPage
+            ? "0"
+            : "10"
+        } bg-offwhite-bg`}
       >
-        {/* ---- extra div for moving animation---- */}
+        {/* 👉 Animated left sidebar space */}
         <motion.div
           initial={false}
-          // animate={{ width: sidebarOpen ? 300 : 200 }}
-          animate={{
-            width: sidebarOpen
-              ? jobPages
-                ? 310
-                : 300
-              : path === "/community"
-              ? 140
-              : startupId
-              ? 170
-              : 240,
-          }}
+          animate={{ width: sidebarWidth }}
           transition={{ duration: 0.4, type: "tween" }}
-          className={` min-h-screen 
-           
-            ${path === "/community" ? " " : "bg-offwhite-bg"}
-        `}
+          className={`min-h-screen ${isCommunityPage ? "" : "bg-offwhite-bg"}`}
         >
-          {(jobPages || (startupPages && !startupId) || recruiterHeader) && (
-            <div className="h-[57px] bg-white-100 border-b border-lightgray-200 "></div>
+          {/* 👉 Optional top bar on specific pages */}
+          {(isJobPage ||
+            (isStartupPage && !startupId) ||
+            isRecruiterHeaderPage) && (
+            <div className="h-[57px] bg-white-100 border-b border-lightgray-200" />
           )}
         </motion.div>
 
-        {/* ------ outlet component ---- */}
-
+        {/* 👉 Main outlet content */}
         <div
-          className={` overflow-x-hidden  w-full  bg-offwhite-bg  
-            ${jobPages || startupPages || recruiterHeader ? "pr-0" : "pr-8"}
-
-            ${
-              sidebarOpen
-                ? jobPages
-                  ? "max-w-[calc(100vw-310px)]"
-                  : "max-w-[calc(100vw-300px)]"
-                : path === "/community"
-                ? " max-w-[calc(100vw-140px)]"
-                : "max-w-[calc(100vw-240px)]"
-            }
- 
-          `}
+          className={`overflow-x-hidden w-full bg-offwhite-bg pr-${
+            isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "8"
+          } ${outletWidthClass}`}
         >
           <Outlet />
         </div>
       </div>
 
+      {/* 👉 Delete Modal if needed */}
       {showDeleteModal && (
         <DeleteModal setShowDeleteModal={setShowDeleteModal} />
       )}
@@ -106,5 +82,3 @@ const Layout = () => {
 };
 
 export default Layout;
-
-

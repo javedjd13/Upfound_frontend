@@ -10,9 +10,10 @@ import { BiSolidHomeCircle } from "react-icons/bi";
 import { HiMiniBuildingOffice2 } from "react-icons/hi2";
 import { IoPeopleSharp } from "react-icons/io5";
 import { MdOutlineWork } from "react-icons/md";
-import { IoNotifications } from "react-icons/io5";
-import { BiSolidMessageMinus } from "react-icons/bi";
+// import { IoNotifications } from "react-icons/io5";
+// import { BiSolidMessageMinus } from "react-icons/bi";
 import { MdSpaceDashboard } from "react-icons/md";
+import { IoBookmark } from "react-icons/io5";
 
 export const jobseekerSidebarData = [
   {
@@ -81,37 +82,55 @@ export const jobseekerSidebarData = [
     ],
   },
   {
-    title: "Notifications",
-    path: "/notifications",
-    valueMatch: ["/notifications"],
-    icon: IoNotifications,
+    title: "Saved Jobs",
+    path: "/saved-jobs",
+    valueMatch: [
+    "/saved-jobs"
+    ],
+    icon: IoBookmark,
     dropdown: [
       {
-        title: "notification1",
-        path: "/notifications",
+        title: "saved-job1",
+        path: "/saved-jobs1",
       },
       {
-        title: "notification2",
-        path: "/notifications",
+        title: "saved-job2",
+        path: "/saved-jobs2",
       },
     ],
   },
-  {
-    title: "Messages",
-    path: "/messages",
-    valueMatch: ["/messages"],
-    icon: BiSolidMessageMinus,
-    dropdown: [
-      {
-        title: "message1",
-        path: "/messages",
-      },
-      {
-        title: "message2",
-        path: "/messages",
-      },
-    ],
-  },
+  // {
+  //   title: "Notifications",
+  //   path: "/notifications",
+  //   valueMatch: ["/notifications"],
+  //   icon: IoNotifications,
+  //   dropdown: [
+  //     {
+  //       title: "notification1",
+  //       path: "/notifications",
+  //     },
+  //     {
+  //       title: "notification2",
+  //       path: "/notifications",
+  //     },
+  //   ],
+  // },
+  // {
+  //   title: "Messages",
+  //   path: "/messages",
+  //   valueMatch: ["/messages"],
+  //   icon: BiSolidMessageMinus,
+  //   dropdown: [
+  //     {
+  //       title: "message1",
+  //       path: "/messages",
+  //     },
+  //     {
+  //       title: "message2",
+  //       path: "/messages",
+  //     },
+  //   ],
+  // },
 ];
 
 export const recruiterSidebarData = [
@@ -195,36 +214,36 @@ export const recruiterSidebarData = [
       },
     ],
   },
-  {
-    title: "Notifications",
-    path: "/notifications",
-    valueMatch: ["/notifications"],
-    icon: IoNotifications,
-    dropdown: [
-      {
-        title: "notification1",
-        path: "/notifications",
-      },
-      {
-        title: "notification2",
-        path: "/notifications",
-      },
-    ],
-  },
-  {
-    title: "Messages",
-    path: "/messages",
-    valueMatch: ["/messages"],
-    icon: BiSolidMessageMinus,
-    dropdown: [
-      {
-        title: "message1",
-        path: "/messages",
-      },
-      {
-        title: "message2",
-        path: "/messages",
-      },
-    ],
-  },
+  // {
+  //   title: "Notifications",
+  //   path: "/notifications",
+  //   valueMatch: ["/notifications"],
+  //   icon: IoNotifications,
+  //   dropdown: [
+  //     {
+  //       title: "notification1",
+  //       path: "/notifications",
+  //     },
+  //     {
+  //       title: "notification2",
+  //       path: "/notifications",
+  //     },
+  //   ],
+  // },
+  // {
+  //   title: "Messages",
+  //   path: "/messages",
+  //   valueMatch: ["/messages"],
+  //   icon: BiSolidMessageMinus,
+  //   dropdown: [
+  //     {
+  //       title: "message1",
+  //       path: "/messages",
+  //     },
+  //     {
+  //       title: "message2",
+  //       path: "/messages",
+  //     },
+  //   ],
+  // },
 ];
