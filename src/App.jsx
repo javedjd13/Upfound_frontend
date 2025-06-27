@@ -87,73 +87,94 @@ function App() {
             }
           />
 
-          {/* ----------- Jobs and Starup pages ------ */}
-          <Route element={<JobContainer />}>
-            <Route path="/jobs/popular" element={<PopularJobs />} />
-            <Route path="/jobs/new" element={<NewJobs />} />
-            <Route path="/jobs/based_profile" element={<BasedProfile />} />
-            <Route path="/jobs/startups" element={<Startups />} />
-          </Route>
+          {user === "jobseeker" && (
+            <>
+              {/* ----------- Jobs and Starup pages ------ */}
+              <Route element={<JobContainer />}>
+                <Route path="/jobs/popular" element={<PopularJobs />} />
+                <Route path="/jobs/new" element={<NewJobs />} />
+                <Route path="/jobs/based_profile" element={<BasedProfile />} />
+                <Route path="/jobs/startups" element={<Startups />} />
+              </Route>
 
-          <Route element={<StartupContainer />}>
-            <Route
-              path="/startups/:startupId/overview"
-              element={<CompanyOverview />}
-            />
-            <Route path="/startups/:startupId/jobs" element={<StartupJobs />} />
-            <Route
-              path="/startups/:startupId/jobs/:jobId"
-              element={<StartupJobs />}
-            />
-            <Route
-              path="/startups/:startupId/cultureandbenefits"
-              element={<CultureAndBenefits />}
-            />
-          </Route>
+              <Route element={<StartupContainer />}>
+                <Route
+                  path="/startups/:startupId/overview"
+                  element={<CompanyOverview />}
+                />
+                <Route
+                  path="/startups/:startupId/jobs"
+                  element={<StartupJobs />}
+                />
+                <Route
+                  path="/startups/:startupId/jobs/:jobId"
+                  element={<StartupJobs />}
+                />
+                <Route
+                  path="/startups/:startupId/cultureandbenefits"
+                  element={<CultureAndBenefits />}
+                />
+              </Route>
 
-          {/* ----------- Your Jobs Pages ------ */}
+              {/* ----------- Your Jobs Pages ------ */}
 
-          {/* <Route element={<YourJobContainer />} /> */}
+              {/* <Route element={<YourJobContainer />} /> */}
 
-          <Route element={<YourJobContainer />}>
-            <Route
-              path="/your-jobs/my-applications"
-              element={<MyApplication />}
-            />
-            <Route path="/your-jobs/saved-jobs" element={<SavedJobs />} />
-            <Route path="/your-jobs/my-interviews" element={<MyInterviews />} />
-            <Route
-              path="/your-jobs/job-alerts-settings"
-              element={<JobsAlert />}
-            />
-          </Route>
+              <Route element={<YourJobContainer />}>
+                <Route
+                  path="/your-jobs/my-applications"
+                  element={<MyApplication />}
+                />
+                <Route path="/your-jobs/saved-jobs" element={<SavedJobs />} />
+                <Route
+                  path="/your-jobs/my-interviews"
+                  element={<MyInterviews />}
+                />
+                <Route
+                  path="/your-jobs/job-alerts-settings"
+                  element={<JobsAlert />}
+                />
+              </Route>
+            </>
+          )}
 
-          <Route path="/your-startup" element={<YourStartup />} />
+          {user === "recruiter" && (
+            <>
+              {/* --- your startup page ---- */}
 
-          {/* ----- Recruiter Dashboard ------ */}
+              <Route path="/your-startup" element={<YourStartup />} />
+              {/* ----- Recruiter Dashboard ------ */}
 
-          <Route element={<DashboardContainer />}>
-            <Route path="/dashboard/your-profile" element={<YourProfile />} />
+              <Route element={<DashboardContainer />}>
+                <Route
+                  path="/dashboard/your-profile"
+                  element={<YourProfile />}
+                />
 
-            <Route path="/dashboard/team-details" element={<TeamDetails />} />
+                <Route
+                  path="/dashboard/team-details"
+                  element={<TeamDetails />}
+                />
 
-            <Route
-              path="/dashboard/manage-posted-jobs"
-              element={<ManagePostJob />}
-            />
+                <Route
+                  path="/dashboard/manage-posted-jobs"
+                  element={<ManagePostJob />}
+                />
 
-            <Route
-              path="/dashboard/manage-posted-jobs/:managePostJobId/responses"
-              element={<ManagePostJob />}
-            />
+                <Route
+                  path="/dashboard/manage-posted-jobs/:managePostJobId/responses"
+                  element={<ManagePostJob />}
+                />
 
-            <Route path="/dashboard/post-jobs" element={<PostJob />} />
+                <Route path="/dashboard/post-jobs" element={<PostJob />} />
 
-            <Route
-              path="/dashboard/candidate-database"
-              element={<CandidateDatabase />}
-            />
-          </Route>
+                <Route
+                  path="/dashboard/candidate-database"
+                  element={<CandidateDatabase />}
+                />
+              </Route>
+            </>
+          )}
         </Route>
       </Routes>
     </div>

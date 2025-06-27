@@ -18,11 +18,7 @@ const checkResponse = location.pathname.includes("/responses");
 
   return (
     <div
-      className={`  py-6  rounded-[20px] 
-                 
-             ${sidebarOpen ? "w-[96%]  " : "w-[86%] "}
-           
-           `}
+      className=""
     >
       {managePostJobId && checkResponse ? (
         <Responses />

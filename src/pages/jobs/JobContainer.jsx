@@ -174,7 +174,6 @@ const JobContainer = () => {
             key={idx}
             onClick={() => {
               setSelectedTab(item.value);
-              
               navigate(item.path);
             }}
             className={` border-b-4

@@ -7,9 +7,7 @@ const PostJob = () => {
 
     return (
       <div
-        className={` border-2 border-red-400 
-                 
-             ${sidebarOpen ? "w-[96%]  " : "w-[86%] "}
+        className={` border-2 border-red-400
            
            `}
       >

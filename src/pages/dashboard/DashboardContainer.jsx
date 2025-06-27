@@ -84,11 +84,17 @@ const DashboardContainer = () => {
           </button>
         ))}
       </div>
-
       {/* ------- all filtered jobs ------ */}
-
-      <div className="w-full py-10">
-        <Outlet />
+      <div className="w-full py-10   ">
+        <div
+          className={`  py-6  rounded-[20px]  
+                 
+             ${sidebarOpen ? "w-[96%]  pl-16" : "w-[88%] "}
+           
+           `}
+        >
+          <Outlet />
+        </div>
       </div>
     </div>
   );
