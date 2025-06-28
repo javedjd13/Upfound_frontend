@@ -38,7 +38,7 @@ const YourStartup = () => {
       ${sidebarOpen ? "w-[96%] " : "w-[85%] "}
               `}
       >
-<StartupForm/>
+        <StartupForm />
       </div>
     </div>
   );

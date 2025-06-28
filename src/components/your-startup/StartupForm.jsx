@@ -6,6 +6,7 @@ import ProfileLogo from '../../assets/company.png'
 // import ProfileLogo from "../../assets/company-svgrepo-com 1.png";
 import { useNavigate } from "react-router";
 import { useRef, useState } from "react";
+import StartupPreviewForm from "./StartupPreviewFrom";
 
 const schema = Yup.object().shape({
   companyName: Yup.string().required("Company name is required"),
@@ -47,6 +48,7 @@ const StartupForm = () => {
   const [image, setImage] = useState(null);
   const fileInputRef = useRef(null);
 
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -61,7 +63,7 @@ const StartupForm = () => {
   return (
     <div className=" py-10 px-4 ">
       {previewForm ? (
-        <div></div>
+      <StartupPreviewForm companyData={previewForm}/>
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit)}
