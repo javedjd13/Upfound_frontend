@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import { useState } from "react";
+import ApplicantQuestion from "./ApplicantQuestion";
 // import Applicant_Questions_Form from "../applicant-questions-form/Applicant_Questions_Form"; // keep as-is
 
 const validationSchema = Yup.object().shape({
@@ -191,7 +192,7 @@ const PostJobForm = () => {
           <button
             type="button"
             onClick={() => setActiveTab("applicant")}
-            className={`pt-3 pb-1  ${
+            className={`pt-3 pb-1  - border-b-[3px]  ${
               activeTab === "applicant"
                 ? "border-orange-200 text-lightgray-text"
                 : "border-transparent text-lightgray-text-3"
@@ -254,8 +255,7 @@ const PostJobForm = () => {
           </form>
         </>
       ) : (
-        // <Applicant_Questions_Form />
-        <div>Applicant question</div>
+        <ApplicantQuestion />
       )}
     </div>
   );
