@@ -62,8 +62,8 @@ const StartupForm = () => {
   };
   return (
     <div className=" py-10 px-4 ">
-      {!previewForm ? (
-      <StartupPreviewForm companyData={previewForm}/>
+      {previewForm ? (
+      <StartupPreviewForm companyData={previewForm} setPreviewForm={setPreviewForm}/>
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -117,7 +117,7 @@ const StartupForm = () => {
                 Company Name
               </h1>
 
-              <p className="font-medium text-lightgray-100 text-base leading-[100%] tracking-[0.02em] font-urbanist">
+              <p className="font-medium text-lightgray-100 text-base leading-[100%] tracking-[0.02em] ">
                 Company type
               </p>
 
@@ -128,7 +128,7 @@ const StartupForm = () => {
                   </label>
                   <input
                     {...register("website")}
-                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-gray-500"
+                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-gray-600"
                   />
                   {errors.website && (
                     <p className="text-xs text-red-500">
@@ -142,7 +142,7 @@ const StartupForm = () => {
                   </label>
                   <input
                     {...register("social")}
-                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-gray-500"
+                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-gray-600"
                   />
                   {errors.social && (
                     <p className="text-xs text-red-500">
@@ -167,7 +167,7 @@ const StartupForm = () => {
               </label>
               <input
                 {...register("companyName")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-500 "
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600 "
               />
               {errors.companyName && (
                 <p className="text-xs text-red-500">
@@ -179,7 +179,7 @@ const StartupForm = () => {
               <label className="text-sm  text-lightgray-text">Location</label>
               <input
                 {...register("location")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-[12px] text-gray-500"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-[12px] text-gray-600"
               />
               {errors.location && (
                 <p className="text-xs text-red-500">
@@ -193,7 +193,7 @@ const StartupForm = () => {
               </label>
               <select
                 {...register("companyStage")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-500"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-600"
               >
                 <option value="">Select...</option>
                 {COMPANY_STAGES.map((s) => (
@@ -212,7 +212,7 @@ const StartupForm = () => {
               </label>
               <select
                 {...register("companySize")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-500 font-semibold"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-600 font-semibold"
               >
                 <option value="">Select...</option>
                 {COMPANY_SIZES.map((s) => (
@@ -235,7 +235,7 @@ const StartupForm = () => {
                   </label>
                   <input
                     {...register("email")}
-                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-500 "
+                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600 "
                   />
                   {errors.email && (
                     <p className="text-xs text-red-500">
@@ -249,7 +249,7 @@ const StartupForm = () => {
                   </label>
                   <select
                     {...register("companyType")}
-                    className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-500 "
+                    className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-600 "
                   >
                     <option value="">Select...</option>
                     {COMPANY_TYPES.map((t) => (
@@ -272,7 +272,7 @@ const StartupForm = () => {
               <textarea
                 {...register("description")}
                 rows={4}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-500"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600"
               />
               {errors.description && (
                 <p className="text-xs text-red-500">
@@ -288,7 +288,7 @@ const StartupForm = () => {
               <textarea
                 {...register("funding")}
                 rows={3}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-500"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600"
               />
               {errors.funding && (
                 <p className="text-xs text-red-500">{errors.funding.message}</p>
