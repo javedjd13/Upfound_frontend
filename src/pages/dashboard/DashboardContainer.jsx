@@ -57,7 +57,7 @@ const DashboardContainer = () => {
 
   return (
     <div
-      className={`w-full h-full  bg-offwhite-bg pb-12 border-2 border-green-600
+      className={`w-full h-full  bg-offwhite-bg pb-12 
         ${sidebarOpen ? "" : ""}
       `}
     >
@@ -95,7 +95,7 @@ const DashboardContainer = () => {
         <div
           className={`  py-6  rounded-[20px]  
                  
-             ${sidebarOpen ? "w-[96%] pl-16" : "w-[88%] "}
+             ${sidebarOpen ? "w-[96%] pl-6" : "w-[88%] "}
            
            
            `}
