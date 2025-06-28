@@ -3,6 +3,7 @@ import FaIcon from "../../../assets/icons/facebook.svg";
 import XIcon from "../../../assets/icons/x.svg";
 import LinkedInIcon from "../../../assets/icons/linkedin.svg";
 import { LuDot } from "react-icons/lu";
+import { useNavigate } from "react-router";
 
 const PreviewJob = ({ previewData, setPreviewData }) => {
 
@@ -10,11 +11,13 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
 
     console.log(previewData)
 
+    const navigate = useNavigate();
+
   const company = {
-    name: "Miracle Pvt Ltd",
+    companyName: "Miracle Pvt Ltd",
     industry: "B2B Tech Sales",
-    email: "sublimelabsgraphicsllc.co.in",
-    logo: CompanyLogo,
+    companyEmail: "sublimelabsgraphicsllc.co.in",
+    companyLogo: CompanyLogo,
   };
 
   const job = {
@@ -52,9 +55,13 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
 
   const deleteHandle = () => {
 
+    setPreviewData(null);
   }
 
-  const publishahndle = () => {
+  const publishHandle = () => {
+
+    navigate("/dashboard/manage-posted-jobs");
+       
 
   }
 
@@ -65,7 +72,7 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
         <div className="flex items-center gap-4">
           <div className=" w-26 h-26 rounded-[.9375rem] container-shadow border border-lightgray-200">
             <img
-              src={company.logo}
+              src={company.companyLogo}
               alt="Company Logo"
               className="rounded-[.9375rem] w-full h-full object-cover"
             />
@@ -73,7 +80,7 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
 
           <div>
             <h2 className="text-[33px] leading-[100%] tracking-[0.02em] font-semibold  text-black-100">
-              {company.name}
+              {company.companyName}
             </h2>
 
             <p className="text-base text-gray-500 font-medium">
@@ -111,7 +118,7 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
       <div className="border border-lightgray-200 p-6 space-y-4 rounded-[10px]">
         <div className="space-y-1">
           <h3 className="text-[16px] font-semibold leading-[100%] tracking-[0.02em]  text-lightgray-text">
-            {previewData.title}
+            {previewData.role}
           </h3>
 
           <p className="text-[15px] leading-[22px] tracking-[0px] font-medium text-lightgray-text-3 flex gap-x-1 items-center capitalize">
@@ -119,9 +126,9 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
             <span><LuDot/></span>
             <span>{`${previewData.country} (${previewData.city})`}</span>
             <span>|</span>
-            <span>{`${previewData.salaryMin} - ${previewData.salaryMax} LPA + equity`}</span>
+            <span>{`${previewData.minSalary} - ${previewData.maxSalary} LPA + equity`}</span>
             <span>|</span>
-            <span>{previewData.experience}</span>
+            <span>{previewData.jobExperience}</span>
             <span>|</span>
             <span>{previewData.positionType}</span>
           </p>
@@ -134,7 +141,7 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
           </h4>
 
           <div className="text-[14px] font-medium leading-[22px] tracking-[0.01em] text-lightgray-text pl-4 ">
-            {previewData.description}
+            {previewData.jobDescription}
           </div>
         </div>
 
@@ -159,12 +166,12 @@ const PreviewJob = ({ previewData, setPreviewData }) => {
         {/* Buttons */}
         <div className="flex justify-end gap-4 text-base">
           <button 
-         onClick={()=> deleteHandle}
+         onClick={()=> deleteHandle()}
           className="px-6 py-2 cta-btn leading-[24px] tracking-[-0.01em]">
             Delete
           </button>
           <button
-          onClick={()=> publishahndle}
+          onClick={()=> publishHandle()}
           className="px-6 py-2 cta-btn leading-[24px] tracking-[-0.01em]">
             Publish
           </button>

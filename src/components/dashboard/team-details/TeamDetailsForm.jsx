@@ -21,7 +21,7 @@ const TeamDetailsForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Team Members:", members);
-    navigate("/job-post-form");
+    navigate("/dashboard/post-jobs");
     // Proceed to next step or save to API
   };
 

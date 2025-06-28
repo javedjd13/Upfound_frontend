@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 
 const validationSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
-  contact: Yup.string()
+  phoneNumber: Yup.string()
     .matches(/^[0-9]{10}$/, "Enter valid 10-digit number")
     .required("Contact number is required"),
   designation: Yup.string().required("Designation is required"),
@@ -21,7 +21,7 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = {
   name: "",
-  contact: "",
+  phoneNumber: "",
   designation: "",
   email: "",
   gender: "",
@@ -45,12 +45,10 @@ const ManageProfileForm = () => {
     resolver: yupResolver(validationSchema),
   });
 
-  const onSubmit = (data) => {
-    setSubmittedData(data);
-    setIsEditing(false);
-  };
+ 
 
   const [image, setImage] = useState(null);
+  const [imageFile , setImageFIle] = useState(null);
   const fileInputRef = useRef(null);
 
   const handleImageUpload = (e) => {
@@ -58,11 +56,22 @@ const ManageProfileForm = () => {
     if (file) {
       const imageUrl = URL.createObjectURL(file);
       setImage(imageUrl);
+      setImageFIle(file);
     }
   };
 
   const triggerFileInput = () => {
     fileInputRef.current.click();
+  };
+
+  const onSubmit = (data) => {
+
+    const fullData = {
+      ...data,
+      profileImage: imageFile,
+    };
+    setSubmittedData(fullData);
+    setIsEditing(false);
   };
 
   return (
@@ -145,7 +154,7 @@ const ManageProfileForm = () => {
             />
             <Field
               label="Contact Number"
-              name="contact"
+              name="phoneNumber"
               register={register}
               errors={errors}
               value={submittedData?.contact}

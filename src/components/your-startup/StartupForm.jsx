@@ -11,14 +11,13 @@ import StartupPreviewForm from "./StartupPreviewFrom";
 const schema = Yup.object().shape({
   companyName: Yup.string().required("Company name is required"),
   location: Yup.string().required("Location is required"),
-  email: Yup.string().email("Invalid email").required("Email is required"),
+  companyEmail: Yup.string().email("Invalid email").required("Email is required"),
   companyStage: Yup.string().required("Stage is required"),
   companySize: Yup.string().required("Size is required"),
   companyType: Yup.string().required("Type is required"),
-  description: Yup.string()
+  aboutCompany: Yup.string()
     .max(200, "Max 200 words")
     .required("Description is required"),
-  funding: Yup.string(),
   website: Yup.string().url("Invalid URL"),
   social: Yup.string().url("Invalid URL"),
 });
@@ -38,14 +37,12 @@ const StartupForm = () => {
 
   const [previewForm, setPreviewForm] = useState(null);
 
-  const onSubmit = (data) => {
-    console.log("Form submitted successfully:", data);
-    setPreviewForm(data);
-  };
+ 
 
   
 
   const [image, setImage] = useState(null);
+  const [imageFile, setImageFile] = useState(null);
   const fileInputRef = useRef(null);
 
 
@@ -54,12 +51,24 @@ const StartupForm = () => {
     if (file) {
       const imageUrl = URL.createObjectURL(file);
       setImage(imageUrl);
+      setImageFile(file);
     }
   };
 
   const triggerFileInput = () => {
     fileInputRef.current.click();
   };
+
+  const onSubmit = (data) => {
+    console.log("Form submitted successfully:", data);
+    const fullData = {
+      ...data,
+      companyLogo: imageFile,
+    };
+    setPreviewForm(fullData);
+  };
+
+  
   return (
     <div className=" py-10 px-4 ">
       {previewForm ? (
@@ -237,12 +246,12 @@ const StartupForm = () => {
                     Verify Your Work Email
                   </label>
                   <input
-                    {...register("email")}
+                    {...register("companyEmail")}
                     className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600 "
                   />
-                  {errors.email && (
+                  {errors.companyEmail && (
                     <p className="text-xs text-red-500">
-                      {errors.email.message}
+                      {errors.companyEmail.message}
                     </p>
                   )}
                 </div>
@@ -273,13 +282,13 @@ const StartupForm = () => {
                 Describe your company in 200 words
               </label>
               <textarea
-                {...register("description")}
+                {...register("aboutCompany")}
                 rows={4}
                 className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600"
               />
-              {errors.description && (
+              {errors.aboutCompany && (
                 <p className="text-xs text-red-500">
-                  {errors.description.message}
+                  {errors.aboutCompany.message}
                 </p>
               )}
             </div>
@@ -289,7 +298,7 @@ const StartupForm = () => {
                 Tell us about your funding details (optional)
               </label>
               <textarea
-                {...register("funding")}
+                {...register("fundingDetails")}
                 rows={3}
                 className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600"
               />

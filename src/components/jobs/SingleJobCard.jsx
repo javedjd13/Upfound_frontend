@@ -87,6 +87,8 @@ console.log("Filtered Startup Data:", startupDataBasedOnJob);
         <p className="flex flex-col text-lightgray-text">
           <span className="font-bold">Job Summary:</span>
           <span>
+
+            {/* //here we change summary to description when backend connected */}
             {data.summary.length > 120
               ? data.summary.substring(0, 120)
               : data.summary}

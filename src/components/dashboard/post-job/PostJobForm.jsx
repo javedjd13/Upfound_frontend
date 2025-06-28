@@ -8,10 +8,10 @@ import PreviewJob from "./PreviewJob";
 
 const validationSchema = Yup.object().shape({
   role: Yup.string().required("Job role is required"),
-  description: Yup.string().min(10).required("Description is required"),
+  jobDescription: Yup.string().min(10).required("Description is required"),
   positionType: Yup.string().required("Position Type is required"),
   workMode: Yup.string().required("Select a work mode"),
-  location: Yup.string().required("Select a job location"),
+  jobLocation: Yup.string().required("Select a job location"),
   city: Yup.string().required("City is required"),
   state: Yup.string().required("State is required"),
   pinCode: Yup.string()
@@ -21,14 +21,14 @@ const validationSchema = Yup.object().shape({
   // experience: Yup.number()
   //   .min(0, "Must be 0 or more")
   //   .required("Experience is required"),
-  salaryMin: Yup.number().required("Min salary required"),
-  salaryMax: Yup.number()
+  minSalary: Yup.number().required("Min salary required"),
+  maxSalary: Yup.number()
     .moreThan(Yup.ref("salaryMin"), "Must be greater than min")
     .required("Max salary required"),
-  equityMin: Yup.number()
+  minEquity: Yup.number()
     .lessThan(Yup.ref("equityMax"), "Must be less than max")
     .required("Equity Min is required"),
-  equityMax: Yup.number()
+  maxEquity: Yup.number()
     .moreThan(Yup.ref("equityMin"), "Must be greater than min")
     .required("Equity Max is required"),
   skills: Yup.string().required("Skills is required"),
@@ -36,19 +36,19 @@ const validationSchema = Yup.object().shape({
 
 const defaultValues = {
   role: "",
-  description: "",
+  jobDescription: "",
   positionType: "",
   workMode: "",
-  location: "",
+  jobLocation: "",
   city: "",
   state: "",
   pinCode: "",
   country: "",
-  experience: "",
-  salaryMin: "",
-  salaryMax: "",
-  equityMin: "",
-  equityMax: "",
+  jobExperience: "",
+  minSalary: "",
+  maxSalary: "",
+  minEquity: "",
+  maxEquity: "",
   skills: "",
 };
 
@@ -225,10 +225,10 @@ const PostJobForm = () => {
                 className="space-y-6 p-4 border-1 border-lightgray-200 rounded-[.625rem] text-sm font-semibold text-lightgray-text-2"
               >
                 {renderInput("Job Role", "role")}
-                {renderTextarea("Job Description", "description")}
+                {renderTextarea("Job Description", "jobDescription")}
                 {renderInput("Type of Position", "positionType")}
                 {renderSelect("Work Mode", "workMode", WORK_MODES)}
-                {renderInput("Job Location", "location")}
+                {renderInput("Job Location", "jobLocation")}
                 <div className="grid grid-cols-4 gap-4">
                   {renderInput("City", "city")}
                   {renderInput("State", "state")}
@@ -238,12 +238,12 @@ const PostJobForm = () => {
                 {/* {renderInput("Work Experience (in years)", "experience", "number")} */}
                 {renderSelect(
                   "Work Experience (in years)",
-                  "experience",
+                  "jobExperience",
                   experienceOptions
                 )}
 
-                {renderRangeGroup("Salary Range", "salaryMin", "salaryMax")}
-                {renderRangeGroup("Equity Range", "equityMin", "equityMax")}
+                {renderRangeGroup("Salary Range", "minSalary", "maxSalary")}
+                {renderRangeGroup("Equity Range", "minEquity", "maxEquity")}
                 {renderInput("Skills", "skills")}
 
                 <div className="flex justify-end gap-4 text-base">

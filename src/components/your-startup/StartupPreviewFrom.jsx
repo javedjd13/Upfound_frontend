@@ -28,7 +28,7 @@ const StartupPreviewForm = ({ companyData, setPreviewForm }) => {
   };
 
   const handleNext = () => {
-    navigate("/dashboard/your-profile");
+    navigate("/dashboard/team-details");
   };
 
   const renderField = (label, value, isTextarea = false) => (
@@ -77,17 +77,17 @@ const StartupPreviewForm = ({ companyData, setPreviewForm }) => {
         </div>
         <div>
           <h1 className="font-semibold text-[33px] leading-[100%] tracking-[0.02em] font-sf text-black-100 mb-2">
-            Company Name
+            {companyData.companyName}
           </h1>
           <p className="font-medium text-base leading-[100%] tracking-[0.02em]  text-lightgray-100 ">
             B2B Tech Sales
           </p>
 
           <a
-            href={`mailto:${companyData.email}`}
+            href={`mailto:${companyData.companyEmail}`}
             className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700"
           >
-            {companyData.email}
+            {companyData.companyEmail}
           </a>
 
           <div className="flex gap-4 mt-2">
