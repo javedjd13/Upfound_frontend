@@ -1,5 +1,6 @@
 import React from 'react'
 import { useSelector } from "react-redux";
+import TeamDetailsForm from '../../components/dashboard/team-details/TeamDetailsForm';
 
 const TeamDetails = () => {
 
@@ -7,13 +8,12 @@ const TeamDetails = () => {
     
     return (
       <div
-        className={` border-2 border-red-400 
+        className={` 
       
-           
            `}
       >
 
-        {/* here we call form comp */}
+        <TeamDetailsForm/>
       </div>
     );
 }
