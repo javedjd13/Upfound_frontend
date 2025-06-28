@@ -57,6 +57,11 @@ button {
   font-weight:500;
 }
 
+.drop-weight{
+  font-family: "Urbanist", sans-serif;
+  font-weight:600;
+}
+
 
 textarea, input:focus{
   outline: none;
