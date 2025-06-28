@@ -2,6 +2,7 @@ import { useForm, useFieldArray } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import { useNavigate } from "react-router";
+import { a } from "framer-motion/client";
 
 const schema = Yup.object().shape({
   questions: Yup.array()
@@ -19,7 +20,7 @@ const defaultPlaceholders = [
   "What interests you about this role?",
 ];
 
-const ApplicantQuestion = () => {
+const ApplicantQuestion = ({ jobData, setPreviewData, setActiveTab }) => {
   const navigate = useNavigate();
   const {
     register,
@@ -39,9 +40,29 @@ const ApplicantQuestion = () => {
   });
 
   const onSubmit = (data) => {
+    let allData = {};
     console.log("Submitted:", data);
-    navigate("/job-final-preview");
+
+    if (jobData) {
+      allData = { ...jobData, ...data };
+      setPreviewData(allData);
+    } else {
+
+      setActiveTab("overview");
+    }
+
+    console.log("all data : ", allData);
+
+    // navigate("/job-final-preview");
   };
+
+  const onSkip = () => {
+    if(jobData){
+      setPreviewData(jobData);
+    }else {
+      setActiveTab("overview");
+    }
+  }
 
   return (
     <form
@@ -78,6 +99,7 @@ const ApplicantQuestion = () => {
 
       <div className="flex justify-end gap-4 mt-6 text-base">
         <button
+        onClick={onSkip}
           type="button"
           className="px-5 py-2  cta-btn leading-6 tracking-[-0.01em]"
         >
