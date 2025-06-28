@@ -62,7 +62,7 @@ const StartupForm = () => {
   };
   return (
     <div className=" py-10 px-4 ">
-      {previewForm ? (
+      {!previewForm ? (
       <StartupPreviewForm companyData={previewForm}/>
       ) : (
         <form

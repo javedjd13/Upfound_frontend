@@ -64,7 +64,7 @@ const StartupPreviewForm = ({ companyData }) => {
   ];
 
   return (
-    <div className="max-w-[1000px] mx-auto bg-white shadow-md rounded-xl p-6 md:p-10 mt-6">
+    <div className="max-w-5xl mx-auto bg-white shadow-md rounded-xl p-6 md:p-10 mt-6">
       {/* Header */}
       <div className="flex items-start gap-4 mb-8 border-white-700">
         <div className="border-white-700 w-24 h-24 shadow-[0px_4px_10px_0px_#0000000D] rounded-[15px]">
