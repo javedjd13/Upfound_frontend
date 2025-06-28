@@ -63,11 +63,14 @@ const StartupForm = () => {
   return (
     <div className=" py-10 px-4 ">
       {previewForm ? (
-      <StartupPreviewForm companyData={previewForm} setPreviewForm={setPreviewForm}/>
+        <StartupPreviewForm
+          companyData={previewForm}
+          setPreviewForm={setPreviewForm}
+        />
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="max-w-5xl mx-auto bg-white rounded-xl shadow p-6 space-y-6 "
+          className="max-w-5xl mx-auto bg-white rounded-xl container-shadow p-6 space-y-6 "
         >
           {/* Header */}
           <div className="flex flex-col sm:flex-row gap-6">
@@ -193,7 +196,7 @@ const StartupForm = () => {
               </label>
               <select
                 {...register("companyStage")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-600"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
               >
                 <option value="">Select...</option>
                 {COMPANY_STAGES.map((s) => (
@@ -212,7 +215,7 @@ const StartupForm = () => {
               </label>
               <select
                 {...register("companySize")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-600 font-semibold"
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600 font-semibold"
               >
                 <option value="">Select...</option>
                 {COMPANY_SIZES.map((s) => (
@@ -249,7 +252,7 @@ const StartupForm = () => {
                   </label>
                   <select
                     {...register("companyType")}
-                    className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop-weight text-gray-600 "
+                    className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600 "
                   >
                     <option value="">Select...</option>
                     {COMPANY_TYPES.map((t) => (

@@ -29,7 +29,7 @@ const TeamDetailsForm = () => {
     <div className="w-full flex items-center justify-center bg-gray-50">
       <form
         onSubmit={handleSubmit}
-        className=" w-full bg-white-100 shadow-[-4px_4px_30px_2px_#0000000F] rounded-xl p-6 md:p-8 space-y-4"
+        className=" w-full bg-white-100 container-shadow rounded-xl p-6 md:p-8 space-y-4"
       >
         <h2 className="text-[24px] font-semibold leading-[100%] tracking-[0.02em] text-lightgray-text font-sf">
           Invite Your Team Members
