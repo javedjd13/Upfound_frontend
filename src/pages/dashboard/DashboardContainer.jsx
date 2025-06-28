@@ -23,7 +23,7 @@ const DashboardContainer = () => {
     }
   }, [location.pathname]);
 
-  console.log(currentTab);
+  // console.log(currentTab);
 
   const category = [
     {
@@ -85,11 +85,18 @@ const DashboardContainer = () => {
         ))}
       </div>
       {/* ------- all filtered jobs ------ */}
-      <div className="w-full py-10   ">
+      <div
+        className={` w-full  
+          ${
+            location.pathname === "/dashboard/candidate-database" ? "py-4" : "py-10"
+          }
+        `}
+      >
         <div
           className={`  py-6  rounded-[20px]  
                  
              ${sidebarOpen ? "w-[96%]  pl-16" : "w-[88%] "}
+           
            
            `}
         >

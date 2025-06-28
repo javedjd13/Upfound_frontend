@@ -15,7 +15,7 @@ const ManageJobs = ({ jobData }) => {
 
   const activeJobs = jobData.filter((job) => job.status === "active").length;
   return (
-    <div className="w-full bg-white-100 rounded-[20px] py-6 px-8 flex flex-col gap-y-6 container-shadow ">
+    <div className="w-full flex flex-col gap-y-6 ">
       {/* ------- counts --- */}
       <div className="flex justify-evenly">
         {/* ------ number of jobs ----- */}

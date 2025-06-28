@@ -17,9 +17,7 @@ const checkResponse = location.pathname.includes("/responses");
 
 
   return (
-    <div
-      className=""
-    >
+    <div className="w-full bg-white-100 rounded-[20px] py-8 px-8  container-shadow ">
       {managePostJobId && checkResponse ? (
         <Responses />
       ) : (
