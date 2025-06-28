@@ -57,7 +57,7 @@ const DashboardContainer = () => {
 
   return (
     <div
-      className={`w-full h-full  bg-offwhite-bg pb-12 
+      className={`w-full h-full  bg-offwhite-bg pb-12 border-2 border-green-600
         ${sidebarOpen ? "" : ""}
       `}
     >
@@ -86,7 +86,7 @@ const DashboardContainer = () => {
       </div>
       {/* ------- all filtered jobs ------ */}
       <div
-        className={` w-full  
+        className={` w-full  border-2 border-blue-500
           ${
             location.pathname === "/dashboard/candidate-database" ? "py-4" : "py-10"
           }
