@@ -18,9 +18,9 @@ const validationSchema = Yup.object().shape({
     .matches(/^[1-9][0-9]{5}$/, "Invalid pin code")
     .required("Pin code is required"),
   country: Yup.string().required("Country is required"),
-  // experience: Yup.number()
-  //   .min(0, "Must be 0 or more")
-  //   .required("Experience is required"),
+  experience: Yup.number()
+    .min(0, "Must be 0 or more")
+    .required("Experience is required"),
   minSalary: Yup.number().required("Min salary required"),
   maxSalary: Yup.number()
     .moreThan(Yup.ref("salaryMin"), "Must be greater than min")

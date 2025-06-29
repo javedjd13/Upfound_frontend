@@ -65,6 +65,7 @@ const StartupForm = () => {
       ...data,
       companyLogo: imageFile,
     };
+    
     setPreviewForm(fullData);
   };
 
