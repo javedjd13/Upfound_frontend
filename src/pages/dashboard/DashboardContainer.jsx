@@ -95,7 +95,7 @@ const DashboardContainer = () => {
         <div
           className={`  py-6  rounded-[20px]  
                  
-             ${sidebarOpen ? "w-[96%] pl-6" : "w-[88%] "}
+             ${sidebarOpen ? "w-[96%] pl-16" : "w-[89%] "}
            
            
            `}

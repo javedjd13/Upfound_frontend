@@ -35,7 +35,7 @@ const YourStartup = () => {
 
       <div
         className={` pt-4 
-      ${sidebarOpen ? "w-[96%] " : "w-[85%] "}
+      ${sidebarOpen ? "w-[96%] pl-16" : "w-[88%] "}
               `}
       >
         <StartupForm />

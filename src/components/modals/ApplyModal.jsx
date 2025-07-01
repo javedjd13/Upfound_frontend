@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { FiUpload } from "react-icons/fi";
 import { SiTicktick } from "react-icons/si";
-import Loader from "../common/Loader";
 import { useNavigate } from "react-router";
 
 const ApplyModal = ({ isOpen, onClose }) => {
