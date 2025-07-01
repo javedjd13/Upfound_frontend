@@ -2,8 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 import { s } from "framer-motion/client";
 
 const initialState = {
-  user: localStorage.getItem("user")
-    ? JSON.parse(localStorage.getItem("user"))
+  userType: localStorage.getItem("userType")
+    ? JSON.parse(localStorage.getItem("userType"))
     : "jobseeker",
 
   // user: "jobseeker",
@@ -28,8 +28,8 @@ const handleSlice = createSlice({
       state.companyTab = value.payload;
     },
 
-    setUser(state, value) {
-      state.user = value.payload;
+    setUserType(state, value) {
+      state.userType = value.payload;
     },
     // setLoading(state, value) {
     //   state.loading = value.payload;
@@ -40,6 +40,6 @@ const handleSlice = createSlice({
   },
 });
 
-export const { setSidebarOpen, setCompanyTab, setUser } = handleSlice.actions;
+export const { setSidebarOpen, setCompanyTab, setUserType } = handleSlice.actions;
 
 export default handleSlice.reducer;

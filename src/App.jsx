@@ -30,8 +30,6 @@ import CultureAndBenefits from "./pages/startup/CultureAndBenefits";
 
 import YourJobContainer from "./pages/your-jobs/YourJobContainer";
 import MyApplication from "./pages/your-jobs/MyApplication";
-import MyInterviews from "./pages/your-jobs/MyInterviews";
-import JobsAlert from "./pages/your-jobs/JobsAlert";
 import SavedJobs from "./pages/your-jobs/SavedJobs";
 
 // --------------- recruiters flow ------------------------
@@ -48,10 +46,10 @@ import CandidateDatabase from "./pages/dashboard/CandidateDatabase";
 import { useSelector } from "react-redux";
 
 function App() {
-  const user = useSelector((state) => state.handle.user);
-  // const user = "jobseeker";
+  const userType = useSelector((state) => state.handle.userType);
+  // const userType = "jobseeker";
 
-  console.log("user:", user);
+  console.log("userType:", userType);
   const location = useLocation();
 
   useEffect(() => {
@@ -83,11 +81,11 @@ function App() {
           <Route
             path="/profile"
             element={
-              user === "jobseeker" ? <JobseekerProfile /> : <RecruiterProfile />
+              userType === "jobseeker" ? <JobseekerProfile /> : <RecruiterProfile />
             }
           />
 
-          {user === "jobseeker" && (
+          {userType === "jobseeker" && (
             <>
               {/* ----------- Jobs and Starup pages ------ */}
               <Route element={<JobContainer />}>
@@ -126,19 +124,12 @@ function App() {
                   element={<MyApplication />}
                 />
                 <Route path="/your-jobs/saved-jobs" element={<SavedJobs />} />
-                <Route
-                  path="/your-jobs/my-interviews"
-                  element={<MyInterviews />}
-                />
-                <Route
-                  path="/your-jobs/job-alerts-settings"
-                  element={<JobsAlert />}
-                />
+            
               </Route>
             </>
           )}
 
-          {user === "recruiter" && (
+          {userType === "recruiter" && (
             <>
               {/* --- your startup page ---- */}
 
@@ -176,6 +167,10 @@ function App() {
             </>
           )}
         </Route>
+
+        
+
+
       </Routes>
     </div>
   );

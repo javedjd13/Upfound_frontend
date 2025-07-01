@@ -8,12 +8,17 @@ import { useState } from "react";
 import ApplyModal from "../../components/modals/applyModal";
 import CompleteProfile from "../../components/modals/CompleteProfile";
 import {toast} from "react-hot-toast";
+import { useSelector } from "react-redux";
+
 
 
 const StartupContainer = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
+
+
+  const { sidebarOpen } = useSelector((state) => state.handle);
 
     //here based on params we call api for startup
     const {startupId ,  jobId} = useParams();
@@ -105,17 +110,26 @@ const StartupContainer = () => {
     }
 
   return (
-    <div className=" pt-6 pb-12 w-[98%]  bg-offwhite-bg  ">
-      <div className="bg-white rounded-2xl w-full pt-16 pb-10  overflow-auto  relative border border-lightgray-200">
-        <div className="w-[95%] mx-auto  flex flex-col gap-y-8 justify-between relative ">
+    <div className=" pt-12 pb-12 w-full  bg-offwhite-bg  ">
+      <div
+        className={`
+      bg-white rounded-2xl  pt-8 pb-10  px-10 overflow-auto  relative border border-lightgray-200
+      ${sidebarOpen ? "w-[88%] ml-20" : "w-[86%] ml-10"}
+        `}
+      >
+        <div className=" mx-auto  flex flex-col gap-y-8 justify-between relative ">
           {/* ----- top part ------ */}
 
           <div className="flex gap-x-12 justify-between">
             {/* ----- title part ---- */}
 
             <div className="flex items-center gap-x-8 ">
-              <div className="w-[80px]">
-                <img src={company} alt={singleStartupData.companyName} />
+              <div className="w-[80px] rounded-[6px] bg-lightgray-200">
+                <img
+                  src={company}
+                  alt={singleStartupData.companyName}
+                  className="object-cover w-full h-full"
+                />
               </div>
 
               <div className=" flex flex-col gap-y-2 ">
@@ -157,6 +171,8 @@ const StartupContainer = () => {
               </button>
             </div>
           </div>
+
+
 
           {/* ----- tabs part ----- */}
 
@@ -202,11 +218,9 @@ const StartupContainer = () => {
         />
       )}
 
-      {
-        completeProfile && (
-          <CompleteProfile setCompleteProfile={setCompleteProfile}/>
-        )
-      }
+      {completeProfile && (
+        <CompleteProfile setCompleteProfile={setCompleteProfile} />
+      )}
     </div>
   );
 };

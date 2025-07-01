@@ -204,7 +204,7 @@ const CreateProfile2Form = () => {
   const previousData = location.state;
   const navigate = useNavigate();
 
-  const user = useSelector((state) => state.handle.user);
+  const userType = useSelector((state) => state.handle.userType);
 
   useEffect(() => {
     if (!previousData) {
@@ -311,7 +311,7 @@ const CreateProfile2Form = () => {
 
         {/* -- about yourself ----- */}
 
-        {user === "recruiter" && (
+        {userType === "recruiter" && (
           <label htmlFor="about">
             <p className="label-text">About Yourself</p>
             <textarea
@@ -329,7 +329,7 @@ const CreateProfile2Form = () => {
             id="tagline"
             className={`w-full border border-white-400 rounded py-1 px-3  resize-none
               ${
-                user === "recruiter" ? "" : "h-24"
+                userType === "recruiter" ? "" : "h-24"
               }
               `}
             {...register("tagline")}
@@ -340,7 +340,7 @@ const CreateProfile2Form = () => {
         </label>
 
         {/* Primary Interest Dropdown */}
-        {user === "jobseeker" && (
+        {userType === "jobseeker" && (
           <label htmlFor="interest">
             <p className="label-text font-urbanist ">Primary Interest</p>
             <select
@@ -365,7 +365,7 @@ const CreateProfile2Form = () => {
         )}
 
         {/* Status Dropdown */}
-        {user === "jobseeker" && (
+        {userType === "jobseeker" && (
           <label htmlFor="status">
             <p className="label-text">Status*</p>
             <select

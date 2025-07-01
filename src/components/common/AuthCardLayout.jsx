@@ -2,12 +2,12 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
-import { setUser } from "../../redux/slices/handleSlice"; // Adjust the import path
+import { setUserType } from "../../redux/slices/handleSlice"; // Adjust the import path
 import { useLocation } from "react-router";
 
 const AuthCardLayout = ({ children }) => {
   // ✅ Redux State
-  const user = useSelector((state) => state.handle.user);
+  const userType = useSelector((state) => state.handle.userType);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -27,14 +27,14 @@ const AuthCardLayout = ({ children }) => {
       {/* ------ recruiter or jobseeker text ------ */}
       {(location.pathname === "/signup" || location.pathname === "/login") && (
         <div className="absolute bottom-10 left-16 text-sm font-semibold">
-          {user === "jobseeker" ? (
+          {userType === "jobseeker" ? (
             <p>
               Are you a Recruiter?{" "}
               <span
                 onClick={() => {
                   navigate("/signup");
-                  localStorage.setItem("user", JSON.stringify("recruiter"));
-                  dispatch(setUser("recruiter"));
+                  localStorage.setItem("userType", JSON.stringify("recruiter"));
+                  dispatch(setUserType("recruiter"));
                   
                 }}
                 className="text-orange-200 underline cursor-pointer"
@@ -49,8 +49,8 @@ const AuthCardLayout = ({ children }) => {
               <span
                 onClick={() => {
                   navigate("/signup");
-                  localStorage.setItem("user", JSON.stringify("jobseeker"));
-                  dispatch(setUser("jobseeker"));
+                  localStorage.setItem("userType", JSON.stringify("jobseeker"));
+                  dispatch(setUserType("jobseeker"));
                 }}
                 className="text-orange-200 underline cursor-pointer"
               >

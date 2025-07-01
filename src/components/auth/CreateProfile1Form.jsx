@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 
 const CreateProfile1Form = () => {
-  const user = useSelector((state) => state.handle.user);
+  const userType = useSelector((state) => state.handle.userType);
   const navigate = useNavigate();
 
   const {
@@ -87,7 +87,7 @@ const CreateProfile1Form = () => {
         </label>
 
         {/* Company Name */}
-        {user === "recruiter" && (
+        {userType === "recruiter" && (
           <label htmlFor="companyName">
             <p className="label-text">Company Name*</p>
             <input
@@ -105,7 +105,7 @@ const CreateProfile1Form = () => {
         )}
 
         {/* your role */}
-        {user === "recruiter" && (
+        {userType === "recruiter" && (
           <label htmlFor="role">
             <p className="label-text">Your Role*</p>
             <input

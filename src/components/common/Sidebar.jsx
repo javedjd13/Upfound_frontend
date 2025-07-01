@@ -24,7 +24,7 @@ import { useLocation } from "react-router";
 const Sidebar = () => {
   // const {sidebarOpen} = useSelector((state)=> state.handle)
 
-  const user = useSelector((state) => state.handle.user);
+  const userType = useSelector((state) => state.handle.userType);
   const location = useLocation();
   let path  = location.pathname; 
 
@@ -67,7 +67,7 @@ const Sidebar = () => {
   };
 
 
-  const sidebarData = user === "jobseeker" ? jobseekerSidebarData : recruiterSidebarData
+  const sidebarData = userType === "jobseeker" ? jobseekerSidebarData : recruiterSidebarData
 
   return (
     <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">

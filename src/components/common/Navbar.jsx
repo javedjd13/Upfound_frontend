@@ -18,7 +18,7 @@ const Navbar = ({setShowDeleteModal}) => {
   //Also name of user
 
 
-    // const user = useSelector((state) => state.handle.user);
+    // const userType = useSelector((state) => state.handle.userType);
 
   const navigate = useNavigate();
 

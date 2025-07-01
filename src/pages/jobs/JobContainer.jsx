@@ -161,8 +161,8 @@ const JobContainer = () => {
 
   return (
     <div
-      className={`w-full h-full  bg-offwhite-bg pb-12
-        ${sidebarOpen ? "" : ""}
+      className={` h-full  bg-offwhite-bg pb-12  
+      
       `}
     >
      

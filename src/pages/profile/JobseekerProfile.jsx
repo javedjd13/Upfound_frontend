@@ -9,7 +9,7 @@ import Preferences from "../../components/profile/Preferences";
 import Culture from "../../components/profile/Culture";
 import { MdEdit } from "react-icons/md";
 import { IoAddOutline } from "react-icons/io5";
-import { s } from "framer-motion/client";
+
 
 const JobseekerProfile = () => {
   const user = {

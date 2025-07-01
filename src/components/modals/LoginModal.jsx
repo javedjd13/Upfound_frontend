@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useDispatch } from "react-redux";
-import { setUser } from "../../redux/slices/handleSlice"; // Adjust the import path
+import { setUserType } from "../../redux/slices/handleSlice"; // Adjust the import path
 import { useNavigate } from "react-router";
 
 const LoginModal = ({ setShowLoginModal }) => {
@@ -9,8 +9,8 @@ const LoginModal = ({ setShowLoginModal }) => {
   const navigate = useNavigate();
 
   const handleUserType = (userType) => {
-    dispatch(setUser(userType));
-    localStorage.setItem("user", JSON.stringify(userType));
+    dispatch(setUserType(userType));
+    localStorage.setItem("userType", JSON.stringify(userType));
     setShowLoginModal(false);
     navigate("/signup");
   };

@@ -43,8 +43,7 @@ const JobDescription = ({ setActiveTab, startup }) => {
     setJobData(selectedJob[0]);
   }, [startupId, jobId]);
 
-  // console.log(appliedJob);
-  // console.log(companyData);
+
 
   //here  we fetch similar jobs data from api
   const similarJobs = [...new Set(startupData.flatMap((item) => item.jobs))];

@@ -16,7 +16,7 @@ const Startups = () => {
       <div
         className={` grid grid-cols-2 gap-x-8 gap-y-6 
                 
-            ${sidebarOpen ? "w-[96%]  " : "w-[88%] "}
+            ${sidebarOpen ? "w-[96%] pl-14" : "w-[88%] "}
           
           `}
       >
