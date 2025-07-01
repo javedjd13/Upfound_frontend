@@ -31,7 +31,7 @@ const validationSchema = Yup.object().shape({
   maxEquity: Yup.number()
     .moreThan(Yup.ref("equityMin"), "Must be greater than min")
     .required("Equity Max is required"),
-  skills: Yup.string().required("Skills is required"),
+  // skills: Yup.string().required("Skills is required"),
 });
 
 const defaultValues = {
@@ -49,7 +49,7 @@ const defaultValues = {
   maxSalary: "",
   minEquity: "",
   maxEquity: "",
-  skills: "",
+  skills: [],
 };
 
 const PostJobForm = () => {
@@ -65,23 +65,59 @@ const PostJobForm = () => {
 
   const [activeTab, setActiveTab] = useState("overview");
   const [previewData, setPreviewData] = useState(null);
-  const [jobData , setJobData] = useState(null)
+  const [jobData, setJobData] = useState(null);
+  const [skills, setSkills] = useState([]);
+  const [skillInput, setSkillInput] = useState("");
 
   const WORK_MODES = [
-    { label: "Remote", value: "remote" },
-    { label: "Hybrid", value: "hybrid" },
-    { label: "In-Office", value: "in_office" },
+    { label: "Remote", value: "Remote" },
+    { label: "Hybrid", value: "Hybrid" },
+    { label: "Onsite", value: "Onsite" },
+  ];
+  const POSITION_TYPE = [
+    { label: "Interns", value: "Interns" },
+    { label: "Full-Time Team", value: "Full-Time Team" },
+    { label: "Co-Founders", value: "Co-Founders" },
+    { label: "Freelancers", value: "Freelancers" },
+    { label: "Advisors / Mentors", value: "Advisors / Mentors" },
   ];
 
   const experienceOptions = [
-    { value: "1 - 2 years", label: "1 - 2 years" },
-    { value: "2 - 4 years", label: "2 - 4 years" },
+    { value: "Fresher", label: "Fresher" },
+    { value: "Experienced – 1 Year", label: "Experienced – 1 Year" },
+    { value: "Experienced – 2 Years", label: "Experienced – 2 Years" },
+    { value: "Experienced – 3 Years", label: "Experienced – 3 Years" },
+    { value: "Experienced – 4 Years", label: "Experienced – 4 Years" },
+    { value: "Experienced – 5+ Years", label: "Experienced – 5+ Years" },
   ];
   const onSubmit = (values) => {
     console.log("Submitted values:", values);
     setJobData(values);
     setActiveTab("applicant");
     // setPreviewData(values);
+    if (skills.length === 0) {
+      alert("Please add at least one skill");
+      return;
+    }
+
+    const formWithSkills = { ...values, skills };
+    console.log("Submitted values:", formWithSkills);
+
+    setJobData(formWithSkills);
+    setActiveTab("applicant");
+  };
+
+  const handleAddSkill = () => {
+    const trimmed = skillInput.trim();
+    if (trimmed && !skills.includes(trimmed)) {
+      setSkills([...skills, trimmed]);
+      setSkillInput("");
+    }
+  };
+
+  const handleRemoveSkill = (index) => {
+    const updated = skills.filter((_, i) => i !== index);
+    setSkills(updated);
   };
 
   const renderInput = (label, name, type = "text", placeholder = "") => (
@@ -226,7 +262,11 @@ const PostJobForm = () => {
               >
                 {renderInput("Job Role", "role")}
                 {renderTextarea("Job Description", "jobDescription")}
-                {renderInput("Type of Position", "positionType")}
+                {renderSelect(
+                  "Type of Position",
+                  "positionType",
+                  POSITION_TYPE
+                )}
                 {renderSelect("Work Mode", "workMode", WORK_MODES)}
                 {renderInput("Job Location", "jobLocation")}
                 <div className="grid grid-cols-4 gap-4">
@@ -244,12 +284,64 @@ const PostJobForm = () => {
 
                 {renderRangeGroup("Salary Range", "minSalary", "maxSalary")}
                 {renderRangeGroup("Equity Range", "minEquity", "maxEquity")}
-                {renderInput("Skills", "skills")}
+                {/* {renderInput("Skills", "skills")} */}
+                <div className="w-full">
+                  <label className="block mb-1 text-[14px] font-semibold text-lightgray-text">
+                    Skills
+                  </label>
+
+                  <div
+                    className="w-full border border-white-400 rounded-[.4375rem] p-2 flex flex-wrap items-center gap-2 min-h-[44px]"
+                    onClick={() =>
+                      document.getElementById("skill-input")?.focus()
+                    }
+                  >
+                    {skills.map((skill, index) => (
+                      <div
+                        key={index}
+                        className="bg-[#FFF5F2] border border-[#FFC099] text-[#575757] px-3 py-[3px] rounded-[5px] text-sm font-medium flex items-center gap-2"
+                      >
+                        {skill}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveSkill(index)}
+                          className="text-sm font-bold text-[#575757] hover:text-red-600"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+
+                    <input
+                      id="skill-input"
+                      type="text"
+                      value={skillInput}
+                      onChange={(e) => setSkillInput(e.target.value)}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" &&
+                        (e.preventDefault(), handleAddSkill())
+                      }
+                      placeholder="Type skill and press Enter"
+                      className="flex-1 min-w-[120px] border-none focus:outline-none text-sm font-semibold bg-transparent border
+                      "
+                    />
+                  </div>
+
+                  {errors.skills && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.skills.message}
+                    </p>
+                  )}
+                </div>
 
                 <div className="flex justify-end gap-4 text-base">
                   <button
                     type="button"
-                    onClick={() => reset()}
+                    onClick={() => {
+                      reset();
+                      setSkills([]);
+                      setSkillInput("");
+                    }}
                     className="px-6 py-2  cta-btn  leading-[24px] tracking-[-0.01em]"
                   >
                     Delete
