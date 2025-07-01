@@ -2,8 +2,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import { FiPlus, FiEdit2 } from "react-icons/fi";
-import ProfileLogo from '../../assets/company.png'
-// import ProfileLogo from "../../assets/company-svgrepo-com 1.png";
+import ProfileLogo from "../../assets/company.png";
 import { useNavigate } from "react-router";
 import { useRef, useState } from "react";
 import StartupPreviewForm from "./StartupPreviewFrom";
@@ -11,20 +10,37 @@ import StartupPreviewForm from "./StartupPreviewFrom";
 const schema = Yup.object().shape({
   companyName: Yup.string().required("Company name is required"),
   location: Yup.string().required("Location is required"),
-  companyEmail: Yup.string().email("Invalid email").required("Email is required"),
+  companyEmail: Yup.string()
+    .email("Invalid email")
+    .required("Email is required"),
   companyStage: Yup.string().required("Stage is required"),
   companySize: Yup.string().required("Size is required"),
   companyType: Yup.string().required("Type is required"),
   aboutCompany: Yup.string()
     .max(200, "Max 200 words")
     .required("Description is required"),
-  website: Yup.string().url("Invalid URL"),
-  social: Yup.string().url("Invalid URL"),
+  website: Yup.string().url("Invalid URL").required("Website is required"), // ✅ Required now
+
+  social: Yup.array()
+    .of(Yup.string().url("Invalid URL").required("Social link is required")) // ✅ Each required
+    .min(1, "At least one social link is required"),
 });
+
+// Add this after useForm
 
 const COMPANY_STAGES = ["Seed", "Series A", "Series B"];
 const COMPANY_SIZES = ["1-10", "11-50", "51-200"];
-const COMPANY_TYPES = ["Startup", "Enterprise", "Agency"];
+const COMPANY_TYPES = [
+  "FinTech",
+  "EdTech",
+  "HealthTech",
+  "SaaS / B2B",
+  "D2C / E-Commerce",
+  "Web3 / Crypto",
+  "Climate / Sustainability",
+  "AgriTech",
+  "Others (with textbox)",
+];
 
 const StartupForm = () => {
   const navigate = useNavigate();
@@ -32,19 +48,18 @@ const StartupForm = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({ resolver: yupResolver(schema) });
-
+  } = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      social: [""],
+    },
+  });
 
   const [previewForm, setPreviewForm] = useState(null);
-
- 
-
-  
 
   const [image, setImage] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const fileInputRef = useRef(null);
-
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
@@ -65,11 +80,18 @@ const StartupForm = () => {
       ...data,
       companyLogo: imageFile,
     };
-    
+
     setPreviewForm(fullData);
   };
 
-  
+  const [socialLinks, setSocialLinks] = useState([""]);
+
+  const handleAddMore = () => {
+    setSocialLinks((prev) => [...prev, ""]);
+  };
+  const [companyNameLive, setCompanyNameLive] = useState("");
+  const [companyTypeLive, setCompanyTypeLive] = useState("");
+
   return (
     <div className=" py-10 px-4 ">
       {previewForm ? (
@@ -127,21 +149,21 @@ const StartupForm = () => {
 
             <div className="flex-1">
               <h1 className="text-[33px] font-semibold leading-[100%] tracking-[0.02em] text-black-100 mb-1">
-                Company Name
+                {companyNameLive || "Company Name"}
               </h1>
-
-              <p className="font-medium text-lightgray-100 text-base leading-[100%] tracking-[0.02em] ">
-                Company type
+              <p className="font-medium text-lightgray-100 text-base leading-[100%] tracking-[0.02em]">
+                {companyTypeLive || "Company type"}
               </p>
 
               <div className="mt-4 grid grid-cols-12 gap-4">
+                {/* Website Input */}
                 <div className="col-span-6 md:col-span-3">
-                  <label className="block text-[14px] font-semibold leading-[100%] tracking-[0em] font-urbanist mb-1 text-lightgray-text">
+                  <label className="block text-[14px] font-semibold font-urbanist mb-1 text-darkgray-300">
                     Website
                   </label>
                   <input
                     {...register("website")}
-                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-gray-600"
+                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm"
                   />
                   {errors.website && (
                     <p className="text-xs text-red-500">
@@ -149,24 +171,38 @@ const StartupForm = () => {
                     </p>
                   )}
                 </div>
-                <div className="col-span-6 md:col-span-3">
-                  <label className="block text-[14px] font-semibold leading-[100%] tracking-[0em] font-urbanist mb-1 text-lightgray-text">
-                    Social Link
-                  </label>
-                  <input
-                    {...register("social")}
-                    className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm text-gray-600"
-                  />
-                  {errors.social && (
-                    <p className="text-xs text-red-500">
-                      {errors.social.message}
-                    </p>
-                  )}
-                </div>
-                <div className="col-span-12 md:col-span-2 flex items-start">
-                  <button className="text-[12px] font-semibold leading-[100%] tracking-[0em] font-urbanist text-orange-200 hover:underline">
-                    + Add more
-                  </button>
+
+                {/* Social Links and +Add More */}
+                <div className="col-span-6 md:col-span-9 flex flex-wrap gap-4 items-start">
+                  <div className="flex flex-wrap gap-4">
+                    {socialLinks.map((_, index) => (
+                      <div key={index} className="w-[8rem]">
+                        <label className="block text-[14px] font-semibold font-urbanist mb-1 text-darkgray-300">
+                          Social Link
+                        </label>
+                        <input
+                          {...register(`social[${index}]`)}
+                          className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-sm"
+                        />
+                        {errors.social?.[index] && (
+                          <p className="text-xs text-red-500">
+                            {errors.social[index]?.message}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Add More Button aligned at top */}
+                  <div className="flex items-start">
+                    <button
+                      type="button"
+                      onClick={handleAddMore}
+                      className="text-[12px] font-semibold font-urbanist text-orange-300 hover:underline"
+                    >
+                      + Add more
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -180,8 +216,12 @@ const StartupForm = () => {
               </label>
               <input
                 {...register("companyName")}
-                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600 "
+                onChange={(e) => {
+                  setCompanyNameLive(e.target.value);
+                }}
+                className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600"
               />
+
               {errors.companyName && (
                 <p className="text-xs text-red-500">
                   {errors.companyName.message}
@@ -262,13 +302,18 @@ const StartupForm = () => {
                   </label>
                   <select
                     {...register("companyType")}
-                    className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600 "
+                    onChange={(e) => {
+                      setCompanyTypeLive(e.target.value);
+                    }}
+                    className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
                   >
+                    {" "}
                     <option value="">Select...</option>
                     {COMPANY_TYPES.map((t) => (
                       <option key={t}>{t}</option>
                     ))}
                   </select>
+
                   {errors.companyType && (
                     <p className="text-xs text-red-500">
                       {errors.companyType.message}
