@@ -7,13 +7,13 @@ import { useGoogleLogin } from "../../hooks/useGoogleLogin";
 
 const SignUpForm = () => {
   // ✅ Redux State
-  const userType= useSelector((state) => state.auth.userType);
+  const userType = useSelector((state) => state.auth.userType);
 
   const navigate = useNavigate();
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
 
-  const {loginWithGoogle} = useGoogleLogin();
+  const { loginWithGoogle } = useGoogleLogin();
 
   const location = useLocation();
   const path = location.pathname;
@@ -36,16 +36,19 @@ const SignUpForm = () => {
     return true;
   };
 
-  
   // const allowedRoles = ["JOBSEEKER", "RECRUITER", "ADMIN"];
 
   //Signup with google
-  const handleGoogleSignIn = () => {
-     
-    loginWithGoogle(userType , ()=> {
-      //here we check if user is first time then send it him to create profile page 
+  const handleGoogleSignIn = async () => {
+    const data = await loginWithGoogle(userType);
+console.log("data in fron :" , data);
+    if (data.alreadyExistUser) {
+      navigate("/community");
+    } else {
       navigate("/create-profile1");
-    })
+    }
+
+    console.log("data in frontend: ", data);
   };
 
   // ✅ Submit Handler - for signup

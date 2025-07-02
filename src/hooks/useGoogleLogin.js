@@ -18,7 +18,7 @@ export const useGoogleLogin = () => {
       const user = result.user;
 
       // console.log("user in google login: " , user);
-      // console.log("user in google login: ", user);
+ 
 
       const allowedRoles = ["JOBSEEKER", "RECRUITER" , "ADMIN"];
       const typeToSend = allowedRoles.includes(userType?.toUpperCase())
@@ -34,11 +34,18 @@ export const useGoogleLogin = () => {
 
       console.log("Response: " , response);
 
+      //here we handle signup or login thing
+
       dispatch(setToken(response.data.accessToken));
       dispatch(setUserType(response.data.role));
 
+      
       toast.success("Logged in successfully!");
-      if (onSuccess) onSuccess();
+      if (onSuccess) {
+        onSuccess();
+     
+      }
+      return response.data;
     } catch (error) {
       console.error("Google login error:", error);
       if (error?.code === "auth/popup-closed-by-user") {

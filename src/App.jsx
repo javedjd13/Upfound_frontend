@@ -6,6 +6,8 @@ import Layout from "./components/common/Layout";
 
 // ✅ Eager load homepage (most critical, so no delay)
 import Home from "./pages/Home";
+import OpenRoute from "./components/auth/OpenRoute";
+import PrivateRoute from "./components/auth/PrivateRoute";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -17,9 +19,9 @@ const Community = React.lazy(() => import("./pages/Community"));
 const JobseekerProfile = React.lazy(() =>
   import("./pages/profile/JobseekerProfile")
 );
-const RecruiterProfile = React.lazy(() =>
-  import("./pages/profile/RecruiterProfile")
-);
+// const RecruiterProfile = React.lazy(() =>
+//   import("./pages/profile/RecruiterProfile")
+// );
 
 const JobContainer = React.lazy(() => import("./pages/jobs/JobContainer"));
 const PopularJobs = React.lazy(() => import("./pages/jobs/PopularJobs"));
@@ -64,15 +66,16 @@ const CandidateDatabase = React.lazy(() =>
 
 import Loader from "./components/common/Loader";
 
-
-
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
   const token = useSelector((state) => state.auth.token);
   const location = useLocation();
 
-  console.log("userType:", userType);
-  console.log("token:", token);
+  // console.log("userType:", userType);
+  if(token){
+    console.log("token:", token);
+  }
+  
 
   useEffect(() => {
     window.scrollTo({
@@ -83,109 +86,125 @@ const App = () => {
   return (
     <div className="max-w-screen min-h-screen font-urbanist overflow-x-hidden text-black-100">
       <Toaster position="top-center" reverseOrder={false} />
-      <Suspense
-        fallback={
-          <Loader/>
-        }
-      >
+      <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/login" element={<SignUp />} />
-          <Route path="/verify-phone" element={<VerifyPhone />} />
+
+          {/* ------------------ Open Routes ------------------ */}
+          <Route
+            path="/signup"
+            element={
+              <OpenRoute>
+                <SignUp />
+              </OpenRoute>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <OpenRoute>
+                <SignUp />
+              </OpenRoute>
+            }
+          />
+          <Route
+            path="/verify-phone"
+            element={
+              <OpenRoute>
+                <VerifyPhone />
+              </OpenRoute>
+            }
+          />
           <Route path="/create-profile1" element={<CreateProfile1 />} />
           <Route path="/create-profile2" element={<CreateProfile2 />} />
 
-          {/* ---- Layout ---- */}
-          <Route element={<Layout />}>
-            <Route path="/community" element={<Community />} />
+          {/* ------------------ Protected Routes ------------------ */}
+          <Route element={<PrivateRoute />}>
+            <Route element={<Layout />}>
+              {/* Common protected route */}
+              <Route path="/community" element={<Community />} />
 
-            <Route
-              path="/profile"
-              element={
-                userType === "JOBSEEKER" ? (
-                  <JobseekerProfile />
-                ) : (
-                  <RecruiterProfile />
-                )
-              }
-            />
+              {userType === "JOBSEEKER" && (
+                <>
+                  <Route path="/profile" element={<JobseekerProfile />} />
 
-            {userType === "JOBSEEKER" && (
-              <>
-                <Route element={<JobContainer />}>
-                  <Route path="/jobs/popular" element={<PopularJobs />} />
-                  <Route path="/jobs/new" element={<NewJobs />} />
-                  <Route
-                    path="/jobs/based_profile"
-                    element={<BasedProfile />}
-                  />
-                  <Route path="/jobs/startups" element={<Startups />} />
-                </Route>
+                  <Route element={<JobContainer />}>
+                    <Route path="/jobs/popular" element={<PopularJobs />} />
+                    <Route path="/jobs/new" element={<NewJobs />} />
+                    <Route
+                      path="/jobs/based_profile"
+                      element={<BasedProfile />}
+                    />
+                    <Route path="/jobs/startups" element={<Startups />} />
+                  </Route>
 
-                <Route element={<StartupContainer />}>
-                  <Route
-                    path="/startups/:startupId/overview"
-                    element={<CompanyOverview />}
-                  />
-                  <Route
-                    path="/startups/:startupId/jobs"
-                    element={<StartupJobs />}
-                  />
-                  <Route
-                    path="/startups/:startupId/jobs/:jobId"
-                    element={<StartupJobs />}
-                  />
-                  <Route
-                    path="/startups/:startupId/cultureandbenefits"
-                    element={<CultureAndBenefits />}
-                  />
-                </Route>
+                  <Route element={<StartupContainer />}>
+                    <Route
+                      path="/startups/:startupId/overview"
+                      element={<CompanyOverview />}
+                    />
+                    <Route
+                      path="/startups/:startupId/jobs"
+                      element={<StartupJobs />}
+                    />
+                    <Route
+                      path="/startups/:startupId/jobs/:jobId"
+                      element={<StartupJobs />}
+                    />
+                    <Route
+                      path="/startups/:startupId/cultureandbenefits"
+                      element={<CultureAndBenefits />}
+                    />
+                  </Route>
 
-                <Route element={<YourJobContainer />}>
-                  <Route
-                    path="/your-jobs/my-applications"
-                    element={<MyApplication />}
-                  />
-                  <Route path="/your-jobs/saved-jobs" element={<SavedJobs />} />
-                </Route>
-              </>
-            )}
+                  <Route element={<YourJobContainer />}>
+                    <Route
+                      path="/your-jobs/my-applications"
+                      element={<MyApplication />}
+                    />
+                    <Route
+                      path="/your-jobs/saved-jobs"
+                      element={<SavedJobs />}
+                    />
+                  </Route>
+                </>
+              )}
 
-            {userType === "RECRUITER" && (
-              <>
-                <Route path="/your-startup" element={<YourStartup />} />
+              {userType === "RECRUITER" && (
+                <>
+                  <Route path="/your-startup" element={<YourStartup />} />
 
-                <Route element={<DashboardContainer />}>
-                  <Route
-                    path="/dashboard/your-profile"
-                    element={<YourProfile />}
-                  />
-                  <Route
-                    path="/dashboard/team-details"
-                    element={<TeamDetails />}
-                  />
-                  <Route
-                    path="/dashboard/manage-posted-jobs"
-                    element={<ManagePostJob />}
-                  />
-                  <Route
-                    path="/dashboard/manage-posted-jobs/:managePostJobId/responses"
-                    element={<ManagePostJob />}
-                  />
-                  <Route path="/dashboard/post-jobs" element={<PostJob />} />
-                  <Route
-                    path="/dashboard/candidate-database"
-                    element={<CandidateDatabase />}
-                  />
-                </Route>
-              </>
-            )}
+                  <Route element={<DashboardContainer />}>
+                    <Route
+                      path="/dashboard/your-profile"
+                      element={<YourProfile />}
+                    />
+                    <Route
+                      path="/dashboard/team-details"
+                      element={<TeamDetails />}
+                    />
+                    <Route
+                      path="/dashboard/manage-posted-jobs"
+                      element={<ManagePostJob />}
+                    />
+                    <Route
+                      path="/dashboard/manage-posted-jobs/:managePostJobId/responses"
+                      element={<ManagePostJob />}
+                    />
+                    <Route path="/dashboard/post-jobs" element={<PostJob />} />
+                    <Route
+                      path="/dashboard/candidate-database"
+                      element={<CandidateDatabase />}
+                    />
+                  </Route>
+                </>
+              )}
+            </Route>
           </Route>
         </Routes>
       </Suspense>
     </div>
   );
-}
+};
 
 export default App;

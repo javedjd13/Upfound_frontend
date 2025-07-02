@@ -10,6 +10,8 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import JobseekerModal from "../components/modals/JobseekerModal";
 import RecruiterModal from "../components/modals/RecruiterModal";
+import { logout } from "../redux/slices/authSlice";
+import { useDispatch } from "react-redux";
 
 const postsData = {
   Popular: [
@@ -88,6 +90,8 @@ const Community = () => {
 
   const [showModal, setShowModal] = useState(false);
 
+  const dispatch = useDispatch();
+
   //     setTimeout(()=> {
   //       // Here , write a logic of check user is first time visitor
   // setShowModal(true);
@@ -125,6 +129,14 @@ const Community = () => {
         {/* ----- Content ----- */}
 
         <div className="flex flex-col gap-y-4 pl-4 ">
+          <button
+            className="cta-btn"
+            onClick={() => {
+              dispatch(logout());
+            }}
+          >
+            Logout
+          </button>
           {/* ----- filter tabs ------ */}
 
           <div className="flex gap-x-10 text-sm border-b-1 border-white-400">
@@ -173,7 +185,7 @@ const Community = () => {
         )}
 
         {showModal && user === "recruiter" && (
-          <RecruiterModal isOpen={showModal}  setShowModal={setShowModal}/>
+          <RecruiterModal isOpen={showModal} setShowModal={setShowModal} />
         )}
       </AnimatePresence>
     </div>
