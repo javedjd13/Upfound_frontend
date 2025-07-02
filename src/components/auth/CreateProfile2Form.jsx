@@ -311,7 +311,7 @@ const CreateProfile2Form = () => {
 
         {/* -- about yourself ----- */}
 
-        {userType === "recruiter" && (
+        {userType === "RECRUITER" && (
           <label htmlFor="about">
             <p className="label-text">About Yourself</p>
             <textarea
@@ -329,7 +329,7 @@ const CreateProfile2Form = () => {
             id="tagline"
             className={`w-full border border-white-400 rounded py-1 px-3  resize-none
               ${
-                userType === "recruiter" ? "" : "h-24"
+                userType === "RECRUITER" ? "" : "h-24"
               }
               `}
             {...register("tagline")}
@@ -340,7 +340,7 @@ const CreateProfile2Form = () => {
         </label>
 
         {/* Primary Interest Dropdown */}
-        {userType === "jobseeker" && (
+        {userType === "JOBSEEKER" && (
           <label htmlFor="interest">
             <p className="label-text font-urbanist ">Primary Interest</p>
             <select
@@ -365,7 +365,7 @@ const CreateProfile2Form = () => {
         )}
 
         {/* Status Dropdown */}
-        {userType === "jobseeker" && (
+        {userType === "JOBSEEKER" && (
           <label htmlFor="status">
             <p className="label-text">Status*</p>
             <select

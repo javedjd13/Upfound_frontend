@@ -37,14 +37,14 @@ const LoginModal = ({ setShowLoginModal }) => {
 
         <div className="flex flex-col gap-y-8  w-[80%]">
           <button
-            onClick={() => handleUserType("jobseeker")}
+            onClick={() => handleUserType("JOBSEEKER")}
             className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold"
           >
             Jobseeker
           </button>
 
           <button
-            onClick={() => handleUserType("recruiter")}
+            onClick={() => handleUserType("RECRUITER")}
             className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold"
           >
             Recruiter

@@ -68,9 +68,11 @@ import Loader from "./components/common/Loader";
 
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
+  const token = useSelector((state) => state.auth.token);
   const location = useLocation();
 
   console.log("userType:", userType);
+  console.log("token:", token);
 
   useEffect(() => {
     window.scrollTo({
@@ -101,7 +103,7 @@ const App = () => {
             <Route
               path="/profile"
               element={
-                userType === "jobseeker" ? (
+                userType === "JOBSEEKER" ? (
                   <JobseekerProfile />
                 ) : (
                   <RecruiterProfile />
@@ -109,7 +111,7 @@ const App = () => {
               }
             />
 
-            {userType === "jobseeker" && (
+            {userType === "JOBSEEKER" && (
               <>
                 <Route element={<JobContainer />}>
                   <Route path="/jobs/popular" element={<PopularJobs />} />
@@ -150,7 +152,7 @@ const App = () => {
               </>
             )}
 
-            {userType === "recruiter" && (
+            {userType === "RECRUITER" && (
               <>
                 <Route path="/your-startup" element={<YourStartup />} />
 

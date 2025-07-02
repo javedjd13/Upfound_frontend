@@ -27,14 +27,14 @@ const AuthCardLayout = ({ children }) => {
       {/* ------ recruiter or jobseeker text ------ */}
       {(location.pathname === "/signup" || location.pathname === "/login") && (
         <div className="absolute bottom-10 left-16 text-sm font-semibold">
-          {userType === "jobseeker" ? (
+          {userType === "JOBSEEKER" ? (
             <p>
               Are you a Recruiter?{" "}
               <span
                 onClick={() => {
                   navigate("/signup");
                   // localStorage.setItem("userType", JSON.stringify("recruiter"));
-                  dispatch(setUserType("recruiter"));
+                  dispatch(setUserType("RECRUITER"));
                   
                 }}
                 className="text-orange-200 underline cursor-pointer"
@@ -50,7 +50,7 @@ const AuthCardLayout = ({ children }) => {
                 onClick={() => {
                   navigate("/signup");
                   // localStorage.setItem("userType", JSON.stringify("jobseeker"));
-                  dispatch(setUserType("jobseeker"));
+                  dispatch(setUserType("JOBSEEKER"));
                 }}
                 className="text-orange-200 underline cursor-pointer"
               >

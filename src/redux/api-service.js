@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_BACKEND01_API_BASEURL,
+  baseUrl: import.meta.env.VITE_BACKEND_API_BASEURL,
   credentials: "include", // ✅ sends cookies / session by default
 
   prepareHeaders: (headers, { getState }) => {
@@ -16,7 +16,7 @@ const baseQuery = fetchBaseQuery({
         headers.set("Authorization", `Bearer ${token}`);
       }
     }
-    
+
     // ✅ By default: don't set Authorization header at all.
     // This means you'll explicitly enable it on endpoints via addAuth.
     return headers;

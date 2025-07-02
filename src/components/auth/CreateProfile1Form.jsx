@@ -1,10 +1,12 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
-import { useSelector } from "react-redux";
+import { useSelector , useDispatch } from "react-redux";
+import { logout } from "../../redux/slices/authSlice";
 
 const CreateProfile1Form = () => {
   const userType = useSelector((state) => state.auth.userType);
+const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const {
@@ -21,6 +23,14 @@ const CreateProfile1Form = () => {
 
   return (
     <div className="w-full flex flex-col items-center gap-y-8">
+
+      <button className="cta-btn" onClick={()=> {
+        console.log("Logout mei");
+        dispatch(logout())
+        navigate("/")
+      }}>
+        Logout
+      </button>
       <div className="flex flex-col gap-y-3 items-center text-center">
         <h1 className="text-[34px] font-bold leading-[30px]">
           Profile Information
@@ -87,7 +97,7 @@ const CreateProfile1Form = () => {
         </label>
 
         {/* Company Name */}
-        {userType === "recruiter" && (
+        {userType === "RECRUITER" && (
           <label htmlFor="companyName">
             <p className="label-text">Company Name*</p>
             <input
@@ -105,7 +115,7 @@ const CreateProfile1Form = () => {
         )}
 
         {/* your role */}
-        {userType === "recruiter" && (
+        {userType === "RECRUITER" && (
           <label htmlFor="role">
             <p className="label-text">Your Role*</p>
             <input

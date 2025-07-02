@@ -10,21 +10,32 @@ export const useGoogleLogin = () => {
   const [loginWithGoogleApi] = useLoginWithGoogleMutation();
   const dispatch = useDispatch();
 
+
+
   const loginWithGoogle = async (userType, onSuccess) => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
 
-      console.log("user in google login: " , user);
+      // console.log("user in google login: " , user);
+      // console.log("user in google login: ", user);
 
+      const allowedRoles = ["JOBSEEKER", "RECRUITER" , "ADMIN"];
+      const typeToSend = allowedRoles.includes(userType?.toUpperCase())
+        ? userType.toUpperCase()
+        : "JOBSEEKER";
+
+        console.log("Typetosend in google: ", typeToSend)
       // call backend API
       const response = await loginWithGoogleApi({
         token: user.accessToken,
-        role: userType,
+        role: typeToSend,
       }).unwrap();
 
+      console.log("Response: " , response);
+
       dispatch(setToken(response.data.accessToken));
-      dispatch(setUserType(response.data.user));
+      dispatch(setUserType(response.data.role));
 
       toast.success("Logged in successfully!");
       if (onSuccess) onSuccess();

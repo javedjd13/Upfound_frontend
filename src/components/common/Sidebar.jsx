@@ -67,7 +67,7 @@ const Sidebar = () => {
   };
 
 
-  const sidebarData = userType === "jobseeker" ? jobseekerSidebarData : recruiterSidebarData
+  const sidebarData = userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData
 
   return (
     <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">

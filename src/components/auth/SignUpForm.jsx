@@ -36,10 +36,13 @@ const SignUpForm = () => {
     return true;
   };
 
+  
+  // const allowedRoles = ["JOBSEEKER", "RECRUITER", "ADMIN"];
+
   //Signup with google
   const handleGoogleSignIn = () => {
-    const typeToSend = userType || "jobseeker"; // default fallback
-    loginWithGoogle(typeToSend , ()=> {
+     
+    loginWithGoogle(userType , ()=> {
       //here we check if user is first time then send it him to create profile page 
       navigate("/create-profile1");
     })
