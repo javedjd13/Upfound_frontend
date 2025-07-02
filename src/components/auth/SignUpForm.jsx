@@ -41,14 +41,14 @@ const SignUpForm = () => {
   //Signup with google
   const handleGoogleSignIn = async () => {
     const data = await loginWithGoogle(userType);
-console.log("data in fron :" , data);
+
     if (data.alreadyExistUser) {
       navigate("/community");
     } else {
       navigate("/create-profile1");
     }
 
-    console.log("data in frontend: ", data);
+    // console.log("data in frontend: ", data);
   };
 
   // ✅ Submit Handler - for signup

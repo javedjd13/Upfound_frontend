@@ -32,7 +32,7 @@ export const useGoogleLogin = () => {
         role: typeToSend,
       }).unwrap();
 
-      console.log("Response: " , response);
+      // console.log("Response: " , response);
 
       //here we handle signup or login thing
 
