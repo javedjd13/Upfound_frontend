@@ -26,6 +26,6 @@ const baseQuery = fetchBaseQuery({
 export const Apiservices = createApi({
   reducerPath: "apiservices", // 🔁 unique slice key in Redux store
   baseQuery,
-  tagTypes: ["user"], // 🏷️ declare all your data tags here
+  tagTypes: ["User", "Company", "Job"], // 🏷️ declare all your data tags here
   endpoints: (builder) => ({}), // 🔧 you'll add actual endpoints in separate modules or here
 });

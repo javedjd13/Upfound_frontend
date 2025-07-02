@@ -8,7 +8,7 @@ export const authApi = Apiservices.injectEndpoints({
         method: "POST",
         body: userData,
       }),
-      invalidatesTags: ["user"],
+      invalidatesTags: ["User"],
     }),
     loginWithGoogle: builder.mutation({
       query: ({ token, role }) => ({
@@ -16,7 +16,7 @@ export const authApi = Apiservices.injectEndpoints({
         method: "POST",
         body: { token, role },
       }),
-      invalidatesTags: ["user"],
+      invalidatesTags: ["User"],
     }),
   }),
 });

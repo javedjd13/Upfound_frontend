@@ -16,8 +16,8 @@ const dispatch = useDispatch();
   } = useForm();
 
   const onSubmit = (data) => {
-    console.log("Inside submit function");
-    console.log("data : " , data)
+    // console.log("Inside submit function");
+    // console.log("data : " , data)
     navigate("/create-profile2", { state: data });
   };
 
