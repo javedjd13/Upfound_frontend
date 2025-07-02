@@ -2,12 +2,12 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
-import { setUserType } from "../../redux/slices/handleSlice"; // Adjust the import path
+import { setUserType } from "../../redux/slices/authSlice"; // Adjust the import path
 import { useLocation } from "react-router";
 
 const AuthCardLayout = ({ children }) => {
   // ✅ Redux State
-  const userType = useSelector((state) => state.handle.userType);
+  const userType = useSelector((state) => state.auth.userType);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -33,7 +33,7 @@ const AuthCardLayout = ({ children }) => {
               <span
                 onClick={() => {
                   navigate("/signup");
-                  localStorage.setItem("userType", JSON.stringify("recruiter"));
+                  // localStorage.setItem("userType", JSON.stringify("recruiter"));
                   dispatch(setUserType("recruiter"));
                   
                 }}
@@ -49,7 +49,7 @@ const AuthCardLayout = ({ children }) => {
               <span
                 onClick={() => {
                   navigate("/signup");
-                  localStorage.setItem("userType", JSON.stringify("jobseeker"));
+                  // localStorage.setItem("userType", JSON.stringify("jobseeker"));
                   dispatch(setUserType("jobseeker"));
                 }}
                 className="text-orange-200 underline cursor-pointer"

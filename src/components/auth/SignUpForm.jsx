@@ -3,14 +3,17 @@ import google from "../../assets/icons/google-icon.svg";
 import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router";
+import { useGoogleLogin } from "../../hooks/useGoogleLogin";
 
 const SignUpForm = () => {
   // ✅ Redux State
-  const userType= useSelector((state) => state.handle.userType);
+  const userType= useSelector((state) => state.auth.userType);
 
   const navigate = useNavigate();
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
+
+  const {loginWithGoogle} = useGoogleLogin();
 
   const location = useLocation();
   const path = location.pathname;
@@ -34,13 +37,19 @@ const SignUpForm = () => {
   };
 
   //Signup with google
-  const googlehandler = () => {};
+  const handleGoogleSignIn = () => {
+    const typeToSend = userType || "jobseeker"; // default fallback
+    loginWithGoogle(typeToSend , ()=> {
+      //here we check if user is first time then send it him to create profile page 
+      navigate("/create-profile1");
+    })
+  };
 
   // ✅ Submit Handler - for signup
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Submit function mei gaya");
+    console.log("Submit function mei ");
     if (!validate()) return;
 
     console.log("Phone number: ", phone);
@@ -68,7 +77,7 @@ const SignUpForm = () => {
 
       <div className="flex items-center justify-center">
         <button
-          onClick={googlehandler}
+          onClick={handleGoogleSignIn}
           className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 px-6 rounded-[5px] hover:scale-105 transition-all duration-300"
         >
           <img src={google} alt="google icon" className="w-[28px] h-[28px]" />
@@ -116,11 +125,7 @@ const SignUpForm = () => {
               type="submit"
               className={` cta-btn text-xl flex items-center justify-center  px-12 py-2 w-full `}
             >
-             {
-              path === "/signup"
-                ? "Create Account"
-                : "Log in to your account"
-             }
+              {path === "/signup" ? "Create Account" : "Log in to your account"}
             </button>
           </div>
 

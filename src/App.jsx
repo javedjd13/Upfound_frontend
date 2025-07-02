@@ -67,7 +67,7 @@ import Loader from "./components/common/Loader";
 
 
 const App = () => {
-  const userType = useSelector((state) => state.handle.userType);
+  const userType = useSelector((state) => state.auth.userType);
   const location = useLocation();
 
   console.log("userType:", userType);

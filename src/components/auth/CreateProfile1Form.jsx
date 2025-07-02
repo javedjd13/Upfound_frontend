@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 
 const CreateProfile1Form = () => {
-  const userType = useSelector((state) => state.handle.userType);
+  const userType = useSelector((state) => state.auth.userType);
   const navigate = useNavigate();
 
   const {

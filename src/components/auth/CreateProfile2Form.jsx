@@ -204,7 +204,7 @@ const CreateProfile2Form = () => {
   const previousData = location.state;
   const navigate = useNavigate();
 
-  const userType = useSelector((state) => state.handle.userType);
+  const userType = useSelector((state) => state.auth.userType);
 
   useEffect(() => {
     if (!previousData) {

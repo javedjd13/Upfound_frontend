@@ -24,7 +24,7 @@ import { useLocation } from "react-router";
 const Sidebar = () => {
   // const {sidebarOpen} = useSelector((state)=> state.handle)
 
-  const userType = useSelector((state) => state.handle.userType);
+  const userType = useSelector((state) => state.auth.userType);
   const location = useLocation();
   let path  = location.pathname; 
 

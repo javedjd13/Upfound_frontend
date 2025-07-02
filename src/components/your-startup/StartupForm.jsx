@@ -198,7 +198,7 @@ const StartupForm = () => {
                     <button
                       type="button"
                       onClick={handleAddMore}
-                      className="text-[12px] font-semibold font-urbanist text-orange-300 hover:underline"
+                      className="text-[12px] font-semibold font-urbanist text-orange-200 hover:underline"
                     >
                       + Add more
                     </button>
