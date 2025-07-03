@@ -370,9 +370,9 @@ const CreateProfile2Form = () => {
     onSubmit({});
   };
 
-  const handleSkip = async () => {
-    onSubmit({});
-  };
+  // const handleSkip = async () => {
+  //   onSubmit({});
+  // };
 
   return (
     <div className="w-full flex flex-col items-center gap-y-8 border">
