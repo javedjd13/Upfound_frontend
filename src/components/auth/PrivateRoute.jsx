@@ -10,7 +10,7 @@ const PrivateRoute = () => {
   }
 
   // If not authenticated, redirect to signup
-  return <Navigate to="/signup" />;
+  return <Navigate to="/" />;
 };
 
 export default PrivateRoute;

@@ -5,12 +5,13 @@ import { motion } from "framer-motion";
 import { Outlet, useParams, useLocation } from "react-router";
 import { useSelector } from "react-redux";
 import DeleteModal from "../modals/DeleteModal";
+import SignoutModal from "../modals/SignoutModal";
 
 const Layout = () => {
   const location = useLocation();
   const { startupId } = useParams();
   const { sidebarOpen } = useSelector((state) => state.handle);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showSignoutModal, setShowSignoutModal] = useState(false);
 
   const path = location.pathname;
 
@@ -35,7 +36,9 @@ const Layout = () => {
   return (
     <div className="w-full">
       {/* 👉 Top Navbar and Sidebar */}
-      <Navbar setShowDeleteModal={setShowDeleteModal} />
+      <Navbar
+        setShowSignoutModal={setShowSignoutModal}
+      />
       <Sidebar />
 
       {/* 👉 Main layout container */}
@@ -73,9 +76,9 @@ const Layout = () => {
         </div>
       </div>
 
-      {/* 👉 Delete Modal if needed */}
-      {showDeleteModal && (
-        <DeleteModal setShowDeleteModal={setShowDeleteModal} />
+      {/* 👉 Signout Modal  */}
+      {showSignoutModal && (
+        <SignoutModal setShowSignoutModal={setShowSignoutModal} />
       )}
     </div>
   );

@@ -190,6 +190,7 @@ import { useLocation, useNavigate } from "react-router";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
 import { useSelector } from "react-redux";
+import { useCreateRecruiterProfileMutation } from "../../redux/apis/profileApi";
 
 const primaryInterestOptions = [
   "Design",
@@ -211,6 +212,12 @@ const CreateProfile2Form = () => {
       navigate("/create-profile1");
     }
   }, []);
+
+  // const [createRecruiterProfile, { data, error, isLoading }] =
+  //   useCreateRecruiterProfileMutation();
+
+  const [createRecruiterProfile, { error, isLoading }] =
+    useCreateRecruiterProfileMutation();
 
   const {
     register,
@@ -251,36 +258,127 @@ const CreateProfile2Form = () => {
     }
   }, [profileImage]);
 
-  const onSubmit = (data) => {
+  // const onSubmit = async (data) => {
+  //   const formData = new FormData();
 
+  //   // console.log("Previous data : ", previousData);
+  //   formData.append("name", previousData?.name);
+  //   formData.append("phoneNumber", previousData?.phoneNumber);
+  //   formData.append("emailId", previousData?.emailId);
+  //   formData.append("location", previousData?.location);
+  //   if (userType === "RECRUITER") {
+  //     formData.append("companyName", previousData?.companyName);
+  //     formData.append("role", previousData?.role);
+  //     formData.append("about", data.role);
+  //   }
+  //   if (userType === "JOBSEEKER") {
+  //     formData.append("interest", data.interest);
+  //     formData.append("status", data.status);
+  //     if (data.status === "Experienced") {
+  //       formData.append("experience", JSON.stringify(data.experience));
+  //     }
+  //   }
+  //   if (data.profileImage) {
+  //     formData.append("profileImage", data.profileImage[0]);
+  //   }
 
+  //   formData.append("tagline", data.tagline);
 
-    console.log("hello")
-    const formData = new FormData();
-    formData.append("name", previousData?.name);
-    formData.append("phoneNumber", previousData?.phoneNumber);
-    formData.append("email", previousData?.email);
-    formData.append("location", previousData?.location);
-    formData.append("tagline", data.tagline);
-    formData.append("interest", data.interest);
-    formData.append("status", data.status);
-    formData.append("profileImage", data.profileImage[0]);
+  //   console.log("Form Submitted", formData);
 
-    if (data.status === "Experienced") {
-      formData.append("experience", JSON.stringify(data.experience));
+  //   try {
+  //     const response = await createRecruiterProfile(formData).unwrap();
+  //     console.log("Profile created:", response);
+  //     // console.log("Data in profie:" , data)
+  //     alert("Profile created successfully!");
+  //     // Send formData to backend here...
+  //     navigate("/community");
+  //   } catch (err) {
+  //     console.error("Error creating recruiter profile:", err);
+  //     alert("Error creating profile.");
+  //   }
+  // };
+
+  const onSubmit = async (data) => {
+    const payload = {
+      name: previousData?.name,
+      phoneNumber: previousData?.phoneNumber,
+      emailId: previousData?.emailId,
+      location: previousData?.location,
+      tagline: data.tagline,
+    };
+
+    if (userType === "RECRUITER") {
+      payload.companyName = previousData?.companyName;
+      payload.role = previousData?.role;
+      payload.about = data.about;
     }
 
-    console.log("Form Submitted", data);
+    if (userType === "JOBSEEKER") {
+      payload.interest = data.interest;
+      payload.status = data.status;
+      if (data.status === "Experienced") {
+        payload.experience = data.experience; // array of objects
+      }
+    }
 
-    // Send formData to backend here...
-    navigate("/community");
+    // Remove any undefined values
+    Object.keys(payload).forEach(
+      (key) => payload[key] === undefined && delete payload[key]
+    );
+
+    console.log("Final payload being sent to backend:", payload);
+
+    try {
+      const response = await createRecruiterProfile(payload).unwrap();
+      console.log("Profile created:", response);
+      alert("Profile created successfully!");
+      navigate("/community");
+    } catch (err) {
+      console.error("Error creating recruiter profile:", err);
+      alert("Error creating profile.");
+    }
+  };
+
+  const handleNext = async (data) => {
+    // const payload = {
+    //   name: previousData?.name,
+    //   phoneNumber: previousData?.phoneNumber,
+    //   emailId: previousData?.email,
+    //   location: previousData?.location,
+    //   tagline: data.tagline,
+    // };
+
+    // if (userType === "RECRUITER") {
+    //   payload.companyName = previousData?.companyName;
+    //   payload.role = previousData?.role;
+    //   payload.about = data.role;
+    // }
+
+    // if (userType === "JOBSEEKER") {
+    //   payload.interest = data.interest;
+    //   payload.status = data.status;
+    //   if (data.status === "Experienced") {
+    //     payload.experience = data.experience; // array of objects
+    //   }
+    // }
+
+    const payload = {
+      tagline: data.tagline,
+    };
+
+    onSubmit({});
+  };
+
+  const handleSkip = async () => {
+    onSubmit({});
   };
 
   return (
-    <div className="w-full flex flex-col items-center gap-y-8">
+    <div className="w-full flex flex-col items-center gap-y-8 border">
       <form
         className="flex flex-col gap-y-4 w-full"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(handleNext)}
       >
         {/* Profile Image */}
         <div className="flex flex-col items-center">
@@ -317,7 +415,7 @@ const CreateProfile2Form = () => {
             <textarea
               id="about"
               className="w-full border border-white-400 rounded py-2 px-3 h-24 resize-none"
-              {...register("about")}
+              {...register("aboutYourself")}
             />
           </label>
         )}
@@ -328,9 +426,7 @@ const CreateProfile2Form = () => {
           <textarea
             id="tagline"
             className={`w-full border border-white-400 rounded py-1 px-3  resize-none
-              ${
-                userType === "RECRUITER" ? "" : "h-24"
-              }
+              ${userType === "RECRUITER" ? "" : "h-24"}
               `}
             {...register("tagline")}
           />
@@ -575,14 +671,23 @@ const CreateProfile2Form = () => {
         <div className="flex items-center w-full justify-between mt-8 text-xl">
           <button
             type="button"
-            onClick={() => navigate("/community")}
+            disabled={isLoading}
+            onClick={() => handleSkip}
             className="cta-btn px-12 py-2"
           >
             Skip
           </button>
 
-          <button type="submit" className="cta-btn px-12 py-2">
-            Next
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="cta-btn px-12 py-2"
+          >
+            {isLoading ? (
+              <span className="mini-spinner"></span>
+            ) : (
+              <span>Next</span>
+            )}
           </button>
         </div>
       </form>

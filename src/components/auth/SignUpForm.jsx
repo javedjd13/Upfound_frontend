@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 import google from "../../assets/icons/google-icon.svg";
 import { useNavigate } from "react-router";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useLocation } from "react-router";
 import { useGoogleLogin } from "../../hooks/useGoogleLogin";
+import { setNewUser } from "../../redux/slices/authSlice";
 
 const SignUpForm = () => {
   // ✅ Redux State
   const userType = useSelector((state) => state.auth.userType);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
 
@@ -43,8 +45,10 @@ const SignUpForm = () => {
     const data = await loginWithGoogle(userType);
 
     if (data.alreadyExistUser) {
+      setNewUser(false);
       navigate("/community");
     } else {
+      setNewUser(true);
       navigate("/create-profile1");
     }
 

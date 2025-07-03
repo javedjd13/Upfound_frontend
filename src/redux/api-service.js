@@ -5,20 +5,11 @@ const baseQuery = fetchBaseQuery({
   credentials: "include", // ✅ sends cookies / session by default
 
   prepareHeaders: (headers, { getState }) => {
-    // 🚀 Check for explicit flags set by individual endpoints
-
-    if (headers.get("addAuth")) {
-      headers.delete("addAuth");
-
-      // ✅ With redux-persist, this will still be populated after refresh
-      const token = getState().auth?.token;
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
+    const token = getState().auth.token;
+    console.log("My token: ", token)
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
     }
-
-    // ✅ By default: don't set Authorization header at all.
-    // This means you'll explicitly enable it on endpoints via addAuth.
     return headers;
   },
 });

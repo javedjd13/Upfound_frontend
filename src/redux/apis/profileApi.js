@@ -1,5 +1,6 @@
 import { Apiservices } from "../api-service";
 
+
 export const profileApi = Apiservices.injectEndpoints({
   endpoints: (builder) => ({
     createRecruiterProfile: builder.mutation({
@@ -7,6 +8,7 @@ export const profileApi = Apiservices.injectEndpoints({
         url: "/recruiter/profile",
         method: "POST",
         body: profileData,
+      
       }),
       invalidatesTags: [{ type: "User", id: "LIST" }],
     }),

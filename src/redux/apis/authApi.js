@@ -8,7 +8,7 @@ export const authApi = Apiservices.injectEndpoints({
         method: "POST",
         body: userData,
       }),
-      invalidatesTags: ["User"],
+      invalidatesTags: [{ type: "User", id: "LIST" }],
     }),
     loginWithGoogle: builder.mutation({
       query: ({ token, role }) => ({
@@ -16,9 +16,16 @@ export const authApi = Apiservices.injectEndpoints({
         method: "POST",
         body: { token, role },
       }),
-      invalidatesTags: ["User"],
+      invalidatesTags: [{ type: "User", id: "LIST" }],
+    }),
+    signoutUser: builder.mutation({
+      query: () => ({
+        url: "/auth/sign-out",
+        method: "POST",
+      }),
+      meta: { addAuth: true },
     }),
   }),
 });
 
-export const { useLoginUserMutation, useLoginWithGoogleMutation } = authApi;
+export const { useLoginUserMutation, useLoginWithGoogleMutation , useSignoutUserMutation} = authApi;

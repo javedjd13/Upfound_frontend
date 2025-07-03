@@ -1,12 +1,18 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
-import { useSelector , useDispatch } from "react-redux";
-import { logout } from "../../redux/slices/authSlice";
+import { Navigate, useNavigate } from "react-router";
+import { useSelector, useDispatch } from "react-redux";
+import { signout } from "../../redux/slices/authSlice";
 
 const CreateProfile1Form = () => {
   const userType = useSelector((state) => state.auth.userType);
-const dispatch = useDispatch();
+  const newUser = useSelector((state) => state.auth.newUser);
+
+  // if (!newUser) {
+  //   return <Navigate to="/community" />;
+  // }
+
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const {
@@ -23,12 +29,14 @@ const dispatch = useDispatch();
 
   return (
     <div className="w-full flex flex-col items-center gap-y-8">
-
-      <button className="cta-btn" onClick={()=> {
-        console.log("Logout mei");
-        dispatch(logout())
-        navigate("/")
-      }}>
+      <button
+        className="cta-btn"
+        onClick={() => {
+          console.log("Logout mei");
+          dispatch(signout());
+          navigate("/");
+        }}
+      >
         Logout
       </button>
       <div className="flex flex-col gap-y-3 items-center text-center">
@@ -83,7 +91,7 @@ const dispatch = useDispatch();
             type="email"
             id="email-id"
             className="form-input w-full border border-white-400 rounded py-2 px-3"
-            {...register("email", {
+            {...register("emailId", {
               required: "Email required",
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -91,8 +99,8 @@ const dispatch = useDispatch();
               },
             })}
           />
-          {errors.email && (
-            <p className="text-red-500">{errors.email.message}</p>
+          {errors.emailId && (
+            <p className="text-red-500">{errors.emailId.message}</p>
           )}
         </label>
 

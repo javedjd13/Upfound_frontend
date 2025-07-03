@@ -12,13 +12,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
 
-const Navbar = ({setShowDeleteModal}) => {
-
+const Navbar = ({  setShowSignoutModal }) => {
   //Profile image will come from api
   //Also name of user
 
-
-    // const userType = useSelector((state) => state.auth.userType);
+  const userType = useSelector((state) => state.auth.userType);
 
   const navigate = useNavigate();
 
@@ -150,12 +148,19 @@ const Navbar = ({setShowDeleteModal}) => {
                   className="absolute top-[60px] right-0 z-50 bg-white border border-gray-300 rounded-lg shadow-lg mmd:w-[180px] w-[180px] flex flex-col items-center py-2 text-lg text-black"
                 >
                   <Link
-                    to="/profile"
+                    to={
+                      userType === "JOBSEEKER"
+                        ? "/profile"
+                        : "/dashboard/your-profile"
+                    }
                     className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full "
                   >
                     My profile
                   </Link>
-                  <span className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full ">
+                  <span
+                    onClick={() => setShowSignoutModal(true)}
+                    className="hover:bg-gray-100 hover:text-orange-200 transition-all duration-200 cursor-pointer px-4 py-1 w-full "
+                  >
                     Sign out
                   </span>
 

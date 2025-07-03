@@ -68,13 +68,13 @@ import Loader from "./components/common/Loader";
 
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
-  // const token = useSelector((state) => state.auth.token);
+  const token = useSelector((state) => state.auth.token);
   const location = useLocation();
 
-  // console.log("userType:", userType);
-  // if(token){
-  //   console.log("token:", token);
-  // }
+  console.log("userType:", userType);
+  if(token){
+    console.log("token:", token);
+  }
   
 
   useEffect(() => {

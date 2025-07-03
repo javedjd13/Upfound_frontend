@@ -10,7 +10,7 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import JobseekerModal from "../components/modals/JobseekerModal";
 import RecruiterModal from "../components/modals/RecruiterModal";
-import { logout } from "../redux/slices/authSlice";
+import { signout } from "../redux/slices/authSlice";
 import { useDispatch } from "react-redux";
 
 const postsData = {
@@ -84,7 +84,7 @@ const postsData = {
 
 const Community = () => {
   const navigate = useNavigate();
-  const user = useSelector((state) => state.handle.user);
+  const userType = useSelector((state) => state.auth.userType);
 
   const [activeTab, setActiveTab] = useState("Popular");
 
@@ -100,6 +100,7 @@ const Community = () => {
   useEffect(() => {
     // Here , write a logic of check user is first time visitor
     setTimeout(() => {
+
       setShowModal(true);
     }, 3000);
 
@@ -132,7 +133,7 @@ const Community = () => {
           <button
             className="cta-btn"
             onClick={() => {
-              dispatch(logout());
+              dispatch(signout());
             }}
           >
             Logout
@@ -176,7 +177,7 @@ const Community = () => {
       {/* ------ JObSeeker MOdal ------- */}
 
       <AnimatePresence>
-        {showModal && user === "jobseeker" && (
+        {showModal && userType === "JOBSEEKER" && (
           <JobseekerModal
             isOpen={showModal}
             onClose={handleClose}
@@ -184,7 +185,7 @@ const Community = () => {
           />
         )}
 
-        {showModal && user === "recruiter" && (
+        {showModal && userType === "RECRUITER" && (
           <RecruiterModal isOpen={showModal} setShowModal={setShowModal} />
         )}
       </AnimatePresence>
