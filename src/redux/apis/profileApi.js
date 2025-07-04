@@ -8,18 +8,33 @@ export const profileApi = Apiservices.injectEndpoints({
         url: "/recruiter/profile",
         method: "POST",
         body: profileData,
-      
       }),
       invalidatesTags: [{ type: "User", id: "LIST" }],
     }),
 
+    getRecruiterProfile: builder.query({
+      query: () => ({
+        url: "/recruiter/profile",
+        method: "GET",
+      }),
+      providesTags: [{ type: "User", id: "LIST" }],
+    }),
+
     createJobseekerProfile: builder.mutation({
       query: (profileData) => ({
-        url: "/auth/google",
+        url: "/jobseeker/profile",
         method: "POST",
         body: profileData,
       }),
       invalidatesTags: [{ type: "User", id: "LIST" }],
+    }),
+
+    getJobseekerProfile: builder.query({
+      query: () => ({
+        url: "/jobseeker/profile",
+        method: "GET",
+      }),
+      providesTags: [{ type: "User", id: "LIST" }],
     }),
 
     // createCompanyProfile: builder.mutation({
@@ -36,5 +51,9 @@ export const profileApi = Apiservices.injectEndpoints({
 export const {
   useCreateRecruiterProfileMutation,
   useCreateJobseekerProfileMutation,
+  useLazyGetRecruiterProfileQuery,
+  useGetRecruiterProfileQuery,
+  useGetJobseekerProfileQuery,
+  useLazyGetJobseekerProfileQuery,
 //   useCreateCompanyProfileMutation,
 } = profileApi;

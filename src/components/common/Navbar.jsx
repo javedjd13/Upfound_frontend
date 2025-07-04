@@ -3,7 +3,7 @@ import upfoundLogo from "../../assets/upfound-logo.svg";
 import { CiSearch } from "react-icons/ci";
 import messageIcon from "../../assets/icons/message.svg";
 import notification from "../../assets/icons/notification.svg";
-import profileImage from "../../assets/profile.png";
+import profileImage from "../../assets/company.png";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
@@ -17,10 +17,11 @@ const Navbar = ({  setShowSignoutModal }) => {
   //Also name of user
 
   const userType = useSelector((state) => state.auth.userType);
+  const userProfile = useSelector((state)=> state.profile.userProfile);
 
   const navigate = useNavigate();
 
-  const [profileImg, setProfileImg] = useState(profileImage);
+  // const [profileImg, setProfileImg] = useState(profileImage);
   const [openDropdown, setOpenDropdown] = useState(false);
 
   const myRef = useRef(null);
@@ -66,70 +67,15 @@ const Navbar = ({  setShowSignoutModal }) => {
           </div>
           {/* ------- profile ----- */}
 
-          {/* <div className="relative flex text-base">
-            <div className="flex items-center gap-x-3 bg-red-400">
-              <img
-                onClick={() => navigate("/profile")}
-                src={profileImg}
-                alt="profile"
-                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer "
-              />
-
-              <span>John Doe</span>
-
-              <span
-                onClick={() => setOpenDropdown(true)}
-                className="text-2xl cursor-pointer"
-              >
-                <RiArrowDropDownLine />
-              </span>
-            </div>
-
-            <AnimatePresence initial={false}>
-              {openDropdown && (
-                <motion.div
-                  ref={myRef}
-                  // key="dropdown"
-                  // initial={{ height: 0, opacity: 0 }}
-                  // animate={{ height: "auto", opacity: 1 }}
-                  // // exit={{ height: 0 }}
-                  // transition={{ duration: 0.25, ease: "easeInOut" }}
-                  onClick={(event) => event.stopPropagation()}
-                  className="mmd:w-[180px] w-[150px] bg-white-400 rounded-lg text-black absolute top-[50px] z-[1000] flex flex-col gap-y-2 items-center py-2 mmd:text-base text-sm border-2 "
-                >
-                  <motion.span
-                    key="1"
-                    // initial={{ opacity: 0 }}
-                    // animate={{ opacity: 1 }}
-                    // // exit={{ opacity: 0 }}
-                    // transition={{ duration: 0.1, delay: 1 * 0.27 }}
-                    className="hover:bg-white-100 hover:text-black-100 transition-all duration-300 cursor-pointer px-2 py-2 w-[80%] rounded-md text-center"
-                  >
-                    My Application
-                  </motion.span>
-                  <motion.span
-                    key="2"
-                    // initial={{ opacity: 0 }}
-                    // animate={{ opacity: 1 }}
-                    // // exit={{ opacity: 0 }}
-                    // transition={{ duration: 0.1, delay: 2 * 0.27 }}
-                    className="hover:bg-white-100 hover:text-black-100 transition-all duration-300 cursor-pointer px-2 py-2 w-[80%] rounded-md text-center"
-                  >
-                    Logout
-                  </motion.span>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div> */}
           <div ref={myRef} className="relative flex text-base ">
-            <div className="flex items-center gap-x-3  px-3 py-2 rounded-md">
+            <div className="flex items-center gap-x-3  px-3 py-2 rounded-md ">
               <img
-                onClick={() => navigate("/profile")}
-                src={profileImg}
+                onClick={() => navigate("/dashboard/your-profile")}
+                src={ profileImage}
                 alt="profile"
-                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer"
+                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer border"
               />
-              <span className="text-white">John Doe</span>
+              <span className="text-white">{userProfile.name}</span>
               <span
                 onClick={() => setOpenDropdown((prev) => !prev)}
                 className="text-3xl text-white cursor-pointer"

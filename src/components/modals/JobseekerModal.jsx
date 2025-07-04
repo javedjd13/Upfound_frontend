@@ -1,14 +1,21 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const JobseekerModal = ({ isOpen, onClose, onYes }) => {
+const JobseekerModal = ({ isOpen, setShowModal }) => {
   if (!isOpen) return null;
+
+  const handleYes = () => {
+    setShowModal(false);
+    navigate("/jobs/popular");
+  };
+
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={onClose}
+      onClick={(()=> setShowModal(false))}
       className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
     >
       <motion.div
@@ -26,7 +33,7 @@ const JobseekerModal = ({ isOpen, onClose, onYes }) => {
         <div className="flex justify-center gap-x-8 w-full font-semibold text-lg px-4 mt-4">
           <button
             className="cta-btn w-[80%]  px-6 py-2  flex items-center justify-center "
-            onClick={onYes}
+            onClick={handleYes}
           >
             Yes
           </button>

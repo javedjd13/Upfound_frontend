@@ -4,87 +4,99 @@ import { useNavigate } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { useLocation } from "react-router";
 import { useGoogleLogin } from "../../hooks/useGoogleLogin";
+import {
+  useLazyGetRecruiterProfileQuery,
+  useLazyGetJobseekerProfileQuery,
+} from "../../redux/apis/profileApi";
 import { setNewUser } from "../../redux/slices/authSlice";
+import { setUserProfile } from "../../redux/slices/profileSlice";
+import Loader from "../common/Loader";
 
 const SignUpForm = () => {
-  // ✅ Redux State
   const userType = useSelector((state) => state.auth.userType);
-
-  const navigate = useNavigate();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
 
   const { loginWithGoogle } = useGoogleLogin();
 
+  const [getRecruiterProfile, { isLoading: recruiterLoading }] =
+    useLazyGetRecruiterProfileQuery();
+  const [getJobseekerProfile, { isLoading: jobseekerLoading }] =
+    useLazyGetJobseekerProfileQuery();
+
   const location = useLocation();
   const path = location.pathname;
 
-  // ✅ Phone Number Validation Function
+  const isLoading = recruiterLoading || jobseekerLoading;
+
+  // ✅ Phone Number Validation
   const validate = () => {
     if (!phone) {
       setError("Phone number is required.");
       return false;
     }
-
-    // This checks for 10 digit phone numbers only
     const phoneRegex = /^[0-9]{10}$/;
     if (!phoneRegex.test(phone)) {
       setError("Please enter a valid 10-digit phone number.");
       return false;
     }
-
     setError("");
     return true;
   };
 
-  // const allowedRoles = ["JOBSEEKER", "RECRUITER", "ADMIN"];
-
-  //Signup with google
+  // ✅ Google Sign Up
   const handleGoogleSignIn = async () => {
     const data = await loginWithGoogle(userType);
 
-    if (data.alreadyExistUser) {
-      setNewUser(false);
-      navigate("/community");
+    if (data.alreadyExistuser) {
+      dispatch(setNewUser(false));
+      try {
+        let userProfile;
+        if (userType === "RECRUITER") {
+          userProfile = await getRecruiterProfile().unwrap();
+        } else if (userType === "JOBSEEKER") {
+          userProfile = await getJobseekerProfile().unwrap();
+        }
+
+        dispatch(setUserProfile(userProfile.data));
+        navigate("/community");
+      } catch (err) {
+        console.log("No profile found, redirecting to create profile...");
+        navigate("/create-profile1");
+      }
     } else {
-      setNewUser(true);
+      dispatch(setNewUser(true));
       navigate("/create-profile1");
     }
-
-    // console.log("data in frontend: ", data);
   };
 
-  // ✅ Submit Handler - for signup
-  const handleSubmit = async (e) => {
+  // ✅ Handle Phone Submit
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    console.log("Submit function mei ");
     if (!validate()) return;
-
-    console.log("Phone number: ", phone);
-
-    // sending data to backend logic here -----
-
+    console.log("Phone number:", phone);
     navigate("/verify-phone", { state: phone });
   };
 
+  // ✅ Show Loader
+  if (isLoading) return <Loader />;
+
   return (
-    <div className="w-full flex flex-col items-center  gap-y-8">
-      {/* ----- title and subtitle ------ */}
-
-      <div className="flex flex-col gap-y-3 items-center text-center ">
+    <div className="w-full flex flex-col items-center gap-y-8">
+      {/* ----- Title & Subtitle ------ */}
+      <div className="flex flex-col gap-y-3 items-center text-center">
         <h1 className="text-[34px] font-bold leading-[42px]">
-          {path === "/signup" ? " Sign up to Upfound" : " Log in to Upfound"}
+          {path === "/signup" ? "Sign up to Upfound" : "Log in to Upfound"}
         </h1>
-
         <h2 className="text-lg text-orange-200 font-semibold">
           Create an account or log in to get started
         </h2>
       </div>
 
-      {/* ------ sign up with google ---- */}
-
+      {/* ------ Sign up with Google ---- */}
       <div className="flex items-center justify-center">
         <button
           onClick={handleGoogleSignIn}
@@ -97,49 +109,38 @@ const SignUpForm = () => {
         </button>
       </div>
 
-      {/* ----- OR division ---------- */}
-
-      <div className="flex gap-x-4 items-center justify-center  w-full">
-        <div className="w-[38%] bg-lightgray-100 h-[1px]"></div>
-
+      {/* ----- OR divider ---------- */}
+      <div className="flex gap-x-4 items-center justify-center w-full">
+        <div className="w-[38%] bg-lightgray-100 h-[1px]" />
         <span className="text-sm text-lightgray-100 font-normal">OR</span>
-
-        <div className="w-[38%] bg-lightgray-100 h-[1px]"></div>
+        <div className="w-[38%] bg-lightgray-100 h-[1px]" />
       </div>
 
-      {/* --------- form fields and btn ------- */}
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-y-6  w-full">
+      {/* --------- Phone Form ------- */}
+      <form onSubmit={handleSubmit} className="flex flex-col gap-y-6 w-full">
         <label htmlFor="phone-number">
           <p className="label-text">Phone Number</p>
           <input
             type="text"
-            name="phone number"
             id="phone-number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="form-input w-full border rounded py-2 px-3"
             required
           />
-
           {error && <p className="text-red-500">{error}</p>}
         </label>
 
-        {/* ---- bottom btn/text----- */}
-
-        <div className="flex flex-col gap-y-3 w-full ">
-          {/* --------- submit btn ----------- */}
-
-          <div className={`flex items-center w-full justify-center mt-2`}>
+        {/* ---- Submit Button ----- */}
+        <div className="flex flex-col gap-y-3 w-full">
+          <div className="flex items-center w-full justify-center mt-2">
             <button
               type="submit"
-              className={` cta-btn text-xl flex items-center justify-center  px-12 py-2 w-full `}
+              className="cta-btn text-xl flex items-center justify-center px-12 py-2 w-full"
             >
               {path === "/signup" ? "Create Account" : "Log in to your account"}
             </button>
           </div>
-
-          {/* -------- lower desc lines ----- */}
 
           <p className="text-center text-lg font-normal leading-[23px]">
             By clicking on Create Account you agree to our{" "}
@@ -153,21 +154,13 @@ const SignUpForm = () => {
         </div>
       </form>
 
-      {/* ------ desc2 ---- */}
-
-      <p className="text-center text-base font-semibold  leading-[23px]">
+      {/* ------ Alternate auth nav ---- */}
+      <p className="text-center text-base font-semibold leading-[23px]">
         {path === "/signup"
           ? "Already have an account? "
           : "Don't have an account? "}
-
         <span
-          onClick={() => {
-            if (path === "/signup") {
-              navigate("/login");
-            } else {
-              navigate("/signup");
-            }
-          }}
+          onClick={() => navigate(path === "/signup" ? "/login" : "/signup")}
           className="underline cursor-pointer"
         >
           {path === "/signup" ? "Log in" : "Sign up"}

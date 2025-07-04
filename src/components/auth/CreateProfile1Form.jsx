@@ -130,12 +130,12 @@ const CreateProfile1Form = () => {
               type="text"
               id="role"
               className="form-input w-full border border-white-400 rounded py-2 px-3"
-              {...register("role", {
+              {...register("designation", {
                 required: "Role is required",
               })}
             />
-            {errors.role && (
-              <p className="text-red-500">{errors.role.message}</p>
+            {errors.designation && (
+              <p className="text-red-500">{errors.designation.message}</p>
             )}
           </label>
         )}

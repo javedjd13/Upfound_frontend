@@ -10,8 +10,9 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import JobseekerModal from "../components/modals/JobseekerModal";
 import RecruiterModal from "../components/modals/RecruiterModal";
-import { signout } from "../redux/slices/authSlice";
+// import { signout } from "../redux/slices/authSlice";
 import { useDispatch } from "react-redux";
+
 
 const postsData = {
   Popular: [
@@ -83,40 +84,29 @@ const postsData = {
 };
 
 const Community = () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const userType = useSelector((state) => state.auth.userType);
+  const newUser = useSelector((state)=> state.auth.newUser)
 
   const [activeTab, setActiveTab] = useState("Popular");
 
   const [showModal, setShowModal] = useState(false);
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
-  //     setTimeout(()=> {
-  //       // Here , write a logic of check user is first time visitor
-  // setShowModal(true);
-  //     }, 3000)
 
   useEffect(() => {
-    // Here , write a logic of check user is first time visitor
-    setTimeout(() => {
+    setShowModal(false); // reset on mount
+    if (newUser) {
+      const timer = setTimeout(() => {
+        setShowModal(true);
+      }, 3000);
 
-      setShowModal(true);
-    }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [newUser]);
 
-    return () => clearTimeout();
-  }, []);
 
-  const handleYes = () => {
-    setShowModal(false);
-    // console.log("User is interested in career opportunities");
-    // Add your logic here
-    navigate("/jobs/popular");
-  };
-
-  const handleClose = () => {
-    setShowModal(false);
-  };
 
   return (
     <div className="w-full flex gap-x-8  overflow-x-hidden py-6 ">
@@ -130,14 +120,7 @@ const Community = () => {
         {/* ----- Content ----- */}
 
         <div className="flex flex-col gap-y-4 pl-4 ">
-          <button
-            className="cta-btn"
-            onClick={() => {
-              dispatch(signout());
-            }}
-          >
-            Logout
-          </button>
+        
           {/* ----- filter tabs ------ */}
 
           <div className="flex gap-x-10 text-sm border-b-1 border-white-400">
@@ -180,8 +163,7 @@ const Community = () => {
         {showModal && userType === "JOBSEEKER" && (
           <JobseekerModal
             isOpen={showModal}
-            onClose={handleClose}
-            onYes={handleYes}
+        setShowModal={setShowModal}
           />
         )}
 

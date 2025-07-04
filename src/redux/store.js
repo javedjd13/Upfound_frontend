@@ -7,7 +7,7 @@ import { Apiservices } from "./api-service";
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["auth"], // only persist auth slice
+  whitelist: ["auth", "profile"], // only persist auth slice
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducers);
