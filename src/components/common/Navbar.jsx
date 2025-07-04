@@ -3,7 +3,7 @@ import upfoundLogo from "../../assets/upfound-logo.svg";
 import { CiSearch } from "react-icons/ci";
 import messageIcon from "../../assets/icons/message.svg";
 import notification from "../../assets/icons/notification.svg";
-import profileImage from "../../assets/company.png";
+import profileImage from "../../assets/user.png";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
