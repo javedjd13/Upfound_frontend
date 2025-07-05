@@ -22,7 +22,7 @@ const authSlice = createSlice({
     signout(state) {
       state.token = null;
       state.userType = null;
-      state.newUser = true;
+      state.newUser = false;
       //   state.user = null;
     },
   },
