@@ -1,9 +1,9 @@
-import { useForm , useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import { FiPlus, FiEdit2 } from "react-icons/fi";
 import ProfileLogo from "../../assets/company.png";
-import { useNavigate , Navigate } from "react-router";
+import { useNavigate, Navigate } from "react-router";
 import { useRef, useState, useEffect } from "react";
 import StartupPreviewForm from "./StartupPreviewFrom";
 import { useSelector, useDispatch } from "react-redux";
@@ -48,6 +48,11 @@ const StartupForm = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  const companyProfile = useSelector((state) => state.profile.companyProfile);
+  const companyFormData = useSelector((state) => state.companyForm);
+  const userProfile = useSelector((state) => state.profile.userProfile);
+  const isEditing = useSelector((state) => state.handle.isEditing);
+
   const {
     register,
     handleSubmit,
@@ -61,43 +66,34 @@ const StartupForm = () => {
     },
   });
 
-  const companyProfile = useSelector((state) => state.profile.companyProfile);
-  const companyFormData = useSelector((state) => state.companyForm);
-    // const companyFormData = useSelector((state) => state.companyForm);
-  
-    // console.log("COmpanyFormdata  : ", companyFormData)
-
   // If coming back from preview to edit,  form filled
 
-  // if(companyProfile){
-  //   return <Navigate to="/your-startup/preview"/>
-  // }
+  if (companyProfile && !isEditing) {
+    return <Navigate to="/your-startup/preview" />;
+  }
+
+  // useEffect(() => {
+  //   if (companyProfile) {
+  //     reset(JSON.parse(JSON.stringify(companyProfile)));
+  //   } else if (companyFormData) {
+  //     reset(JSON.parse(JSON.stringify(companyFormData)));
+  //   }
+  // }, [companyProfile, companyFormData, reset]);
 
   useEffect(() => {
-    reset(companyProfile || companyFormData );
-  }, [companyProfile , companyFormData, reset]);
-
-
-
-  // useEffect(() => {
-  //   if (companyProfile) {
-  //     reset(JSON.parse(JSON.stringify(companyProfile)));
-  //   } else if (companyFormData) {
-  //     reset(JSON.parse(JSON.stringify(companyFormData)));
-  //   }
-  // }, [companyProfile, companyFormData, reset]);
-
-  // useEffect(() => {
-  //   if (companyProfile) {
-  //     console.log("Resetting with companyProfile:", companyProfile);
-  //     reset(JSON.parse(JSON.stringify(companyProfile)));
-  //   } else if (companyFormData) {
-  //     console.log("Resetting with companyFormData:", companyFormData);
-  //     reset(JSON.parse(JSON.stringify(companyFormData)));
-  //   }
-  // }, [companyProfile, companyFormData, reset]);
-
-  // const [previewForm, setPreviewForm] = useState(null);
+    //means after store the backend data , we editing
+    if (isEditing && companyProfile) {
+      reset(companyProfile);
+    } else if (companyFormData?.companyName) {
+      // means we are editing after previewing first time
+      reset(companyFormData);
+    } else if (userProfile) {
+      // means we are creating for first time, use userProfile data
+      reset({
+        companyName: userProfile.companyName || "",
+      });
+    }
+  }, [userProfile, companyFormData, reset]);
 
   const [image, setImage] = useState(null);
   const [imageFile, setImageFile] = useState(null);
@@ -117,7 +113,7 @@ const StartupForm = () => {
   };
 
   const onSubmit = (data) => {
-    console.log("Form submitted successfully:", data);
+    // console.log("Form submitted successfully:", data);
     const fullData = {
       ...data,
       companyPic: imageFile,
@@ -139,7 +135,9 @@ const StartupForm = () => {
   const handleAddMore = () => {
     setSocialLinks((prev) => [...prev, ""]);
   };
-  const [companyNameLive, setCompanyNameLive] = useState("");
+  const [companyNameLive, setCompanyNameLive] = useState(
+    userProfile?.companyName ? userProfile?.companyName : ""
+  );
   const [companyTypeLive, setCompanyTypeLive] = useState("");
 
   return (
@@ -276,6 +274,7 @@ const StartupForm = () => {
             </label>
             <input
               {...register("companyName")}
+              // value={userProfile?.companyName ? userProfile?.companyName : ""}
               onChange={(e) => {
                 setCompanyNameLive(e.target.value);
               }}

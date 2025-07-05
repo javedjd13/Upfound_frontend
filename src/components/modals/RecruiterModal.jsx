@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { setNewUser } from "../../redux/slices/authSlice";
 
 
 const RecruiterModal = ({ isOpen, setShowModal }) => {
   if (!isOpen) return null;
+
+  const dispatch = useDispatch();
 
   const [stepModal, setStepModal] = useState(false);
   const navigate = useNavigate();
@@ -22,7 +26,10 @@ const RecruiterModal = ({ isOpen, setShowModal }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={()=> setShowModal(false)}
+      onClick={()=> {
+        setShowModal(false)
+        dispatch(setNewUser(false));
+      }}
       className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
     >
       <motion.div
@@ -48,7 +55,10 @@ const RecruiterModal = ({ isOpen, setShowModal }) => {
               </button>
               <button
                 className="cta-btn w-[80%]  px-6 py-2  flex items-center justify-center"
-                onClick={() => setShowModal(false)}
+                onClick={() => {
+                  setShowModal(false)
+                  dispatch(setNewUser(false))
+                }}
               >
                 No
               </button>
@@ -87,7 +97,10 @@ const RecruiterModal = ({ isOpen, setShowModal }) => {
 
             <div className="flex justify-center w-full mt-2">
               <button
-                onClick={() => navigate("/your-startup")}
+                onClick={() => {
+                  navigate("/your-startup")
+                  dispatch(setNewUser(false));
+                }}
                 className="cta-btn py-2 px-6 w-[50%] text-lg  font-semibold flex justify-center"
               >
                 Get Started

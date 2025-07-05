@@ -7,7 +7,7 @@ function OpenRoute({ children }) {
   const { token } = useSelector((state) => state.auth);
 
 
-  if (token === null) {
+  if (!token) {
     return children;
   } else {
     return <Navigate to={"/community"} />;

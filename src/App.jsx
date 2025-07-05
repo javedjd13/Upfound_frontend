@@ -76,13 +76,13 @@ import Loader from "./components/common/Loader";
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
   // const token = useSelector((state) => state.auth.token);
-  const newUser = useSelector((state) => state.auth.newUser);
+  // const newUser = useSelector((state) => state.auth.newUser);
   // const userProfile = useSelector((state) => state.profile.userProfile);
   // const companyProfile = useSelector((state) => state.profile.companyProfile);
   const location = useLocation();
 
   // console.log("userType:", userType);
-  console.log("newUser: ", newUser);
+  // console.log("newUser: ", newUser);
   // if (token) {
   //   console.log("token:", token);
   // }

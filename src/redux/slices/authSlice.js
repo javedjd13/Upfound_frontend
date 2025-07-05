@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   token: null,
   userType: null,
-  newUser: true,
+  newUser: false,
 };
 
 const authSlice = createSlice({

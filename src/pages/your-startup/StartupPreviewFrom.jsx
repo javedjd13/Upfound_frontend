@@ -8,27 +8,34 @@ import { toast } from "react-hot-toast";
 import { setCompanyFormData } from "../../redux/slices/handleSlice";
 import { setCompanyProfile } from "../../redux/slices/profileSlice";
 import { useCreateCompanyMutation } from "../../redux/apis/companyApi";
+import { setIsEditing } from "../../redux/slices/handleSlice";
 
 const StartupPreviewForm = () => {
   const companyProfile = useSelector((state) => state.profile.companyProfile);
   const companyFormData = useSelector((state) => state.companyForm);
 
-
-  const companyData = companyProfile || companyFormData;
-
- 
+  const companyData = companyFormData?.companyName
+    ? companyFormData
+    : companyProfile;
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   if (!companyData) {
-    console.log("rerun bhejo");
+    // console.log("rerun bhejo");
     return <Navigate to="/your-startup" />;
   }
 
   const handleEdit = () => {
     // dispatch(setCompanyFormData(null));
-    navigate("/your-startup")
+    // dispatch(setIsEditing(true));
+    if (companyProfile) {
+      dispatch(setIsEditing(true));
+      // dispatch(setCompanyFormData(companyProfile));
+    }
+
+    // console.log("Companyformdata in edit: ", companyFormData);
+    navigate("/your-startup");
   };
 
   const [createCompany, { isLoading }] = useCreateCompanyMutation();
@@ -83,6 +90,8 @@ const StartupPreviewForm = () => {
       href: "https://facebook.com",
     },
   ];
+
+  console.log("company data : ", companyData);
 
   return (
     <div className="max-w-5xl mx-auto bg-white  rounded-xl p-6 md:p-10 ">

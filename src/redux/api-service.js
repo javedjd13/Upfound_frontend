@@ -6,7 +6,7 @@ const baseQuery = fetchBaseQuery({
 
   prepareHeaders: (headers, { getState }) => {
     const token = getState().auth.token;
-    console.log("My token: ", token)
+    // console.log("My token: ", token)
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
     }

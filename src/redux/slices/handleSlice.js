@@ -8,6 +8,7 @@ const initialState = {
   sidebarOpen: false,
   companyTab: "popular",
   companyFormData: null,
+  isEditing : false,
 };
 
 // totalItems : localStorage.getItem("totalItems") ? JSON.parse(localStorage.getItem("totalItems")) : 0 ,
@@ -29,6 +30,10 @@ const handleSlice = createSlice({
 
     setCompanyFormData(state, value){
       state.companyFormData = value.payload;
+    },
+
+    setIsEditing(state, value){
+      state.isEditing = value.payload
     }
   
     // setLoading(state, value) {
@@ -40,6 +45,6 @@ const handleSlice = createSlice({
   },
 });
 
-export const { setSidebarOpen, setCompanyTab, setCompanyFormData } = handleSlice.actions;
+export const { setSidebarOpen, setCompanyTab, setCompanyFormData , setIsEditing } = handleSlice.actions;
 
 export default handleSlice.reducer;
