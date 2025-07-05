@@ -66,6 +66,7 @@ const SignUpForm = () => {
         navigate("/community");
       } catch (err) {
         console.log("No profile found, redirecting to create profile...");
+        dispatch(setNewUser(true));  
         navigate("/create-profile1");
       }
     } else {

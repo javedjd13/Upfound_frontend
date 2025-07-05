@@ -71,11 +71,15 @@ const Navbar = ({  setShowSignoutModal }) => {
             <div className="flex items-center gap-x-3  px-3 py-2 rounded-md ">
               <img
                 onClick={() => navigate("/dashboard/your-profile")}
-                src={ profileImage}
+                src={profileImage}
                 alt="profile"
                 className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer border"
               />
-              <span className="text-white">{userProfile?.name}</span>
+              {userProfile ? (
+                <span>{userProfile.name}</span>
+              ) : (
+                <span></span>
+              )}
               <span
                 onClick={() => setOpenDropdown((prev) => !prev)}
                 className="text-3xl text-white cursor-pointer"

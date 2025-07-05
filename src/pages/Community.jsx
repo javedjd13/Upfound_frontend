@@ -99,8 +99,9 @@ const Community = () => {
     if (newUser) {
       const timer = setTimeout(() => {
         setShowModal(true);
+        dispatch(setNewUser(false));
       }, 3000);
-      // dispatch(setNewUser(false));
+  
       return () => clearTimeout(timer);
     }
   }, [newUser]);
