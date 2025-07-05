@@ -1,16 +1,14 @@
-
-
 import React, { useEffect, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
-import { useSelector , useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useCreateRecruiterProfileMutation } from "../../redux/apis/profileApi";
 import { useCreateJobseekerProfileMutation } from "../../redux/apis/profileApi";
-import Loader from '../common/Loader'
+import Loader from "../common/Loader";
 import { setUserProfile } from "../../redux/slices/profileSlice";
-import {toast} from "react-hot-toast"
+import { toast } from "react-hot-toast";
 
 const primaryInterestOptions = [
   "Tech (Developer, Engineer)",
@@ -43,10 +41,15 @@ const CreateProfile2Form = () => {
   // const [createRecruiterProfile, { data, error, isLoading }] =
   //   useCreateRecruiterProfileMutation();
 
-  const [createRecruiterProfile, { error: recruiterError, isLoading: recruiterLoading }] =
-    useCreateRecruiterProfileMutation();
+  const [
+    createRecruiterProfile,
+    { error: recruiterError, isLoading: recruiterLoading },
+  ] = useCreateRecruiterProfileMutation();
 
-  const [createJobseekerProfile , {error: jobSeekrError , isLoading: jobseekerLoading}] = useCreateJobseekerProfileMutation();
+  const [
+    createJobseekerProfile,
+    { error: jobSeekrError, isLoading: jobseekerLoading },
+  ] = useCreateJobseekerProfileMutation();
 
   const isLoading = recruiterLoading || jobseekerLoading;
 
@@ -131,7 +134,6 @@ const CreateProfile2Form = () => {
   // };
 
   const onSubmit = async (optionalData) => {
-    
     const previousDataOb = {
       name: previousData?.name,
       phoneNumber: previousData?.phoneNumber,
@@ -143,13 +145,12 @@ const CreateProfile2Form = () => {
       }),
     };
 
- 
     const payload = {
       ...previousDataOb,
       ...optionalData,
     };
 
-    // Remove any undefined values 
+    // Remove any undefined values
     Object.keys(payload).forEach(
       (key) => payload[key] === undefined && delete payload[key]
     );
@@ -165,18 +166,16 @@ const CreateProfile2Form = () => {
       }
 
       // console.log("Profile created:", response);
-      dispatch(setUserProfile(response.data))
-     toast.success("Profile Created Successfully");
+      dispatch(setUserProfile(response.data));
+      toast.success("Profile Created Successfully");
       navigate("/community");
     } catch (err) {
       console.error("Error creating profile:", err);
-   
+      toast.error("Problem while creating profile, try again");
     }
   };
-  
 
   const handleNext = async (data) => {
-
     //here we also handle profile image , because we send json data so till we cant send files
 
     const payload = {
@@ -306,8 +305,7 @@ const CreateProfile2Form = () => {
             )}
           </label>
         )}
-     
-    
+
         {/* Work Experience - Conditional & Dynamic */}
         {statusValue === "Experienced" && (
           <div className=" pt-4">
