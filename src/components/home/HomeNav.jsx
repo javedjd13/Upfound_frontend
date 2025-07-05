@@ -1,9 +1,32 @@
 import React from "react";
 import Upfound from "../../assets/upfound.png";
 import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
+
 
 const HomeNav = ({ setShowLoginModal }) => {
   // const navigate = useNavigate();
+  const token = useSelector((state) => state.auth.token);
+  const navigate = useNavigate();
+  
+
+  const handleClick = () => {
+
+    //comment out just for checking things
+    // if(token){
+    //   navigate("/community");
+    // }else{
+    //   setShowLoginModal(true);
+    // }
+
+    setShowLoginModal(true);
+
+  }
+   
+  
+
+
+
 
   return (
     <div>
@@ -26,7 +49,7 @@ const HomeNav = ({ setShowLoginModal }) => {
           {/* ------- log in btn ----- */}
 
           <button
-            onClick={() => setShowLoginModal(true)}
+            onClick={handleClick}
             className="px-6 py-3  border rounded-[10px] border-lightgray-icon bg-white-100 "
           >
             Looking for your next role?
@@ -35,7 +58,7 @@ const HomeNav = ({ setShowLoginModal }) => {
           {/* ------- log in btn ----- */}
 
           <button
-            onClick={() => setShowLoginModal(true)}
+            onClick={handleClick}
             className="px-6 py-3  border rounded-[10px] border-black-100 bg-black-100 text-white-100 "
           >
             Looking to hire talent?

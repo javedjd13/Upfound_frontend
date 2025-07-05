@@ -13,11 +13,17 @@ const profileSlice = createSlice({
       state.userProfile = action.payload;
     },
     setCompanyProfile(state, action) {
+      console.log("Set company mei hai redux")
       state.companyProfile = action.payload;
     },
+    
+    signoutProfile(state ){
+      state.companyProfile = null;
+      state.userProfile = null
+    }
  
   },
 });
 
-export const { setUserProfile , setCompanyProfile } = profileSlice.actions;
+export const { setUserProfile , setCompanyProfile , signoutProfile } = profileSlice.actions;
 export default profileSlice.reducer;

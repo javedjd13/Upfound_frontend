@@ -51,6 +51,13 @@ const SavedJobs = React.lazy(() => import("./pages/your-jobs/SavedJobs"));
 const YourStartup = React.lazy(() =>
   import("./pages/your-startup/YourStartup")
 );
+
+const StartupForm = React.lazy(() =>
+  import("./pages/your-startup/StartupForm")
+);
+const StartupPreviewForm = React.lazy(() =>
+  import("./pages/your-startup/StartupPreviewFrom")
+);
 const DashboardContainer = React.lazy(() =>
   import("./pages/dashboard/DashboardContainer")
 );
@@ -69,18 +76,24 @@ import Loader from "./components/common/Loader";
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
   // const token = useSelector((state) => state.auth.token);
-  // const userProfile = useSelector((state)=> state.profile.userProfile)
+  const newUser = useSelector((state) => state.auth.newUser);
+  // const userProfile = useSelector((state) => state.profile.userProfile);
+  // const companyProfile = useSelector((state) => state.profile.companyProfile);
   const location = useLocation();
 
   // console.log("userType:", userType);
-  // if(token){
+  console.log("newUser: ", newUser);
+  // if (token) {
   //   console.log("token:", token);
   // }
 
   // if (userProfile) {
   //   console.log("userProfile:", userProfile);
   // }
-  
+
+  // // if(companyProfile){
+  // console.log("companyProfile: ", companyProfile);
+  // // }
 
   useEffect(() => {
     window.scrollTo({
@@ -177,7 +190,13 @@ const App = () => {
 
               {userType === "RECRUITER" && (
                 <>
-                  <Route path="/your-startup" element={<YourStartup />} />
+                  <Route element={<YourStartup />}>
+                    <Route path="/your-startup" element={<StartupForm />} />
+                    <Route
+                      path="/your-startup/preview"
+                      element={<StartupPreviewForm />}
+                    />
+                  </Route>
 
                   <Route element={<DashboardContainer />}>
                     <Route

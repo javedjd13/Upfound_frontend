@@ -5,7 +5,7 @@ export const companyApi = Apiservices.injectEndpoints({
     // Create company
     createCompany: builder.mutation({
       query: (companyData) => ({
-        url: "/company",
+        url: "/recruiter/company",
         method: "POST",
         body: companyData,
       }),

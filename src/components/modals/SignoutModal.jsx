@@ -4,8 +4,8 @@ import { useSignoutUserMutation } from "../../redux/apis/authApi";
 import { signout } from "../../redux/slices/authSlice";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router";
-import {toast} from 'react-hot-toast'
-
+import { toast } from "react-hot-toast";
+import { signoutProfile } from "../../redux/slices/profileSlice";
 
 const SignoutModal = ({ setShowSignoutModal }) => {
   const dispatch = useDispatch();
@@ -16,6 +16,7 @@ const SignoutModal = ({ setShowSignoutModal }) => {
     try {
       await signoutUser().unwrap();
       dispatch(signout());
+      dispatch(signoutProfile());
       navigate("/");
       toast.success("Signout Successfully");
     } catch (err) {

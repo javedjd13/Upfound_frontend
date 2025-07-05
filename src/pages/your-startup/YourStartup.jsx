@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
-import StartupForm from "../../components/your-startup/StartupForm";
+import StartupForm from "./StartupForm";
+import { Outlet } from "react-router";
 
 const YourStartup = () => {
   const { sidebarOpen } = useSelector((state) => state.handle);
@@ -38,7 +39,7 @@ const YourStartup = () => {
       ${sidebarOpen ? "w-[96%] pl-16" : "w-[88%] "}
               `}
       >
-        <StartupForm />
+        <Outlet />
       </div>
     </div>
   );

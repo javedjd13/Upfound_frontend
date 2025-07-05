@@ -1,12 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
+import { setNewUser } from "../../redux/slices/authSlice";
+import { useDispatch } from "react-redux";
 
 const RecruiterModal = ({ isOpen, setShowModal }) => {
   if (!isOpen) return null;
 
   const [stepModal, setStepModal] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  useEffect(()=> {
+        dispatch(setNewUser(false));
+  }, [dispatch]);
 
   const handleYes = () => {
     

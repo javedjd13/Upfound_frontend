@@ -6,9 +6,10 @@ import { signout } from "../../redux/slices/authSlice";
 
 const CreateProfile1Form = () => {
   const userType = useSelector((state) => state.auth.userType);
-  const newUser = useSelector((state) => state.auth.newUser);
+  const userProfile = useSelector((state) => state.profile.userProfile)
+  // const newUser = useSelector((state) => state.auth.newUser);
 
-  // if (!newUser) {
+  // if (userProfile) {
   //   return <Navigate to="/community" />;
   // }
 

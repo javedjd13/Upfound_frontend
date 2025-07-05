@@ -75,7 +75,7 @@ const Navbar = ({  setShowSignoutModal }) => {
                 alt="profile"
                 className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer border"
               />
-              <span className="text-white">{userProfile.name}</span>
+              <span className="text-white">{userProfile?.name}</span>
               <span
                 onClick={() => setOpenDropdown((prev) => !prev)}
                 className="text-3xl text-white cursor-pointer"

@@ -1,34 +1,55 @@
-import { useNavigate } from "react-router";
+import { Navigate, useNavigate } from "react-router";
 import companyLogo from "../../assets/company-preview.png";
 import LinkedInIcon from "../../assets/icons/linkedin.svg";
 import FaIcon from "../../assets/icons/facebook.svg";
 import XIcon from "../../assets/icons/x.svg";
+import { useSelector, useDispatch } from "react-redux";
+import { toast } from "react-hot-toast";
+import { setCompanyFormData } from "../../redux/slices/handleSlice";
+import { setCompanyProfile } from "../../redux/slices/profileSlice";
+import { useCreateCompanyMutation } from "../../redux/apis/companyApi";
 
-const StartupPreviewForm = ({ companyData, setPreviewForm }) => {
+const StartupPreviewForm = () => {
+  const companyProfile = useSelector((state) => state.profile.companyProfile);
+  const companyFormData = useSelector((state) => state.companyForm);
 
 
-    if(!companyData) return null;
+  const companyData = companyProfile || companyFormData;
+
+ 
+
   const navigate = useNavigate();
-//   const data = {
-//     companyName: "ABC Company",
-//     location: "Mumbai, India",
-//     email: "abccompany@domain.in",
-//     companyType: "B2B Sales",
-//     stage: "Growth Stage",
-//     size: "500 - 1000",
-//     description:
-//       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim adconsectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim adconsectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad ut labore et dolore magna aliqua. Ut enim ad minim veniam...",
-//     funding:
-//       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim adconsectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim adconsectetur adipiscing elit, sed do eiusmod tempor incididunt ut",
-//   };
+  const dispatch = useDispatch();
+
+  if (!companyData) {
+    console.log("rerun bhejo");
+    return <Navigate to="/your-startup" />;
+  }
 
   const handleEdit = () => {
-    // navigate("/company-profile-form");
-    setPreviewForm(null);
+    // dispatch(setCompanyFormData(null));
+    navigate("/your-startup")
   };
 
-  const handleNext = () => {
-    navigate("/dashboard/team-details");
+  const [createCompany, { isLoading }] = useCreateCompanyMutation();
+
+  const handleNext = async () => {
+    try {
+      // console.log("Company form data : ".companyFormData);
+
+      const response = await createCompany(companyFormData).unwrap();
+      toast.success("Company profile created successfully!");
+
+      dispatch(setCompanyFormData(null));
+      dispatch(setCompanyProfile(response.data.company));
+
+      navigate("/dashboard/team-details");
+    } catch (err) {
+      console.error("Error while Creating Company: ", err);
+      toast.error("Submission failed");
+    }
+
+    // console.log("Company form data : ",companyFormData);
   };
 
   const renderField = (label, value, isTextarea = false) => (
@@ -39,8 +60,8 @@ const StartupPreviewForm = ({ companyData, setPreviewForm }) => {
 
       {isTextarea ? (
         <textarea
-          className="input-style min-h-[100px] resize-none text-gray-600  "
           readOnly
+          className="input-style min-h-[100px] resize-none text-gray-600  "
           value={value}
         />
       ) : (
@@ -110,24 +131,24 @@ const StartupPreviewForm = ({ companyData, setPreviewForm }) => {
       </div>
 
       {/* Data Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 rounded-[.625rem] border border-lightgray-200  p-6 font-semibold ">
-        {renderField("Company Name", companyData.companyName)}
-        {renderField("Location", companyData.location)}
-        {renderField("Verify Your Work Email", companyData.email)}
-        {renderField("Company Type", companyData.companyType)}
-        {renderField("Company Stage", companyData.stage)}
-        {renderField("Company Size", companyData.size)}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 rounded-[.625rem] border border-lightgray-200 p-6 font-semibold">
+        {renderField("Company Name", companyData?.companyName)}
+        {renderField("Location", companyData?.location)}
+        {renderField("Verify Your Work Email", companyData?.workEmail)}
+        {renderField("Company Type", companyData?.companyType)}
+        {renderField("Company Stage", companyData?.companyStage)}
+        {renderField("Company Size", companyData?.companySize)}
         <div className="md:col-span-2">
           {renderField(
             "Describe your company in 200 words",
-            companyData.description,
+            companyData?.companySummary,
             true
           )}
         </div>
         <div className="md:col-span-2">
           {renderField(
             "Tell us about your funding details (optional)",
-            companyData.funding,
+            companyData?.fundingDetails,
             true
           )}
         </div>
@@ -135,13 +156,16 @@ const StartupPreviewForm = ({ companyData, setPreviewForm }) => {
 
       {/* Footer Buttons */}
       <div className="flex justify-end gap-4">
-        <button
-          onClick={handleNext}
-          type="button"
-          className="cta-btn rounded px-6 py-2 text-sm"
-        >
-          Next
-        </button>
+        {Boolean(companyFormData && !companyProfile) && (
+          <button
+            onClick={handleNext}
+            type="button"
+            className="cta-btn rounded px-6 py-2 text-sm"
+          >
+            Next
+          </button>
+        )}
+
         <button
           type="button"
           onClick={handleEdit}

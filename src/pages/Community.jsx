@@ -12,7 +12,7 @@ import JobseekerModal from "../components/modals/JobseekerModal";
 import RecruiterModal from "../components/modals/RecruiterModal";
 // import { signout } from "../redux/slices/authSlice";
 import { useDispatch } from "react-redux";
-
+import { setNewUser } from "../redux/slices/authSlice";
 
 const postsData = {
   Popular: [
@@ -86,14 +86,13 @@ const postsData = {
 const Community = () => {
   // const navigate = useNavigate();
   const userType = useSelector((state) => state.auth.userType);
-  const newUser = useSelector((state)=> state.auth.newUser)
+  const newUser = useSelector((state) => state.auth.newUser);
 
   const [activeTab, setActiveTab] = useState("Popular");
 
   const [showModal, setShowModal] = useState(false);
 
-  // const dispatch = useDispatch();
-
+  const dispatch = useDispatch();
 
   useEffect(() => {
     setShowModal(false); // reset on mount
@@ -101,12 +100,10 @@ const Community = () => {
       const timer = setTimeout(() => {
         setShowModal(true);
       }, 3000);
-
+      // dispatch(setNewUser(false));
       return () => clearTimeout(timer);
     }
   }, [newUser]);
-
-
 
   return (
     <div className="w-full flex gap-x-8  overflow-x-hidden py-6 ">
@@ -120,7 +117,6 @@ const Community = () => {
         {/* ----- Content ----- */}
 
         <div className="flex flex-col gap-y-4 pl-4 ">
-        
           {/* ----- filter tabs ------ */}
 
           <div className="flex gap-x-10 text-sm border-b-1 border-white-400">
@@ -161,10 +157,7 @@ const Community = () => {
 
       <AnimatePresence>
         {showModal && userType === "JOBSEEKER" && (
-          <JobseekerModal
-            isOpen={showModal}
-        setShowModal={setShowModal}
-          />
+          <JobseekerModal isOpen={showModal} setShowModal={setShowModal} />
         )}
 
         {showModal && userType === "RECRUITER" && (
