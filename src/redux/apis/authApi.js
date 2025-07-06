@@ -23,7 +23,7 @@ export const authApi = Apiservices.injectEndpoints({
         url: "/auth/sign-out",
         method: "POST",
       }),
-      meta: { addAuth: true },
+
     }),
   }),
 });
