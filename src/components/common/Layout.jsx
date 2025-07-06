@@ -4,13 +4,15 @@ import Sidebar from "./Sidebar";
 import { motion } from "framer-motion";
 import { Outlet, useParams, useLocation } from "react-router";
 import { useSelector } from "react-redux";
-import DeleteModal from "../modals/DeleteModal";
+// import DeleteModal from "../modals/DeleteModal";
 import SignoutModal from "../modals/SignoutModal";
+import Loader from "./Loader";
 
 const Layout = () => {
   const location = useLocation();
   const { startupId } = useParams();
   const { sidebarOpen } = useSelector((state) => state.handle);
+  const userProfile = useSelector((state)=> state.profile.userProfile);
   const [showSignoutModal, setShowSignoutModal] = useState(false);
 
   const path = location.pathname;
@@ -32,6 +34,10 @@ const Layout = () => {
 
   // 👉 Calculate content width based on sidebar
   const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
+
+  if(!userProfile){
+    return <Loader/>
+  }
 
   return (
     <div className="w-full">
