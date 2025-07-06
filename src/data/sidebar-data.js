@@ -167,7 +167,7 @@ export const recruiterSidebarData = [
   },
   {
     title: "Your Start Up",
-    path: "/your-startup",
+    path: "/your-startup/preview",
     valueMatch: ["/your-startup", ,],
     icon: HiMiniBuildingOffice2,
     dropdown: [

@@ -155,7 +155,7 @@ const CreateProfile2Form = () => {
       (key) => payload[key] === undefined && delete payload[key]
     );
 
-    console.log("Final payload  sent to backend:", payload);
+    // console.log("Final payload  sent to backend:", payload);
 
     try {
       let response;
@@ -166,7 +166,7 @@ const CreateProfile2Form = () => {
       }
 
       // console.log("Profile created:", response);
-      dispatch(setUserProfile(response.data));
+      dispatch(setUserProfile(response?.data));
       toast.success("Profile Created Successfully");
       navigate("/community");
     } catch (err) {

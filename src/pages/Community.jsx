@@ -102,7 +102,7 @@ const Community = () => {
         // dispatch(setNewUser(false));
       }, 3000);
 
-      console.log("useeffect mei aaya but conditon match  nhi hui")
+      // console.log("useeffect mei aaya but conditon match  nhi hui")
   
       return () => clearTimeout(timer);
     }

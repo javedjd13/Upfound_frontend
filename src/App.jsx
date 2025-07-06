@@ -77,7 +77,7 @@ const App = () => {
   const userType = useSelector((state) => state.auth.userType);
   // const token = useSelector((state) => state.auth.token);
   // const newUser = useSelector((state) => state.auth.newUser);
-  const userProfile = useSelector((state) => state.profile.userProfile);
+  // const userProfile = useSelector((state) => state.profile.userProfile);
   // const companyProfile = useSelector((state) => state.profile.companyProfile);
   const location = useLocation();
 
@@ -87,9 +87,9 @@ const App = () => {
   //   console.log("token:", token);
   // }
 
-  if (userProfile) {
-    console.log("userProfile:", userProfile);
-  }
+  // if (userProfile) {
+  //   console.log("userProfile:", userProfile);
+  // }
 
   // // if(companyProfile){
   // console.log("companyProfile: ", companyProfile);
