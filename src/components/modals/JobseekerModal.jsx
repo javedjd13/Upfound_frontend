@@ -1,12 +1,18 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useDispatch } from "react-redux";
+import { setNewUser } from "../../redux/slices/authSlice";
 
 const JobseekerModal = ({ isOpen, setShowModal }) => {
   if (!isOpen) return null;
 
+  const dispatch = useDispatch();
+
   const handleYes = () => {
     setShowModal(false);
     navigate("/jobs/popular");
+    dispatch(setNewUser(false));
+    
   };
 
 
@@ -15,7 +21,10 @@ const JobseekerModal = ({ isOpen, setShowModal }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={(()=> setShowModal(false))}
+      onClick={() => {
+        setShowModal(false);
+        dispatch(setNewUser(false));
+      }}
       className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
     >
       <motion.div
@@ -39,7 +48,10 @@ const JobseekerModal = ({ isOpen, setShowModal }) => {
           </button>
           <button
             className="cta-btn w-[80%]  px-6 py-2  flex items-center justify-center"
-            onClick={onClose}
+            onClick={() => {
+              setShowModal(false);
+              dispatch(setNewUser(false));
+            }}
           >
             No
           </button>
