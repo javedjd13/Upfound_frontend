@@ -52,6 +52,10 @@ const YourStartup = React.lazy(() =>
   import("./pages/your-startup/YourStartup")
 );
 
+const StartupPage = React.lazy(() =>
+  import("./pages/your-startup/StartupPage")
+);
+
 const StartupForm = React.lazy(() =>
   import("./pages/your-startup/StartupForm")
 );
@@ -75,10 +79,10 @@ import Loader from "./components/common/Loader";
 
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
-  // const token = useSelector((state) => state.auth.token);
+  const token = useSelector((state) => state.auth.token);
   // const newUser = useSelector((state) => state.auth.newUser);
-  // const userProfile = useSelector((state) => state.profile.userProfile);
-  // const companyProfile = useSelector((state) => state.profile.companyProfile);
+  const userProfile = useSelector((state) => state.profile.userProfile);
+  const companyProfile = useSelector((state) => state.profile.companyProfile);
   const location = useLocation();
 
   // console.log("userType:", userType);
@@ -91,9 +95,9 @@ const App = () => {
   //   console.log("userProfile:", userProfile);
   // }
 
-  // // if(companyProfile){
+  //  if(companyProfile){
   // console.log("companyProfile: ", companyProfile);
-  // // }
+  //  }
 
   useEffect(() => {
     window.scrollTo({
@@ -191,11 +195,12 @@ const App = () => {
               {userType === "RECRUITER" && (
                 <>
                   <Route element={<YourStartup />}>
-                    <Route path="/your-startup" element={<StartupForm />} />
-                    <Route
+                    <Route path="/your-startup" element={<StartupPage/>} />
+                    {/* <Route path="/your-startup" element={<StartupForm />} /> */}
+                    {/* <Route
                       path="/your-startup/preview"
                       element={<StartupPreviewForm />}
-                    />
+                    /> */}
                   </Route>
 
                   <Route element={<DashboardContainer />}>

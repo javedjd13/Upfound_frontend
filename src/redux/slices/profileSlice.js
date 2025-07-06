@@ -13,7 +13,6 @@ const profileSlice = createSlice({
       state.userProfile = action.payload;
     },
     setCompanyProfile(state, action) {
-      console.log("Set company mei hai redux")
       state.companyProfile = action.payload;
     },
     

@@ -9,6 +9,7 @@ import { setCompanyFormData } from "../../redux/slices/handleSlice";
 import { setCompanyProfile } from "../../redux/slices/profileSlice";
 import { useCreateCompanyMutation } from "../../redux/apis/companyApi";
 import { setIsEditing } from "../../redux/slices/handleSlice";
+import Loader from "../../components/common/Loader";
 
 const StartupPreviewForm = () => {
   const companyProfile = useSelector((state) => state.profile.companyProfile);
@@ -20,6 +21,9 @@ const StartupPreviewForm = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+
+  
 
   if (!companyData) {
     // console.log("rerun bhejo");
@@ -38,7 +42,10 @@ const StartupPreviewForm = () => {
     navigate("/your-startup");
   };
 
-  const [createCompany, { isLoading }] = useCreateCompanyMutation();
+  const [createCompany, { isLoading: createLoading }] = useCreateCompanyMutation();
+
+
+  const isLoading = createLoading;
 
   const handleNext = async () => {
     try {
@@ -92,6 +99,9 @@ const StartupPreviewForm = () => {
   ];
 
   console.log("company data : ", companyData);
+
+
+  if(createLoading) return <Loader/>
 
   return (
     <div className="max-w-5xl mx-auto bg-white  rounded-xl p-6 md:p-10 ">

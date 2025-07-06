@@ -14,36 +14,31 @@ export const companyApi = Apiservices.injectEndpoints({
 
     // Update company by id
     updateCompany: builder.mutation({
-      query: ({ id, data }) => ({
-        url: `/company/${id}`,
+      query: (data ) => ({
+        url: "/recruiter/company",
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: (result, error, { id }) => [
-        { type: "Company", id: "LIST" },
-        { type: "Company", id },
-      ],
+      invalidatesTags: [{ type: "Company", id: "LIST" }],
     }),
 
     // Get single company by id
     getCompany: builder.query({
-      query: (companyId) => `/company/${companyId}`,
-      providesTags: (result, error, companyId) => [
-        { type: "Company", id: companyId },
-      ],
+      query: () => "/recruiter/company",
+      providesTags: [{ type: "Company", id: "LIST" }],
     }),
 
     // Get all companies
-    getAllCompanies: builder.query({
-      query: () => `/company/all`,
-      providesTags: (result) =>
-        result
-          ? [
-              ...result.map(({ id }) => ({ type: "Company", id })),
-              { type: "Company", id: "LIST" },
-            ]
-          : [{ type: "Company", id: "LIST" }],
-    }),
+    // getAllCompanies: builder.query({
+    //   query: () => `/company/all`,
+    //   providesTags: (result) =>
+    //     result
+    //       ? [
+    //           ...result.map(({ id }) => ({ type: "Company", id })),
+    //           { type: "Company", id: "LIST" },
+    //         ]
+    //       : [{ type: "Company", id: "LIST" }],
+    // }),
   }),
 });
 

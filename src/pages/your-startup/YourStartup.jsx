@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import StartupForm from "./StartupForm";
 import { Outlet } from "react-router";
+import { setCompanyProfile } from "../../redux/slices/profileSlice";
+import { useDispatch } from "react-redux";
 
 const YourStartup = () => {
   const { sidebarOpen } = useSelector((state) => state.handle);
