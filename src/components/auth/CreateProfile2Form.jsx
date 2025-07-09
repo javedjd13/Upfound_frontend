@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
-import { useLocation, useNavigate } from "react-router";
+import {  useNavigate } from "react-router";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { useCreateRecruiterProfileMutation } from "../../redux/apis/profileApi";
 import { useCreateJobseekerProfileMutation } from "../../redux/apis/profileApi";
 import Loader from "../common/Loader";
-import { setUserProfile } from "../../redux/slices/profileSlice";
+
 import { toast } from "react-hot-toast";
 
 const primaryInterestOptions = [
@@ -25,12 +25,12 @@ const primaryInterestOptions = [
 ];
 
 const CreateProfile2Form = () => {
-  const location = useLocation();
-  const previousData = location.state;
+
   const navigate = useNavigate();
 
   const userType = useSelector((state) => state.auth.userType);
-  const dispatch = useDispatch();
+  const createFormData = useSelector((state)=> state.handle.createFormData);
+ 
 
   useEffect(() => {
     if (!previousData) {
@@ -43,12 +43,12 @@ const CreateProfile2Form = () => {
 
   const [
     createRecruiterProfile,
-    { error: recruiterError, isLoading: recruiterLoading },
+    { isLoading: recruiterLoading },
   ] = useCreateRecruiterProfileMutation();
 
   const [
     createJobseekerProfile,
-    { error: jobSeekrError, isLoading: jobseekerLoading },
+    {  isLoading: jobseekerLoading },
   ] = useCreateJobseekerProfileMutation();
 
   const isLoading = recruiterLoading || jobseekerLoading;
@@ -135,13 +135,13 @@ const CreateProfile2Form = () => {
 
   const onSubmit = async (optionalData) => {
     const previousDataOb = {
-      name: previousData?.name,
-      phoneNumber: previousData?.phoneNumber,
-      emailId: previousData?.emailId,
-      location: previousData?.location,
+      name: createFormData?.name,
+      phoneNumber: createFormData?.phoneNumber,
+      emailId: createFormData?.emailId,
+      location: createFormData?.location,
       ...(userType === "RECRUITER" && {
-        companyName: previousData?.companyName,
-        designation: previousData?.designation,
+        companyName: createFormData?.companyName,
+        designation: createFormData?.designation,
       }),
     };
 
@@ -166,7 +166,7 @@ const CreateProfile2Form = () => {
       }
 
       // console.log("Profile created:", response);
-      dispatch(setUserProfile(response?.data));
+     
       toast.success("Profile Created Successfully");
       navigate("/community");
     } catch (err) {

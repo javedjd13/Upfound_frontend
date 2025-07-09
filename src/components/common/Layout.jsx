@@ -12,7 +12,7 @@ const Layout = () => {
   const location = useLocation();
   const { startupId } = useParams();
   const { sidebarOpen } = useSelector((state) => state.handle);
-  const userProfile = useSelector((state)=> state.profile.userProfile);
+  
   const [showSignoutModal, setShowSignoutModal] = useState(false);
 
   const path = location.pathname;
@@ -35,19 +35,17 @@ const Layout = () => {
   // 👉 Calculate content width based on sidebar
   const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
 
-  if(!userProfile){
-    return <Loader/>
-  }
+
 
   return (
     <div className="w-full">
-      {/* 👉 Top Navbar and Sidebar */}
+      {/*  Top Navbar and Sidebar */}
       <Navbar
         setShowSignoutModal={setShowSignoutModal}
       />
       <Sidebar />
 
-      {/* 👉 Main layout container */}
+      {/*  Main layout container */}
       <div
         className={`flex mt-14 pt-4 gap-x-${
           isCommunityPage
@@ -57,14 +55,14 @@ const Layout = () => {
             : "10"
         } bg-offwhite-bg`}
       >
-        {/* 👉 Animated left sidebar space */}
+        {/* Animated left sidebar space */}
         <motion.div
           initial={false}
           animate={{ width: sidebarWidth }}
           transition={{ duration: 0.4, type: "tween" }}
           className={`min-h-screen ${isCommunityPage ? "" : "bg-offwhite-bg"}`}
         >
-          {/* 👉 Optional top bar on specific pages */}
+          {/*  Optional top bar on specific pages */}
           {(isJobPage ||
             (isStartupPage && !startupId) ||
             isRecruiterHeaderPage) && (
@@ -72,7 +70,7 @@ const Layout = () => {
           )}
         </motion.div>
 
-        {/* 👉 Main outlet content */}
+        {/*  Main outlet content */}
         <div
           className={`overflow-x-hidden w-full bg-offwhite-bg pr-${
             isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "8"
@@ -82,7 +80,7 @@ const Layout = () => {
         </div>
       </div>
 
-      {/* 👉 Signout Modal  */}
+      {/*  Signout Modal  */}
       {showSignoutModal && (
         <SignoutModal setShowSignoutModal={setShowSignoutModal} />
       )}

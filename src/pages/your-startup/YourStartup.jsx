@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
-import StartupForm from "./StartupForm";
+// import StartupForm from "./StartupForm";
 import { Outlet } from "react-router";
-import { setCompanyProfile } from "../../redux/slices/profileSlice";
-import { useDispatch } from "react-redux";
+
 
 const YourStartup = () => {
   const { sidebarOpen } = useSelector((state) => state.handle);
@@ -19,13 +18,13 @@ const YourStartup = () => {
         {/* --- btn grp ---- */}
         {saveDetails && (
           <div className="flex gap-x-6">
-            <button className="py-[6px] px-4 border-[1.3px] border-black-100 rounded-[5px] text-black-100 hover:bg-black-100 hover:text-white-100 transition-all duration-300 ">
+            {/* <button className="py-[6px] px-4 border-[1.3px] border-black-100 rounded-[5px] text-black-100 hover:bg-black-100 hover:text-white-100 transition-all duration-300 ">
               Share
-            </button>
+            </button> */}
 
-            <button className="py-[6px] px-4 border-[1.3px] border-black-100 rounded-[5px] text-black-100 hover:bg-black-100 hover:text-white-100 transition-all duration-300 ">
+            {/* <button className="py-[6px] px-4 border-[1.3px] border-black-100 rounded-[5px] text-black-100 hover:bg-black-100 hover:text-white-100 transition-all duration-300 ">
               Edit
-            </button>
+            </button> */}
 
             <button className="py-[6px] px-4 border-[1.3px] border-black-100 rounded-[5px] text-black-100 hover:bg-black-100 hover:text-white-100 transition-all duration-300 ">
               Delete

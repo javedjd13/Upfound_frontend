@@ -81,8 +81,7 @@ const App = () => {
   const userType = useSelector((state) => state.auth.userType);
   // const token = useSelector((state) => state.auth.token);
   // const newUser = useSelector((state) => state.auth.newUser);
-  // const userProfile = useSelector((state) => state.profile.userProfile);
-  // const companyProfile = useSelector((state) => state.profile.companyProfile);
+
   const location = useLocation();
 
   // console.log("userType:", userType);
@@ -91,13 +90,8 @@ const App = () => {
   //   console.log("token:", token);
   // }
 
-  // if (userProfile) {
-  //   console.log("userProfile:", userProfile);
-  // }
 
-  //  if(companyProfile){
-  // console.log("companyProfile: ", companyProfile);
-  //  }
+
 
   useEffect(() => {
     window.scrollTo({
@@ -141,11 +135,14 @@ const App = () => {
           <Route path="/create-profile2" element={<CreateProfile2 />} />
 
           {/* ------------------ Protected Routes ------------------ */}
+
           <Route element={<PrivateRoute />}>
             <Route element={<Layout />}>
               {/* Common protected route */}
               <Route path="/community" element={<Community />} />
 
+
+             {/* ----------- JobSeeker routes ---------------- */}
               {userType === "JOBSEEKER" && (
                 <>
                   <Route path="/profile" element={<JobseekerProfile />} />
@@ -192,6 +189,9 @@ const App = () => {
                 </>
               )}
 
+
+              {/* ------------ recruiter routes ---------------- */}
+
               {userType === "RECRUITER" && (
                 <>
                   <Route element={<YourStartup />}>
@@ -208,10 +208,10 @@ const App = () => {
                       path="/dashboard/your-profile"
                       element={<YourProfile />}
                     />
-                    <Route
+                    {/* <Route
                       path="/dashboard/team-details"
                       element={<TeamDetails />}
-                    />
+                    /> */}
                     <Route
                       path="/dashboard/manage-posted-jobs"
                       element={<ManagePostJob />}

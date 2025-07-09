@@ -31,11 +31,11 @@ const DashboardContainer = () => {
       value: "your-profile",
       path: "/dashboard/your-profile",
     },
-    {
-      title: "Team Details",
-      value: "team-details",
-      path: "/dashboard/team-details",
-    },
+    // {
+    //   title: "Team Details",
+    //   value: "team-details",
+    //   path: "/dashboard/team-details",
+    // },
     {
       title: "Manage Posted Jobs",
       value: "manage-posted-jobs",
@@ -53,7 +53,7 @@ const DashboardContainer = () => {
     },
   ];
 
-  console.log("selectedTab: ", selectedTab);
+  // console.log("selectedTab: ", selectedTab);
 
   return (
     <div

@@ -11,18 +11,30 @@ import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
+import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
+import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 
-const Navbar = ({  setShowSignoutModal }) => {
+const Navbar = ({ setShowSignoutModal }) => {
   //Profile image will come from api
   //Also name of user
 
   const userType = useSelector((state) => state.auth.userType);
-  const userProfile = useSelector((state)=> state.profile.userProfile);
+
 
   const navigate = useNavigate();
 
   // const [profileImg, setProfileImg] = useState(profileImage);
   const [openDropdown, setOpenDropdown] = useState(false);
+
+  const { data: recruiterProfile } = useGetRecruiterProfileQuery();
+  // const { data: jobseekerProfile } = useGetJobseekerProfileQuery();
+
+  // const profileData =
+  //   userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
+
+
+  //only for recruiter to check the flow, remove later when jobseekr api's working
+    const profileData = recruiterProfile?.data;
 
   const myRef = useRef(null);
 
@@ -75,11 +87,7 @@ const Navbar = ({  setShowSignoutModal }) => {
                 alt="profile"
                 className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer border"
               />
-              {userProfile ? (
-                <span>{userProfile.name}</span>
-              ) : (
-                <span></span>
-              )}
+              {profileData ? <span>{profileData?.name}</span> : <span></span>}
               <span
                 onClick={() => setOpenDropdown((prev) => !prev)}
                 className="text-3xl text-white cursor-pointer"

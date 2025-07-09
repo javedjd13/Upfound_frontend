@@ -1,4 +1,5 @@
 import { Apiservices } from "../api-service";
+import { TAGS } from "../tags";
 
 export const jobApi = Apiservices.injectEndpoints({
   endpoints: (builder) => ({
@@ -8,12 +9,15 @@ export const jobApi = Apiservices.injectEndpoints({
         method: "POST",
         body: jobData,
       }),
-      invalidatesTags: [{ type: "Job", id: "LIST" }],
+      invalidatesTags: [TAGS.JOB],
     }),
 
     getJobById: builder.query({
       query: (jobId) => `/job/${jobId}`,
-      providesTags: (result, error, jobId) => [{ type: "Job", id: jobId }],
+      providesTags: (result, error, jobId) => [
+        TAGS.JOB,
+        { type: TAGS.JOB.type, id: jobId },
+      ],
     }),
 
     updateJob: builder.mutation({
@@ -23,17 +27,14 @@ export const jobApi = Apiservices.injectEndpoints({
         body: data,
       }),
       invalidatesTags: (result, error, { id }) => [
-        { type: "Job", id: "LIST" },
-        { type: "Job", id },
+        TAGS.JOB,
+        { type: TAGS.JOB.type, id },
       ],
     }),
 
     getAllJobsByCompany: builder.query({
       query: (companyId) => `/company/${companyId}`,
-      providesTags: (result, error, companyId) => [
-        { type: "Company", id: companyId },
-        { type: "Job", id: "LIST" },
-      ],
+      providesTags: (result, error, companyId) => [TAGS.COMPANY, TAGS.JOB],
     }),
   }),
 });

@@ -1,15 +1,22 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ApplicantQuestion from "./ApplicantQuestion";
 import PreviewJob from "./PreviewJob";
+import { useLocation } from "react-router";
+import { useSelector } from "react-redux";
+// import { useCreateJobMutation } from "../../../redux/apis/jobApi";
+// import { useUpdateJobMutation } from "../../../redux/apis/jobApi";
+// import { setJobData } from "../../../redux/slices/jobSlice";
+// import Loader from "../../common/Loader";
+// import { toast } from "react-hot-toast";
 // import Applicant_Questions_Form from "../applicant-questions-form/Applicant_Questions_Form"; // keep as-is
 
 const validationSchema = Yup.object().shape({
-  role: Yup.string().required("Job role is required"),
+  jobRole: Yup.string().required("Job jobRole is required"),
   jobDescription: Yup.string().min(10).required("Description is required"),
-  positionType: Yup.string().required("Position Type is required"),
+  typeOfPosition: Yup.string().required("Position Type is required"),
   workMode: Yup.string().required("Select a work mode"),
   jobLocation: Yup.string().required("Select a job location"),
   city: Yup.string().required("City is required"),
@@ -18,56 +25,42 @@ const validationSchema = Yup.object().shape({
     .matches(/^[1-9][0-9]{5}$/, "Invalid pin code")
     .required("Pin code is required"),
   country: Yup.string().required("Country is required"),
-  experience: Yup.number()
-    .min(0, "Must be 0 or more")
+  workExperience: Yup.string()
+    // .min(0, "Must be 0 or more")
     .required("Experience is required"),
-  minSalary: Yup.number().required("Min salary required"),
-  maxSalary: Yup.number()
-    .moreThan(Yup.ref("salaryMin"), "Must be greater than min")
-    .required("Max salary required"),
-  minEquity: Yup.number()
-    .lessThan(Yup.ref("equityMax"), "Must be less than max")
+  salaryFrom: Yup.number().required("Salary required"),
+  salaryTo: Yup.number()
+    // .moreThan(Yup.ref("salaryFrom"), "Must be greater than min")
+    .required("Salary required"),
+  equityFrom: Yup.number()
+    // .lessThan(Yup.ref("equityTo"), "Must be less than max")
     .required("Equity Min is required"),
-  maxEquity: Yup.number()
-    .moreThan(Yup.ref("equityMin"), "Must be greater than min")
+  equityTo: Yup.number()
+    // .moreThan(Yup.ref("equityFrom"), "Must be greater than min")
     .required("Equity Max is required"),
   // skills: Yup.string().required("Skills is required"),
 });
 
 const defaultValues = {
-  role: "",
+  jobRole: "",
   jobDescription: "",
-  positionType: "",
+  typeOfPosition: "",
   workMode: "",
   jobLocation: "",
   city: "",
   state: "",
   pinCode: "",
   country: "",
-  jobExperience: "",
-  minSalary: "",
-  maxSalary: "",
-  minEquity: "",
-  maxEquity: "",
+  workExperience: "",
+  salaryFrom: "",
+  salaryTo: "",
+  equityFrom: "",
+  equityTo: "",
   skills: [],
 };
 
 const PostJobForm = () => {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({
-    defaultValues,
-    resolver: yupResolver(validationSchema),
-  });
 
-  const [activeTab, setActiveTab] = useState("overview");
-  const [previewData, setPreviewData] = useState(null);
-  const [jobData, setJobData] = useState(null);
-  const [skills, setSkills] = useState([]);
-  const [skillInput, setSkillInput] = useState("");
 
   const WORK_MODES = [
     { label: "Remote", value: "Remote" },
@@ -90,26 +83,94 @@ const PostJobForm = () => {
     { value: "Experienced – 4 Years", label: "Experienced – 4 Years" },
     { value: "Experienced – 5+ Years", label: "Experienced – 5+ Years" },
   ];
-  const onSubmit = (values) => {
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    defaultValues,
+    resolver: yupResolver(validationSchema),
+  });
+
+  const isEditing = useSelector((state) => state.handle.isEditing);
+
+  const location = useLocation();
+  const postJobData = location.state;
+  
+  const [activeTab, setActiveTab] = useState("overview");
+  const [previewData, setPreviewData] = useState(null);
+  const [jobData, setJobData] = useState(null);
+  const [skills, setSkills] = useState([]);
+  const [skillInput, setSkillInput] = useState("");
+
+  // const [createJob, { isLoading: createLoading }] = useCreateJobMutation();
+  // const [updateJob, { isLoading: updateLoading }] = useUpdateJobMutation();
+
+  // const isLoading = createLoading || updateLoading;
+
+  useEffect(() => {
+    if (postJobData && isEditing) {
+      reset({
+        ...postJobData,
+        skills: postJobData?.skills?.length > 0 ? postJobData?.skills : [""],
+      });
+      setSkills(postJobData?.skills || []);
+    }
+  }, [postJobData, location, isEditing]);
+
+  
+
+
+  const onSubmit = async (values) => {
     console.log("Submitted values:", values);
-    setJobData(values);
-    setActiveTab("applicant");
-    // setPreviewData(values);
+
     if (skills.length === 0) {
       alert("Please add at least one skill");
       return;
     }
 
-    const formWithSkills = { ...values, skills };
-    console.log("Submitted values:", formWithSkills);
+    const payload = { ...values, skills };
+    console.log("Final payload:", payload);
 
-    setJobData(formWithSkills);
+    setJobData(payload);
     setActiveTab("applicant");
+
+    // try {
+    //   let response;
+    //   if (postJobData && isEditing) {
+    //     console.log("Updating existing job");
+    //     response = await updateJob({
+    //       id: postJobData.id,
+    //       ...payload,
+    //     }).unwrap();
+    //     dispatch(setJobData(response?.data));
+    //     setHasSubmitted("updated");
+    //   } else {
+    //     console.log("Creating new job");
+    //     response = await createJob(payload).unwrap();
+    //     dispatch(setJobData(response?.data));
+    //     setHasSubmitted("created");
+    //   }
+
+    //   // console.log("API Response:", response);
+
+    //   setActiveTab("applicant");
+
+    // } catch (err) {
+    //   console.error("Error submitting:", err);
+    //   toast.error("Something went wrong. Please try again.");
+    // }
   };
 
   const handleAddSkill = () => {
     const trimmed = skillInput.trim();
-    if (trimmed && !skills.includes(trimmed)) {
+
+    if (
+      trimmed &&
+      !skills.map((s) => s.toLowerCase()).includes(trimmed.toLowerCase())
+    ) {
       setSkills([...skills, trimmed]);
       setSkillInput("");
     }
@@ -199,6 +260,8 @@ const PostJobForm = () => {
               type="number"
               {...register(name)}
               placeholder={placeholder}
+             
+              step="any"
               className={`w-full border rounded-[.4375rem] p-2 focus:outline-none ${
                 errors[name] ? "border-white-400" : "border-white-400"
               }`}
@@ -213,6 +276,8 @@ const PostJobForm = () => {
       </div>
     </div>
   );
+
+  // if (isLoading) return <Loader />;
 
   return (
     <div className="w-full mx-auto space-y-6 bg-white-100 p-6 rounded-[20px] container-shadow">
@@ -252,7 +317,7 @@ const PostJobForm = () => {
           {/* Content Area */}
           {activeTab === "overview" ? (
             <>
-              <h2 className="text-[24px] leading-[100%] tracking-[0.02em] font-semibold font-sfdisplay text-lightgray-text">
+              <h2 className="text-[24px] leading-[100%] tracking-[0.02em] font-semibold font-sfdisplay text-lightgray-text mb-2">
                 Job Details
               </h2>
 
@@ -260,11 +325,11 @@ const PostJobForm = () => {
                 onSubmit={handleSubmit(onSubmit)}
                 className="space-y-6 p-4 border-1 border-lightgray-200 rounded-[.625rem] text-sm font-semibold text-lightgray-text-2"
               >
-                {renderInput("Job Role", "role")}
+                {renderInput("Job Role", "jobRole")}
                 {renderTextarea("Job Description", "jobDescription")}
                 {renderSelect(
                   "Type of Position",
-                  "positionType",
+                  "typeOfPosition",
                   POSITION_TYPE
                 )}
                 {renderSelect("Work Mode", "workMode", WORK_MODES)}
@@ -278,12 +343,12 @@ const PostJobForm = () => {
                 {/* {renderInput("Work Experience (in years)", "experience", "number")} */}
                 {renderSelect(
                   "Work Experience (in years)",
-                  "jobExperience",
+                  "workExperience",
                   experienceOptions
                 )}
 
-                {renderRangeGroup("Salary Range", "minSalary", "maxSalary")}
-                {renderRangeGroup("Equity Range", "minEquity", "maxEquity")}
+                {renderRangeGroup("Salary Range", "salaryFrom", "salaryTo")}
+                {renderRangeGroup("Equity Range", "equityFrom", "equityTo")}
                 {/* {renderInput("Skills", "skills")} */}
                 <div className="w-full">
                   <label className="block mb-1 text-[14px] font-semibold text-lightgray-text">
@@ -335,7 +400,7 @@ const PostJobForm = () => {
                 </div>
 
                 <div className="flex justify-end gap-4 text-base">
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => {
                       reset();
@@ -345,20 +410,20 @@ const PostJobForm = () => {
                     className="px-6 py-2  cta-btn  leading-[24px] tracking-[-0.01em]"
                   >
                     Delete
-                  </button>
+                  </button> */}
 
                   <button
                     type="submit"
                     className="px-6 py-2 cta-btn leading-[24px] tracking-[-0.01em]"
                   >
-                    Publish
+                    Next
                   </button>
                 </div>
               </form>
             </>
           ) : (
             <ApplicantQuestion
-              jobData={jobData}
+              jobDataOfForm={jobData}
               setPreviewData={setPreviewData}
               setActiveTab={setActiveTab}
             />

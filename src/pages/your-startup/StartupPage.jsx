@@ -8,12 +8,11 @@ import { useNavigate, Navigate } from "react-router";
 import { useRef, useState, useEffect } from "react";
 // import StartupPreviewForm from "./StartupPreviewFrom";
 import { useSelector, useDispatch } from "react-redux";
-import { setCompanyProfile } from "../../redux/slices/profileSlice";
-// import { setCompanyFormData } from "../../redux/slices/handleSlice";
-// import { setCompanyFormData } from "../../redux/slices/companyFormSlice";
+
 import { useGetCompanyQuery } from "../../redux/apis/companyApi";
 import { useCreateCompanyMutation } from "../../redux/apis/companyApi";
 import { useUpdateCompanyMutation } from "../../redux/apis/companyApi";
+import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
 import Loader from "../../components/common/Loader";
 import { toast } from "react-hot-toast";
 
@@ -54,6 +53,11 @@ const StartupPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  const [isEditing, setIsEditing] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState("");
+  const [companyNameLive, setCompanyNameLive] = useState("");
+  const [companyTypeLive, setCompanyTypeLive] = useState("");
+
   const {
     register,
     handleSubmit,
@@ -68,21 +72,11 @@ const StartupPage = () => {
     },
   });
 
-  // const companyProfile = useSelector((state) => state.profile.companyProfile);
-  const userProfile = useSelector((state) => state.profile.userProfile);
-
-  const [isEditing, setIsEditing] = useState(false);
-  const [hasSubmitted, setHasSubmitted] = useState("");
-  const [companyNameLive, setCompanyNameLive] = useState("");
-  const [companyTypeLive, setCompanyTypeLive] = useState("");
-
-  // const companyFormData = useSelector((state) => state.companyForm);
-
-  // const isEditing = useSelector((state) => state.handle.isEditing);
-
+  const { data: profileData, isLoading: getUserLoading } =
+    useGetRecruiterProfileQuery();
   const {
     data: companyData,
-    isLoading: getLoading,
+    isLoading: getCompanyLoading,
     // isError,
   } = useGetCompanyQuery();
 
@@ -91,20 +85,13 @@ const StartupPage = () => {
   const [updateCompany, { isLoading: updateLoading }] =
     useUpdateCompanyMutation();
 
-  const isLoading = getLoading || createLoading || updateLoading;
-
-  // if (!isLoading) {
-  //   console.log("data of api : ", companyData);
-  // }
+  const isLoading =
+    getCompanyLoading || createLoading || updateLoading || getUserLoading;
 
   // Prefill form data on fetch
 
   useEffect(() => {
     if (companyData?.data) {
-      dispatch(setCompanyProfile(companyData?.data));
-
-      // console.log("Social link ; ", companyData?.data?.socialLink)
-
       reset({
         ...companyData?.data,
         socialLink:
@@ -115,21 +102,20 @@ const StartupPage = () => {
 
       setCompanyNameLive(companyData?.data?.companyName);
       setCompanyTypeLive(companyData?.data?.companyType);
-
       //   console.log("watch after reset:", watch());
 
       setIsEditing(false); // start in preview mode
-    } else if (userProfile) {
+    } else if (profileData?.data) {
       // console.log("here when data not but userPorifle is present");
       reset({
-        companyName: userProfile?.companyName || "",
+        companyName: profileData?.data?.companyName || "",
         socialLink: [""],
       });
-      setCompanyNameLive(userProfile?.companyName || "");
-      setCompanyTypeLive(userProfile?.companyType || "");
+      setCompanyNameLive(profileData?.data?.companyName || "");
+      setCompanyTypeLive(profileData?.data?.companyType || "");
       setIsEditing(true); // start in create mode
     }
-  }, [companyData, userProfile, reset]);
+  }, [companyData, profileData, reset]);
 
   const [image, setImage] = useState(null);
   const [imageFile, setImageFile] = useState(null);
@@ -164,13 +150,13 @@ const StartupPage = () => {
       let response;
       if (companyData?.data && isEditing) {
         response = await updateCompany(payload).unwrap();
-        dispatch(setCompanyProfile(response?.data));
+
         setHasSubmitted("updated");
         // toast.success("Company updated successfully!");
       } else {
         response = await createCompany(payload).unwrap();
-        dispatch(setCompanyProfile(response?.data));
-        setHasSubmitted("updated");
+
+        setHasSubmitted("created");
         // toast.success("Company created successfully!");
       }
 
@@ -188,7 +174,7 @@ const StartupPage = () => {
       toast.success("Company created successfully!");
     }
 
-    navigate("/dashboard/team-details");
+    navigate("/dashboard/post-jobs");
     setHasSubmitted("");
   };
 
