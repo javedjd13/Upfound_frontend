@@ -22,9 +22,17 @@ const validationSchema = Yup.object().shape({
     .required("emailId is required"),
   gender: Yup.string().required("Gender is required"),
   location: Yup.string().required("Location is required"),
-  experience: Yup.string().required("Experience is required"),
   about: Yup.string().required("About is required"),
   tagline: Yup.string().required("Tagline is required"),
+  experience: Yup.object().shape({
+    title: Yup.string().required("Title is required"),
+    employmentType: Yup.string().required("Employment type is required"),
+    company: Yup.string().required("Company is required"),
+    startMonth: Yup.string().required("Start month is required"),
+    startYear: Yup.string().required("Start year is required"),
+    endMonth: Yup.string().required("End month is required"),
+    endYear: Yup.string().required("End year is required"),
+  }),
 });
 
 const defaultValues = {
@@ -34,9 +42,17 @@ const defaultValues = {
   emailId: "",
   gender: "",
   location: "",
-  experience: "",
   about: "",
   tagline: "",
+  experience: {
+    title: "",
+    employmentType: "",
+    company: "",
+    startMonth: "",
+    startYear: "",
+    endMonth: "",
+    endYear: "",
+  },
 };
 
 const ManageProfileForm = () => {
@@ -51,17 +67,7 @@ const ManageProfileForm = () => {
 
   const isLoading = getUserLoading || updateProfileLoading;
 
-  const [showEditMsg, setShowEditMsg] = useState({
-    name: "",
-    phoneNumber: "",
-    designation: "",
-    emailId: "",
-    gender: "",
-    location: "",
-    experience: "",
-    about: "",
-    tagline: "",
-  });
+  const [showEditMsg, setShowEditMsg] = useState({});
 
   const {
     register,
@@ -79,14 +85,31 @@ const ManageProfileForm = () => {
     { label: "Other", value: "other" },
   ];
 
-  const WORK_EXPERIENCE_OPTIONS = [
-    { label: "Fresher", value: "fresher" },
-    { label: "Experienced - 1 Year", value: "1" },
-    { label: "Experienced - 2 Year", value: "2" },
-    { label: "Experienced - 3 Year", value: "3" },
-    { label: "Experienced - 4 Year", value: "4" },
-    { label: "Experienced - 5+ Year", value: "5+" },
+  // const WORK_EXPERIENCE_OPTIONS = [
+  //   { label: "Fresher", value: "fresher" },
+  //   { label: "Experienced - 1 Year", value: "1" },
+  //   { label: "Experienced - 2 Year", value: "2" },
+  //   { label: "Experienced - 3 Year", value: "3" },
+  //   { label: "Experienced - 4 Year", value: "4" },
+  //   { label: "Experienced - 5+ Year", value: "5+" },
+  // ];
+
+  const MONTH = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
   ];
+
+  const YEAR = Array.from({ length: 20 }, (_, i) => 2025 - i);
 
   useEffect(() => {
     if (profileData?.data) {
@@ -112,7 +135,9 @@ const ManageProfileForm = () => {
   };
 
   const handleFocus = (fieldName) => {
+    
     if (!isEditing) {
+      
       setShowEditMsg((prev) => ({
         ...prev,
         [fieldName]: "You can't edit this field right now.",
@@ -134,6 +159,8 @@ const ManageProfileForm = () => {
     };
     // setSubmittedData(fullData);
 
+    console.log("Subiter: ", payload);
+
     try {
       const response = await updateProfile(data).unwrap();
 
@@ -152,17 +179,7 @@ const ManageProfileForm = () => {
 
   const handleEdit = () => {
     setIsEditing(true);
-    setShowEditMsg({
-      phoneNumber: "",
-      designation: "",
-      email: "",
-      gender: "",
-      location: "",
-      experience: "",
-      about: "",
-      tagline: "",
-      name: "",
-    });
+    setShowEditMsg({});
   };
 
   if (isLoading) return <Loader />;
@@ -242,7 +259,7 @@ const ManageProfileForm = () => {
           </div>
 
           {/* Right Side */}
-          <div className="md:col-span-1 grid grid-cols-1 gap-4">
+          <div className="md:col-span-1 grid grid-cols-1 gap-4 text-sm">
             <Field
               label="Name"
               name="name"
@@ -311,19 +328,123 @@ const ManageProfileForm = () => {
               showEditMsg={showEditMsg}
             />
 
-            <FieldDropdown
-              label="Work Experience"
-              name="experinece"
-              options={WORK_EXPERIENCE_OPTIONS}
-              register={register}
-              errors={errors}
-              // value={submittedData?.experience}
-              isEditing={isEditing}
-              handleFocus={handleFocus}
-              handleBlur={clearEditMsg}
-              showEditMsg={showEditMsg}
-            />
-           
+            {/* <label className="w-[32%]">
+              <p className="profile-label">Title</p>
+              <input
+                type="text"
+                {...register(`experience.${index}.title`)}
+                className=" profile-input font-sans w-full"
+              />
+            </label> */}
+
+            <div className="flex flex-col gap-y-4">
+              <p className="font-semibold text-lightgray-text  mb-1">
+                Work Experience
+              </p>
+
+              <div className="flex gap-x-4">
+                <Field
+                  label="Title"
+                  name="experience.title"
+                  register={register}
+                  errors={errors}
+                  // value={submittedData?.location}
+                  isEditing={isEditing}
+                  handleFocus={handleFocus}
+                  handleBlur={clearEditMsg}
+                  showEditMsg={showEditMsg}
+                />
+
+                <FieldDropdown
+                  label="Employment type"
+                  name="experience.employmentType"
+                  options={GENDER_OPTIONS}
+                  register={register}
+                  errors={errors}
+                  // value={submittedData?.gender}
+                  isEditing={isEditing}
+                  handleFocus={handleFocus}
+                  handleBlur={clearEditMsg}
+                  showEditMsg={showEditMsg}
+                />
+
+                <Field
+                  label="Company"
+                  name="experience.company"
+                  register={register}
+                  errors={errors}
+                  // value={submittedData?.location}
+                  isEditing={isEditing}
+                  handleFocus={handleFocus}
+                  handleBlur={clearEditMsg}
+                  showEditMsg={showEditMsg}
+                />
+              </div>
+
+              <div className="flex justify-between gap-x-6">
+                <div className="flex  flex-col gap-y-2 w-[45%]">
+                  <p className="text-lightgray-text font-semibold">
+                    Start Date
+                  </p>
+
+                  <div className="flex gap-x-4">
+                    <FieldDropdownExp
+                      label="Month"
+                      name="experience.startMonth"
+                      options={MONTH}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+
+                    <FieldDropdownExp
+                      label="Year"
+                      name="experience.startYear"
+                      options={YEAR}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex  flex-col gap-y-2 w-[45%]">
+                  <p className="text-lightgray-text font-semibold">End Date</p>
+
+                  <div className="flex gap-x-4 ">
+                    <FieldDropdownExp
+                      label="Month"
+                      name="experience.endMonth"
+                      options={MONTH}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+
+                    <FieldDropdownExp
+                      label="Year"
+                      name="experience.endYear"
+                      options={YEAR}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -363,31 +484,33 @@ const Field = ({
   handleFocus,
   handleBlur,
   showEditMsg,
-}) => (
-  <div className="max-w-md w-full flex flex-col text-sm">
-    <label className="block font-semibold text-lightgray-text-2  mb-1 ">
-      {label}
-    </label>
+}) => {
+  const error = name.split(".").reduce((acc, key) => acc?.[key], errors);
+  return (
+    <div className="max-w-md w-full flex flex-col text-sm">
+      <label className="block font-semibold text-lightgray-text-2  mb-1 ">
+        {label}
+      </label>
 
-    <input
-      {...register(name)}
-      // defaultValue={value}
-      readOnly={!isEditing}
-      onFocus={() => handleFocus(name)}
-      onBlur={() => handleBlur(name)}
-      className={`w-full border rounded-[7px] p-2  ${
-        errors[name] ? "border-red-400" : "border-white-400"
-      }`}
-    />
-    {errors[name] && (
-      <p className="text-red-500 text-xs mt-1">{errors[name]?.message}</p>
-    )}
+      <input
+        {...register(name)}
+        // defaultValue={value}
+        readOnly={!isEditing}
+        onFocus={() => handleFocus(name)}
+        onBlur={() => handleBlur(name)}
+        className={`w-full border rounded-[7px] p-2  ${
+          error ? "border-red-400" : "border-white-400"
+        }`}
+      />
 
-    {showEditMsg[name] && (
-      <p className="text-red-500 text-xs mt-1">{showEditMsg[name]}</p>
-    )}
-  </div>
-);
+      {error && <p className="text-red-500 text-xs mt-1">{error.message}</p>}
+
+      {showEditMsg[name] && (
+        <p className="text-red-500 text-xs mt-1">{showEditMsg[name]}</p>
+      )}
+    </div>
+  );
+};
 
 const FieldTextarea = ({
   label,
@@ -399,32 +522,33 @@ const FieldTextarea = ({
   handleFocus,
   handleBlur,
   showEditMsg,
-}) => (
-  <div className="max-w-md w-full  text-sm">
-    <label className="block text-sm font-semibold text-lightgray-text-2 mb-1">
-      {label}
-    </label>
+}) => {
+  const error = name.split(".").reduce((acc, key) => acc?.[key], errors);
+  return (
+    <div className="max-w-md w-full  text-sm">
+      <label className="block text-sm font-semibold text-lightgray-text-2 mb-1">
+        {label}
+      </label>
 
-    <textarea
-      rows={6}
-      readOnly={!isEditing}
-      {...register(name)}
-      // defaultValue={value}
-      onFocus={() => handleFocus(name)}
-      onBlur={() => handleBlur(name)}
-      className={`w-full border rounded-[.4375rem] p-2 ${
-        errors[name] ? "border-red-400" : "border-white-400"
-      }`}
-    />
-    {errors[name] && (
-      <p className="text-red-500 text-xs mt-1">{errors[name]?.message}</p>
-    )}
+      <textarea
+        rows={6}
+        readOnly={!isEditing}
+        {...register(name)}
+        // defaultValue={value}
+        onFocus={() => handleFocus(name)}
+        onBlur={() => handleBlur(name)}
+        className={`w-full border rounded-[.4375rem] p-2 ${
+          error ? "border-red-400" : "border-white-400"
+        }`}
+      />
+      {error && <p className="text-red-500 text-xs mt-1">{error.message}</p>}
 
-    {showEditMsg[name] && (
-      <p className="text-red-500 text-xs mt-1">{showEditMsg[name]}</p>
-    )}
-  </div>
-);
+      {showEditMsg[name] && (
+        <p className="text-red-500 text-xs mt-1">{showEditMsg[name]}</p>
+      )}
+    </div>
+  );
+};
 
 const FieldDropdown = ({
   label,
@@ -468,3 +592,47 @@ const FieldDropdown = ({
     )}
   </div>
 );
+
+const FieldDropdownExp = ({
+  label,
+  name,
+  options,
+  register,
+  errors,
+  isEditing,
+  handleFocus,
+  handleBlur,
+  showEditMsg,
+}) => {
+  const error = name.split(".").reduce((acc, key) => acc?.[key], errors);
+  return (
+    <div className="max-w-md w-full text-sm ">
+      <label className="block font-semibold text-lightgray-text-2 mb-1">
+        {label}
+      </label>
+
+      <select
+        {...register(name)}
+        // defaultValue={value}
+        onFocus={() => handleFocus(name)}
+        onBlur={() => handleBlur(name)}
+        disabled={!isEditing}
+        className={`w-full border rounded-[.4375rem] p-2 drop ${
+          error ? "border-red-400" : "border-white-400"
+        }`}
+      >
+        <option value="">Select...</option>
+        {options.map((opt, idx) => (
+          <option key={idx} value={opt}>
+            {opt}
+          </option>
+        ))}
+      </select>
+      {error && <p className="text-red-500 text-xs mt-1">{error.message}</p>}
+
+      {showEditMsg[name] && (
+        <p className="text-red-500 text-xs mt-1">{showEditMsg[name]}</p>
+      )}
+    </div>
+  );
+};

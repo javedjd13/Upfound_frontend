@@ -16,6 +16,8 @@ import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
 import Loader from "../../components/common/Loader";
 import { toast } from "react-hot-toast";
 
+const currentYear = new Date().getFullYear();
+
 const schema = Yup.object().shape({
   companyName: Yup.string().required("Company name is required"),
   location: Yup.string().required("Location is required"),
@@ -26,6 +28,12 @@ const schema = Yup.object().shape({
   companySummary: Yup.string()
     .max(200, "Max 200 words")
     .required("Description is required"),
+  foundedIn: Yup.number()
+    .typeError("Year must be a number")
+    .integer("Year must be an integer")
+    .min(1000, "Year must be a valid 4-digit year")
+    .max(currentYear, `Year cannot be in the future`)
+    .required("Founded In year is required"),
   // websiteLink: Yup.string().url("Invalid URL").required("Website is required"), // ✅ Required now
 
   // socialLink: Yup.array()
@@ -147,14 +155,14 @@ const StartupPage = () => {
     console.log("Submitting payload:", payload);
 
     try {
-      let response;
+      // let response;
       if (companyData?.data && isEditing) {
-        response = await updateCompany(payload).unwrap();
+        await updateCompany(payload).unwrap();
 
         setHasSubmitted("updated");
         // toast.success("Company updated successfully!");
       } else {
-        response = await createCompany(payload).unwrap();
+        await createCompany(payload).unwrap();
 
         setHasSubmitted("created");
         // toast.success("Company created successfully!");
@@ -182,6 +190,12 @@ const StartupPage = () => {
     control,
     name: "socialLink",
   });
+
+  useEffect(() => {
+    if (fields.length === 0) {
+      append("");
+    }
+  }, [append, fields.length]);
 
   // const [socialLinks, setSocialLinks] = useState([""]);
 
@@ -400,11 +414,11 @@ const StartupPage = () => {
             )}
           </div>
 
-          {/* ✅ Updated row for Email + Company Type */}
-          <div className="col-span-12">
-            <div className="grid grid-cols-12 gap-4">
-              <div className="col-span-12 md:col-span-6">
-                <label className="text-sm  text-lightgray-text">
+          {/* ✅ Updated row for Email + Company Type + Founded in */}
+          <div className="col-span-12 ">
+            <div className="grid grid-cols-12 gap-2">
+              <div className="col-span-12 md:col-span-5 ">
+                <label className="text-sm  text-lightgray-text ">
                   Verify Your Work Email
                 </label>
                 <input
@@ -418,7 +432,7 @@ const StartupPage = () => {
                   </p>
                 )}
               </div>
-              <div className="col-span-12 md:col-span-6 flex flex-col gap-1">
+              <div className="col-span-12 md:col-span-4 flex flex-col gap-1 ">
                 <label className="text-sm  text-lightgray-text">
                   Company Type
                 </label>
@@ -428,7 +442,7 @@ const StartupPage = () => {
                   onChange={(e) => {
                     setCompanyTypeLive(e.target.value);
                   }}
-                  className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
+                  className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
                 >
                   {" "}
                   <option value="">Select...</option>
@@ -440,6 +454,23 @@ const StartupPage = () => {
                 {errors.companyType && (
                   <p className="text-xs text-red-500">
                     {errors.companyType.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="col-span-12 md:col-span-3 flex flex-col gap-1 ">
+                <label className="text-sm  text-lightgray-text">
+                  Founded in
+                </label>
+
+                <input
+                  {...register("foundedIn")}
+                  readOnly={!isEditing}
+                  className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600 "
+                />
+                {errors.foundedIn && (
+                  <p className="text-xs text-red-500">
+                    {errors.foundedIn.message}
                   </p>
                 )}
               </div>
