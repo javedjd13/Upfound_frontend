@@ -3,7 +3,7 @@ import * as Yup from "yup";
 import ProfileLogo from "../../../assets/company.png";
 import { useEffect, useRef, useState } from "react";
 import { FiEdit2, FiPlus } from "react-icons/fi";
-import { useForm } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useSelector, useDispatch } from "react-redux";
 
@@ -24,15 +24,17 @@ const validationSchema = Yup.object().shape({
   location: Yup.string().required("Location is required"),
   about: Yup.string().required("About is required"),
   tagline: Yup.string().required("Tagline is required"),
-  experience: Yup.object().shape({
-    title: Yup.string().required("Title is required"),
-    employmentType: Yup.string().required("Employment type is required"),
-    company: Yup.string().required("Company is required"),
-    startMonth: Yup.string().required("Start month is required"),
-    startYear: Yup.string().required("Start year is required"),
-    endMonth: Yup.string().required("End month is required"),
-    endYear: Yup.string().required("End year is required"),
-  }),
+  experiences: Yup.array().of(
+    Yup.object().shape({
+      title: Yup.string().required("Title is required"),
+      employmentType: Yup.string().required("Employment type is required"),
+      company: Yup.string().required("Company is required"),
+      startMonth: Yup.string().required("Start month is required"),
+      startYear: Yup.string().required("Start year is required"),
+      endMonth: Yup.string().required("End month is required"),
+      endYear: Yup.string().required("End year is required"),
+    })
+  ),
 });
 
 const defaultValues = {
@@ -44,19 +46,22 @@ const defaultValues = {
   location: "",
   about: "",
   tagline: "",
-  experience: {
-    title: "",
-    employmentType: "",
-    company: "",
-    startMonth: "",
-    startYear: "",
-    endMonth: "",
-    endYear: "",
-  },
+  experiences: [
+    {
+      title: "",
+      employmentType: "",
+      company: "",
+      startMonth: "",
+      startYear: "",
+      endMonth: "",
+      endYear: "",
+    },
+  ],
 };
 
 const ManageProfileForm = () => {
   const [isEditing, setIsEditing] = useState(false);
+  const [isCreate, setIsCreate] = useState(false);
   // const [submittedData, setSubmittedData] = useState(null);
   const dispatch = useDispatch();
 
@@ -72,6 +77,7 @@ const ManageProfileForm = () => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
     reset,
   } = useForm({
@@ -79,20 +85,31 @@ const ManageProfileForm = () => {
     resolver: yupResolver(validationSchema),
   });
 
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "experience",
+  });
+
+  useEffect(() => {
+    if (fields.length === 0) {
+      append("");
+    }
+  }, [append, fields.length]);
+
   const GENDER_OPTIONS = [
     { label: "Female", value: "female" },
     { label: "Male", value: "male" },
     { label: "Other", value: "other" },
   ];
 
-  // const WORK_EXPERIENCE_OPTIONS = [
-  //   { label: "Fresher", value: "fresher" },
-  //   { label: "Experienced - 1 Year", value: "1" },
-  //   { label: "Experienced - 2 Year", value: "2" },
-  //   { label: "Experienced - 3 Year", value: "3" },
-  //   { label: "Experienced - 4 Year", value: "4" },
-  //   { label: "Experienced - 5+ Year", value: "5+" },
-  // ];
+  const EMPLOYMENT_TYPE = [
+    { label: "Internships", value: "Internships" },
+    { label: "Full-Time", value: "Full-Time" },
+    { label: "Freelance", value: "Freelance" },
+    { label: "Part-Time", value: "Part-Time" },
+    { label: "Co-Founder", value: "Co-Founder" },
+
+  ];
 
   const MONTH = [
     "Jan",
@@ -113,7 +130,8 @@ const ManageProfileForm = () => {
 
   useEffect(() => {
     if (profileData?.data) {
-      reset(profileData?.data);
+      reset(profileData.data);
+      setIsCreate(!profileData.data.tagline);
     }
   }, [profileData]);
 
@@ -135,9 +153,7 @@ const ManageProfileForm = () => {
   };
 
   const handleFocus = (fieldName) => {
-    
-    if (!isEditing) {
-      
+    if (!isEditing && !isCreate) {
       setShowEditMsg((prev) => ({
         ...prev,
         [fieldName]: "You can't edit this field right now.",
@@ -240,6 +256,7 @@ const ManageProfileForm = () => {
                 errors={errors}
                 // value={submittedData?.about}
                 isEditing={isEditing}
+                isCreate={isCreate}
                 handleFocus={handleFocus}
                 handleBlur={clearEditMsg}
                 showEditMsg={showEditMsg}
@@ -251,6 +268,7 @@ const ManageProfileForm = () => {
                 errors={errors}
                 // value={submittedData?.tagline}
                 isEditing={isEditing}
+                isCreate={isCreate}
                 handleFocus={handleFocus}
                 handleBlur={clearEditMsg}
                 showEditMsg={showEditMsg}
@@ -267,6 +285,7 @@ const ManageProfileForm = () => {
               errors={errors}
               // value={submittedData?.name}
               isEditing={isEditing}
+              isCreate={isCreate}
               handleFocus={handleFocus}
               handleBlur={clearEditMsg}
               showEditMsg={showEditMsg}
@@ -278,6 +297,7 @@ const ManageProfileForm = () => {
               errors={errors}
               // value={submittedData?.contact}
               isEditing={isEditing}
+              isCreate={isCreate}
               handleFocus={handleFocus}
               handleBlur={clearEditMsg}
               showEditMsg={showEditMsg}
@@ -289,6 +309,7 @@ const ManageProfileForm = () => {
               errors={errors}
               // value={submittedData?.designation}
               isEditing={isEditing}
+              isCreate={isCreate}
               handleFocus={handleFocus}
               handleBlur={clearEditMsg}
               showEditMsg={showEditMsg}
@@ -300,6 +321,7 @@ const ManageProfileForm = () => {
               errors={errors}
               // value={submittedData?.emailId}
               isEditing={isEditing}
+              isCreate={isCreate}
               handleFocus={handleFocus}
               handleBlur={clearEditMsg}
               showEditMsg={showEditMsg}
@@ -312,6 +334,7 @@ const ManageProfileForm = () => {
               errors={errors}
               // value={submittedData?.gender}
               isEditing={isEditing}
+              isCreate={isCreate}
               handleFocus={handleFocus}
               handleBlur={clearEditMsg}
               showEditMsg={showEditMsg}
@@ -323,6 +346,7 @@ const ManageProfileForm = () => {
               errors={errors}
               // value={submittedData?.location}
               isEditing={isEditing}
+              isCreate={isCreate}
               handleFocus={handleFocus}
               handleBlur={clearEditMsg}
               showEditMsg={showEditMsg}
@@ -337,12 +361,156 @@ const ManageProfileForm = () => {
               />
             </label> */}
 
-            <div className="flex flex-col gap-y-4">
-              <p className="font-semibold text-lightgray-text  mb-1">
-                Work Experience
-              </p>
+            <div className="flex flex-col gap-y-2">
+              <div className="flex justify-between items-center pr-4">
+                <p className="font-semibold text-lightgray-text  mb-1">
+                  Work Experience
+                </p>
 
-              <div className="flex gap-x-4">
+                <button
+                  type="button"
+                  className="text-red-500 hover:underline cursor-pointer font-semibold"
+                  onClick={() =>
+                    append({
+                      title: "",
+                      employmentType: "",
+                      company: "",
+                      startMonth: "",
+                      startYear: "",
+                      endMonth: "",
+                      endYear: "",
+                    })
+                  }
+                >
+                  add more
+                </button>
+              </div>
+
+              {fields.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="border border-lightgray-100 p-4 rounded-lg mb-4"
+                >
+                  <div className="flex gap-x-4">
+                    <Field
+                      label="Title"
+                      name={`experiences.${index}.title`}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      isCreate={isCreate}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+
+                    <FieldDropdown
+                      label="Employment type"
+                      name={`experiences.${index}.employmentType`}
+                      options={EMPLOYMENT_TYPE}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      isCreate={isCreate}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+
+                    <Field
+                      label="Company"
+                      name={`experiences.${index}.company`}
+                      register={register}
+                      errors={errors}
+                      isEditing={isEditing}
+                      isCreate={isCreate}
+                      handleFocus={handleFocus}
+                      handleBlur={clearEditMsg}
+                      showEditMsg={showEditMsg}
+                    />
+                  </div>
+
+                  <div className="flex justify-between gap-x-6">
+                    <div className="flex flex-col gap-y-2 w-[45%]">
+                      <p className="text-lightgray-text font-semibold">
+                        Start Date
+                      </p>
+                      <div className="flex gap-x-4">
+                        <FieldDropdownExp
+                          label="Month"
+                          name={`experiences.${index}.startMonth`}
+                          options={MONTH}
+                          register={register}
+                          errors={errors}
+                          isEditing={isEditing}
+                          isCreate={isCreate}
+                          handleFocus={handleFocus}
+                          handleBlur={clearEditMsg}
+                          showEditMsg={showEditMsg}
+                        />
+
+                        <FieldDropdownExp
+                          label="Year"
+                          name={`experiences.${index}.startYear`}
+                          options={YEAR}
+                          register={register}
+                          errors={errors}
+                          isEditing={isEditing}
+                          isCreate={isCreate}
+                          handleFocus={handleFocus}
+                          handleBlur={clearEditMsg}
+                          showEditMsg={showEditMsg}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-y-2 w-[45%]">
+                      <p className="text-lightgray-text font-semibold">
+                        End Date
+                      </p>
+                      <div className="flex gap-x-4">
+                        <FieldDropdownExp
+                          label="Month"
+                          name={`experiences.${index}.endMonth`}
+                          options={MONTH}
+                          register={register}
+                          errors={errors}
+                          isEditing={isEditing}
+                          isCreate={isCreate}
+                          handleFocus={handleFocus}
+                          handleBlur={clearEditMsg}
+                          showEditMsg={showEditMsg}
+                        />
+
+                        <FieldDropdownExp
+                          label="Year"
+                          name={`experiences.${index}.endYear`}
+                          options={YEAR}
+                          register={register}
+                          errors={errors}
+                          isEditing={isEditing}
+                          isCreate={isCreate}
+                          handleFocus={handleFocus}
+                          handleBlur={clearEditMsg}
+                          showEditMsg={showEditMsg}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {index > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => remove(index)}
+                      className="text-red-500 mt-2"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              ))}
+
+              {/* <div className="flex gap-x-4">
                 <Field
                   label="Title"
                   name="experience.title"
@@ -379,8 +547,8 @@ const ManageProfileForm = () => {
                   handleBlur={clearEditMsg}
                   showEditMsg={showEditMsg}
                 />
-              </div>
-
+              </div> */}
+              {/* 
               <div className="flex justify-between gap-x-6">
                 <div className="flex  flex-col gap-y-2 w-[45%]">
                   <p className="text-lightgray-text font-semibold">
@@ -443,14 +611,14 @@ const ManageProfileForm = () => {
                     />
                   </div>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex justify-end gap-4 mt-6">
-          {isEditing ? (
+          {isEditing || isCreate ? (
             <button
               type="submit"
               className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
@@ -481,13 +649,14 @@ const Field = ({
   errors,
   value,
   isEditing,
+  isCreate,
   handleFocus,
   handleBlur,
   showEditMsg,
 }) => {
   const error = name.split(".").reduce((acc, key) => acc?.[key], errors);
   return (
-    <div className="max-w-md w-full flex flex-col text-sm">
+    <div className=" w-full flex flex-col text-sm">
       <label className="block font-semibold text-lightgray-text-2  mb-1 ">
         {label}
       </label>
@@ -495,7 +664,7 @@ const Field = ({
       <input
         {...register(name)}
         // defaultValue={value}
-        readOnly={!isEditing}
+        readOnly={!isEditing && !isCreate}
         onFocus={() => handleFocus(name)}
         onBlur={() => handleBlur(name)}
         className={`w-full border rounded-[7px] p-2  ${
@@ -519,20 +688,21 @@ const FieldTextarea = ({
   errors,
   value,
   isEditing,
+  isCreate,
   handleFocus,
   handleBlur,
   showEditMsg,
 }) => {
   const error = name.split(".").reduce((acc, key) => acc?.[key], errors);
   return (
-    <div className="max-w-md w-full  text-sm">
+    <div className=" w-full  text-sm">
       <label className="block text-sm font-semibold text-lightgray-text-2 mb-1">
         {label}
       </label>
 
       <textarea
-        rows={6}
-        readOnly={!isEditing}
+        rows={10}
+        readOnly={!isEditing && !isCreate}
         {...register(name)}
         // defaultValue={value}
         onFocus={() => handleFocus(name)}
@@ -557,11 +727,12 @@ const FieldDropdown = ({
   register,
   errors,
   isEditing,
+  isCreate,
   handleFocus,
   handleBlur,
   showEditMsg,
 }) => (
-  <div className="max-w-md w-full text-sm ">
+  <div className="w-full text-sm ">
     <label className="block font-semibold text-lightgray-text-2 mb-1">
       {label}
     </label>
@@ -571,7 +742,7 @@ const FieldDropdown = ({
       // defaultValue={value}
       onFocus={() => handleFocus(name)}
       onBlur={() => handleBlur(name)}
-      disabled={!isEditing}
+      disabled={!isEditing && !isCreate}
       className={`w-full border rounded-[.4375rem] p-2 drop ${
         errors[name] ? "border-red-400" : "border-white-400"
       }`}
@@ -600,6 +771,7 @@ const FieldDropdownExp = ({
   register,
   errors,
   isEditing,
+  isCreate,
   handleFocus,
   handleBlur,
   showEditMsg,
@@ -616,7 +788,7 @@ const FieldDropdownExp = ({
         // defaultValue={value}
         onFocus={() => handleFocus(name)}
         onBlur={() => handleBlur(name)}
-        disabled={!isEditing}
+        disabled={!isEditing && !isCreate}
         className={`w-full border rounded-[.4375rem] p-2 drop ${
           error ? "border-red-400" : "border-white-400"
         }`}

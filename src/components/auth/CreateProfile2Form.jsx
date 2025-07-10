@@ -32,11 +32,11 @@ const CreateProfile2Form = () => {
   const createFormData = useSelector((state)=> state.handle.createFormData);
  
 
-  useEffect(() => {
-    if (!previousData) {
-      navigate("/create-profile1");
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (!previousData) {
+  //     navigate("/create-profile1");
+  //   }
+  // }, []);
 
   // const [createRecruiterProfile, { data, error, isLoading }] =
   //   useCreateRecruiterProfileMutation();
