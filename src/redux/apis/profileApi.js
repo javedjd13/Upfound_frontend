@@ -28,7 +28,7 @@ export const profileApi = Apiservices.injectEndpoints({
 
     createJobseekerProfile: builder.mutation({
       query: (profileData) => ({
-        url: "/jobseeker/profile",
+        url: "/user/profile",
         method: "POST",
         body: profileData,
       }),
@@ -36,7 +36,7 @@ export const profileApi = Apiservices.injectEndpoints({
     }),
 
     getJobseekerProfile: builder.query({
-      query: () => "/jobseeker/profile",
+      query: () => "/user/profile",
       providesTags: [TAGS.USER],
     }),
   }),
