@@ -30,6 +30,10 @@ const CreateProfile2Form = () => {
 
   const userType = useSelector((state) => state.auth.userType);
   const createFormData = useSelector((state)=> state.handle.createFormData);
+
+  if(!createFormData){
+    navigate("/create-profile1")
+  }
  
 
   // useEffect(() => {
