@@ -3,28 +3,28 @@ import { useForm } from "react-hook-form";
 
 const preferencesData = [
   {
-    name: "jobLookingStatus",
+    name: "activelyLooking",
     label: "Are you actively looking for a job?",
     options: [
-      "Actively looking for opportunities",
-      "Open to offers",
-      "Not looking",
+      "Actively looking ",
+      "Open to Work",
+      "Not looking Now",
     ],
   },
   {
     name: "workArrangement",
     label: "What is your preferred work arrangement?",
-    options: ["Remote", "On-site", "Hybrid"],
+    options: ["Remote", "Onsite", "Hybrid"],
   },
   {
-    name: "startupStage",
+    name: "startupStagePreference",
     label: "Start Up Stage Preference?",
-    options: ["Idea Stage", "Growth Stage", "Established"],
+    options: ["Early-Stage (0-10 members)", "Growth Stage (10-50 members)", "Mature Stage (50+ members)"],
   },
   {
     name: "jobType",
     label: "What type of job are you interested in?",
-    options: ["Full-time", "Part-time", "Freelance", "Contractor"],
+    options: ["Internsships", "Full-Time", "Freelance / Gig", "Part-Time", "Co-Founder Roles"],
   },
 ];
 
@@ -55,11 +55,11 @@ const Preferences = () => {
             </label>
 
             <select
-              className="w-[40%] border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter"
+              className="w-[40%] border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter drop-weight"
               {...register(data.name, { required: "This field is required" })}
             >
               {data.options.map((opt, i) => (
-                <option key={i} value={opt} className="font-inter ">
+                <option key={i} value={opt} className=" ">
                   {opt}
                 </option>
               ))}

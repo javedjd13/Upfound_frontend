@@ -26,15 +26,20 @@ const Navbar = ({ setShowSignoutModal }) => {
   // const [profileImg, setProfileImg] = useState(profileImage);
   const [openDropdown, setOpenDropdown] = useState(false);
 
-  const { data: recruiterProfile } = useGetRecruiterProfileQuery();
-  // const { data: jobseekerProfile } = useGetJobseekerProfileQuery();
+  const { data: recruiterProfile } = useGetRecruiterProfileQuery(undefined, {
+    skip: userType !== "RECRUITER",
+  });
+  const { data: jobseekerProfile } = useGetJobseekerProfileQuery(undefined, {
+    skip: userType !== "JOBSEEKER",
+  });
 
-  // const profileData =
-  //   userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
+  const profileData =
+    userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
+
 
 
   //only for recruiter to check the flow, remove later when jobseekr api's working
-    const profileData = recruiterProfile?.data;
+    // const profileData = recruiterProfile?.data;
 
   const myRef = useRef(null);
 
@@ -82,10 +87,14 @@ const Navbar = ({ setShowSignoutModal }) => {
           <div ref={myRef} className="relative flex text-base ">
             <div className="flex items-center gap-x-3  px-3 py-2 rounded-md ">
               <img
-                onClick={() => navigate("/dashboard/your-profile")}
-                src={profileImage}
+                onClick={() =>
+                  userType === "RECRUITER"
+                    ? navigate("/dashboard/your-profile")
+                    : navigate("/profile")
+                }
+                src={profileData ? profileData?.profilePicture : profileImage}
                 alt="profile"
-                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer border"
+                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer "
               />
               {profileData ? <span>{profileData?.name}</span> : <span></span>}
               <span

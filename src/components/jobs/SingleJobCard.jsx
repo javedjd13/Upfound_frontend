@@ -13,7 +13,7 @@ const startupDataBasedOnJob = startupData.filter((startup) =>
   startup.jobs.some((job) => job.id === data.id)
 )[0];
 
-console.log("Filtered Startup Data:", startupDataBasedOnJob);
+// console.log("Filtered Startup Data:", startupDataBasedOnJob);
 
 
   return (

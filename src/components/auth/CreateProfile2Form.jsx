@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
-import {  useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
 import { useSelector } from "react-redux";
@@ -25,13 +25,10 @@ const primaryInterestOptions = [
 ];
 
 const CreateProfile2Form = () => {
-
   const navigate = useNavigate();
 
   const userType = useSelector((state) => state.auth.userType);
-  const createFormData = useSelector((state)=> state.handle.createFormData);
-
-
+  const createFormData = useSelector((state) => state.handle.createFormData);
 
   useEffect(() => {
     if (!createFormData) {
@@ -42,15 +39,11 @@ const CreateProfile2Form = () => {
   // const [createRecruiterProfile, { data, error, isLoading }] =
   //   useCreateRecruiterProfileMutation();
 
-  const [
-    createRecruiterProfile,
-    { isLoading: recruiterLoading },
-  ] = useCreateRecruiterProfileMutation();
+  const [createRecruiterProfile, { isLoading: recruiterLoading }] =
+    useCreateRecruiterProfileMutation();
 
-  const [
-    createJobseekerProfile,
-    {  isLoading: jobseekerLoading },
-  ] = useCreateJobseekerProfileMutation();
+  const [createJobseekerProfile, { isLoading: jobseekerLoading }] =
+    useCreateJobseekerProfileMutation();
 
   const isLoading = recruiterLoading || jobseekerLoading;
 
@@ -138,11 +131,17 @@ const CreateProfile2Form = () => {
     const previousDataOb = {
       name: createFormData?.name,
       phoneNumber: createFormData?.phoneNumber,
-      emailId: createFormData?.emailId,
+
       location: createFormData?.location,
       ...(userType === "RECRUITER" && {
+        emailId: createFormData?.emailId,
         companyName: createFormData?.companyName,
         designation: createFormData?.designation,
+      }),
+
+      ...(userType === "JOBSEEKER" && {
+        email: createFormData?.emailId,
+   
       }),
     };
 
@@ -151,23 +150,41 @@ const CreateProfile2Form = () => {
       ...optionalData,
     };
 
-    // Remove any undefined values
-    Object.keys(payload).forEach(
-      (key) => payload[key] === undefined && delete payload[key]
-    );
+    const formData = new FormData();
 
-    // console.log("Final payload  sent to backend:", payload);
+    for (let key in payload) {
+      if (key === "experience" && Array.isArray(payload[key])) {
+        formData.append(key, JSON.stringify(payload[key]));
+      } else if (payload[key] !== undefined) {
+        formData.append(key, payload[key]);
+      }
+    }
+
+  
+
+    const imageFile =
+      optionalData?.profileImage?.[0] || watch("profileImage")?.[0];
+    if (imageFile) {
+      formData.append("profileImage", imageFile);
+    }
+
+   
+
+    console.log("SUBMIT DATA : ", payload);
+    console.log("formdata : ", formData);
+
+    console.log("Final payload  sent to backend:", payload);
 
     try {
       let response;
       if (userType === "RECRUITER") {
         response = await createRecruiterProfile(payload).unwrap();
       } else if (userType === "JOBSEEKER") {
-        response = await createJobseekerProfile(payload).unwrap();
+        response = await createJobseekerProfile(formData).unwrap();
       }
 
       // console.log("Profile created:", response);
-     
+
       toast.success("Profile Created Successfully");
       navigate("/community");
     } catch (err) {
@@ -177,10 +194,9 @@ const CreateProfile2Form = () => {
   };
 
   const handleNext = async (data) => {
-    //here we also handle profile image , because we send json data so till we cant send files
-
     const payload = {
       tagline: data.tagline,
+      profileImage: data.profileImage,
     };
 
     if (userType === "RECRUITER") {
@@ -188,7 +204,7 @@ const CreateProfile2Form = () => {
     }
 
     if (userType === "JOBSEEKER") {
-      payload.interest = data.interest;
+      payload.primaryInterest = data.primaryInterest;
       payload.status = data.status;
       if (data.status === "Experienced") {
         payload.experience = data.experience; // array of objects
@@ -269,7 +285,7 @@ const CreateProfile2Form = () => {
               id="interest"
               className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
               defaultValue=""
-              {...register("interest")}
+              {...register("primaryInterest")}
             >
               <option value="" disabled className="">
                 Primary Interest
@@ -280,8 +296,10 @@ const CreateProfile2Form = () => {
                 </option>
               ))}
             </select>
-            {errors.interest && (
-              <p className="text-red-500 text-sm">{errors.interest.message}</p>
+            {errors.primaryInterest && (
+              <p className="text-red-500 text-sm">
+                {errors.primaryInterest.message}
+              </p>
             )}
           </label>
         )}

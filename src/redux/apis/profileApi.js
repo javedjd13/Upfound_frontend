@@ -35,8 +35,17 @@ export const profileApi = Apiservices.injectEndpoints({
       invalidatesTags: [TAGS.USER],
     }),
 
+    addJobseekerResume: builder.mutation({
+      query: (profileData) => ({
+        url: "/user/resume",
+        method: "POST",
+        body: profileData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
+
     getJobseekerProfile: builder.query({
-      query: () => "/user/profile",
+      query: () => "/user/userinfo",
       providesTags: [TAGS.USER],
     }),
   }),
@@ -49,5 +58,7 @@ export const {
   useGetRecruiterProfileQuery,
   useUpdateRecruiterProfileMutation,
   useCreateJobseekerProfileMutation,
+  useAddJobseekerResumeMutation,
   useGetJobseekerProfileQuery,
+
 } = profileApi;

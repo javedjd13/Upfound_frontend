@@ -10,17 +10,22 @@ const PrivateRoute = () => {
   const userType = useSelector((state) => state.auth.userType);
 
   const { data: recruiterProfile, isLoading: recruiterLoading } =
-    useGetRecruiterProfileQuery();
+    useGetRecruiterProfileQuery(undefined, {
+      skip: userType !== "RECRUITER",
+    });
 
-  // const { data: jobseekerProfile , isLoading: jobseekerLoading } = useGetJobseekerProfileQuery();
+  const { data: jobseekerProfile, isLoading: jobseekerLoading } =
+    useGetJobseekerProfileQuery(undefined, {
+      skip: userType !== "JOBSEEKER",
+    });
+  
 
-  // const profileData =
-  //   userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
+  const profileData =
+    userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
 
-  //only for recuriter to check the flow , later on remove it
-  const profileData = recruiterProfile?.data;
-  // const isLoading = recruiterLoading || jobseekerLoading
-  const isLoading = recruiterLoading;
+  
+  const isLoading = recruiterLoading || jobseekerLoading
+
 
   if (isLoading) {
     return <Loader />;
@@ -28,9 +33,11 @@ const PrivateRoute = () => {
 
   // If token is present, allow access
   if (token && profileData) {
+
    
     return <Outlet />;
   } else if (token && !profileData) {
+    
    
     return <Navigate to="/create-profile1" />;
   }

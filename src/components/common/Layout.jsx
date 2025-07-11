@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import SignoutModal from "../modals/SignoutModal";
 import Loader from "./Loader";
 
+
 const Layout = () => {
   const location = useLocation();
   const { startupId } = useParams();
