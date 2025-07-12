@@ -56,7 +56,7 @@ const CreateProfile2Form = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      experience: [
+      workExperiences: [
         {
           title: "",
           employmentType: "",
@@ -72,12 +72,15 @@ const CreateProfile2Form = () => {
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "experience",
+    name: "workExperiences",
   });
 
   const [preview, setPreview] = useState(profile);
   const profileImage = watch("profileImage");
+
+
   const statusValue = watch("status");
+
 
   useEffect(() => {
     if (profileImage && profileImage[0]) {
@@ -153,7 +156,7 @@ const CreateProfile2Form = () => {
     const formData = new FormData();
 
     for (let key in payload) {
-      if (key === "experience" && Array.isArray(payload[key])) {
+      if (key === "workExperiences" && Array.isArray(payload[key])) {
         formData.append(key, JSON.stringify(payload[key]));
       } else if (payload[key] !== undefined) {
         formData.append(key, payload[key]);
@@ -168,12 +171,14 @@ const CreateProfile2Form = () => {
       formData.append("profileImage", imageFile);
     }
 
-   
-
-    console.log("SUBMIT DATA : ", payload);
-    console.log("formdata : ", formData);
+  
+  
 
     console.log("Final payload  sent to backend:", payload);
+   console.log("FormData contents:");
+for (let pair of formData.entries()) {
+  console.log(`${pair[0]}: ${pair[1]}`);
+}
 
     try {
       let response;
@@ -207,7 +212,7 @@ const CreateProfile2Form = () => {
       payload.primaryInterest = data.primaryInterest;
       payload.status = data.status;
       if (data.status === "Experienced") {
-        payload.experience = data.experience; // array of objects
+        payload.workExperiences = data.workExperiences; // array of objects
       }
     }
 
@@ -239,7 +244,9 @@ const CreateProfile2Form = () => {
               accept="image/*"
               {...register("profileImage")}
               className="hidden"
-              onChange={(e) => setValue("profileImage", e.target.files)}
+              onChange={(e) =>
+                setValue("profileImage", Array.from(e.target.files))
+              }
             />
             <span className="text-[12px] flex items-center gap-x-1 text-black-200 font-semibold text-center">
               <img src={pen} alt="pen" />
@@ -340,7 +347,7 @@ const CreateProfile2Form = () => {
                   <p className="">Title</p>
                   <input
                     type="text"
-                    {...register(`experience.${index}.title`)}
+                    {...register(`workExperiences.${index}.title`)}
                     className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
                 </label>
@@ -349,7 +356,7 @@ const CreateProfile2Form = () => {
                 <label>
                   <p className="">Employment Type</p>
                   <select
-                    {...register(`experience.${index}.employmentType`)}
+                    {...register(`workExperiences.${index}.employmentType`)}
                     className="form-select w-full border border-white-400 rounded py-3 px-3 drop text-[12px]"
                     defaultValue=""
                   >
@@ -368,7 +375,7 @@ const CreateProfile2Form = () => {
                   <p className="">Company or Organization</p>
                   <input
                     type="text"
-                    {...register(`experience.${index}.company`)}
+                    {...register(`workExperiences.${index}.company`)}
                     className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
                 </label>
@@ -378,7 +385,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">Start Month</p>
                     <select
-                      {...register(`experience.${index}.startMonth`)}
+                      {...register(`workExperiences.${index}.startMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
@@ -408,7 +415,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">Start Year</p>
                     <select
-                      {...register(`experience.${index}.startYear`)}
+                      {...register(`workExperiences.${index}.startYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
@@ -430,7 +437,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">End Month</p>
                     <select
-                      {...register(`experience.${index}.endMonth`)}
+                      {...register(`workExperiences.${index}.endMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px] "
                       defaultValue=""
                     >
@@ -460,7 +467,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">End Year</p>
                     <select
-                      {...register(`experience.${index}.endYear`)}
+                      {...register(`workExperiences.${index}.endYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >

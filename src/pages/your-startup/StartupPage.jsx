@@ -26,7 +26,7 @@ const schema = Yup.object().shape({
   companySize: Yup.string().required("Size is required"),
   companyType: Yup.string().required("Type is required"),
   companySummary: Yup.string()
-    .max(200, "Max 200 words")
+    // .max(200, "Max 200 words")
     .required("Description is required"),
   foundedIn: Yup.number()
     .typeError("Year must be a number")

@@ -44,7 +44,7 @@ const Resume = () => {
 
     try {
       await addJobseekerResume(formData).unwrap();
-      toast.error("Upload Successful!");
+      toast.sucess("Upload Successful!");
     } catch (err) {
       console.error(err);
       toast.error("Upload failed , Try again...")
@@ -138,13 +138,7 @@ const Resume = () => {
         </label>
       </div>
 
-      {/* ---- btns --- */}
-
-      <div className="flex justify-end gap-x-4 ">
-        <button className="cta-btn py-2 px-4">Save</button>
-
-        <button className="cta-btn py-2 px-4">Edit</button>
-      </div>
+  
     </div>
   );
 };
