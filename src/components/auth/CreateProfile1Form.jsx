@@ -1,17 +1,14 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { signout } from "../../redux/slices/authSlice";
+import { setCreateFormData } from "../../redux/slices/handleSlice";
 
 const CreateProfile1Form = () => {
   const userType = useSelector((state) => state.auth.userType);
-  const userProfile = useSelector((state) => state.profile.userProfile)
-  // const newUser = useSelector((state) => state.auth.newUser);
 
-  // if (userProfile) {
-  //   return <Navigate to="/community" />;
-  // }
+  // const newUser = useSelector((state) => state.auth.newUser);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -23,9 +20,8 @@ const CreateProfile1Form = () => {
   } = useForm();
 
   const onSubmit = (data) => {
-    // console.log("Inside submit function");
-    // console.log("data : " , data)
-    navigate("/create-profile2", { state: data });
+    dispatch(setCreateFormData(data));
+    navigate("/create-profile2");
   };
 
   return (

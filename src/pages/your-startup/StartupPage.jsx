@@ -8,14 +8,15 @@ import { useNavigate, Navigate } from "react-router";
 import { useRef, useState, useEffect } from "react";
 // import StartupPreviewForm from "./StartupPreviewFrom";
 import { useSelector, useDispatch } from "react-redux";
-import { setCompanyProfile } from "../../redux/slices/profileSlice";
-// import { setCompanyFormData } from "../../redux/slices/handleSlice";
-// import { setCompanyFormData } from "../../redux/slices/companyFormSlice";
+
 import { useGetCompanyQuery } from "../../redux/apis/companyApi";
 import { useCreateCompanyMutation } from "../../redux/apis/companyApi";
 import { useUpdateCompanyMutation } from "../../redux/apis/companyApi";
+import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
 import Loader from "../../components/common/Loader";
 import { toast } from "react-hot-toast";
+
+const currentYear = new Date().getFullYear();
 
 const schema = Yup.object().shape({
   companyName: Yup.string().required("Company name is required"),
@@ -25,8 +26,14 @@ const schema = Yup.object().shape({
   companySize: Yup.string().required("Size is required"),
   companyType: Yup.string().required("Type is required"),
   companySummary: Yup.string()
-    .max(200, "Max 200 words")
+    // .max(200, "Max 200 words")
     .required("Description is required"),
+  foundedIn: Yup.number()
+    .typeError("Year must be a number")
+    .integer("Year must be an integer")
+    .min(1000, "Year must be a valid 4-digit year")
+    .max(currentYear, `Year cannot be in the future`)
+    .required("Founded In year is required"),
   // websiteLink: Yup.string().url("Invalid URL").required("Website is required"), // ✅ Required now
 
   // socialLink: Yup.array()
@@ -54,6 +61,11 @@ const StartupPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  const [isEditing, setIsEditing] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState("");
+  const [companyNameLive, setCompanyNameLive] = useState("");
+  const [companyTypeLive, setCompanyTypeLive] = useState("");
+
   const {
     register,
     handleSubmit,
@@ -68,21 +80,11 @@ const StartupPage = () => {
     },
   });
 
-  // const companyProfile = useSelector((state) => state.profile.companyProfile);
-  const userProfile = useSelector((state) => state.profile.userProfile);
-
-  const [isEditing, setIsEditing] = useState(false);
-  const [hasSubmitted, setHasSubmitted] = useState("");
-  const [companyNameLive, setCompanyNameLive] = useState("");
-  const [companyTypeLive, setCompanyTypeLive] = useState("");
-
-  // const companyFormData = useSelector((state) => state.companyForm);
-
-  // const isEditing = useSelector((state) => state.handle.isEditing);
-
+  const { data: profileData, isLoading: getUserLoading } =
+    useGetRecruiterProfileQuery();
   const {
     data: companyData,
-    isLoading: getLoading,
+    isLoading: getCompanyLoading,
     // isError,
   } = useGetCompanyQuery();
 
@@ -91,20 +93,13 @@ const StartupPage = () => {
   const [updateCompany, { isLoading: updateLoading }] =
     useUpdateCompanyMutation();
 
-  const isLoading = getLoading || createLoading || updateLoading;
-
-  // if (!isLoading) {
-  //   console.log("data of api : ", companyData);
-  // }
+  const isLoading =
+    getCompanyLoading || createLoading || updateLoading || getUserLoading;
 
   // Prefill form data on fetch
 
   useEffect(() => {
     if (companyData?.data) {
-      dispatch(setCompanyProfile(companyData?.data));
-
-      // console.log("Social link ; ", companyData?.data?.socialLink)
-
       reset({
         ...companyData?.data,
         socialLink:
@@ -115,21 +110,20 @@ const StartupPage = () => {
 
       setCompanyNameLive(companyData?.data?.companyName);
       setCompanyTypeLive(companyData?.data?.companyType);
-
       //   console.log("watch after reset:", watch());
 
       setIsEditing(false); // start in preview mode
-    } else if (userProfile) {
+    } else if (profileData?.data) {
       // console.log("here when data not but userPorifle is present");
       reset({
-        companyName: userProfile?.companyName || "",
+        companyName: profileData?.data?.companyName || "",
         socialLink: [""],
       });
-      setCompanyNameLive(userProfile?.companyName || "");
-      setCompanyTypeLive(userProfile?.companyType || "");
+      setCompanyNameLive(profileData?.data?.companyName || "");
+      setCompanyTypeLive(profileData?.data?.companyType || "");
       setIsEditing(true); // start in create mode
     }
-  }, [companyData, userProfile, reset]);
+  }, [companyData, profileData, reset]);
 
   const [image, setImage] = useState(null);
   const [imageFile, setImageFile] = useState(null);
@@ -161,16 +155,16 @@ const StartupPage = () => {
     console.log("Submitting payload:", payload);
 
     try {
-      let response;
+      // let response;
       if (companyData?.data && isEditing) {
-        response = await updateCompany(payload).unwrap();
-        dispatch(setCompanyProfile(response?.data));
+        await updateCompany(payload).unwrap();
+
         setHasSubmitted("updated");
         // toast.success("Company updated successfully!");
       } else {
-        response = await createCompany(payload).unwrap();
-        dispatch(setCompanyProfile(response?.data));
-        setHasSubmitted("updated");
+        await createCompany(payload).unwrap();
+
+        setHasSubmitted("created");
         // toast.success("Company created successfully!");
       }
 
@@ -188,7 +182,7 @@ const StartupPage = () => {
       toast.success("Company created successfully!");
     }
 
-    navigate("/dashboard/team-details");
+    navigate("/dashboard/post-jobs");
     setHasSubmitted("");
   };
 
@@ -196,6 +190,12 @@ const StartupPage = () => {
     control,
     name: "socialLink",
   });
+
+  useEffect(() => {
+    if (fields.length === 0) {
+      append("");
+    }
+  }, [append, fields.length]);
 
   // const [socialLinks, setSocialLinks] = useState([""]);
 
@@ -414,11 +414,11 @@ const StartupPage = () => {
             )}
           </div>
 
-          {/* ✅ Updated row for Email + Company Type */}
-          <div className="col-span-12">
-            <div className="grid grid-cols-12 gap-4">
-              <div className="col-span-12 md:col-span-6">
-                <label className="text-sm  text-lightgray-text">
+          {/* ✅ Updated row for Email + Company Type + Founded in */}
+          <div className="col-span-12 ">
+            <div className="grid grid-cols-12 gap-2">
+              <div className="col-span-12 md:col-span-5 ">
+                <label className="text-sm  text-lightgray-text ">
                   Verify Your Work Email
                 </label>
                 <input
@@ -432,7 +432,7 @@ const StartupPage = () => {
                   </p>
                 )}
               </div>
-              <div className="col-span-12 md:col-span-6 flex flex-col gap-1">
+              <div className="col-span-12 md:col-span-4 flex flex-col gap-1 ">
                 <label className="text-sm  text-lightgray-text">
                   Company Type
                 </label>
@@ -442,7 +442,7 @@ const StartupPage = () => {
                   onChange={(e) => {
                     setCompanyTypeLive(e.target.value);
                   }}
-                  className="w-[50%] border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
+                  className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
                 >
                   {" "}
                   <option value="">Select...</option>
@@ -454,6 +454,23 @@ const StartupPage = () => {
                 {errors.companyType && (
                   <p className="text-xs text-red-500">
                     {errors.companyType.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="col-span-12 md:col-span-3 flex flex-col gap-1 ">
+                <label className="text-sm  text-lightgray-text">
+                  Founded in
+                </label>
+
+                <input
+                  {...register("foundedIn")}
+                  readOnly={!isEditing}
+                  className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] text-gray-600 "
+                />
+                {errors.foundedIn && (
+                  <p className="text-xs text-red-500">
+                    {errors.foundedIn.message}
                   </p>
                 )}
               </div>

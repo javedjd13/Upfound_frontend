@@ -11,22 +11,44 @@ import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
+import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
+import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 
-const Navbar = ({  setShowSignoutModal }) => {
+const Navbar = ({ setShowSignoutModal }) => {
   //Profile image will come from api
   //Also name of user
 
   const userType = useSelector((state) => state.auth.userType);
-  const userProfile = useSelector((state)=> state.profile.userProfile);
+
 
   const navigate = useNavigate();
 
   // const [profileImg, setProfileImg] = useState(profileImage);
   const [openDropdown, setOpenDropdown] = useState(false);
 
+  const { data: recruiterProfile } = useGetRecruiterProfileQuery(undefined, {
+    skip: userType !== "RECRUITER",
+  });
+  const { data: jobseekerProfile } = useGetJobseekerProfileQuery(undefined, {
+    skip: userType !== "JOBSEEKER",
+  });
+
+  const profileData =
+    userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
+
+
+
+  //only for recruiter to check the flow, remove later when jobseekr api's working
+    // const profileData = recruiterProfile?.data;
+
   const myRef = useRef(null);
 
   useOnClickOutside(myRef, () => setOpenDropdown(false));
+
+  // if(profileData){
+  //   console.log("Profile data in navbar : ", profileData);
+  // }
+
 
   return (
     <div className="bg-black-100 text-white-100 fixed top-0 right-0 left-0 z-[1500]">
@@ -67,19 +89,19 @@ const Navbar = ({  setShowSignoutModal }) => {
           </div>
           {/* ------- profile ----- */}
 
-          <div ref={myRef} className="relative flex text-base ">
+          <div ref={myRef} className="relative flex text-base  ">
             <div className="flex items-center gap-x-3  px-3 py-2 rounded-md ">
               <img
-                onClick={() => navigate("/dashboard/your-profile")}
-                src={profileImage}
-                alt="profile"
-                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer border"
+                onClick={() =>
+                  userType === "RECRUITER"
+                    ? navigate("/dashboard/your-profile")
+                    : navigate("/profile")
+                }
+                src={profileData ? profileData?.profilePicture : profileImage}
+                // alt="profile"
+                className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer  bg-white-100 "
               />
-              {userProfile ? (
-                <span>{userProfile.name}</span>
-              ) : (
-                <span></span>
-              )}
+              {profileData ? <span>{profileData?.name}</span> : <span></span>}
               <span
                 onClick={() => setOpenDropdown((prev) => !prev)}
                 className="text-3xl text-white cursor-pointer"
@@ -128,3 +150,6 @@ const Navbar = ({  setShowSignoutModal }) => {
 };
 
 export default Navbar;
+
+
+// Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex voluptates eos numquam magni quae aut aspernatur blanditiis illum fugit, rem odio itaque temporibus asperiores modi aliquam incidunt nemo sit ducimus. Est voluptate omnis maxime ipsum tempore distinctio quibusdam sapiente expedita perspiciatis ut! Consequatur, tempora perspiciatis, unde sit repellat hic, nemo facere eius fugit repellendus ad qui. Similique ducimus accusantium molestias aperiam obcaecati suscipit dicta nulla sed consectetur, maxime id unde reprehenderit labore quae voluptate ullam facilis ratione minima pariatur! Quas perferendis iusto itaque et dignissimos sed qui, dolores quaerat saepe ducimus repellat quam. Accusantium labore, quaerat soluta a quasi similique exercitationem voluptates placeat quas fuga quod, eveniet expedita facere assumenda non sint enim neque aut repellendus temporibus pariatur ratione! Placeat perspiciatis quam excepturi aut assumenda, unde dolorem odit aliquam voluptatum aperiam laudantium numquam in ipsam sapiente, corporis tenetur molestiae quod illum. Laborum fugiat ipsum nobis dolore in beatae delectus minima earum, iure quos eveniet quam odit quasi adipisci molestias aspernatur qui. Velit, veniam? Esse ad, sapiente impedit tempore nemo sit enim, corrupti, beatae quidem facilis consequatur voluptatibus ex fugit itaque soluta. Quis animi necessitatibus quibusdam distinctio tempore? Est culpa et quo eligendi dicta exercitationem quae dolorum illo, unde corrupti odio.

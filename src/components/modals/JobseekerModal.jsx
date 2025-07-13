@@ -2,11 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useDispatch } from "react-redux";
 import { setNewUser } from "../../redux/slices/authSlice";
+import { useNavigate } from "react-router";
 
 const JobseekerModal = ({ isOpen, setShowModal }) => {
   if (!isOpen) return null;
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleYes = () => {
     setShowModal(false);

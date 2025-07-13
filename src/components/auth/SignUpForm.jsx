@@ -9,7 +9,7 @@ import {
   useLazyGetJobseekerProfileQuery,
 } from "../../redux/apis/profileApi";
 import { setNewUser } from "../../redux/slices/authSlice";
-import { setUserProfile } from "../../redux/slices/profileSlice";
+
 import Loader from "../common/Loader";
 
 const SignUpForm = () => {
@@ -47,12 +47,12 @@ const SignUpForm = () => {
     return true;
   };
 
-  // ✅ Google Sign Up
+  //  Google Sign Up
   const handleGoogleSignIn = async () => {
     const data = await loginWithGoogle(userType);
     // console.log("data.existSuer: ", data);
     if (data?.alreadyExistuser) {
-      // console.log("data.existSuer: ", data?.alreadyExistuser);
+      console.log("data.existSuer: ", data?.alreadyExistuser);
       dispatch(setNewUser(false));
       try {
         let userProfile;
@@ -62,21 +62,26 @@ const SignUpForm = () => {
           userProfile = await getJobseekerProfile().unwrap();
         }
 
-        dispatch(setUserProfile(userProfile.data));
-        navigate("/community");
+
+        if (userProfile?.data) {
+          navigate("/community");
+        } else {
+          navigate("/create-profile1");
+        }
       } catch (err) {
+
         console.log("No profile found, redirecting to create profile...");
-        dispatch(setNewUser(true));  
+        dispatch(setNewUser(true));
         navigate("/create-profile1");
       }
     } else {
-      // console.log("comes in login else part")
+      console.log("comes in login else part , not exist user")
       dispatch(setNewUser(true));
       navigate("/create-profile1");
     }
   };
 
-  // ✅ Handle Phone Submit
+  //  Handle Phone Submit
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
@@ -84,7 +89,7 @@ const SignUpForm = () => {
     navigate("/verify-phone", { state: phone });
   };
 
-  // ✅ Show Loader
+  //  Show Loader
   if (isLoading) return <Loader />;
 
   return (

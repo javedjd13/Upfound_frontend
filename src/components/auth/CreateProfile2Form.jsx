@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
-import { useLocation, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { useCreateRecruiterProfileMutation } from "../../redux/apis/profileApi";
 import { useCreateJobseekerProfileMutation } from "../../redux/apis/profileApi";
 import Loader from "../common/Loader";
-import { setUserProfile } from "../../redux/slices/profileSlice";
+
 import { toast } from "react-hot-toast";
 
 const primaryInterestOptions = [
@@ -25,31 +25,25 @@ const primaryInterestOptions = [
 ];
 
 const CreateProfile2Form = () => {
-  const location = useLocation();
-  const previousData = location.state;
   const navigate = useNavigate();
 
   const userType = useSelector((state) => state.auth.userType);
-  const dispatch = useDispatch();
+  const createFormData = useSelector((state) => state.handle.createFormData);
 
   useEffect(() => {
-    if (!previousData) {
+    if (!createFormData) {
       navigate("/create-profile1");
     }
-  }, []);
+  }, [createFormData]);
 
   // const [createRecruiterProfile, { data, error, isLoading }] =
   //   useCreateRecruiterProfileMutation();
 
-  const [
-    createRecruiterProfile,
-    { error: recruiterError, isLoading: recruiterLoading },
-  ] = useCreateRecruiterProfileMutation();
+  const [createRecruiterProfile, { isLoading: recruiterLoading }] =
+    useCreateRecruiterProfileMutation();
 
-  const [
-    createJobseekerProfile,
-    { error: jobSeekrError, isLoading: jobseekerLoading },
-  ] = useCreateJobseekerProfileMutation();
+  const [createJobseekerProfile, { isLoading: jobseekerLoading }] =
+    useCreateJobseekerProfileMutation();
 
   const isLoading = recruiterLoading || jobseekerLoading;
 
@@ -62,7 +56,7 @@ const CreateProfile2Form = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      experience: [
+      workExperiences: [
         {
           title: "",
           employmentType: "",
@@ -78,12 +72,15 @@ const CreateProfile2Form = () => {
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "experience",
+    name: "workExperiences",
   });
 
   const [preview, setPreview] = useState(profile);
   const profileImage = watch("profileImage");
+
+
   const statusValue = watch("status");
+
 
   useEffect(() => {
     if (profileImage && profileImage[0]) {
@@ -135,13 +132,19 @@ const CreateProfile2Form = () => {
 
   const onSubmit = async (optionalData) => {
     const previousDataOb = {
-      name: previousData?.name,
-      phoneNumber: previousData?.phoneNumber,
-      emailId: previousData?.emailId,
-      location: previousData?.location,
+      name: createFormData?.name,
+      phoneNumber: createFormData?.phoneNumber,
+
+      location: createFormData?.location,
       ...(userType === "RECRUITER" && {
-        companyName: previousData?.companyName,
-        designation: previousData?.designation,
+        emailId: createFormData?.emailId,
+        companyName: createFormData?.companyName,
+        designation: createFormData?.designation,
+      }),
+
+      ...(userType === "JOBSEEKER" && {
+        email: createFormData?.emailId,
+   
       }),
     };
 
@@ -150,23 +153,43 @@ const CreateProfile2Form = () => {
       ...optionalData,
     };
 
-    // Remove any undefined values
-    Object.keys(payload).forEach(
-      (key) => payload[key] === undefined && delete payload[key]
-    );
+    const formData = new FormData();
 
-    // console.log("Final payload  sent to backend:", payload);
+    for (let key in payload) {
+      if (key === "workExperiences" && Array.isArray(payload[key])) {
+        formData.append(key, JSON.stringify(payload[key]));
+      } else if (payload[key] !== undefined) {
+        formData.append(key, payload[key]);
+      }
+    }
+
+  
+
+    const imageFile =
+      optionalData?.profileImage?.[0] || watch("profileImage")?.[0];
+    if (imageFile) {
+      formData.append("profileImage", imageFile);
+    }
+
+  
+  
+
+    console.log("Final payload  sent to backend:", payload);
+   console.log("FormData contents:");
+for (let pair of formData.entries()) {
+  console.log(`${pair[0]}: ${pair[1]}`);
+}
 
     try {
       let response;
       if (userType === "RECRUITER") {
         response = await createRecruiterProfile(payload).unwrap();
       } else if (userType === "JOBSEEKER") {
-        response = await createJobseekerProfile(payload).unwrap();
+        response = await createJobseekerProfile(formData).unwrap();
       }
 
       // console.log("Profile created:", response);
-      dispatch(setUserProfile(response?.data));
+
       toast.success("Profile Created Successfully");
       navigate("/community");
     } catch (err) {
@@ -176,10 +199,9 @@ const CreateProfile2Form = () => {
   };
 
   const handleNext = async (data) => {
-    //here we also handle profile image , because we send json data so till we cant send files
-
     const payload = {
       tagline: data.tagline,
+      profileImage: data.profileImage,
     };
 
     if (userType === "RECRUITER") {
@@ -187,10 +209,10 @@ const CreateProfile2Form = () => {
     }
 
     if (userType === "JOBSEEKER") {
-      payload.interest = data.interest;
+      payload.primaryInterest = data.primaryInterest;
       payload.status = data.status;
       if (data.status === "Experienced") {
-        payload.experience = data.experience; // array of objects
+        payload.workExperiences = data.workExperiences; // array of objects
       }
     }
 
@@ -222,7 +244,9 @@ const CreateProfile2Form = () => {
               accept="image/*"
               {...register("profileImage")}
               className="hidden"
-              onChange={(e) => setValue("profileImage", e.target.files)}
+              onChange={(e) =>
+                setValue("profileImage", Array.from(e.target.files))
+              }
             />
             <span className="text-[12px] flex items-center gap-x-1 text-black-200 font-semibold text-center">
               <img src={pen} alt="pen" />
@@ -268,7 +292,7 @@ const CreateProfile2Form = () => {
               id="interest"
               className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
               defaultValue=""
-              {...register("interest")}
+              {...register("primaryInterest")}
             >
               <option value="" disabled className="">
                 Primary Interest
@@ -279,8 +303,10 @@ const CreateProfile2Form = () => {
                 </option>
               ))}
             </select>
-            {errors.interest && (
-              <p className="text-red-500 text-sm">{errors.interest.message}</p>
+            {errors.primaryInterest && (
+              <p className="text-red-500 text-sm">
+                {errors.primaryInterest.message}
+              </p>
             )}
           </label>
         )}
@@ -321,7 +347,7 @@ const CreateProfile2Form = () => {
                   <p className="">Title</p>
                   <input
                     type="text"
-                    {...register(`experience.${index}.title`)}
+                    {...register(`workExperiences.${index}.title`)}
                     className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
                 </label>
@@ -330,7 +356,7 @@ const CreateProfile2Form = () => {
                 <label>
                   <p className="">Employment Type</p>
                   <select
-                    {...register(`experience.${index}.employmentType`)}
+                    {...register(`workExperiences.${index}.employmentType`)}
                     className="form-select w-full border border-white-400 rounded py-3 px-3 drop text-[12px]"
                     defaultValue=""
                   >
@@ -349,7 +375,7 @@ const CreateProfile2Form = () => {
                   <p className="">Company or Organization</p>
                   <input
                     type="text"
-                    {...register(`experience.${index}.company`)}
+                    {...register(`workExperiences.${index}.company`)}
                     className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
                 </label>
@@ -359,7 +385,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">Start Month</p>
                     <select
-                      {...register(`experience.${index}.startMonth`)}
+                      {...register(`workExperiences.${index}.startMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
@@ -389,7 +415,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">Start Year</p>
                     <select
-                      {...register(`experience.${index}.startYear`)}
+                      {...register(`workExperiences.${index}.startYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
@@ -411,7 +437,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">End Month</p>
                     <select
-                      {...register(`experience.${index}.endMonth`)}
+                      {...register(`workExperiences.${index}.endMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px] "
                       defaultValue=""
                     >
@@ -441,7 +467,7 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">End Year</p>
                     <select
-                      {...register(`experience.${index}.endYear`)}
+                      {...register(`workExperiences.${index}.endYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >

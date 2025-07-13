@@ -1,30 +1,44 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import { useAddJobseekerPreferencesMutation } from "../../redux/apis/profileApi";
+import Loader from "../common/Loader";
+import { toast } from "react-hot-toast";
 
 const preferencesData = [
   {
-    name: "jobLookingStatus",
-    label: "Are you actively looking for a job?",
-    options: [
-      "Actively looking for opportunities",
-      "Open to offers",
-      "Not looking",
-    ],
+    name: "activelyLooking",
+    label: "Are you actively looking for a job?*",
+    options: ["Actively looking ", "Open to Work", "Not looking Now"],
+    isRequired: true,
   },
   {
     name: "workArrangement",
     label: "What is your preferred work arrangement?",
-    options: ["Remote", "On-site", "Hybrid"],
+    options: ["Remote", "Onsite", "Hybrid"],
+    isRequired: false,
   },
   {
-    name: "startupStage",
+    name: "startupStagePreference",
     label: "Start Up Stage Preference?",
-    options: ["Idea Stage", "Growth Stage", "Established"],
+    options: [
+      "Early-Stage (0-10 members)",
+      "Growth Stage (10-50 members)",
+      "Mature Stage (50+ members)",
+    ],
+    isRequired: false,
   },
   {
     name: "jobType",
     label: "What type of job are you interested in?",
-    options: ["Full-time", "Part-time", "Freelance", "Contractor"],
+    options: [
+      
+      "Internships",
+      "Full-Time",
+      "Freelance / Gig",
+      "Part-Time",
+      "Co-Founder Roles",
+    ],
+    isRequired: false,
   },
 ];
 
@@ -35,10 +49,24 @@ const Preferences = () => {
     formState: { errors },
   } = useForm();
 
-  //Add submit handle
+  const [addJobseekerPreference, { isLoading }] =
+    useAddJobseekerPreferencesMutation();
 
+  const onSubmit = async (data) => {
+    console.log("All data of preference : ", data);
+
+    // try {
+    //   await addJobseekerPreference(data).unwrap();
+    //   toast.success("Preferences Added Successfully");
+    // } catch (err) {
+    //   console.error("Error while adding preference: ", err);
+    //   toast.error("Please try again!");
+    // }
+  };
+
+  if (isLoading) return <Loader />;
   return (
-    <form className="flex flex-col gap-y-6 ">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-y-6 ">
       <div className="flex flex-col ">
         {preferencesData.map((data, idx) => (
           <div
@@ -55,11 +83,19 @@ const Preferences = () => {
             </label>
 
             <select
-              className="w-[40%] border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter"
-              {...register(data.name, { required: "This field is required" })}
+              className="w-[40%] border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter drop-weight"
+              // {...register(data.name, { required: "This field is required" })}
+              {...register(
+                data.name,
+                data.isRequired ? { required: "This field is required" } : {}
+              )}
             >
+              <option  value="" className=" ">
+              Select
+              </option>
+
               {data.options.map((opt, i) => (
-                <option key={i} value={opt} className="font-inter ">
+                <option key={i} value={opt} className=" ">
                   {opt}
                 </option>
               ))}
@@ -74,9 +110,11 @@ const Preferences = () => {
       </div>
 
       {/* ---- btns --- */}
-      
+
       <div className="flex justify-end gap-x-4 ">
-        <button className="cta-btn py-2 px-4">Save</button>
+        <button type="submit" className="cta-btn py-2 px-4">
+          Save
+        </button>
 
         <button className="cta-btn py-2 px-4">Edit</button>
       </div>

@@ -1,5 +1,5 @@
 import { Apiservices } from "../api-service";
-
+import { TAGS } from "../tags";
 
 export const profileApi = Apiservices.injectEndpoints({
   endpoints: (builder) => ({
@@ -9,51 +9,75 @@ export const profileApi = Apiservices.injectEndpoints({
         method: "POST",
         body: profileData,
       }),
-      invalidatesTags: [{ type: "User", id: "LIST" }],
+      invalidatesTags: [TAGS.USER],
     }),
 
     getRecruiterProfile: builder.query({
-      query: () => ({
+      query: () => "/recruiter/profile",
+      providesTags: [TAGS.USER],
+    }),
+
+    updateRecruiterProfile: builder.mutation({
+      query: (updatedData) => ({
         url: "/recruiter/profile",
-        method: "GET",
+        method: "PUT",
+        body: updatedData,
       }),
-      providesTags: [{ type: "User", id: "LIST" }],
+      invalidatesTags: [TAGS.USER],
     }),
 
     createJobseekerProfile: builder.mutation({
       query: (profileData) => ({
-        url: "/jobseeker/profile",
+        url: "/user/profile",
         method: "POST",
         body: profileData,
       }),
-      invalidatesTags: [{ type: "User", id: "LIST" }],
+      invalidatesTags: [TAGS.USER],
+    }),
+
+    addJobseekerResume: builder.mutation({
+      query: (resume) => ({
+        url: "/user/resume",
+        method: "POST",
+        body: resume,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
+
+    addJobseekerPreferences: builder.mutation({
+      query: (preferenceData) => ({
+        url: "/user/preferences",
+        method: "POST",
+        body: preferenceData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
+
+    addJobseekerCulture: builder.mutation({
+      query: (cultureData) => ({
+        url: "/user/culture",
+        method: "POST",
+        body: cultureData,
+      }),
+      invalidatesTags: [TAGS.USER],
     }),
 
     getJobseekerProfile: builder.query({
-      query: () => ({
-        url: "/jobseeker/profile",
-        method: "GET",
-      }),
-      providesTags: [{ type: "User", id: "LIST" }],
+      query: () => "/user/userinfo",
+      providesTags: [TAGS.USER],
     }),
-
-    // createCompanyProfile: builder.mutation({
-    //   query: (profileData) => ({
-    //     url: "/recruiter/company",
-    //     method: "POST",
-    //     body: profileData,
-    //   }),
-    //   invalidatesTags: [{ type: "Company", id: "LIST" }],
-    // }),
   }),
 });
 
 export const {
   useCreateRecruiterProfileMutation,
-  useCreateJobseekerProfileMutation,
   useLazyGetRecruiterProfileQuery,
-  useGetRecruiterProfileQuery,
-  useGetJobseekerProfileQuery,
   useLazyGetJobseekerProfileQuery,
-//   useCreateCompanyProfileMutation,
+  useGetRecruiterProfileQuery,
+  useUpdateRecruiterProfileMutation,
+  useCreateJobseekerProfileMutation,
+  useAddJobseekerResumeMutation,
+  useAddJobseekerPreferencesMutation,
+  useAddJobseekerCultureMutation,
+  useGetJobseekerProfileQuery,
 } = profileApi;

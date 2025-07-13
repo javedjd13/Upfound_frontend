@@ -7,7 +7,7 @@ const initialState = {
   // user: "jobseeker",
   sidebarOpen: false,
   companyTab: "popular",
-  companyFormData: null,
+  createFormData : null,
   isEditing : false,
 };
 
@@ -28,8 +28,8 @@ const handleSlice = createSlice({
       state.companyTab = value.payload;
     },
 
-    setCompanyFormData(state, value){
-      state.companyFormData = value.payload;
+    setCreateFormData(state , value){
+      state.createFormData = value.payload;
     },
 
     setIsEditing(state, value){
@@ -45,6 +45,6 @@ const handleSlice = createSlice({
   },
 });
 
-export const { setSidebarOpen, setCompanyTab, setCompanyFormData , setIsEditing } = handleSlice.actions;
+export const { setSidebarOpen, setCompanyTab , setCreateFormData, setIsEditing } = handleSlice.actions;
 
 export default handleSlice.reducer;

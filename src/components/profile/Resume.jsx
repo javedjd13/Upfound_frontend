@@ -1,10 +1,15 @@
 import React from "react";
 import { useState } from "react";
 import { FiUpload } from "react-icons/fi";
+import { useAddJobseekerResumeMutation } from "../../redux/apis/profileApi";
+import {toast} from 'react-hot-toast'
 
 const Resume = () => {
   const [file, setFile] = useState(null);
   const [message, setMessage] = useState("");
+
+  const [addJobseekerResume, { isLoading, isError, isSuccess }] =
+    useAddJobseekerResumeMutation();
 
   const handleFileChange = async (e) => {
     const uploadedFile = e.target.files[0];
@@ -23,12 +28,31 @@ const Resume = () => {
       return;
     }
 
+    // Validation , file size less than 5mb
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    if (uploadedFile.size > maxSize) {
+      setMessage("File size must be less than 5MB.");
+      return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("resume", uploadedFile);
+
     setFile(uploadedFile);
-    setMessage("Uploading...");
+    setMessage("");
 
-    setMessage("Upload successful!");
+    try {
+      await addJobseekerResume(formData).unwrap();
+      toast.sucess("Upload Successful!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Upload failed , Try again...")
+    }
 
-    // 👉 Replace with your backend endpoint
+  
+
+    //  Replace with your backend endpoint
     // const formData = new FormData();
     // formData.append("resume", uploadedFile);
 
@@ -85,8 +109,16 @@ const Resume = () => {
               </span>
             </div>
           )}
+          {message && <p className="text-sm text-red-600">{message}</p>}
+          {isLoading && <p className="text-sm text-blue-800">Uploading...</p>}
+          {isSuccess && (
+            <p className="text-sm text-green-600">Upload successful!</p>
+          )}
+          {isError && (
+            <p className="text-sm text-red-600">Upload failed. Try again.</p>
+          )}
 
-          {message && (
+          {/* {message && (
             <p
               className={`text-sm ${
                 message.includes("success") ? "text-green-600" : "text-red-500"
@@ -94,7 +126,7 @@ const Resume = () => {
             >
               {message}
             </p>
-          )}
+          )} */}
 
           <input
             id="file-upload"
@@ -106,13 +138,7 @@ const Resume = () => {
         </label>
       </div>
 
-      {/* ---- btns --- */}
-
-      <div className="flex justify-end gap-x-4 ">
-        <button className="cta-btn py-2 px-4">Save</button>
-
-        <button className="cta-btn py-2 px-4">Edit</button>
-      </div>
+  
     </div>
   );
 };

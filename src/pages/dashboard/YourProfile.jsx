@@ -3,12 +3,11 @@ import { useSelector } from "react-redux";
 import ManageProfileForm from "../../components/dashboard/your-profile/ManageProfileform";
 
 const YourProfile = () => {
-  const { sidebarOpen } = useSelector((state) => state.handle);
+  // const { sidebarOpen } = useSelector((state) => state.handle);
 
   return (
     <div
       className={` 
-           
           
           `}
     >
