@@ -15,8 +15,8 @@ const baseQuery = fetchBaseQuery({
 });
 
 export const Apiservices = createApi({
-  reducerPath: "apiservices", // 🔁 unique slice key 
+  reducerPath: "apiservices",
   baseQuery,
-  tagTypes: ["User", "Company", "Job"], //  declare all your data tags here
-  endpoints: (builder) => ({}), //  add actual endpoints 
+  tagTypes: ["User", "Company", "Job"],
+  endpoints: (builder) => ({}),
 });
