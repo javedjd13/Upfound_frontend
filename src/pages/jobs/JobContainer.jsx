@@ -6,10 +6,12 @@ import { useGetAllStartupsQuery } from "../../redux/apis/jobApi";
 import { useGetNewJobsQuery } from "../../redux/apis/jobApi";
 import { useGetProfileBasedJobsQuery } from "../../redux/apis/jobApi";
 import { useGetPopularJobsQuery } from "../../redux/apis/jobApi";
-import Loader from "../../components/common/Loader";
+// import Loader from "../../components/common/Loader";
 import { filterData } from "../../utils/filteredData";
 import { useMemo } from "react";
 import { category } from "../../data/jobs-category";
+import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
+
 
 // import { useParams } from "react-router";
 import { useNavigate } from "react-router";
