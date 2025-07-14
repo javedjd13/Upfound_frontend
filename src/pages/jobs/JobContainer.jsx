@@ -108,6 +108,29 @@ const JobContainer = () => {
 
   // if (isLoading) return <Loader />;
 
+
+    const handleChange = (field) => (e) => {
+      setFilters((prev) => ({ ...prev, [field]: e.target.value }));
+    };
+
+    const renderSelect = (label, field, options) => (
+      <select
+        className="border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
+        value={filters[field]}
+        onChange={handleChange(field)}
+      >
+        <option value="">{label}</option>
+        {options.map((opt, idx) => (
+          <option key={idx} value={opt.value}>
+            {opt.label || opt.title}
+          </option>
+        ))}
+      </select>
+    );
+
+    const { data: cityOptions = [], isLoading, isError } = useGetCitiesQuery();
+    console.log("Formatted city options:", cityOptions);
+
   return (
     <div
       className={` h-full  bg-offwhite-bg pb-12  
