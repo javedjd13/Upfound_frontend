@@ -3,6 +3,9 @@ import { TAGS } from "../tags";
 
 export const profileApi = Apiservices.injectEndpoints({
   endpoints: (builder) => ({
+
+    //recruiter  profile api 
+
     createRecruiterProfile: builder.mutation({
       query: (profileData) => ({
         url: "/recruiter/profile",
@@ -26,6 +29,8 @@ export const profileApi = Apiservices.injectEndpoints({
       invalidatesTags: [TAGS.USER],
     }),
 
+    // jobeeker profile api
+    
     createJobseekerProfile: builder.mutation({
       query: (profileData) => ({
         url: "/user/profile",

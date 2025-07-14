@@ -405,8 +405,8 @@ for (let pair of formData.entries()) {
                         "Oct",
                         "Nov",
                         "Dec",
-                      ].map((m) => (
-                        <option key={m} value={m}>
+                      ].map((m , idx) => (
+                        <option key={m} value={idx+1}>
                           {m}
                         </option>
                       ))}
@@ -457,8 +457,8 @@ for (let pair of formData.entries()) {
                         "Oct",
                         "Nov",
                         "Dec",
-                      ].map((m) => (
-                        <option key={m} value={m}>
+                      ].map((m , idx) => (
+                        <option key={m} value={idx+1}>
                           {m}
                         </option>
                       ))}

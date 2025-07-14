@@ -9,106 +9,115 @@ import ApplyModal from "../../components/modals/applyModal";
 import CompleteProfile from "../../components/modals/CompleteProfile";
 import {toast} from "react-hot-toast";
 import { useSelector } from "react-redux";
+import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
+import Loader from "../../components/common/Loader";
 
 
 
 const StartupContainer = () => {
-
   const navigate = useNavigate();
   const location = useLocation();
 
-
   const { sidebarOpen } = useSelector((state) => state.handle);
 
-    //here based on params we call api for startup
-    const {startupId ,  jobId} = useParams();
-    const [openApplyModal, setOpenApplyModal] = useState(false);
-    const [completeProfile , setCompleteProfile] = useState(false);
+  //here based on params we call api for startup
+  const { startupId, jobId } = useParams();
+  const [openApplyModal, setOpenApplyModal] = useState(false);
+  const [completeProfile, setCompleteProfile] = useState(false);
 
-    let jobData = "";
+  let jobData = "";
 
+  const { data, isLoading } = useGetStartupDetailsByIdQuery(startupId);
 
-    const singleStartupData = startupData.filter(
-        (startup) => startup.id == startupId
-      )[0];    
+  // if (data) {
+  //   console.log("Clg ke andr ka data : ", data?.data);
+  // }
 
-      
-    if(jobId){
-      jobData = singleStartupData.jobs.filter(
-        (job) => job.id == jobId)[0];
-   }
+  const singleStartupData = data?.data;
 
-  
+  //   if(jobId){
+  //     jobData = singleStartupData.jobs.filter(
+  //       (job) => job.id == jobId)[0];
+  //  }
 
+  // const [activeTab, setActiveTab] = useState(
+  //   jobId || location.pathname.includes("jobs") ? "jobs" : "overview"
+  // );
 
+    const [activeTab, setActiveTab] = useState("overview");
 
-     const [activeTab, setActiveTab] = useState(jobId || location.pathname.includes("jobs") ? "jobs" : "overview");
+  const tabs = [
+    {
+      label: "Company Overview",
+      value: "overview",
+      path: `/startups/${startupId}/overview`,
+    },
+    {
+      label: "Jobs",
+      value: "jobs",
+      path: `/startups/${startupId}/jobs`,
+    },
+    {
+      label: "Culture and Benefits",
+      value: "culture",
+      path: `/startups/${startupId}/cultureandbenefits`,
+    },
+  ];
 
-    const tabs = [
-      {
-        label: "Company Overview",
-        value: "overview",
-        path: `/startups/${startupId}/overview`,
-      },
-      {
-        label: "Jobs",
-        value: "jobs",
-        path: `/startups/${startupId}/jobs`,
-      },
-      {
-        label: "Culture and Benefits",
-        value: "culture",
-        path: `/startups/${startupId}/cultureandbenefits`,
-      },
-    ];
+  // keep activeTab in sync with route
+  useEffect(() => {
+    if (jobId) {
+      setActiveTab("jobs");
+    } else if (location.pathname.includes("jobs")) {
+      setActiveTab("jobs");
+    } else if (location.pathname.includes("culture")) {
+      setActiveTab("culture");
+    } else {
+      setActiveTab("overview");
+    }
+  }, [location.pathname, jobId]);
 
+  const currentURL = `${window.location.origin}${location.pathname}`;
 
- 
-    const currentURL = `${window.location.origin}${location.pathname}`;
-
-    const shareHandle = async() => {
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: document.title,
-            text: "Check this out!",
-            url: currentURL,
-          });
-          // toast.success("Link shared successfully!");
-        } catch (err) {
-          // console.error("Share failed:", err.message);
-          toast.error("Share failed. Please try again.");
-        }
-      } else {
-        // Fallback: copy to clipboard
-        try {
-          await navigator.clipboard.writeText(currentURL);
-          toast.success("Link copied to clipboard!");
-        } catch (err) {
-          // console.error("Copy failed:", err.message);
-          toast.error("Copy failed. Please try again.");
-        }
+  const shareHandle = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          text: "Check this out!",
+          url: currentURL,
+        });
+        // toast.success("Link shared successfully!");
+      } catch (err) {
+        // console.error("Share failed:", err.message);
+        toast.error("Share failed. Please try again.");
+      }
+    } else {
+      // Fallback: copy to clipboard
+      try {
+        await navigator.clipboard.writeText(currentURL);
+        toast.success("Link copied to clipboard!");
+      } catch (err) {
+        // console.error("Copy failed:", err.message);
+        toast.error("Copy failed. Please try again.");
       }
     }
+  };
 
-    const saveHandle = () => {
+  const saveHandle = () => {};
 
-    }
+  const applyHandler = (jobId) => {
+    // here first we have to check job seeker profile is completed or not
+    //if not completed
 
-    const applyHandler = (jobId) => {
+    // setCompleteProfile(true);
 
-      // here first we have to check job seeker profile is completed or not
-      //if not completed
+    //if completed
 
-        // setCompleteProfile(true);
+    setOpenApplyModal(true);
+  };
 
-      //if completed 
-
-      setOpenApplyModal(true);
-
-    }
-
+  if (isLoading) return <Loader />;
   return (
     <div className=" pt-12 pb-12 w-full  bg-offwhite-bg  ">
       <div
@@ -126,8 +135,8 @@ const StartupContainer = () => {
             <div className="flex items-center gap-x-8 ">
               <div className="w-[80px] rounded-[6px] bg-lightgray-200">
                 <img
-                  src={company}
-                  alt={singleStartupData.companyName}
+                  src={singleStartupData?.companyPic || company}
+                  alt={singleStartupData?.companyName}
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -148,7 +157,7 @@ const StartupContainer = () => {
               {/* ----- share or apply btn ----- */}
               {jobId ? (
                 <button
-                  onClick={() => applyHandler(jobId)}
+                  // onClick={() => applyHandler(jobId)}
                   className="cta-btn py-2 px-4 "
                 >
                   Apply
@@ -171,8 +180,6 @@ const StartupContainer = () => {
               </button>
             </div>
           </div>
-
-
 
           {/* ----- tabs part ----- */}
 

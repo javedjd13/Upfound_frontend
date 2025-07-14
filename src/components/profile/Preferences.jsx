@@ -8,7 +8,7 @@ const preferencesData = [
   {
     name: "activelyLooking",
     label: "Are you actively looking for a job?*",
-    options: ["Actively looking ", "Open to Work", "Not looking Now"],
+    options: ["Actively Looking", "Open to Work", "Not Looking Now"],
     isRequired: true,
   },
   {
@@ -31,7 +31,6 @@ const preferencesData = [
     name: "jobType",
     label: "What type of job are you interested in?",
     options: [
-      
       "Internships",
       "Full-Time",
       "Freelance / Gig",
@@ -55,13 +54,13 @@ const Preferences = () => {
   const onSubmit = async (data) => {
     console.log("All data of preference : ", data);
 
-    // try {
-    //   await addJobseekerPreference(data).unwrap();
-    //   toast.success("Preferences Added Successfully");
-    // } catch (err) {
-    //   console.error("Error while adding preference: ", err);
-    //   toast.error("Please try again!");
-    // }
+    try {
+      await addJobseekerPreference(data).unwrap();
+      toast.success("Preferences Added Successfully");
+    } catch (err) {
+      console.error("Error while adding preference: ", err);
+      toast.error("Please try again!");
+    }
   };
 
   if (isLoading) return <Loader />;

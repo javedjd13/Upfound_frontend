@@ -1,16 +1,18 @@
 import React from "react";
 import { useSelector } from "react-redux";
 // import { useOutletContext } from "react-router";
-import { startupData } from "../../data/startup-data";
+// import { startupData } from "../../data/startup-data";
 import StartupJobCard from "../../components/jobs/StartupJobCard";
+import { useOutletContext } from "react-router";
 
 
 const Startups = () => {
 
         const { sidebarOpen } = useSelector((state) => state.handle);
+          const { filteredJobData} = useOutletContext();
 
-    //here we call api for startups data or if possible we can send it from parent component in outlet context
 
+// console.log("filterde Data in startups : ", filteredJobData);
 
     return (
       <div
@@ -20,8 +22,8 @@ const Startups = () => {
           
           `}
       >
-        {startupData.map((startup) => (
-          <StartupJobCard key={startup.id} data={startup} />
+        {filteredJobData.map((startup , idx) => (
+          <StartupJobCard key={ idx} data={startup} />
         ))}
       </div>
     );

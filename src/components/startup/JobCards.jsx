@@ -1,47 +1,60 @@
-import React from 'react'
+import React from "react";
 import { BsDot } from "react-icons/bs";
-import { dateFormatter } from '../../utils/dateFormatter';
-import { useParams , useNavigate} from 'react-router';
+import { dateFormatter } from "../../utils/dateFormatter";
+import { useParams, useNavigate } from "react-router";
+import { formatExperience } from "../../utils/formatExperience";
 
+const JobCards = ({ jobData }) => {
+  const navigate = useNavigate();
+  const { startupId } = useParams();
 
-const JobCards = ({jobData}) => {
-
-    const navigate = useNavigate();
-    const {startupId} = useParams();
+  console.log("jobData: ", jobData);
 
   return (
-    <div
-     
-      className="flex flex-col gap-y-3 pt-4 pb-10 px-4 border-b border-lightgray-200"
-    >
+    <div className="flex flex-col gap-y-3 pt-4 pb-10 px-4 border-b border-lightgray-200">
       {/* -----  upper part --- */}
 
       <div className="flex flex-col gap-y-1">
         <div className="flex gap-x-8 justify-between items-center">
-          <h2 className="text-lg font-semibold capitalize">{jobData.role}</h2>
+          <h2 className="text-lg font-semibold capitalize">
+            {jobData?.jobRole || "UI UX"}
+          </h2>
           <span className="text-[13px] text-lightgray-icon font-medium">
             {" "}
-            {dateFormatter(jobData.datePosted)}{" "}
+            {dateFormatter(jobData?.createdAt)}{" "}
           </span>
         </div>
 
-        <div className="text-lightgray-icon text-sm font-normal flex gap-x-1">
-          <span>{jobData.location}</span>
-
+        <div className="text-lightgray-text text-base font-medium flex gap-x-1">
           <p className="flex items-center">
-            <span className="text-2xl">
-              <BsDot />
-            </span>
-            <span>{`${jobData.country} (${
-              jobData.city.length > 1 ? "multiple cities" : jobData.city[0]
-            })`}</span>
+            <span>Exp - {formatExperience(jobData?.workExperience)}</span>
+          </p>
+
+          <p className="flex items-center gap-x-2">
+            <span className="h-[60%] w-[1px] bg-lightgray-text-2"></span>
+            {jobData?.salaryFrom && jobData?.salaryTo ? (
+              <span>{`${jobData?.salaryFrom}-${jobData.salaryTo} /month `}</span>
+            ) : (
+              <span>No Salary</span>
+            )}
+            +
+            {jobData?.equityFrom && jobData?.equityTo ? (
+              <span>{`${jobData?.equityFrom}% - ${jobData?.equityTo}%  `}</span>
+            ) : (
+              <span>No Equity</span>
+            )}
           </p>
 
           <p className="flex items-center">
-            <span className="text-2xl">
-              <BsDot />
-            </span>
-            <span>{`${jobData.minSalary}-${jobData.maxSalary} LPA + ${jobData.equity}`}</span>
+            <span className="h-[60%] w-[1px] bg-lightgray-text-2 "></span>
+
+            <span className="pl-2">{jobData?.workMode}</span>
+          </p>
+
+          <p className="flex items-center">
+            <span className="h-[60%] w-[1px] bg-lightgray-text-2"></span>
+
+            <span className="pl-2">{jobData?.typeOfPosition}</span>
           </p>
         </div>
       </div>
@@ -56,9 +69,9 @@ const JobCards = ({jobData}) => {
           </span>
 
           <p className="text-[15px] text-lightgray-text">
-            {jobData.jobDescription.length > 420
-              ? jobData.jobDescription.substring(0, 420) + "..."
-              : jobData.jobDescription}
+            {jobData.jobDescription.length > 400
+              ? jobData?.jobDescription.substring(0, 420) + "..."
+              : jobData?.jobDescription}
           </p>
         </div>
 
@@ -67,7 +80,7 @@ const JobCards = ({jobData}) => {
         <div className="flex justify-end">
           <button
             onClick={() => {
-              navigate(`/startups/${startupId}/jobs/${jobData.id}`);
+              navigate(`/startups/${startupId}/jobs/${jobData?._id}`);
             }}
             className="uppercase cta-btn py-2 px-6 text-base"
           >
@@ -77,6 +90,6 @@ const JobCards = ({jobData}) => {
       </div>
     </div>
   );
-}
+};
 
-export default JobCards
+export default JobCards;
