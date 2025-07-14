@@ -11,11 +11,33 @@ import { filterData } from "../../utils/filteredData";
 import { useMemo } from "react";
 import { category } from "../../data/jobs-category";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
+import {
 
+  salaryOptions,
+  skillOptions,
+  workModeOptions,
+  roleOptions,
+  experienceOptions,
+  startupTypeOptions,
+  startupStageOptions,
+} from "../../data/jobs-data";
 
 // import { useParams } from "react-router";
 import { useNavigate } from "react-router";
 import { Outlet } from "react-router";
+
+  // { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
+
+const cityOptions = [
+
+  { label: "Mumbai", value: "Mumbai" },
+  { label: "Bangalore", value: "Bangalore" },
+  { label: "Delhi", value: "Delhi" },
+  { label: "Pune", value: "Pune" },
+  { label: "Ambala", value: "Ambala" },
+
+  ,
+];
 
 const JobContainer = () => {
   const navigate = useNavigate();
@@ -23,13 +45,12 @@ const JobContainer = () => {
   const currentTab = location.pathname.split("/").pop();
   const [selectedTab, setSelectedTab] = useState(currentTab || "popular");
   const { sidebarOpen } = useSelector((state) => state.handle);
-
   // Filters state
   const [filters, setFilters] = useState({
     salary: "",
     experience: "",
     skills: [],
-    workType: "",
+    workMode: "",
     role: "",
     location: [],
     startupType: "",
@@ -76,29 +97,54 @@ const JobContainer = () => {
 
   // }
 
-  const filteredJobData = useMemo(() => {
-    return filterData(jobsData, filters, selectedTab);
-  }, [jobsData, filters, selectedTab]);
-
   //reset filter in startup page and set the tab
   useEffect(() => {
-    if (selectedTab === "startups") {
+
       setFilters({
         salary: "",
         experience: "",
         skills: [],
-        workType: "",
+        workMode: "",
         role: "",
         location: [],
         startupType: "",
         startupStage: "",
       });
-    }
+    
 
     // Set the selected tab based on the current path
     const currentPath = location.pathname.split("/").pop();
     setSelectedTab(currentPath || "popular");
   }, [selectedTab, location.pathname]);
+
+  const handleChange = (field) => (e) => {
+    setFilters((prev) => ({ ...prev, [field]: e.target.value }));
+  };
+
+  const filteredJobData = useMemo(() => {
+    return filterData(jobsData, filters, selectedTab);
+  }, [jobsData, filters, selectedTab]);
+
+
+  // console.log("filtered data : ", filteredJobData);
+
+  const renderSelect = (label, field, options) => (
+    <select
+      className="border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
+      value={filters[field]}
+      onChange={handleChange(field)}
+    >
+      <option value="">{label}</option>
+      {options.map((opt, idx) => (
+        <option key={idx} value={opt.value}>
+          {opt.label || opt.title}
+        </option>
+      ))}
+    </select>
+  );
+
+  // const { data: cityOptions = [], isLoading, isError } = useGetCitiesQuery();
+  // console.log("Formatted city options:", cityOptions);
 
   // const [filtering, setFiltering] = useState(false);
 
@@ -110,38 +156,15 @@ const JobContainer = () => {
 
   // if (isLoading) return <Loader />;
 
-
-    const handleChange = (field) => (e) => {
-      setFilters((prev) => ({ ...prev, [field]: e.target.value }));
-    };
-
-    const renderSelect = (label, field, options) => (
-      <select
-        className="border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
-        value={filters[field]}
-        onChange={handleChange(field)}
-      >
-        <option value="">{label}</option>
-        {options.map((opt, idx) => (
-          <option key={idx} value={opt.value}>
-            {opt.label || opt.title}
-          </option>
-        ))}
-      </select>
-    );
-
-    const { data: cityOptions = [], isLoading, isError } = useGetCitiesQuery();
-    console.log("Formatted city options:", cityOptions);
-
   return (
     <div
-      className={` h-full  bg-offwhite-bg pb-12  
+      className={` h-full  bg-offwhite-bg pb-12   flex flex-col gap-y-10
       
       `}
     >
       {/* --------- tabs ------ */}
 
-      <div className=" flex pl-48 gap-x-14 pt-6   border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text">
+      <div className=" flex pl-48 gap-x-14 pt-6   border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text ">
         {category.map((item, idx) => (
           <button
             key={idx}
@@ -165,7 +188,7 @@ const JobContainer = () => {
       {/* ------ all filters  ------ */}
 
       <div
-        className={`flex justify-center flex-wrap gap-x-10 gap-y-6 py-10 pr-2 ${
+        className={`flex justify-center flex-wrap gap-x-10 gap-y-6 ${
           sidebarOpen ? "w-[96%] pl-8" : "w-[88%] pl-2"
         }`}
       >
@@ -178,7 +201,7 @@ const JobContainer = () => {
                 "experience",
                 experienceOptions
               )}
-              {renderSelect("Work type", "workType", workTypeOptions)}
+              {renderSelect("Work mode", "workMode", workModeOptions)}
               {renderSelect("Role", "role", roleOptions)}
 
               <MultiSelectDropdown
@@ -246,7 +269,7 @@ const JobContainer = () => {
 
       {/* ------- all filtered jobs ------ */}
 
-      <div className="w-full py-8 min-h-[400px] relative">
+      <div className="w-full  min-h-[400px] relative">
         {isLoading && (
           <div className="absolute inset-0 flex justify-center items-center bg-offwhite-bg bg-opacity-50 z-10">
             <span className="loader"></span>

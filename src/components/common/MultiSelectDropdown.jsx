@@ -70,7 +70,7 @@ const MultiSelectDropdown = ({
           <div className="flex justify-between">
             <button
               onClick={handleReset}
-              className="text-blue-500 text-xs underline"
+              className="text-lightgray-text text-xs underline"
             >
               Reset
             </button>
@@ -79,7 +79,7 @@ const MultiSelectDropdown = ({
                 setIsOpen(false);
                 onApply?.(value);
               }}
-              className="bg-[#E3764B] text-[#FFFFFF] text-xs px-3 py-1 rounded"
+              className="bg-orange-200 text-white-100 text-xs px-3 py-1 rounded"
             >
               Show Results
             </button>

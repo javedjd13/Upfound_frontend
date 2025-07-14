@@ -37,9 +37,21 @@ export const filterData = (data, filters, selectedTab) => {
     return data.filter((job) => {
       const salaryLPA = toLPA(job.salaryFrom);
 
+       const hasEquity = job.equityFrom > 0;
+       const hasStipend = job.salaryFrom > 0;
+
+  
       // Filter by Salary 
       if (filters.salary) {
         switch (filters.salary) {
+          case "Equity + Stipend":
+            if (!hasEquity || !hasStipend) return false;
+            break;
+
+          case "Equity Only":
+            if (!hasEquity || hasStipend) return false;
+            break;
+
           case "Below ₹3 LPA":
             if (salaryLPA >= 3) return false;
             break;
@@ -78,9 +90,9 @@ export const filterData = (data, filters, selectedTab) => {
 
       // Filter by Work Type
       if (
-        filters.workType &&
-        filters.workType.length &&
-        !filters.workType.includes(job.workMode)
+        filters.workMode &&
+        filters.workMode.length &&
+        !filters.workMode.includes(job.workMode)
       )
         return false;
 
@@ -96,7 +108,7 @@ export const filterData = (data, filters, selectedTab) => {
       if (
         filters.location &&
         filters.location.length &&
-        !filters.location.includes(job.jobLocation)
+        !filters.location.includes(job.city)
       )
         return false;
 

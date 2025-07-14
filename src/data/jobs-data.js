@@ -243,14 +243,36 @@ export const jobCategories = [
 ];
 
 export const salaryOptions = [
-  { title: "Equity + Stipend", value: 3 },
-  { title: "Equity Only", value: 5 },
-  { title: "Below ₹3 LPA", value: 6 },
-  { title: "₹3 – ₹5 LPA", value: 8 },
-  { title: "₹5 – ₹10 LPA", value: 10 },
-  { title: "₹10 – ₹20 LPA", value: 12 },
-  { title: "₹20 LPA+", value: 14 },
+  {
+    label: "Equity + Stipend",
+    value: "Equity + Stipend",
+  },
+  {
+    label: "Equity Only",
+    value: "Equity Only",
+  },
+  {
+    label: "Below ₹3 LPA",
+    value: "Below ₹3 LPA",
+  },
+  {
+    label: "₹3 – ₹5 LPA",
+    value: "₹3 – ₹5 LPA",
+  },
+  {
+    label: "₹5 – ₹10 LPA",
+    value: "₹5 – ₹10 LPA",
+  },
+  {
+    label: "₹10 – ₹20 LPA",
+    value: "₹10 – ₹20 LPA",
+  },
+  {
+    label: "₹20 LPA+",
+    value: "₹20 LPA+",
+  },
 ];
+
 
 export const experienceOptions = [
   { value: "Fresher", label: "Fresher" },
@@ -258,21 +280,30 @@ export const experienceOptions = [
   { value: "Experienced – 2 Years", label: "Experienced – 2 Years" },
   { value: "Experienced – 3 Years", label: "Experienced – 3 Years" },
   { value: "Experienced – 4 Years", label: "Experienced – 4 Years" },
-  { value: "Experienced – 5+ Years", label: "Experienced – 5+ Years" },
+  { value: "Experienced – 5+ Years", label: "Experienced – 5+ Years" },
 ];
 
-export const workTypeOptions = [
+export const workModeOptions = [
   { value: "Remote", label: "Remote" },
   { value: "Onsite", label: "Onsite" },
   { value: "Hybrid", label: "Hybrid" },
 ];
 
+// export const roleOptions = [
+//   { value: "Internship", label: "Internship" },
+//   { value: "Full Time", label: "Full Time" },
+//   { value: "Freelance", label: "Freelance" },
+//   { value: "Part-Time", label: "Part-Time" },
+//   { value: "Co-Founder", label: "Co-Founder" },
+//   { value: "Advisor/Mentors", label: "Advisor/Mentors" },
+// ];
+
 export const roleOptions = [
   { value: "Internships", label: "Internships" },
   { value: "Full-time", label: "Full-time" },
-  { value: "Freelance / Gig", label: "Freelance / Gig" },
+  { value: "Freelance", label: "Freelance" },
   { value: "Part-Time", label: "Part-Time" },
-  { value: "Co-Founder Roles", label: "Co-Founder Roles" },
+  { value: "Co-Founder", label: "Co-Founder" },
 ];
 
 export const skillOptions = [

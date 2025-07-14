@@ -18,6 +18,8 @@ const JobCards = ({ data, savedJob }) => {
     // Here add logic to save the job, e.g., API call
   };
 
+  
+
   return (
     <div className="border-[0.5px] border-lightgray-100 rounded-[20px] bg-white-100 card-shadow w-full p-4 flex flex-col gap-y-4">
       {/* ------ top part ------ */}
