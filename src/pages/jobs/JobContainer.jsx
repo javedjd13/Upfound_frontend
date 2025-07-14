@@ -162,7 +162,85 @@ const JobContainer = () => {
 
       {/* ------ all filters  ------ */}
 
-      <div></div>
+      <div
+        className={`flex justify-center flex-wrap gap-x-10 gap-y-6 py-10 pr-2 ${
+          sidebarOpen ? "w-[96%] pl-8" : "w-[88%] pl-2"
+        }`}
+      >
+        <div className="flex gap-x-4 flex-wrap">
+          {selectedTab !== "startups" ? (
+            <>
+              {renderSelect("Salary Range", "salary", salaryOptions)}
+              {renderSelect(
+                "Experience Level",
+                "experience",
+                experienceOptions
+              )}
+              {renderSelect("Work type", "workType", workTypeOptions)}
+              {renderSelect("Role", "role", roleOptions)}
+
+              <MultiSelectDropdown
+                label="Skills"
+                options={skillOptions}
+                value={skillOptions.filter((opt) =>
+                  filters.skills.includes(opt.value)
+                )}
+                onChange={(selected) =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    skills: selected.map((opt) => opt.value),
+                  }))
+                }
+                onApply={(selected) =>
+                  console.log("Selected Skills:", selected)
+                }
+              />
+              <MultiSelectDropdown
+                label="Location"
+                options={cityOptions}
+                value={cityOptions.filter((opt) =>
+                  filters.location.includes(opt.value)
+                )}
+                onChange={(selected) =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    location: selected.map((opt) => opt.value),
+                  }))
+                }
+                onApply={(selected) =>
+                  console.log("Selected Locations:", selected)
+                }
+              />
+            </>
+          ) : (
+            <>
+              {renderSelect("Startup Type", "startupType", startupTypeOptions)}
+              {renderSelect(
+                "Startup Stage",
+                "startupStage",
+                startupStageOptions
+              )}
+
+              <MultiSelectDropdown
+                label="Location"
+                options={cityOptions}
+                value={cityOptions.filter((opt) =>
+                  filters.location.includes(opt.value)
+                )}
+                onChange={(selected) =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    location: selected.map((opt) => opt.value),
+                  }))
+                }
+                onApply={(selected) =>
+                  console.log("Selected Locations:", selected)
+                }
+              />
+            </>
+          )}
+        </div>
+      </div>
 
       {/* ------- all filtered jobs ------ */}
 
