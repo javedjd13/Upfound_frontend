@@ -31,11 +31,12 @@ const preferencesData = [
     name: "jobType",
     label: "What type of job are you interested in?",
     options: [
-      "Internships",
+      "Internship",
       "Full-Time",
-      "Freelance / Gig",
+      "Freelance",
       "Part-Time",
-      "Co-Founder Roles",
+      "Co-Founder",
+      "Advisor/Mentors",
     ],
     isRequired: false,
   },
@@ -52,7 +53,7 @@ const Preferences = () => {
     useAddJobseekerPreferencesMutation();
 
   const onSubmit = async (data) => {
-    console.log("All data of preference : ", data);
+    // console.log("All data of preference : ", data);
 
     try {
       await addJobseekerPreference(data).unwrap();
@@ -82,7 +83,7 @@ const Preferences = () => {
             </label>
 
             <select
-              className="w-[40%] border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter drop-weight"
+              className="w-[40%] border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter drop"
               // {...register(data.name, { required: "This field is required" })}
               {...register(
                 data.name,

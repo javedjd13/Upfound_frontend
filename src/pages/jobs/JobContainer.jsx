@@ -18,8 +18,6 @@ import { Outlet } from "react-router";
 const JobContainer = () => {
   const navigate = useNavigate();
 
- 
-
   const currentTab = location.pathname.split("/").pop();
   const [selectedTab, setSelectedTab] = useState(currentTab || "popular");
   const { sidebarOpen } = useSelector((state) => state.handle);
@@ -62,30 +60,23 @@ const JobContainer = () => {
     popularLoading || newJobLoading || basedProfileLoading || startupLoading;
 
   //api data based on tab
-const jobsData =
-  selectedTab === "popular"
-    ? popularJobs?.data?.data || []
-    : selectedTab === "new"
-    ? newJobs?.data?.data || []
-    : selectedTab === "based_profile"
-    ? basedProfileJobs?.data?.data || []
-    : startupJobs?.data?.startups || [];
+  const jobsData =
+    selectedTab === "popular"
+      ? popularJobs?.data?.data || []
+      : selectedTab === "new"
+      ? newJobs?.data?.data || []
+      : selectedTab === "based_profile"
+      ? basedProfileJobs?.data?.data || []
+      : startupJobs?.data?.startups || [];
 
+  // if(startupJobs){
+  //   console.log("Job ka data : ", popularJobs)
 
-  
-
-      // if(startupJobs){
-      //   console.log("Job ka data : ", popularJobs)
-
-
-      // }
+  // }
 
   const filteredJobData = useMemo(() => {
     return filterData(jobsData, filters, selectedTab);
   }, [jobsData, filters, selectedTab]);
-
-
-  
 
   //reset filter in startup page and set the tab
   useEffect(() => {
@@ -107,13 +98,13 @@ const jobsData =
     setSelectedTab(currentPath || "popular");
   }, [selectedTab, location.pathname]);
 
-    // const [filtering, setFiltering] = useState(false);
+  // const [filtering, setFiltering] = useState(false);
 
-    // useEffect(() => {
-    //   setFiltering(true);
-    //   const timeout = setTimeout(() => setFiltering(false), 200);
-    //   return () => clearTimeout(timeout);
-    // }, [filters]);
+  // useEffect(() => {
+  //   setFiltering(true);
+  //   const timeout = setTimeout(() => setFiltering(false), 200);
+  //   return () => clearTimeout(timeout);
+  // }, [filters]);
 
   // if (isLoading) return <Loader />;
 
@@ -125,7 +116,7 @@ const jobsData =
     >
       {/* --------- tabs ------ */}
 
-      <div className=" flex pl-34 gap-x-14 pt-6  border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text">
+      <div className=" flex pl-48 gap-x-14 pt-6   border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text">
         {category.map((item, idx) => (
           <button
             key={idx}
@@ -152,16 +143,16 @@ const jobsData =
 
       {/* ------- all filtered jobs ------ */}
 
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <div className="w-full py-8">
-          <Outlet context={{ filteredJobData, startupData }} />
-        </div>
-      )}
+      <div className="w-full py-8 min-h-[400px] relative">
+        {isLoading && (
+          <div className="absolute inset-0 flex justify-center items-center bg-offwhite-bg bg-opacity-50 z-10">
+            <span className="loader"></span>
+          </div>
+        )}
+        <Outlet context={{ filteredJobData, startupData }} />
+      </div>
     </div>
   );
 };
 
 export default JobContainer;
-

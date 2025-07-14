@@ -28,25 +28,30 @@ import SimilarJobsCard from "../../components/startup/SimilarJobsCard";
 
 const JobDescription = ({ setActiveTab, startup }) => {
   const [jobData, setJobData] = useState(null);
-  const [selectedStartupData, setSelectedStartupData] = useState(startup);
+  // const [selectedStartupData, setSelectedStartupData] = useState(startup);
 
   const { startupId, jobId } = useParams();
 
+  // console.log("Description mei : ", startup);
+
+
+
+
   useEffect(() => {
-    const selectedStartup = startupData.filter(
-      (startup) => startup.id == startupId
+   
+    const selectedJob = startup?.jobIds?.filter(
+      (job) => job._id === jobId
     );
-    const selectedJob = selectedStartup[0].jobs.filter(
-      (job) => job.id == jobId
-    );
-    setSelectedStartupData(selectedStartup[0]);
+   
     setJobData(selectedJob[0]);
+
+    // console.log("selected Job:", selectedJob)
   }, [startupId, jobId]);
 
 
 
   //here  we fetch similar jobs data from api
-  const similarJobs = [...new Set(startupData.flatMap((item) => item.jobs))];
+   const similarJobs = [...new Set(startupData.flatMap((item) => item.jobs))];
 
   return (
     <div className="flex justify-between gap-x-12 ">
@@ -58,7 +63,7 @@ const JobDescription = ({ setActiveTab, startup }) => {
         <div className="flex flex-col gap-y-3">
           <h2 className="font-semibold text-lg">About the Role</h2>
           <p className="text-lightgray-text text-sm leading-[22px]">
-            {jobData?.aboutRole}
+            {jobData?.jobRole}
           </p>
         </div>
 
@@ -67,19 +72,19 @@ const JobDescription = ({ setActiveTab, startup }) => {
         <div className="flex flex-col gap-y-3">
           <h2 className="font-semibold text-lg">Company Overview</h2>
           <p className="text-lightgray-text text-sm leading-[22px]">
-            {selectedStartupData?.aboutCompany}
+            {startup?.companyDescription}
           </p>
         </div>
 
         {/* ---- founders --- */}
-        {selectedStartupData && <Founders data={selectedStartupData} />}
+        {/* {selectedStartupData && <Founders data={selectedStartupData} />} */}
 
         {/* ---- all listing roles ---- */}
 
         <div className="flex flex-col gap-y-2 w-full">
-          {selectedStartupData?.jobs.map((item, idx) => (
+          {/* {selectedStartupData?.jobs.map((item, idx) => (
             <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
-          ))}
+          ))} */}
         </div>
       </div>
 
@@ -89,7 +94,7 @@ const JobDescription = ({ setActiveTab, startup }) => {
         <h2 className="text-lg font-semibold">Similar Jobs</h2>
         <div className="flex flex-col border border-lightgray-100 rounded-t-[20px]">
           {similarJobs.map((job, idx) => (
-            <SimilarJobsCard key={idx} idx={idx} data={job} startupData={startupData} />
+            <SimilarJobsCard key={idx} idx={idx} data={job} startupData={startup} />
           ))}
         </div>
       </div>

@@ -143,7 +143,7 @@ const StartupContainer = () => {
 
               <div className=" flex flex-col gap-y-2 ">
                 <h1 className="text-4xl  font-medium">
-                  {singleStartupData.companyName}
+                  {singleStartupData?.companyName}
                 </h1>
                 {jobId && (
                   <h2 className="text-xl font-light capitalize">{`${jobData?.role} (${jobData?.experience} experience)`}</h2>

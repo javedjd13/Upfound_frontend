@@ -8,7 +8,7 @@ const JobCards = ({ jobData }) => {
   const navigate = useNavigate();
   const { startupId } = useParams();
 
-  console.log("jobData: ", jobData);
+  // console.log("jobData: ", jobData);
 
   return (
     <div className="flex flex-col gap-y-3 pt-4 pb-10 px-4 border-b border-lightgray-200">

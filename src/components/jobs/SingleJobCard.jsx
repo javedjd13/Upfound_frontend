@@ -17,7 +17,7 @@ const SingleJobCard = ({ data, startupData }) => {
   const companyDetails = data?.companyId;
 
   return (
-    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col justify-between gap-y-2 h-[400px]">
+    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col gap-y-6 justify-between ">
       {/* ------ upper part ----- */}
 
       <div className="flex justify-between w-full ">
