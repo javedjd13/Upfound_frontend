@@ -36,9 +36,6 @@ const CreateProfile2Form = () => {
     }
   }, [createFormData]);
 
-  // const [createRecruiterProfile, { data, error, isLoading }] =
-  //   useCreateRecruiterProfileMutation();
-
   const [createRecruiterProfile, { isLoading: recruiterLoading }] =
     useCreateRecruiterProfileMutation();
 
@@ -78,9 +75,7 @@ const CreateProfile2Form = () => {
   const [preview, setPreview] = useState(profile);
   const profileImage = watch("profileImage");
 
-
   const statusValue = watch("status");
-
 
   useEffect(() => {
     if (profileImage && profileImage[0]) {
@@ -144,7 +139,6 @@ const CreateProfile2Form = () => {
 
       ...(userType === "JOBSEEKER" && {
         email: createFormData?.emailId,
-   
       }),
     };
 
@@ -163,32 +157,27 @@ const CreateProfile2Form = () => {
       }
     }
 
-  
-
     const imageFile =
       optionalData?.profileImage?.[0] || watch("profileImage")?.[0];
     if (imageFile) {
       formData.append("profileImage", imageFile);
     }
 
-  
-  
-
     console.log("Final payload  sent to backend:", payload);
-   console.log("FormData contents:");
-for (let pair of formData.entries()) {
-  console.log(`${pair[0]}: ${pair[1]}`);
-}
+    console.log("FormData contents:");
+    for (let pair of formData.entries()) {
+      console.log(`${pair[0]}: ${pair[1]}`);
+    }
 
     try {
       let response;
       if (userType === "RECRUITER") {
-        response = await createRecruiterProfile(payload).unwrap();
+        response = await createRecruiterProfile(formData).unwrap();
       } else if (userType === "JOBSEEKER") {
         response = await createJobseekerProfile(formData).unwrap();
       }
 
-      // console.log("Profile created:", response);
+      console.log("Profile created:", response);
 
       toast.success("Profile Created Successfully");
       navigate("/community");
@@ -229,8 +218,7 @@ for (let pair of formData.entries()) {
     <div className="w-full flex flex-col items-center gap-y-8 ">
       <form
         className="flex flex-col gap-y-4 w-full"
-        onSubmit={handleSubmit(handleNext)}
-      >
+        onSubmit={handleSubmit(handleNext)}>
         {/* Profile Image */}
         <div className="flex flex-col items-center">
           <label className="cursor-pointer relative flex flex-col items-center gap-y-2">
@@ -292,8 +280,7 @@ for (let pair of formData.entries()) {
               id="interest"
               className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
               defaultValue=""
-              {...register("primaryInterest")}
-            >
+              {...register("primaryInterest")}>
               <option value="" disabled className="">
                 Primary Interest
               </option>
@@ -318,8 +305,7 @@ for (let pair of formData.entries()) {
               id="status"
               className="form-select w-full border border-white-400 rounded py-3 px-3 drop"
               defaultValue=""
-              {...register("status", { required: "Status is required" })}
-            >
+              {...register("status", { required: "Status is required" })}>
               <option value="" disabled>
                 Status
               </option>
@@ -340,8 +326,7 @@ for (let pair of formData.entries()) {
             {fields.map((item, index) => (
               <div
                 key={item.id}
-                className="pt-8 pb-2 relative text-base font-medium flex flex-col gap-y-4"
-              >
+                className="pt-8 pb-2 relative text-base font-medium flex flex-col gap-y-4">
                 {/* Title */}
                 <label>
                   <p className="">Title</p>
@@ -358,8 +343,7 @@ for (let pair of formData.entries()) {
                   <select
                     {...register(`workExperiences.${index}.employmentType`)}
                     className="form-select w-full border border-white-400 rounded py-3 px-3 drop text-[12px]"
-                    defaultValue=""
-                  >
+                    defaultValue="">
                     <option value="" disabled>
                       Employment type
                     </option>
@@ -387,8 +371,7 @@ for (let pair of formData.entries()) {
                     <select
                       {...register(`workExperiences.${index}.startMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Month
                       </option>
@@ -417,8 +400,7 @@ for (let pair of formData.entries()) {
                     <select
                       {...register(`workExperiences.${index}.startYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Year
                       </option>
@@ -439,8 +421,7 @@ for (let pair of formData.entries()) {
                     <select
                       {...register(`workExperiences.${index}.endMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px] "
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Month
                       </option>
@@ -469,8 +450,7 @@ for (let pair of formData.entries()) {
                     <select
                       {...register(`workExperiences.${index}.endYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Year
                       </option>
@@ -489,8 +469,7 @@ for (let pair of formData.entries()) {
                   <button
                     type="button"
                     onClick={() => remove(index)}
-                    className="absolute top-4 right-2 text-red-600 text-sm"
-                  >
+                    className="absolute top-4 right-2 text-red-600 text-sm">
                     Remove
                   </button>
                 )}
@@ -510,8 +489,7 @@ for (let pair of formData.entries()) {
                   endMonth: "",
                   endYear: "",
                 })
-              }
-            >
+              }>
               + Add more
             </button>
           </div>
@@ -522,16 +500,14 @@ for (let pair of formData.entries()) {
             type="button"
             disabled={recruiterLoading || jobseekerLoading}
             onClick={handleSkip}
-            className="cta-btn px-12 py-2"
-          >
+            className="cta-btn px-12 py-2">
             Skip
           </button>
 
           <button
             type="submit"
             disabled={recruiterLoading || jobseekerLoading}
-            className="cta-btn px-12 py-2"
-          >
+            className="cta-btn px-12 py-2">
             Next
           </button>
         </div>

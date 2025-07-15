@@ -3,7 +3,7 @@ import * as Yup from "yup";
 import ProfileLogo from "../../../assets/company.png";
 import { useEffect, useRef, useState } from "react";
 import { FiEdit2, FiPlus } from "react-icons/fi";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, set } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useSelector, useDispatch } from "react-redux";
 
@@ -24,7 +24,7 @@ const validationSchema = Yup.object().shape({
   location: Yup.string().required("Location is required"),
   about: Yup.string().required("About is required"),
   tagline: Yup.string().required("Tagline is required"),
-  experiences: Yup.array().of(
+  workExperiences: Yup.array().of(
     Yup.object().shape({
       title: Yup.string().required("Title is required"),
       employmentType: Yup.string().required("Employment type is required"),
@@ -35,6 +35,17 @@ const validationSchema = Yup.object().shape({
       endYear: Yup.string().required("End year is required"),
     })
   ),
+  // experiences: Yup.array().of(
+  //   Yup.object().shape({
+  //     title: Yup.string(),
+  //     employmentType: Yup.string(),
+  //     company: Yup.string(),
+  //     startMonth: Yup.string(),
+  //     startYear: Yup.string(),
+  //     endMonth: Yup.string(),
+  //     endYear: Yup.string(),
+  //   })
+  // ),
 });
 
 const defaultValues = {
@@ -46,7 +57,7 @@ const defaultValues = {
   location: "",
   about: "",
   tagline: "",
-  experiences: [
+  workExperiences: [
     {
       title: "",
       employmentType: "",
@@ -82,12 +93,12 @@ const ManageProfileForm = () => {
     reset,
   } = useForm({
     defaultValues,
-    resolver: yupResolver(validationSchema),
+    // resolver: yupResolver(validationSchema),
   });
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "experience",
+    name: "workExperience",
   });
 
   useEffect(() => {
@@ -108,7 +119,6 @@ const ManageProfileForm = () => {
     { label: "Freelance", value: "Freelance" },
     { label: "Part-Time", value: "Part-Time" },
     { label: "Co-Founder", value: "Co-Founder" },
-
   ];
 
   const MONTH = [
@@ -131,6 +141,7 @@ const ManageProfileForm = () => {
   useEffect(() => {
     if (profileData?.data) {
       reset(profileData.data);
+      setImage(profileData.data.profilePicture || ProfileLogo);
       setIsCreate(!profileData.data.tagline);
     }
   }, [profileData]);
@@ -171,19 +182,27 @@ const ManageProfileForm = () => {
   const onSubmit = async (data) => {
     const payload = {
       ...data,
-      profileImage: imageFile,
+      // updatedProfileImage: imageFile,
     };
     // setSubmittedData(fullData);
 
-    console.log("Subiter: ", payload);
-
     try {
-      const response = await updateProfile(data).unwrap();
+      const formData = new FormData();
 
+      for (let key in payload) {
+        if (key === "workExperiences" && Array.isArray(payload[key])) {
+          formData.append(key, JSON.stringify(payload[key]));
+        } else if (payload[key] !== undefined && payload[key] !== null) {
+          formData.append(key, payload[key]);
+        }
+      }
+
+      if (imageFile) {
+        formData.append("updatedProfileImage", imageFile);
+      }
+
+      const response = await updateProfile(formData).unwrap();
       toast.success("Profile updated successfully!");
-
-      console.log("response of update a[i : ", response);
-
       setIsEditing(false);
     } catch (err) {
       console.error("Error submitting:", err);
@@ -195,7 +214,9 @@ const ManageProfileForm = () => {
 
   const handleEdit = () => {
     setIsEditing(true);
-    setShowEditMsg({});
+    // setIsCreate(false);
+    console.log("Edit button clicked");
+    // setShowEditMsg({});
   };
 
   if (isLoading) return <Loader />;
@@ -218,26 +239,24 @@ const ManageProfileForm = () => {
             <div className="flex flex-col items-start ">
               <div className="w-26 h-26 bg-white-400 rounded-full flex items-center justify-center overflow-hidden border border-gray-200 shadow">
                 <img
-                  src={image || ProfileLogo}
+                  src={image}
                   alt="Company"
-                  className="w-[50%] h-[50%] object-cover"
+                  className="w-[100%] h-[100%] object-cover rounded-full"
                 />
               </div>
               <div className="mt-2 flex gap-3 text-xs text-lightgray-text-2">
                 <button
                   type="button"
                   onClick={triggerFileInput}
-                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist"
-                >
+                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist">
                   Edit <FiEdit2 className="w-3 h-3" />
                 </button>
-                <button
+                {/* <button
                   type="button"
                   onClick={triggerFileInput}
-                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist"
-                >
+                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist">
                   Add <FiPlus className="w-3 h-3" />
-                </button>
+                </button> */}
               </div>
               <input
                 type="file"
@@ -251,7 +270,7 @@ const ManageProfileForm = () => {
             <div className="flex flex-col gap-4 ">
               <FieldTextarea
                 label="About Yourself"
-                name="about"
+                name="aboutCompany"
                 register={register}
                 errors={errors}
                 // value={submittedData?.about}
@@ -380,8 +399,7 @@ const ManageProfileForm = () => {
                       endMonth: "",
                       endYear: "",
                     })
-                  }
-                >
+                  }>
                   add more
                 </button>
               </div>
@@ -389,12 +407,11 @@ const ManageProfileForm = () => {
               {fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="border border-lightgray-100 p-4 rounded-lg mb-4"
-                >
+                  className="border border-lightgray-100 p-4 rounded-lg mb-4">
                   <div className="flex gap-x-4">
                     <Field
                       label="Title"
-                      name={`experiences.${index}.title`}
+                      name={`workExperiences.${index}.title`}
                       register={register}
                       errors={errors}
                       isEditing={isEditing}
@@ -406,7 +423,7 @@ const ManageProfileForm = () => {
 
                     <FieldDropdown
                       label="Employment type"
-                      name={`experiences.${index}.employmentType`}
+                      name={`workExperiences.${index}.employmentType`}
                       options={EMPLOYMENT_TYPE}
                       register={register}
                       errors={errors}
@@ -419,7 +436,7 @@ const ManageProfileForm = () => {
 
                     <Field
                       label="Company"
-                      name={`experiences.${index}.company`}
+                      name={`workExperiences.${index}.company`}
                       register={register}
                       errors={errors}
                       isEditing={isEditing}
@@ -438,7 +455,7 @@ const ManageProfileForm = () => {
                       <div className="flex gap-x-4">
                         <FieldDropdownExp
                           label="Month"
-                          name={`experiences.${index}.startMonth`}
+                          name={`workExperiences.${index}.startMonth`}
                           options={MONTH}
                           register={register}
                           errors={errors}
@@ -451,7 +468,7 @@ const ManageProfileForm = () => {
 
                         <FieldDropdownExp
                           label="Year"
-                          name={`experiences.${index}.startYear`}
+                          name={`workExperiences.${index}.startYear`}
                           options={YEAR}
                           register={register}
                           errors={errors}
@@ -471,7 +488,7 @@ const ManageProfileForm = () => {
                       <div className="flex gap-x-4">
                         <FieldDropdownExp
                           label="Month"
-                          name={`experiences.${index}.endMonth`}
+                          name={`workExperiences.${index}.endMonth`}
                           options={MONTH}
                           register={register}
                           errors={errors}
@@ -484,7 +501,7 @@ const ManageProfileForm = () => {
 
                         <FieldDropdownExp
                           label="Year"
-                          name={`experiences.${index}.endYear`}
+                          name={`workExperiences.${index}.endYear`}
                           options={YEAR}
                           register={register}
                           errors={errors}
@@ -502,8 +519,7 @@ const ManageProfileForm = () => {
                     <button
                       type="button"
                       onClick={() => remove(index)}
-                      className="text-red-500 mt-2"
-                    >
+                      className="text-red-500 mt-2">
                       Remove
                     </button>
                   )}
@@ -618,22 +634,20 @@ const ManageProfileForm = () => {
 
         {/* Action Buttons */}
         <div className="flex justify-end gap-4 mt-6">
-          {isEditing || isCreate ? (
-            <button
-              type="submit"
-              className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
-            >
-              Save
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleEdit}
-              className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
-            >
-              Edit
-            </button>
-          )}
+          {/* {isEditing || isCreate ? ( */}
+          <button
+            type="submit"
+            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
+            Save
+          </button>
+          {/* ) : ( */}
+          <button
+            type="button"
+            onClick={handleEdit}
+            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
+            Edit
+          </button>
+          {/* )} */}
         </div>
       </form>
     </div>
@@ -745,8 +759,7 @@ const FieldDropdown = ({
       disabled={!isEditing && !isCreate}
       className={`w-full border rounded-[.4375rem] p-2 drop ${
         errors[name] ? "border-red-400" : "border-white-400"
-      }`}
-    >
+      }`}>
       <option value="">Select...</option>
       {options.map((opt) => (
         <option key={opt.value} value={opt.value}>
@@ -791,8 +804,7 @@ const FieldDropdownExp = ({
         disabled={!isEditing && !isCreate}
         className={`w-full border rounded-[.4375rem] p-2 drop ${
           error ? "border-red-400" : "border-white-400"
-        }`}
-      >
+        }`}>
         <option value="">Select...</option>
         {options.map((opt, idx) => (
           <option key={idx} value={opt}>
