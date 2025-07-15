@@ -21,7 +21,8 @@ const StartupContainer = () => {
 
   //here based on params we call api for startup
   const { startupId, jobId } = useParams();
-  const [openApplyModal, setOpenApplyModal] = useState(false);
+  const [isApplyId, setIsApplyId] = useState("");
+  const [applyQuestion , setApplyQuestion] = useState([]);
   const [completeProfile, setCompleteProfile] = useState(false);
   const [jobData, setJobData] = useState(null);
 
@@ -61,8 +62,6 @@ const StartupContainer = () => {
       path: `/startups/${startupId}/cultureandbenefits`,
     },
   ];
-
-
 
   // keep activeTab in sync with route
   useEffect(() => {
@@ -116,17 +115,20 @@ const StartupContainer = () => {
 
   const saveHandle = () => {};
 
+  const profile = "hello";
+
   const applyHandler = (jobId) => {
-    // here first we have to check job seeker profile is completed or not
-    //if not completed
-
-    // setCompleteProfile(true);
-
-    //if completed
-
-    setOpenApplyModal(true);
+    if (profile) {
+      setIsApplyId(jobId);
+      //here we add questions for applying by using setApplyQuestion
+    } else {
+      setCompleteProfile(true);
+    }
   };
 
+
+  // console.log(singleStartupData)
+  // console.log("Job detail :", jobData)
   if (isLoading) return <Loader />;
   return (
     <div className=" pt-12 pb-12 w-full  bg-offwhite-bg  ">
@@ -170,10 +172,7 @@ const StartupContainer = () => {
                         <span>{` ${jobData?.salaryFrom} - ${jobData?.salaryTo} /month | `}</span>
                       )}
                       <span>{jobData?.workMode} |</span>
-                      <span>
-                        {`${jobData?.typeOfPosition})`}
-                        
-                      </span>
+                      <span>{`${jobData?.typeOfPosition})`}</span>
                     </p>
                   </div>
                 )}
@@ -247,10 +246,10 @@ const StartupContainer = () => {
         </div>
       </div>
 
-      {openApplyModal && (
+      {isApplyId && (
         <ApplyModal
-          isOpen={openApplyModal}
-          onClose={() => setOpenApplyModal(false)}
+          isApplyId={isApplyId}
+          onClose={() => setIsApplyId("")}
         />
       )}
 

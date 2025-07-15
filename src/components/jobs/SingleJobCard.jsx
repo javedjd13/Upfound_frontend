@@ -1,11 +1,14 @@
 import React from "react";
+import { useState } from "react";
 import companyLogo from "../../assets/company.png";
 import { dateFormatter } from "../../utils/dateFormatter";
 import { useNavigate } from "react-router";
 import { formatExperience } from "../../utils/formatExperience";
+import CompleteProfile from "../modals/CompleteProfile";
 
 const SingleJobCard = ({ data, startupData }) => {
   const navigate = useNavigate();
+   const [completeProfile, setCompleteProfile] = useState(false);
   // const startupDataBasedOnJob = startupData.filter((startup) =>
   //   startup.jobs.some((job) => job.id === data.id)
   // )[0];
@@ -13,6 +16,11 @@ const SingleJobCard = ({ data, startupData }) => {
   // console.log("Filtered Startup Data:", startupDataBasedOnJob);
 
   // console.log("data in card : ", data);
+
+  //here first we call jobseekr api to check profile data is presnet or not
+  const profile = "";
+
+
 
   const companyDetails = data?.companyId;
 
@@ -123,16 +131,20 @@ const SingleJobCard = ({ data, startupData }) => {
           <span className="font-bold text-green-500">70%</span> AI Fit Score
         </p> */}
 
-        <button
-          onClick={() => navigate("/profile")}
-          className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300"
-        >
-          Check your AI fit score
-        </button>
+        {!profile && (
+          <button
+            onClick={() => setCompleteProfile(true)}
+            className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300"
+          >
+            Check your AI fit score
+          </button>
+        )}
 
         <span
           className="font-bold text-orange-100 underline cursor-pointer"
-          onClick={()=> navigate(`/startups/${companyDetails?._id}/jobs/${data?._id}`)}
+          onClick={() =>
+            navigate(`/startups/${companyDetails?._id}/jobs/${data?._id}`)
+          }
           // onClick={() =>
           //   navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)
           // }
@@ -140,6 +152,10 @@ const SingleJobCard = ({ data, startupData }) => {
           View Details
         </span>
       </div>
+
+      {completeProfile && (
+        <CompleteProfile setCompleteProfile={setCompleteProfile} />
+      )}
     </div>
   );
 };
