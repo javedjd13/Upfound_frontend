@@ -232,3 +232,148 @@ export const jobData = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem . ",
   },
 ];
+
+
+// jobFiltersOptions.js
+export const jobCategories = [
+  { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
+  { title: "New Jobs", value: "new", path: "/jobs/new" },
+  { title: "Jobs Based on Your Profile", value: "based_profile", path: "/jobs/based_profile" },
+  { title: "Explore Start Ups", value: "startups", path: "/jobs/startups" },
+];
+
+export const salaryOptions = [
+  {
+    label: "Equity + Stipend",
+    value: "Equity + Stipend",
+  },
+  {
+    label: "Equity Only",
+    value: "Equity Only",
+  },
+  {
+    label: "Below ₹3 LPA",
+    value: "Below ₹3 LPA",
+  },
+  {
+    label: "₹3 – ₹5 LPA",
+    value: "₹3 – ₹5 LPA",
+  },
+  {
+    label: "₹5 – ₹10 LPA",
+    value: "₹5 – ₹10 LPA",
+  },
+  {
+    label: "₹10 – ₹20 LPA",
+    value: "₹10 – ₹20 LPA",
+  },
+  {
+    label: "₹20 LPA+",
+    value: "₹20 LPA+",
+  },
+];
+
+
+export const experienceOptions = [
+  { value: "Fresher", label: "Fresher" },
+  { value: "Experienced – 1 Year", label: "Experienced – 1 Year" },
+  { value: "Experienced – 2 Years", label: "Experienced – 2 Years" },
+  { value: "Experienced – 3 Years", label: "Experienced – 3 Years" },
+  { value: "Experienced – 4 Years", label: "Experienced – 4 Years" },
+  { value: "Experienced – 5+ Years", label: "Experienced – 5+ Years" },
+];
+
+export const workModeOptions = [
+  { value: "Remote", label: "Remote" },
+  { value: "Onsite", label: "Onsite" },
+  { value: "Hybrid", label: "Hybrid" },
+];
+
+// export const roleOptions = [
+//   { value: "Internship", label: "Internship" },
+//   { value: "Full Time", label: "Full Time" },
+//   { value: "Freelance", label: "Freelance" },
+//   { value: "Part-Time", label: "Part-Time" },
+//   { value: "Co-Founder", label: "Co-Founder" },
+//   { value: "Advisor/Mentors", label: "Advisor/Mentors" },
+// ];
+
+export const roleOptions = [
+  { value: "Internships", label: "Internships" },
+  { value: "Full-time", label: "Full-time" },
+  { value: "Freelance", label: "Freelance" },
+  { value: "Part-Time", label: "Part-Time" },
+  { value: "Co-Founder", label: "Co-Founder" },
+];
+
+export const skillOptions = [
+  { value: "Tech (Developer, Engineer)", label: "Tech (Developer, Engineer)" },
+  { value: "Product Management", label: "Product Management" },
+  { value: "UI/UX Design", label: "UI/UX Design" },
+  { value: "Marketing & Growth", label: "Marketing & Growth" },
+  { value: "Sales & BD", label: "Sales & BD" },
+  { value: "HR & Talent", label: "HR & Talent" },
+  { value: "Operations", label: "Operations" },
+  { value: "Finance", label: "Finance" },
+  { value: "Legal & Compliance", label: "Legal & Compliance" },
+  { value: "Content & Copywriting", label: "Content & Copywriting" },
+  { value: "Generalist", label: "Generalist" },
+];
+
+export const locationOptions = [
+  { value: "Remote", label: "Remote" },
+  { value: "India", label: "India" },
+  { value: "USA", label: "USA" },
+  { value: "Europe", label: "Europe" },
+  { value: "Australia", label: "Australia" },
+  { value: "Africa", label: "Africa" },
+  { value: "UK", label: "UK" },
+];
+
+export const startupTypeOptions = [
+  { value: "edtech", label: "EdTech" },
+  { value: "healthtech", label: "HealthTech" },
+  { value: "fintech", label: "FinTech" },
+  { value: "agritech", label: "AgriTech" },
+  { value: "ecommerce_d2c", label: "E-Commerce / D2C" },
+  { value: "saas", label: "SaaS (Software as a Service)" },
+  { value: "mobility_transportation", label: "Mobility & Transportation" },
+  { value: "foodtech", label: "FoodTech" },
+  { value: "proptech", label: "PropTech (Property Technology)" },
+  { value: "media_entertainment", label: "Media & Entertainment" },
+  { value: "hrtech_future_work", label: "HRTech & Future of Work" },
+  { value: "greentech", label: "GreenTech / Sustainability" },
+  { value: "legaltech_regtech", label: "LegalTech / RegTech" },
+  { value: "travel_hospitality", label: "Travel & Hospitality" },
+  { value: "ai_ml_deeptech", label: "AI/ML & DeepTech" },
+  { value: "social_impact", label: "Social Impact / Non-Profit Tech" },
+  { value: "martech_adtech", label: "MarTech / AdTech" },
+  { value: "cybersecurity", label: "Cybersecurity" },
+  { value: "others", label: "Others" },
+];
+
+
+export const startupStageOptions = [
+  { value: "idea", label: "Idea Stage" },
+  {
+    value: "MVP Ready", label: "MVP Ready"
+  },
+  {
+    value: "MVP Ready", label: "MVP Ready"
+  },
+  {
+    value: "Product Launched", label: "Product Launched"
+  },
+  {
+    value: "Revenue Generating", label: "Revenue Generating"
+  },
+  {
+    value: "Growth stage", label: "Growth stage"
+  },
+  {
+    value: "Funded", label: "Funded"
+  },
+];
+
+
+

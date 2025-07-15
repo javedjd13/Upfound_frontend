@@ -388,8 +388,8 @@ const CreateProfile2Form = () => {
                         "Oct",
                         "Nov",
                         "Dec",
-                      ].map((m) => (
-                        <option key={m} value={m}>
+                      ].map((m , idx) => (
+                        <option key={m} value={idx+1}>
                           {m}
                         </option>
                       ))}
@@ -438,8 +438,8 @@ const CreateProfile2Form = () => {
                         "Oct",
                         "Nov",
                         "Dec",
-                      ].map((m) => (
-                        <option key={m} value={m}>
+                      ].map((m , idx) => (
+                        <option key={m} value={idx+1}>
                           {m}
                         </option>
                       ))}

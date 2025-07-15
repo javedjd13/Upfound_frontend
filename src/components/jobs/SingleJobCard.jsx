@@ -1,122 +1,147 @@
-import React from 'react'
-import companyLogo from '../../assets/company.png'
-import { dateFormatter } from '../../utils/dateFormatter';
-import { useNavigate } from 'react-router';
+import React from "react";
+import companyLogo from "../../assets/company.png";
+import { dateFormatter } from "../../utils/dateFormatter";
+import { useNavigate } from "react-router";
+import { formatExperience } from "../../utils/formatExperience";
 
+const SingleJobCard = ({ data, startupData }) => {
+  const navigate = useNavigate();
+  // const startupDataBasedOnJob = startupData.filter((startup) =>
+  //   startup.jobs.some((job) => job.id === data.id)
+  // )[0];
 
+  // console.log("Filtered Startup Data:", startupDataBasedOnJob);
 
+  // console.log("data in card : ", data);
 
-const SingleJobCard = ({data , startupData}) => {
-
-const navigate = useNavigate();
-const startupDataBasedOnJob = startupData.filter((startup) =>
-  startup.jobs.some((job) => job.id === data.id)
-)[0];
-
-// console.log("Filtered Startup Data:", startupDataBasedOnJob);
-
+  const companyDetails = data?.companyId;
 
   return (
-    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col justify-between gap-y-4 h-[380px]">
+    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col gap-y-6 justify-between ">
       {/* ------ upper part ----- */}
 
       <div className="flex justify-between w-full ">
-        {/* ----- left side ---- */}
+        {/* --- uppper side ---- */}
 
-        <div className="flex flex-col gap-y-4">
-          {/* ---- profile details ---- */}
+        <div className="flex flex-col gap-y-4 w-full">
+          {/* ---- profile details and posted date---- */}
 
-          <div className="flex gap-x-4  items-center">
-            {/* ----- company logo ---- */}
+          <div className="flex justify-between  w-full">
+            <div className="flex gap-x-4  items-center ">
+              {/* ----- company logo ---- */}
 
-            <div className="w-[80px] h-[80px] ">
-              <img
-                src={companyLogo}
-                alt={data.companyName}
-                className="w-full h-full aspect-square object-cover rounded-[3px]"
-              />
+              <div className="w-[80px] h-[80px] ">
+                <img
+                  src={
+                    companyDetails?.companyPic
+                      ? companyDetails?.companyPic
+                      : companyLogo
+                  }
+                  alt={companyDetails?.companyName}
+                  className="w-full h-full aspect-square object-cover rounded-[3px]"
+                />
+              </div>
+
+              {/* ----- company name and job name --- */}
+
+              <div className="flex flex-col  text-black-100 capitalize">
+                <h1 className="text-[26px] font-semibold ">
+                  {companyDetails?.companyName}
+                </h1>
+                <h2 className="text-xl font-medium ">{data?.jobRole}</h2>
+
+                {/* //Here we have to mention city and country  */}
+                <p className="text-lg font-medium">{`${data?.city}, ${data?.country}`}</p>
+              </div>
             </div>
 
-            {/* ----- company name and job name --- */}
+            {/* ----- date posted ----- */}
 
-            <div className="flex flex-col  text-black-100 capitalize">
-              <h1 className="text-[26px] font-semibold ">
-                {startupDataBasedOnJob.companyName}
-              </h1>
-              <h2 className="text-xl font-medium ">{data.role}</h2>
-
-              {/* //Here we have to mention city and country  */}
-              <p className="text-lg font-medium">Mumbai , India</p>
+            <div className="text-sm text-lightgray-100 ">
+              {dateFormatter(data?.createdAt)}
             </div>
           </div>
 
-          {/* ------ basic details 1 ----- */}
+          {/* ------ lower side &&  basic details 1 ----- */}
 
-          <div className="flex text-lightgray-text font-medium text-lg">
-            <p className="border-r border-b-lightgray-200 pr-4">
-              {data.experience}
-            </p>
-            <p className="pl-2 pr-4 border-r border-b-lightgray-200">
-              {`${data.minSalary} - ${data.maxSalary} LPA`}
-            </p>
+          <div className="flex flex-col gap-y-2 text-lightgray-text font-medium text-sm ">
+            <div className="flex ">
+              <p className="border-r border-b-lightgray-200 pr-4">
+                <span className="font-bold">Exp - </span>
+                {` ${formatExperience(data?.workExperience)}`}
+              </p>
+              <p className="pl-2 pr-2 border-r border-b-lightgray-200">
+                <span className="font-bold">Salary: </span>
+                {data?.salaryFrom === 0 && data?.salaryTo === 0 ? (
+                  <span>No Salary</span>
+                ) : (
+                  <span>{` ${data?.salaryFrom} - ${data?.salaryTo} /month`}</span>
+                )}
+              </p>
 
-            <p className="pl-2 pr-4 border-r border-b-lightgray-200">
-             {data.location}
-            </p>
+              <p className="pl-2 pr-2  border-b-lightgray-200">
+                <span className="font-bold">Equity: </span>
+                {data?.equityFrom === 0 && data?.equityTo === 0 ? (
+                  <span> No Equity</span>
+                ) : (
+                  <span>{` ${data?.equityFrom}% - ${data?.equityTo}%`}</span>
+                )}
+              </p>
+            </div>
 
-            <p className="pl-2   border-b-lightgray-200 capitalize">
-              {data.employmentType}
-            </p>
+            <div className="flex">
+              <p className=" pr-2 border-r border-b-lightgray-200">
+                <span className="font-bold">Work Mode - </span> {data?.workMode}
+              </p>
+
+              <p className="pl-2   border-b-lightgray-200 capitalize">
+                <span className="font-bold">Work Type - </span>
+                {data?.typeOfPosition}
+              </p>
+            </div>
           </div>
-        </div>
-
-        {/* ----- date posted ----- */}
-
-        <div className="text-sm text-lightgray-100">
-          {dateFormatter(data.datePosted)}
         </div>
       </div>
 
       {/* ----- middle part ----- */}
-      <div className="flex flex-col gap-y-2 text-lg text-lightgray-text ">
-        <p className="flex gap-x-2">
-          <span className="font-bold">Qualificatiions:</span>
-          <span className="font-normal">{data.qualifications.join(", ")}</span>
-        </p>
-
+      <div className="flex flex-col text-lg text-lightgray-text">
         <p className="flex flex-col text-lightgray-text">
           <span className="font-bold">Job Summary:</span>
           <span>
-
             {/* //here we change summary to description when backend connected */}
-            {data.summary.length > 120
-              ? data.summary.substring(0, 120)
-              : data.summary}
+            {data?.jobDescription.length > 180
+              ? data?.jobDescription.substring(0, 180) + "..."
+              : data?.jobDescription}
           </span>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          Reprehenderit, voluptates deleniti maxime d
         </p>
       </div>
 
       {/* ------ bottom part ------ */}
 
-      <div className="flex justify-between text-lg  items-center">
-        <p className="text-lightgray-text">
-          <span className="font-bold text-green-500">70%</span> AI Fit
-          Score
-        </p>
+      <div className="flex justify-between text-lg  items-center ">
+        {/* <p className="text-lightgray-text">
+          <span className="font-bold text-green-500">70%</span> AI Fit Score
+        </p> */}
+
+        <button
+          onClick={() => navigate("/profile")}
+          className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300"
+        >
+          Check your AI fit score
+        </button>
 
         <span
           className="font-bold text-orange-100 underline cursor-pointer"
-          onClick={() =>
-            navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)
-          }
+          onClick={()=> navigate(`/startups/${companyDetails?._id}/jobs/${data?._id}`)}
+          // onClick={() =>
+          //   navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)
+          // }
         >
           View Details
         </span>
       </div>
     </div>
   );
-}
+};
 
-export default SingleJobCard
+export default SingleJobCard;

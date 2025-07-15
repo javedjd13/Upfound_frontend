@@ -3,6 +3,8 @@ import { TAGS } from "../tags";
 
 export const jobApi = Apiservices.injectEndpoints({
   endpoints: (builder) => ({
+    // recruiter job apis
+
     createJob: builder.mutation({
       query: (jobData) => ({
         url: "/job/create",
@@ -34,7 +36,39 @@ export const jobApi = Apiservices.injectEndpoints({
 
     getAllJobsByCompany: builder.query({
       query: (companyId) => `/company/${companyId}`,
-      providesTags: (result, error, companyId) => [TAGS.COMPANY, TAGS.JOB],
+      providesTags: [TAGS.COMPANY, TAGS.JOB],
+    }),
+
+    // jobseekers job apis
+
+    getPopularJobs: builder.query({
+      query: () => "/job/popular",
+      providesTags: [TAGS.JOB],
+    }),
+
+    getNewJobs: builder.query({
+      query: () => "/job/newJobs",
+      providesTags: [TAGS.JOB],
+    }),
+
+    getNewJobs: builder.query({
+      query: () => "/job/newJobs",
+      providesTags: [TAGS.JOB],
+    }),
+
+    getProfileBasedJobs: builder.query({
+      query: () => "/job/profileBased-jobs",
+      providesTags: [TAGS.JOB],
+    }),
+
+    getAllStartups: builder.query({
+      query: () => "/job/all-startups",
+      providesTags: [TAGS.JOB, TAGS.COMPANY],
+    }),
+
+    getStartupDetailsById: builder.query({
+      query: (startupId) => `/job/startup/${startupId}`,
+      providesTags: [ TAGS.COMPANY],
     }),
   }),
 });
@@ -44,4 +78,10 @@ export const {
   useGetJobByIdQuery,
   useUpdateJobMutation,
   useGetAllJobsByCompanyQuery,
+  useGetPopularJobsQuery,
+  useGetNewJobsQuery,
+  useGetProfileBasedJobsQuery,
+  useGetAllStartupsQuery,
+  useGetStartupDetailsByIdQuery,
+
 } = jobApi;

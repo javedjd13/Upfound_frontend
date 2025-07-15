@@ -44,7 +44,7 @@ const Resume = () => {
 
     try {
       await addJobseekerResume(formData).unwrap();
-      toast.sucess("Upload Successful!");
+      toast.success("Upload Successful!");
     } catch (err) {
       console.error(err);
       toast.error("Upload failed , Try again...")

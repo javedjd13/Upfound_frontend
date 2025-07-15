@@ -8,6 +8,8 @@ const CompanyOverview = () => {
 
   const { singleStartupData ,  setActiveTab  } = useOutletContext();
 
+  // console.log("COmpany overviw mei : ", singleStartupData);
+
 
   return (
     <div className="flex gap-x-8 justify-between">
@@ -15,10 +17,10 @@ const CompanyOverview = () => {
 
       <div className="w-[60%] flex flex-col gap-y-4 ">
         <p className="text-sm leading-[22px] text-justify font-normal text-lightgray-text">
-          {singleStartupData.aboutCompany}
+          {/* {singleStartupData.aboutCompany} */}
         </p>
 
-        <Founders data={singleStartupData} />
+        {/* <Founders data={singleStartupData} /> */}
 
         {/* ------- open roles ----- */}
 
@@ -28,7 +30,7 @@ const CompanyOverview = () => {
           {/* ---- all listing roles ---- */}
 
           <div className="flex flex-col gap-y-2 w-full">
-            {singleStartupData.jobs.map((item, idx) => (
+            {/* {singleStartupData.jobs.map((item, idx) => (
               <OpenRoles
                 key={idx}
                 companyData={singleStartupData}
@@ -36,7 +38,7 @@ const CompanyOverview = () => {
                 setActiveTab={setActiveTab}
                 // setOpenJobsDescription = {setOpenJobsDescription}
               />
-            ))}
+            ))} */}
           </div>
         </div>
       </div>
@@ -48,23 +50,29 @@ const CompanyOverview = () => {
         <div className="border border-lightgray-100 rounded-[10px] py-8 px-4 flex flex-col gap-y-3 text-lightgray-text">
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Company Type:</span>
-            <span className="text-[12px] text-lightgray-text-3">MNC</span>
+            <span className="text-[12px] text-lightgray-text-3">
+              {singleStartupData?.companyType}
+            </span>
           </div>
 
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Stage:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              Growth Stage
+              {singleStartupData?.companyStage}
             </span>
           </div>
 
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Size:</span>
-            <span className="text-[12px] text-lightgray-text-3">200</span>
+            <span className="text-[12px] text-lightgray-text-3">
+              {/* {singleStartupData?.companyType} */}
+            </span>
           </div>
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Location:</span>
-            <span className="text-[12px] text-lightgray-text-3">Bengaluru</span>
+            <span className="text-[12px] text-lightgray-text-3">
+              {singleStartupData?.location}
+            </span>
           </div>
 
           <div className="flex gap-x-1 items-center">

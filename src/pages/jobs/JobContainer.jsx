@@ -2,173 +2,169 @@ import React, { use, useEffect } from "react";
 import { useState } from "react";
 import { startupData } from "../../data/startup-data";
 import { useSelector } from "react-redux";
+import { useGetAllStartupsQuery } from "../../redux/apis/jobApi";
+import { useGetNewJobsQuery } from "../../redux/apis/jobApi";
+import { useGetProfileBasedJobsQuery } from "../../redux/apis/jobApi";
+import { useGetPopularJobsQuery } from "../../redux/apis/jobApi";
+// import Loader from "../../components/common/Loader";
+import { filterData } from "../../utils/filteredData";
+import { useMemo } from "react";
+import { category } from "../../data/jobs-category";
+import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
+import {
 
+  salaryOptions,
+  skillOptions,
+  workModeOptions,
+  roleOptions,
+  experienceOptions,
+  startupTypeOptions,
+  startupStageOptions,
+} from "../../data/jobs-data";
 
 // import { useParams } from "react-router";
 import { useNavigate } from "react-router";
 import { Outlet } from "react-router";
 
-const JobContainer = () => {
- 
-  const navigate = useNavigate();
+  // { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
 
-  const category = [
-    {
-      title: "Popular Jobs",
-      value: "popular",
-      path: "/jobs/popular",
-    },
-    {
-      title: "New Jobs",
-      value: "new",
-      path: "/jobs/new",
-    },
-    {
-      title: "Jobs Based on Your Profile",
-      value: "based_profile",
-      path: "/jobs/based_profile",
-    },
-    {
-      title: "Explore Start Ups",
-      value: "startups",
-      path: "/jobs/startups",
-    },
-  ];
+const cityOptions = [
+
+  { label: "Mumbai", value: "Mumbai" },
+  { label: "Bangalore", value: "Bangalore" },
+  { label: "Delhi", value: "Delhi" },
+  { label: "Pune", value: "Pune" },
+  { label: "Ambala", value: "Ambala" },
+
+  ,
+];
+
+const JobContainer = () => {
+  const navigate = useNavigate();
 
   const currentTab = location.pathname.split("/").pop();
   const [selectedTab, setSelectedTab] = useState(currentTab || "popular");
-  const { sidebarOpen} = useSelector((state) => state.handle);
-
-  //   const { startupId } = useParams();
-
+  const { sidebarOpen } = useSelector((state) => state.handle);
+  // Filters state
   const [filters, setFilters] = useState({
-    remoteOnly: false,
-    // easyApply: false,
-    experience: "",
-    // companyRating: "",
     salary: "",
-    skills: "",
+    experience: "",
+    skills: [],
+    workMode: "",
+    role: "",
+    location: [],
+    startupType: "",
+    startupStage: "",
   });
 
-  // function for filter handling
-  //   const filteredJobs = jobData.filter((job) => {
-  //     if (job.category !== companyTab) return false;
-  //     if (filters.remoteOnly && !job.isRemote) return false;
-  //     // if (filters.easyApply && !job.easyApply) return false;
-  //     if (filters.salary) {
-  //       const jobMinSalary = parseInt(job.salary.split(" - ")[0]);
-  //       if (jobMinSalary <= filters.salary) return false;
-  //     }
+  //all jobs api
 
-  //     //this is for multi-selected experience level
-  //     // if (
-  //     //   filters.experience.length &&
-  //     //   !filters.experience.includes(job.experience)
-  //     // )
-  //     //   return false;
-
-  //     if (
-  //       filters.companyRating &&
-  //       job.companyRating < parseInt(filters.companyRating)
-  //     )
-  //       return false;
-
-  //     //this is for multi selected skills
-  //     if (
-  //       filters.skills.length &&
-  //       !filters.skills.every((skill) => job.skills.includes(skill))
-  //     )
-  //       return false;
-
-  //     //This is for single selected skills
-
-  //     //   if(filters.skills &&  !job.skills.includes(filters.skills) ) return false
-
-  //     //   return true;
-  //     // });
-
-  //     return true;
-  //   });
-
-  // Here in place of filtered .. we take the data from backend by calling api and filtering it
-  //just calling it  filtered so we send the prop to the child component
-  const filteredJobs = [...new Set(startupData.flatMap((item) => item.jobs))];
-
-  const salary = [
+  const { data: popularJobs = [], isLoading: popularLoading } =
+    useGetPopularJobsQuery(undefined, {
+      skip: selectedTab !== "popular",
+    });
+  const { data: newJobs = [], isLoading: newJobLoading } = useGetNewJobsQuery(
+    undefined,
     {
-      title: "Greater than 3 LPA",
-      value: 3,
-    },
-    {
-      title: "Greater than 5 LPA",
-      value: 5,
-    },
-    {
-      title: "Greater than 7 LPA",
-      value: 7,
-    },
-    {
-      title: "Greater than 9 LPA",
-      value: 9,
-    },
-  ];
+      skip: selectedTab !== "new",
+    }
+  );
+  const { data: basedProfileJobs = [], isLoading: basedProfileLoading } =
+    useGetProfileBasedJobsQuery(undefined, {
+      skip: selectedTab !== "based_profile",
+    });
+  const { data: startupJobs = [], isLoading: startupLoading } =
+    useGetAllStartupsQuery(undefined, {
+      skip: selectedTab !== "startups",
+    });
 
-  // const companyRating = [
-  //   {
-  //     title: "3+",
-  //     value: "3",
-  //   },
-  //   {
-  //     title: "4+",
-  //     value: "4",
-  //   },
-  //   {
-  //     title: "5",
-  //     value: "5",
-  //   },
-  // ];
+  //common loading
+  const isLoading =
+    popularLoading || newJobLoading || basedProfileLoading || startupLoading;
 
-  const skillOptions = [
-    { value: "Figma", label: "Figma" },
-    { value: "React", label: "React" },
-    { value: "JavaScript", label: "JavaScript" },
-    { value: "UI Design", label: "UI Design" },
-  ];
+  //api data based on tab
+  const jobsData =
+    selectedTab === "popular"
+      ? popularJobs?.data?.data || []
+      : selectedTab === "new"
+      ? newJobs?.data?.data || []
+      : selectedTab === "based_profile"
+      ? basedProfileJobs?.data?.data || []
+      : startupJobs?.data?.startups || [];
 
-  const experienceOptions = [
-    { value: "1 - 2 years", label: "1 - 2 years" },
-    { value: "2 - 4 years", label: "2 - 4 years" },
-  ];
+  // if(startupJobs){
+  //   console.log("Job ka data : ", popularJobs)
 
-  
+  // }
 
+  //reset filter in startup page and set the tab
   useEffect(() => {
+
+      setFilters({
+        salary: "",
+        experience: "",
+        skills: [],
+        workMode: "",
+        role: "",
+        location: [],
+        startupType: "",
+        startupStage: "",
+      });
+    
+
     // Set the selected tab based on the current path
     const currentPath = location.pathname.split("/").pop();
     setSelectedTab(currentPath || "popular");
+  }, [selectedTab, location.pathname]);
 
-    setFilters({
-      remoteOnly: false,
-      // easyApply: false,
-      experience: "",
-      // companyRating: "",
-      salary: "",
-      skills: "",
-    });
+  const handleChange = (field) => (e) => {
+    setFilters((prev) => ({ ...prev, [field]: e.target.value }));
+  };
+
+  const filteredJobData = useMemo(() => {
+    return filterData(jobsData, filters, selectedTab);
+  }, [jobsData, filters, selectedTab]);
 
 
-  }, [location.pathname]);
+  // console.log("filtered data : ", filteredJobData);
+
+  const renderSelect = (label, field, options) => (
+    <select
+      className="border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
+      value={filters[field]}
+      onChange={handleChange(field)}
+    >
+      <option value="">{label}</option>
+      {options.map((opt, idx) => (
+        <option key={idx} value={opt.value}>
+          {opt.label || opt.title}
+        </option>
+      ))}
+    </select>
+  );
+
+  // const { data: cityOptions = [], isLoading, isError } = useGetCitiesQuery();
+  // console.log("Formatted city options:", cityOptions);
+
+  // const [filtering, setFiltering] = useState(false);
+
+  // useEffect(() => {
+  //   setFiltering(true);
+  //   const timeout = setTimeout(() => setFiltering(false), 200);
+  //   return () => clearTimeout(timeout);
+  // }, [filters]);
+
+  // if (isLoading) return <Loader />;
 
   return (
     <div
-      className={` h-full  bg-offwhite-bg pb-12  
+      className={` h-full  bg-offwhite-bg pb-12   flex flex-col gap-y-10
       
       `}
     >
-     
       {/* --------- tabs ------ */}
 
-      <div className=" flex pl-34 gap-x-14 pt-6  border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text">
+      <div className=" flex pl-48 gap-x-14 pt-6   border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text ">
         {category.map((item, idx) => (
           <button
             key={idx}
@@ -192,192 +188,97 @@ const JobContainer = () => {
       {/* ------ all filters  ------ */}
 
       <div
-        className={`  flex justify-center flex-wrap gap-x-10 gap-y-6  py-10 pr-2
-            ${sidebarOpen ? "w-[96%] pl-8 " : "w-[88%] pl-2"}
-            `}
+        className={`flex justify-center flex-wrap gap-x-10 gap-y-6 ${
+          sidebarOpen ? "w-[96%] pl-8" : "w-[88%] pl-2"
+        }`}
       >
-        <button
-          disabled
-          className="border border-lightgray-100 rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
-        >
-          All filters
-        </button>
+        <div className="flex gap-x-4 flex-wrap">
+          {selectedTab !== "startups" ? (
+            <>
+              {renderSelect("Salary Range", "salary", salaryOptions)}
+              {renderSelect(
+                "Experience Level",
+                "experience",
+                experienceOptions
+              )}
+              {renderSelect("Work mode", "workMode", workModeOptions)}
+              {renderSelect("Role", "role", roleOptions)}
 
-        <div className="flex gap-x-4">
-          {/* ----- Remote only ---- */}
-
-          <button
-            onClick={() =>
-              setFilters((prev) => ({ ...prev, remoteOnly: !prev.remoteOnly }))
-            }
-            className={`border border-lightgray-100 rounded-[7px]  cursor-pointer py-2 px-4  font-semibold text-[12px] font-sans
-                ${
-                  filters.remoteOnly
-                    ? "bg-orange-100 text-white-100"
-                    : "bg-white-100 text-lightgray-text"
-                } 
-                `}
-          >
-            Remote Only
-          </button>
-
-          {/* ---- easy apply ----- */}
-          {/* 
-            <button
-              onClick={() =>
-                setFilters((prev) => ({ ...prev, easyApply: !prev.easyApply }))
-              }
-              className={`border border-lightgray-100 rounded-[7px]  bg-white-100 py-2 px-6 text-lightgray-text font-semibold text-[12px] font-sans`}
-            >
-              Easy Apply Only
-            </button> */}
-
-          {/* ------ Salary range ------ */}
-
-          <select
-            className={`border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 text-lightgray-text   py-2 px-4  font-semibold text-[12px]  font-sans
-                 
-                `}
-            onChange={(e) =>
-              setFilters((prev) => ({ ...prev, salary: e.target.value }))
-            }
-          >
-            <option value="">Salary Range</option>
-            {salary.map((item, idx) => (
-              <option key={idx} value={item.value}>
-                {item.title}
-              </option>
-            ))}
-          </select>
-
-          {/* ------ Experience Level ----- */}
-
-          <select
-            className={`border border-lightgray-100 cursor-pointer rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
-            onChange={(e) =>
-              setFilters((prev) => ({ ...prev, experience: e.target.value }))
-            }
-          >
-            <option value="">Experience Level</option>
-            {experienceOptions.map((item, idx) => (
-              <option key={idx} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-
-          {/* Multi-select Experience Dropdown */}
-          {/* <div className="w-[180px]  text-[12px]">
-              <Select
-                isMulti
-                options={experienceOptions}
-                components={{
-                  Option: CustomOption,
-                  ValueContainer: CustomValueContainer,
-                }}
-                closeMenuOnSelect={false}
-                hideSelectedOptions={false}
-                className={"outline:none"}
-                styles={customStyles}
-                onChange={(selected) => {
-                  const exp = selected.map((opt) => opt.value);
-                  console.log("Exp value: ", exp);
-                  setFilters((prev) => ({
-                    ...prev,
-                    experience: selected.map((opt) => opt.value),
-                  }));
-                }}
-                value={experienceOptions.filter((opt) =>
-                  filters.experience.includes(opt.value)
-                )}
-              />
-            </div> */}
-
-          {/* ------ Company Rating ------ */}
-
-          {/* <select
-            className={`border border-lightgray-100 rounded-[7px] cursor-pointer  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
-            onClick={(e) =>
-              setFilters((prev) => ({ ...prev, companyRating: e.target.value }))
-            }
-          >
-            <option value="">Company Rating</option>
-            {companyRating.map((item, idx) => (
-              <option key={idx} value={item.value}>
-                {item.title}
-              </option>
-            ))}
-          </select> */}
-
-          {/* ------ Skills ------ */}
-
-          <select
-            className={`border border-lightgray-100 rounded-[7px] cursor-pointer bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
-
-            // onChange={(e) =>
-            //   setFilters((prev) => ({ ...prev, salary: e.target.value }))
-            // }
-          >
-            <option value="">Skills</option>
-            {skillOptions.map((item, idx) => (
-              <option key={idx} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-
-          {/* Multi-select Skills Dropdown */}
-          {/* <div
-              className={`rounded-[7px]  bg-white-100 text-lightgray-text font-semibold text-[12px]  font-inter`}
-            >
-              <Select
-                isMulti
+              <MultiSelectDropdown
+                label="Skills"
                 options={skillOptions}
-                className={"outline:none"}
-                placeholder="Select Skills"
-                onChange={(selectedOptions) =>
+                value={skillOptions.filter((opt) =>
+                  filters.skills.includes(opt.value)
+                )}
+                onChange={(selected) =>
                   setFilters((prev) => ({
                     ...prev,
-                    skills: selectedOptions.map((opt) => opt.value),
+                    skills: selected.map((opt) => opt.value),
                   }))
                 }
+                onApply={(selected) =>
+                  console.log("Selected Skills:", selected)
+                }
               />
-            </div> */}
+              <MultiSelectDropdown
+                label="Location"
+                options={cityOptions}
+                value={cityOptions.filter((opt) =>
+                  filters.location.includes(opt.value)
+                )}
+                onChange={(selected) =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    location: selected.map((opt) => opt.value),
+                  }))
+                }
+                onApply={(selected) =>
+                  console.log("Selected Locations:", selected)
+                }
+              />
+            </>
+          ) : (
+            <>
+              {renderSelect("Startup Type", "startupType", startupTypeOptions)}
+              {renderSelect(
+                "Startup Stage",
+                "startupStage",
+                startupStageOptions
+              )}
+
+              <MultiSelectDropdown
+                label="Location"
+                options={cityOptions}
+                value={cityOptions.filter((opt) =>
+                  filters.location.includes(opt.value)
+                )}
+                onChange={(selected) =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    location: selected.map((opt) => opt.value),
+                  }))
+                }
+                onApply={(selected) =>
+                  console.log("Selected Locations:", selected)
+                }
+              />
+            </>
+          )}
         </div>
       </div>
 
       {/* ------- all filtered jobs ------ */}
 
-      <div className="w-full ">
-        <Outlet context={{ filteredJobs , startupData }} />
+      <div className="w-full  min-h-[400px] relative">
+        {isLoading && (
+          <div className="absolute inset-0 flex justify-center items-center bg-offwhite-bg bg-opacity-50 z-10">
+            <span className="loader"></span>
+          </div>
+        )}
+        <Outlet context={{ filteredJobData, startupData }} />
       </div>
     </div>
   );
 };
 
 export default JobContainer;
-
-
-
-//we can work like that whenvever we are on integration part 
-
-// const jobData = {
-//   popular: [...],       // Array of job objects
-//   new: [...],
-//   recommended: [...]
-// };
-
-// export default function JobsLayout() {
-//   const location = useLocation();
-//   const [filters, setFilters] = useState({ location: '', experience: '' });
-
-//   const currentTab = location.pathname.split("/").pop();
-//   const rawJobs = jobData[currentTab] || [];
-
-//   // Filter logic here
-//   const filteredJobs = rawJobs.filter(job => {
-//     return (
-//       (!filters.location || job.location === filters.location) &&
-//       (!filters.experience || job.experience === filters.experience)
-//     );
-//   });

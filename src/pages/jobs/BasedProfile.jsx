@@ -5,7 +5,7 @@ import SingleJobCard from "../../components/jobs/SingleJobCard";
 import { useOutletContext } from "react-router";
 
 const BasedProfile = () => {
-  const { filteredJobs, startupData } = useOutletContext();
+  const { filteredJobData } = useOutletContext();
   const { sidebarOpen } = useSelector((state) => state.handle);
 
   return (
@@ -16,8 +16,8 @@ const BasedProfile = () => {
     
     `}
     >
-      {filteredJobs.map((job) => (
-        <SingleJobCard key={job.id} data={job} startupData={startupData} />
+      {filteredJobData.map((job, idx) => (
+        <SingleJobCard key={idx} data={job}  />
       ))}
     </div>
   );

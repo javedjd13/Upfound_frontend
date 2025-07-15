@@ -6,10 +6,10 @@ import { useOutletContext } from 'react-router';
 
 const PopularJobs = () => {
 
-  const { filteredJobs, startupData } = useOutletContext();
+  const { filteredJobData } = useOutletContext();
       const { sidebarOpen } = useSelector((state) => state.handle);
 
-
+// console.log("filterde Data in popular : ", filteredJobData);
 
   return (
     <div
@@ -19,8 +19,8 @@ const PopularJobs = () => {
       
       `}
     >
-      {filteredJobs.map((job) => (
-        <SingleJobCard key={job.id} data={job} startupData={startupData}/>
+      {filteredJobData.map((job, idx) => (
+        <SingleJobCard key={idx} data={job} />
       ))}
     </div>
   );
