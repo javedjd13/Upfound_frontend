@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState , useRef } from "react";
 import { IoIosArrowDown } from "react-icons/io";
+import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 
 const MultiSelectDropdown = ({
   label,
@@ -11,9 +12,28 @@ const MultiSelectDropdown = ({
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
+  const dropdownRef = useRef(null);
+
+    useOnClickOutside(dropdownRef, () => setIsOpen(false));
+
+  // Detect if it's array of strings
+  const isStringArray = typeof options[0] === "string";
+
+  // Helper: get label and value consistently
+  const getLabel = (opt) => (isStringArray ? opt : opt.label);
+  const getValue = (opt) => (isStringArray ? opt : opt.value);
+
   const toggleOption = (optionValue) => {
-    const newValue = value.some((v) => v.value === optionValue)
-      ? value.filter((v) => v.value !== optionValue)
+    const exists = isStringArray
+      ? value.includes(optionValue)
+      : value.some((v) => v.value === optionValue);
+
+    const newValue = exists
+      ? isStringArray
+        ? value.filter((v) => v !== optionValue)
+        : value.filter((v) => v.value !== optionValue)
+      : isStringArray
+      ? [...value, optionValue]
       : [...value, options.find((opt) => opt.value === optionValue)];
 
     onChange(newValue);
@@ -24,12 +44,14 @@ const MultiSelectDropdown = ({
   };
 
   const filteredOptions = options.filter((opt) =>
-    opt.label.toLowerCase().includes(searchTerm.toLowerCase())
+    getLabel(opt).toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
-    <div className="relative text-sm font-inter min-w-[220px]">
-      {/* Button with arrow */}
+    <div
+      ref={dropdownRef}
+      className="relative text-sm font-inter min-w-[220px]"
+    >
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`relative w-full border border-lightgray-100 rounded-[7px] bg-white-100 py-2 px-4 pr-8 text-left font-semibold text-[12px] text-lightgray-text`}
@@ -50,19 +72,23 @@ const MultiSelectDropdown = ({
             onChange={(e) => setSearchTerm(e.target.value)}
           />
 
-          <div className="max-h-40 overflow-y-auto space-y-2 mb-3">
+          <div className="max-h-40 overflow-y-auto overflow-x-hidden space-y-2 mb-3">
             {filteredOptions.map((opt) => (
               <label
-                key={opt.value}
+                key={getValue(opt)}
                 className="flex items-center gap-2 text-[13px] cursor-pointer"
               >
                 <input
                   type="checkbox"
-                  checked={value.some((v) => v.value === opt.value)}
-                  onChange={() => toggleOption(opt.value)}
-                  className="cursor-pointer "
+                  checked={
+                    isStringArray
+                      ? value.includes(getValue(opt))
+                      : value.some((v) => v.value === getValue(opt))
+                  }
+                  onChange={() => toggleOption(getValue(opt))}
+                  className="cursor-pointer"
                 />
-                {opt.label}
+                {getLabel(opt)}
               </label>
             ))}
           </div>

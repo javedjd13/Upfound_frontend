@@ -12,7 +12,6 @@ import { useMemo } from "react";
 import { category } from "../../data/jobs-category";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import {
-
   salaryOptions,
   skillOptions,
   workModeOptions,
@@ -21,15 +20,14 @@ import {
   startupTypeOptions,
   startupStageOptions,
 } from "../../data/jobs-data";
-
 // import { useParams } from "react-router";
 import { useNavigate } from "react-router";
 import { Outlet } from "react-router";
+import { useGetCitiesMutation } from "../../redux/apis/locationApi";
 
-  // { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
+// { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
 
 const cityOptions = [
-
   { label: "Mumbai", value: "Mumbai" },
   { label: "Bangalore", value: "Bangalore" },
   { label: "Delhi", value: "Delhi" },
@@ -57,7 +55,28 @@ const JobContainer = () => {
     startupStage: "",
   });
 
-  //all jobs api
+
+  //------------- location part ----------
+
+    const [cityResponse, setCityResponse] = useState(cityOptions);
+
+  const [getCities, {  isLoading: cityLoading }] = useGetCitiesMutation();
+
+  useEffect(() => {
+    const fetchCities = async () => {
+      try {
+        const response = await getCities({ country: "India" }).unwrap();
+        setCityResponse(response.data); 
+        // console.log("response : ", response);
+      } catch (err) {
+        console.error("Failed to fetch cities:", err);
+      }
+    };
+
+    fetchCities();
+  }, [getCities]);
+
+  //--------------------------------all jobs api-------------------------
 
   const { data: popularJobs = [], isLoading: popularLoading } =
     useGetPopularJobsQuery(undefined, {
@@ -80,7 +99,11 @@ const JobContainer = () => {
 
   //common loading
   const isLoading =
-    popularLoading || newJobLoading || basedProfileLoading || startupLoading;
+    popularLoading ||
+    newJobLoading ||
+    basedProfileLoading ||
+    startupLoading ||
+    cityLoading;
 
   //api data based on tab
   const jobsData =
@@ -97,20 +120,18 @@ const JobContainer = () => {
 
   // }
 
-  //reset filter in startup page and set the tab
+  //reset filter 
   useEffect(() => {
-
-      setFilters({
-        salary: "",
-        experience: "",
-        skills: [],
-        workMode: "",
-        role: "",
-        location: [],
-        startupType: "",
-        startupStage: "",
-      });
-    
+    setFilters({
+      salary: "",
+      experience: "",
+      skills: [],
+      workMode: "",
+      role: "",
+      location: [],
+      startupType: "",
+      startupStage: "",
+    });
 
     // Set the selected tab based on the current path
     const currentPath = location.pathname.split("/").pop();
@@ -124,7 +145,6 @@ const JobContainer = () => {
   const filteredJobData = useMemo(() => {
     return filterData(jobsData, filters, selectedTab);
   }, [jobsData, filters, selectedTab]);
-
 
   // console.log("filtered data : ", filteredJobData);
 
@@ -222,14 +242,14 @@ const JobContainer = () => {
               />
               <MultiSelectDropdown
                 label="Location"
-                options={cityOptions}
-                value={cityOptions.filter((opt) =>
-                  filters.location.includes(opt.value)
+                options={cityResponse}
+                value={cityResponse?.filter((opt) =>
+                  filters.location.includes(opt)
                 )}
                 onChange={(selected) =>
                   setFilters((prev) => ({
                     ...prev,
-                    location: selected.map((opt) => opt.value),
+                    location: selected.map((opt) => opt),
                   }))
                 }
                 onApply={(selected) =>
@@ -270,12 +290,13 @@ const JobContainer = () => {
       {/* ------- all filtered jobs ------ */}
 
       <div className="w-full  min-h-[400px] relative">
-        {isLoading && (
-          <div className="absolute inset-0 flex justify-center items-center bg-offwhite-bg bg-opacity-50 z-10">
+        {isLoading ? (
+          <div className="absolute inset-0 flex justify-center items-center  bg-opacity-50 z-10">
             <span className="loader"></span>
           </div>
+        ) : (
+          <Outlet context={{ filteredJobData, startupData }} />
         )}
-        <Outlet context={{ filteredJobData, startupData }} />
       </div>
     </div>
   );

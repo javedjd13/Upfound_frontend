@@ -109,8 +109,8 @@ const SingleJobCard = ({ data, startupData }) => {
           <span className="font-bold">Job Summary:</span>
           <span>
             {/* //here we change summary to description when backend connected */}
-            {data?.jobDescription.length > 180
-              ? data?.jobDescription.substring(0, 180) + "..."
+            {data?.jobDescription?.length > 180
+              ? data?.jobDescription?.substring(0, 180) + "..."
               : data?.jobDescription}
           </span>
         </p>

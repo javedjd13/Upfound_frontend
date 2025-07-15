@@ -8,7 +8,7 @@ const CompanyOverview = () => {
 
   const { singleStartupData ,  setActiveTab  } = useOutletContext();
 
-  // console.log("COmpany overviw mei : ", singleStartupData);
+  console.log("COmpany overviw mei : ", singleStartupData);
 
 
   return (
@@ -17,7 +17,7 @@ const CompanyOverview = () => {
 
       <div className="w-[60%] flex flex-col gap-y-4 ">
         <p className="text-sm leading-[22px] text-justify font-normal text-lightgray-text">
-          {/* {singleStartupData.aboutCompany} */}
+          {singleStartupData?.companySummary}
         </p>
 
         {/* <Founders data={singleStartupData} /> */}
@@ -30,7 +30,7 @@ const CompanyOverview = () => {
           {/* ---- all listing roles ---- */}
 
           <div className="flex flex-col gap-y-2 w-full">
-            {/* {singleStartupData.jobs.map((item, idx) => (
+            {singleStartupData?.jobIds?.map((item, idx) => (
               <OpenRoles
                 key={idx}
                 companyData={singleStartupData}
@@ -38,7 +38,7 @@ const CompanyOverview = () => {
                 setActiveTab={setActiveTab}
                 // setOpenJobsDescription = {setOpenJobsDescription}
               />
-            ))} */}
+            ))}
           </div>
         </div>
       </div>
