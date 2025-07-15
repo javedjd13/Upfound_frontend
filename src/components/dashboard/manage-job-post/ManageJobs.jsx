@@ -44,15 +44,13 @@ const ManageJobs = ({ jobData }) => {
           <select
             className="border border-lightgray-100 px-6 py-2 rounded-[7px]  text-[12px] drop "
             value={selectedDateFilter}
-            onChange={(e) => setSelectedDateFilter(e.target.value)}
-          >
+            onChange={(e) => setSelectedDateFilter(e.target.value)}>
             <option value=""> Date Posted</option>
             {dateFilterOptions.map((opt) => (
               <option
                 key={opt.value}
                 value={opt.value}
-                className="bg-white-100"
-              >
+                className="bg-white-100">
                 {opt.label}
               </option>
             ))}
@@ -61,11 +59,11 @@ const ManageJobs = ({ jobData }) => {
 
         {/* ----- Export As---- */}
 
-        <div>
+        {/* <div>
           <select className="border border-lightgray-100 px-6 py-2 rounded-[7px]  text-[12px] drop ">
             <option>Export As</option>
           </select>
-        </div>
+        </div> */}
       </div>
 
       {/* ------ job cards ----- */}

@@ -11,7 +11,7 @@ const ManagePostJob = () => {
         "http://localhost:5030/api/v1/job/company/6873fbad161bf562296f71fd?date=asc",
         {
           headers: {
-            Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODczNTI2YjVlZWE2MWUyNWM2YmYzODMiLCJyb2xlIjoiSk9CU0VFS0VSIiwiaWF0IjoxNzUyNDMwNjQ1LCJleHAiOjE3NTI1MTcwNDV9.Zyd1_HLFSc-ulRCIt11B9D-atEcDQKB_FYBb-3cHsSI"}`,
+            Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODczNTI2YjVlZWE2MWUyNWM2YmYzODMiLCJyb2xlIjoiSk9CU0VFS0VSIiwiaWF0IjoxNzUyNTk3NTE3LCJleHAiOjE3NTI2ODM5MTd9.lrGlAayGYaJQBPdW_q2rxe9i6rV50DsZSjGExcKZlpI"}`,
           },
         }
       );
@@ -21,13 +21,13 @@ const ManagePostJob = () => {
         role: job.jobRole,
         country: job.country,
         city: job.city,
-        postedBy: "John Doe",
+        // postedBy: "John Doe",
         workMode: job.workMode?.toLowerCase(),
         minSalary: job.salaryFrom,
         maxSalary: job.salaryTo,
         equity: `${job.equityFrom}% - ${job.equityTo}%`,
-        department: "", // fill if available
-        status: job.jobStatus === "REVIEW" ? "active" : "inactive",
+        description: job.jobDescription,
+        status: job.jobStatus,
         datePosted: job.createdAt.split("T")[0],
         response: [],
       }));
