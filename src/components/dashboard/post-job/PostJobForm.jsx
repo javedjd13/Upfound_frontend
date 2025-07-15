@@ -347,7 +347,7 @@ const PostJobForm = () => {
                   experienceOptions
                 )}
 
-                {renderRangeGroup("Salary Range", "salaryFrom", "salaryTo")}
+                {renderRangeGroup("Salary per month", "salaryFrom", "salaryTo")}
                 {renderRangeGroup("Equity Range", "equityFrom", "equityTo")}
                 {/* {renderInput("Skills", "skills")} */}
                 <div className="w-full">

@@ -43,18 +43,28 @@ const schema = Yup.object().shape({
 
 // Add this after useForm
 
-const COMPANY_STAGES = ["Seed", "Series A", "Series B"];
+const COMPANY_STAGES = ["Idea Stage", "MVP Ready", "Product Launched", "Revenue Generating", "Growth Stage" , "Funded"];
 const COMPANY_SIZES = ["1-10", "11-50", "51-200"];
 const COMPANY_TYPES = [
-  "FinTech",
-  "EdTech",
-  "HealthTech",
-  "SaaS / B2B",
-  "D2C / E-Commerce",
-  "Web3 / Crypto",
-  "Climate / Sustainability",
-  "AgriTech",
-  "Others (with textbox)",
+  { value: "edtech", label: "EdTech" },
+  { value: "healthtech", label: "HealthTech" },
+  { value: "fintech", label: "FinTech" },
+  { value: "agritech", label: "AgriTech" },
+  { value: "ecommerce_d2c", label: "E-Commerce / D2C" },
+  { value: "saas", label: "SaaS (Software as a Service)" },
+  { value: "mobility_transportation", label: "Mobility & Transportation" },
+  { value: "foodtech", label: "FoodTech" },
+  { value: "proptech", label: "PropTech (Property Technology)" },
+  { value: "media_entertainment", label: "Media & Entertainment" },
+  { value: "hrtech_future_work", label: "HRTech & Future of Work" },
+  { value: "greentech", label: "GreenTech / Sustainability" },
+  { value: "legaltech_regtech", label: "LegalTech / RegTech" },
+  { value: "travel_hospitality", label: "Travel & Hospitality" },
+  { value: "ai_ml_deeptech", label: "AI/ML & DeepTech" },
+  { value: "social_impact", label: "Social Impact / Non-Profit Tech" },
+  { value: "martech_adtech", label: "MarTech / AdTech" },
+  { value: "cybersecurity", label: "Cybersecurity" },
+  { value: "others", label: "Others" },
 ];
 
 const StartupPage = () => {
@@ -435,8 +445,8 @@ const StartupPage = () => {
                   className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600">
                   {" "}
                   <option value="">Select...</option>
-                  {COMPANY_TYPES.map((t) => (
-                    <option key={t}>{t}</option>
+                  {COMPANY_TYPES.map((t, idx) => (
+                    <option key={idx} value={t.value}>{t.label}</option>
                   ))}
                 </select>
 
