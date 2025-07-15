@@ -1,18 +1,17 @@
 import React, { useEffect } from "react";
-import company from '../../assets/company.png';
+import company from "../../assets/company.png";
 import { startupData } from "../../data/startup-data";
 import { useParams } from "react-router";
 import { Outlet } from "react-router";
-import { useNavigate , useLocation} from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import { useState } from "react";
 import ApplyModal from "../../components/modals/applyModal";
 import CompleteProfile from "../../components/modals/CompleteProfile";
-import {toast} from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
 import Loader from "../../components/common/Loader";
-
-
+import { formatExperience } from "../../utils/formatExperience";
 
 const StartupContainer = () => {
   const navigate = useNavigate();
@@ -24,8 +23,7 @@ const StartupContainer = () => {
   const { startupId, jobId } = useParams();
   const [openApplyModal, setOpenApplyModal] = useState(false);
   const [completeProfile, setCompleteProfile] = useState(false);
-
-  let jobData = "";
+  const [jobData, setJobData] = useState(null);
 
   const { data, isLoading } = useGetStartupDetailsByIdQuery(startupId);
 
@@ -44,7 +42,7 @@ const StartupContainer = () => {
   //   jobId || location.pathname.includes("jobs") ? "jobs" : "overview"
   // );
 
-    const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState("overview");
 
   const tabs = [
     {
@@ -64,9 +62,21 @@ const StartupContainer = () => {
     },
   ];
 
+
+
   // keep activeTab in sync with route
   useEffect(() => {
     if (jobId) {
+      if (singleStartupData) {
+        const selectedJob = singleStartupData?.jobIds?.filter(
+          (job) => job._id === jobId
+        );
+
+        // console.log("selectedJob Startup:", selectedJob[0]);
+
+        setJobData(selectedJob[0]);
+      }
+
       setActiveTab("jobs");
     } else if (location.pathname.includes("jobs")) {
       setActiveTab("jobs");
@@ -75,7 +85,7 @@ const StartupContainer = () => {
     } else {
       setActiveTab("overview");
     }
-  }, [location.pathname, jobId]);
+  }, [location.pathname, jobId, startupId, activeTab]);
 
   const currentURL = `${window.location.origin}${location.pathname}`;
 
@@ -146,7 +156,26 @@ const StartupContainer = () => {
                   {singleStartupData?.companyName}
                 </h1>
                 {jobId && (
-                  <h2 className="text-xl font-light capitalize">{`${jobData?.role} (${jobData?.experience} experience)`}</h2>
+                  <div className="flex gap-x-1 items-center">
+                    <h2 className="text-xl font-light capitalize">
+                      {jobData?.jobRole} Ui UX Designer
+                    </h2>
+                    <p className="flex gap-x-1 font-medium text-lightgray-text">
+                      <span>
+                        {`(${formatExperience(jobData?.workExperience)} | `}
+                      </span>
+                      {jobData?.salaryFrom === 0 && jobData?.salaryTo === 0 ? (
+                        <span>No Salary | </span>
+                      ) : (
+                        <span>{` ${jobData?.salaryFrom} - ${jobData?.salaryTo} /month | `}</span>
+                      )}
+                      <span>{jobData?.workMode} |</span>
+                      <span>
+                        {`${jobData?.typeOfPosition})`}
+                        
+                      </span>
+                    </p>
+                  </div>
                 )}
               </div>
             </div>
@@ -157,7 +186,7 @@ const StartupContainer = () => {
               {/* ----- share or apply btn ----- */}
               {jobId ? (
                 <button
-                  // onClick={() => applyHandler(jobId)}
+                  onClick={() => applyHandler(jobId)}
                   className="cta-btn py-2 px-4 "
                 >
                   Apply
@@ -172,12 +201,12 @@ const StartupContainer = () => {
               )}
 
               {/* ------ save btn ----- */}
-              <button
+              {/* <button
                 onClick={saveHandle}
                 className="border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300"
               >
                 Save
-              </button>
+              </button> */}
             </div>
           </div>
 

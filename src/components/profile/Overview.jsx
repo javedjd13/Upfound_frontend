@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 const Overview = ({ data, setActiveTab }) => {
   const [openToWorkRemote, setOpenToWorkRemote] = useState(data.openToWork);
+  
 
   return (
     <div>

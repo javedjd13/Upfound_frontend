@@ -27,7 +27,7 @@ const JobCards = ({ jobData }) => {
 
         <div className="text-lightgray-text text-base font-medium flex gap-x-1">
           <p className="flex items-center">
-            <span>Exp - {formatExperience(jobData?.workExperience)}</span>
+            <span>Exp- {formatExperience(jobData?.workExperience)}</span>
           </p>
 
           <p className="flex items-center gap-x-2">

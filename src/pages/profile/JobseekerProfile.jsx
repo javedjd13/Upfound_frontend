@@ -25,7 +25,7 @@ const JobseekerProfile = () => {
     searchViews: 24,
     portfolioLink: "www.behnace.net/johndoe/work",
     secondaryLink: "www.behnace.net/johndoe/work",
-    bio: "I am a B.Tech graduate  eager to contribute technical skills and a passion for innovation to a dynamic startup environment. I am looking for opportunities to apply my knowledge and learn from the ground up. Beyond the tech world, I find inspiration and clarity in trekking adventures, fostering a resilient and problem-solving mindset. I am excited to connect with forward-thinking teams and contribute to impactful projects",
+    // bio: "I am a B.Tech graduate  eager to contribute technical skills and a passion for innovation to a dynamic startup environment. I am looking for opportunities to apply my knowledge and learn from the ground up. Beyond the tech world, I find inspiration and clarity in trekking adventures, fostering a resilient and problem-solving mindset. I am excited to connect with forward-thinking teams and contribute to impactful projects",
     skills: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
     institute: "University of Mumbai",
     desiredRole: ["Software Designer", "UI Developer"],
@@ -45,8 +45,11 @@ const JobseekerProfile = () => {
 
   const [activeTab, setActiveTab] = useState("Overview");
 
+
+
+
   return (
-    <div className=" w-[1100px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
+    <div className=" w-[1100px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4 ">
       <div className="w-full   flex flex-col gap-y-8 ">
         {/* ------ top part ----- */}
 

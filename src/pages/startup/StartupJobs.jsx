@@ -18,51 +18,8 @@ const StartupJobs = () => {
 
      const {startupId , jobId} = useParams();
 
-
-      //  // Extract all unique cities
-      //  const uniqueCities = [...new Set(jobs.flatMap((job) => job.city))];
-      //  // Extract unique domains
-      //  const uniqueDomains = [...new Set(jobs.map((job) => job.domain))];
-     
-      //  // Extract unique employmentType
-      //  const uniqueEmploymentType = [
-      //    ...new Set(jobs.map((job) => job.employmentType)),
-      //  ];
-     
-       const [selectedDomain, setSelectedDomain] = useState([]);
-       const [selectedCities, setSelectedCities] = useState([]);
-       const [selectedEmployment, setSelectedEmployment] = useState([]);
-     
-       const handleDomainChange = (domain) => {
-         if (selectedDomain.includes(domain)) {
-           // Remove if already selected
-           setSelectedDomain(selectedDomain.filter((d) => d !== domain));
-         } else {
-           // Add if not selected
-           setSelectedDomain([...selectedDomain, domain]);
-         }
-       };
-     
-       const handleCityChange = (city) => {
-         if (selectedCities.includes(city)) {
-           // Remove if already selected
-           setSelectedCities(selectedCities.filter((c) => c !== city));
-         } else {
-           // Add if not selected
-           setSelectedCities([...selectedCities, city]);
-         }
-       };
-     
-       const handleEmploymentChange = (employment) => {
-         if (selectedEmployment.includes(employment)) {
-           // Remove if already selected
-           setSelectedEmployment(selectedEmployment.filter((e) => e !== employment));
-         } else {
-           // Add if not selected
-           setSelectedEmployment([...selectedEmployment, employment]);
-         }
-       };
-
+ 
+ 
        return (
          <div className="">
            {startupId && jobId ? (
@@ -74,7 +31,7 @@ const StartupJobs = () => {
 
                {/* ----- center part ----- */}
 
-               <div className="w-[70%] flex flex-col">
+               <div className="w-[60%] flex flex-col">
                  {jobs.map((job, idx) => (
                      <JobCards key={idx} jobData={job}/>
                  ))}
@@ -82,7 +39,7 @@ const StartupJobs = () => {
 
                {/* ----- about part ----- */}
 
-               <div className="w-[28%]  pl-4">
+               <div className="w-[35%]  pl-4">
                  <div className="border rounded-[10px] h-max  border-lightgray-100 py-8 px-6 flex flex-col gap-y-6">
                    {/* ----- about the company ---- */}
                    <div className="flex flex-col gap-y-2">
@@ -90,7 +47,7 @@ const StartupJobs = () => {
                        About the Company
                      </h2>
                      <p className="text-sm font-normal text-lightgray-text leading-[22px] text-justify">
-                       {singleStartupData.aboutCompany}
+                       {singleStartupData?.companySummary}
                      </p>
                    </div>
 

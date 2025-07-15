@@ -18,33 +18,35 @@ const OpenRoles = ({
   const [isSaved, setIsSaved] = useState(false);
   const {startupId} = useParams();
 
-  console.log("data: ", data)
+  // console.log("data: ", data)
 
   return (
     <div
       onClick={() => {
         setActiveTab("jobs");
         navigate(`/startups/${startupId}/jobs/${data?._id}`);
-
       }}
       className="cursor-pointer border border-lightgray-100 bg-white hover:bg-lightgray-200 transition-all duration-300 rounded-[5px] py-4 px-4 flex justify-between items-center w-full"
     >
       <div className="flex gap-x-12  w-[85%]  items-center">
-        <h2 className="w-[25%] text-base font-medium capitalize">{data?.role}</h2>
+        <h2 className="w-[25%] text-base font-medium capitalize">
+          {data?.role}
+        </h2>
 
         <div className="flex w-[55%] text-[12px] font-normal text-lightgray-text ">
           <span className="pr-4 border-r border-lightgray-200">
             Exp - {formatExperience(data?.workExperience)}
           </span>
           <span className="pl-4 pr-4 border-r border-lightgray-200 ">
-            {`${data?.salaryFrom} - ${data?.salaryTo} /month`}
+            {data?.salaryFrom === 0 && data?.salaryTo === 0
+              ? `${data?.salaryFrom} - ${data?.salaryTo} /month`
+              : "No Salary"}
           </span>
           <span className="pl-4">{data?.workMode}</span>
         </div>
       </div>
 
       <div className="flex gap-x-6">
-     
         <span className="cursor-pointer text-lg">
           <BsThreeDotsVertical />
         </span>

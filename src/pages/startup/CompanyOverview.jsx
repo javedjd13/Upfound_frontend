@@ -8,7 +8,7 @@ const CompanyOverview = () => {
 
   const { singleStartupData ,  setActiveTab  } = useOutletContext();
 
-  console.log("COmpany overviw mei : ", singleStartupData);
+  // console.log("COmpany overviw mei : ", singleStartupData);
 
 
   return (
@@ -65,7 +65,7 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Size:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {/* {singleStartupData?.companyType} */}
+              {singleStartupData?.companySize}
             </span>
           </div>
           <div className="flex gap-x-1 items-center">

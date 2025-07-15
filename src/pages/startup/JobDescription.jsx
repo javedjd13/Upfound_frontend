@@ -34,9 +34,6 @@ const JobDescription = ({ setActiveTab, startup }) => {
 
   // console.log("Description mei : ", startup);
 
-
-
-
   useEffect(() => {
    
     const selectedJob = startup?.jobIds?.filter(
@@ -47,6 +44,7 @@ const JobDescription = ({ setActiveTab, startup }) => {
 
     // console.log("selected Job:", selectedJob)
   }, [startupId, jobId]);
+
 
 
 
@@ -63,7 +61,7 @@ const JobDescription = ({ setActiveTab, startup }) => {
         <div className="flex flex-col gap-y-3">
           <h2 className="font-semibold text-lg">About the Role</h2>
           <p className="text-lightgray-text text-sm leading-[22px]">
-            {jobData?.jobRole}
+            {jobData?.jobDescription}
           </p>
         </div>
 
@@ -72,7 +70,7 @@ const JobDescription = ({ setActiveTab, startup }) => {
         <div className="flex flex-col gap-y-3">
           <h2 className="font-semibold text-lg">Company Overview</h2>
           <p className="text-lightgray-text text-sm leading-[22px]">
-            {startup?.companyDescription}
+            {startup?.companySummary}
           </p>
         </div>
 
@@ -82,9 +80,9 @@ const JobDescription = ({ setActiveTab, startup }) => {
         {/* ---- all listing roles ---- */}
 
         <div className="flex flex-col gap-y-2 w-full">
-          {/* {selectedStartupData?.jobs.map((item, idx) => (
+          {startup?.jobIds?.map((item, idx) => (
             <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
-          ))} */}
+          ))}
         </div>
       </div>
 
@@ -94,7 +92,12 @@ const JobDescription = ({ setActiveTab, startup }) => {
         <h2 className="text-lg font-semibold">Similar Jobs</h2>
         <div className="flex flex-col border border-lightgray-100 rounded-t-[20px]">
           {similarJobs.map((job, idx) => (
-            <SimilarJobsCard key={idx} idx={idx} data={job} startupData={startup} />
+            <SimilarJobsCard
+              key={idx}
+              idx={idx}
+              data={job}
+              startupData={startup}
+            />
           ))}
         </div>
       </div>

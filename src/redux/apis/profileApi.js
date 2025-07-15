@@ -71,6 +71,11 @@ export const profileApi = Apiservices.injectEndpoints({
       query: () => "/user/userinfo",
       providesTags: [TAGS.USER],
     }),
+
+    // getJobseekerProfileDetails: builder.query({
+    //   query: () => "/user/profile",
+    //   providesTags: [TAGS.USER],
+    // }),
   }),
 });
 
@@ -85,4 +90,5 @@ export const {
   useAddJobseekerPreferencesMutation,
   useAddJobseekerCultureMutation,
   useGetJobseekerProfileQuery,
+  useGetJobseekerProfileDetailsQuery
 } = profileApi;
