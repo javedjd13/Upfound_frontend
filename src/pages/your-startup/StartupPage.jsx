@@ -44,7 +44,7 @@ const schema = Yup.object().shape({
 // Add this after useForm
 
 const COMPANY_STAGES = ["Idea Stage", "MVP Ready", "Product Launched", "Revenue Generating", "Growth Stage" , "Funded"];
-const COMPANY_SIZES = ["1-10", "11-50", "51-200"];
+const COMPANY_SIZES = ["1-5", "5-10", "11-50" , "50-100" , "100+"];
 const COMPANY_TYPES = [
   { value: "edtech", label: "EdTech" },
   { value: "healthtech", label: "HealthTech" },
