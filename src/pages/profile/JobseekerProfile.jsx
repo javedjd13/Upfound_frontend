@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { FaSquareFull } from "react-icons/fa6";
 import profilePhoto from "../../assets/profile.png";
-// import { FiEdit } from "react-icons/fi";
 import Overview from "../../components/profile/Overview";
-import Profile from "../../components/profile/Profile";
+import Profile from "../../components/profile/profileForm/Profile";
 import Resume from "../../components/profile/Resume";
 import Preferences from "../../components/profile/Preferences";
 import Culture from "../../components/profile/Culture";
