@@ -8,7 +8,7 @@ const Overview = ({ setActiveTab }) => {
     return <div>Failed to load profile. {"Please try again later."}</div>;
 
   const data = apiData?.data;
-  console.log("Profile Overview Data 1st: ", data);
+  // console.log("Profile Overview Data 1st: ", data);
 
   // Nested destructuring
   const {
