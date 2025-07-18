@@ -11,7 +11,7 @@ const DynamicFieldSection = ({
   fieldName,
   yearOptions,
   maxItems = 3,
-  yearLabel = "Year", //default fallback
+  yearLabel = "graduationYear", //default fallback
   inputFields, // array of { name, label }
 }) => {
   return (
@@ -21,32 +21,54 @@ const DynamicFieldSection = ({
           key={item.id}
           className="flex gap-x-2 justify-between items-center"
         >
-          {inputFields.map(({ name, label: fieldLabel }) => (
-            <div key={name} className="w-2xs">
-              <TextInput
-                id={`${fieldName}.${index}.${name}`}
-                label={fieldLabel}
-                register={register}
-                required
-                className="w-2xs"
-                errors={errors}
-              />
-            </div>
-          ))}
+          {inputFields
+            .filter(
+              ({ name }) =>
+                name !== "graduationYear" && name !== "graduationYear"
+            ) // 👈 yahan filter
+            .map(({ name, label: fieldLabel }) => (
+              <div key={name} className="w-2xs">
+                <TextInput
+                  id={`${fieldName}.${index}.${name}`}
+                  label={fieldLabel}
+                  register={register}
+                  required
+                  className="w-2xs"
+                  errors={errors}
+                />
+              </div>
+            ))}
 
           {/* Year dropdown (optional) */}
-          {yearOptions && (
-            <div className="w-[20%]">
-              <SelectInput
-                id={`${fieldName}.${index}.year`} // dynamic field name
-                label={yearLabel} // ✅ dynamic label
-                register={register}
-                requiredMsg={`${yearLabel} is required`}
-                error={errors?.[fieldName]?.[index]?.year}
-                options={yearOptions}
-              />
-            </div>
-          )}
+          {yearOptions &&
+            inputFields.find(
+              (f) => f.name === "graduationYear" || f.name === "graduationYear"
+            ) && (
+              <div className="w-[20%]">
+                <SelectInput
+                  id={`${fieldName}.${index}.${
+                    inputFields.find(
+                      (f) =>
+                        f.name === "graduationYear" ||
+                        f.name === "graduationYear"
+                    ).name
+                  }`}
+                  label={yearLabel}
+                  register={register}
+                  requiredMsg={`${yearLabel} is required`}
+                  error={
+                    errors?.[fieldName]?.[index]?.[
+                      inputFields.find(
+                        (f) =>
+                          f.name === "graduationYear" ||
+                          f.name === "graduationYear"
+                      ).name
+                    ]
+                  }
+                  options={yearOptions}
+                />
+              </div>
+            )}
 
           {/* Add/Remove Buttons */}
           {fields.length < maxItems && (
@@ -57,7 +79,18 @@ const DynamicFieldSection = ({
                   Object.fromEntries(
                     inputFields
                       .map(({ name }) => [name, ""])
-                      .concat(yearOptions ? [["year", ""]] : [])
+                      .concat(
+                        yearOptions
+                          ? [
+                              [
+                                inputFields.find(
+                                  (f) => f.name === "graduationYear"
+                                )?.name || "graduationYear",
+                                "",
+                              ],
+                            ]
+                          : []
+                      )
                   )
                 )
               }

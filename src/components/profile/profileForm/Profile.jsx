@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useForm, useFieldArray } from "react-hook-form";
+import React, { useState, useEffect, useMemo, setValue } from "react";
+import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { IoLocation } from "react-icons/io5";
 import { HiOutlineEnvelope } from "react-icons/hi2";
 import TextInput from "./components/TextInput";
@@ -9,10 +9,12 @@ import SelectInput from "./components/SelectInput";
 import DynamicFieldSection from "./components/DynamicFieldSection";
 import RadioGroupInput from "./components/RadioGroupInput";
 import ExperienceFields from "./ExperienceFields";
+
 import {
-  // profileApi,
-  useCreateJobseekerProfileMutation,
+  useGetJobseekerProfileQuery,
+  useUserProfileOverviewMutation,
 } from "../../../redux/apis/profileApi";
+import toast from "react-hot-toast";
 
 const Profile = () => {
   const {
@@ -20,59 +22,89 @@ const Profile = () => {
     handleSubmit,
     control,
     watch,
+    reset,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
-      experience: [
-        {
-          title: "",
-          employmentType: "",
-          company: "",
-          startMonth: "",
-          startYear: "",
-          endMonth: "",
-          endYear: "",
-        },
-      ],
-      certifications: [
-        {
-          certificate: "",
-          institution: "",
-          year: "",
-        },
-      ],
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      email: "",
+      location: "",
+      tagline: "",
+      primaryInterest: "",
+      status: "",
+      bio: "",
+      age: 0,
+      gender: "",
+      profilePicture: "", // Optional
       education: [
         {
-          education: "",
+          degree: "",
           institution: "",
           graduationYear: "",
         },
       ],
+      certifications: [
+        {
+          name: "",
+          institution: "",
+          graduationYear: "",
+        },
+      ],
+      desiredRoles: [],
+      skills: [],
+      experience: [],
     },
   });
 
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: "experience",
-  });
+  const getMonthName = useMemo(
+    () => ({
+      Jan: 1,
+      Feb: 2,
+      Mar: 3,
+      Apr: 4,
+      May: 5,
+      Jun: 6,
+      Jul: 7,
+      Aug: 8,
+      Sep: 9,
+      Oct: 10,
+      Nov: 11,
+      Dec: 12,
+    }),
+    []
+  );
 
   const {
     fields: educationFields,
     append: appendEducation,
     remove: removeEducation,
   } = useFieldArray({ control, name: "education" });
+
   const {
     fields: certificationFields,
     append: appendCertification,
     remove: removeCertification,
   } = useFieldArray({ control, name: "certifications" });
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "experience",
+  });
 
   const [desiredRole, setDesiredRole] = useState([]);
   const [skills, setSkills] = useState([]);
+  const [isEditMode, setIsEditMode] = useState(false);
 
-  const statusValue = watch("status");
+  // const statusValue = watch("status");
+  const statusValue = useWatch({
+    control,
+    name: "status",
+  });
+
   const currentYear = new Date().getFullYear();
-  const startYear = 1980;
+  const startYear = 2000;
   const endYear = currentYear + 5;
 
   const handleKeyDown = (e, state, setter) => {
@@ -90,56 +122,169 @@ const Profile = () => {
     (_, i) => startYear + i
   );
 
+  const [userProfileOverview] = useUserProfileOverviewMutation();
+
   // this add from profileApi
+  const { data: overviewData, isLoading } = useGetJobseekerProfileQuery();
+  const { _id } = overviewData.data || {};
+  console.log("user destructure", _id);
+  useEffect(() => {
+    if (overviewData) {
+      const nameParts = overviewData?.name?.split(" ") || [];
 
-  const [createJobseekerProfile, { isLoading, isSuccess, error }] =
-    useCreateJobseekerProfileMutation();
+      reset({
+        userId: _id || "",
+        firstName: nameParts[0] || "",
+        lastName: nameParts.slice(1).join(" ") || "",
+        phoneNumber: overviewData?.phoneNumber || "",
+        email: overviewData?.email || "",
+        location: overviewData?.location || "",
+        tagline: overviewData?.tagline || "",
+        primaryInterest: overviewData?.primaryInterest || "",
+        status: overviewData?.status || "",
+        desiredRoles: overviewData?.desiredRoles || [],
+        skills: overviewData?.skills || [],
+        bio: overviewData?.bio || "",
+        age: overviewData?.age || 0,
+        gender: overviewData?.gender || "",
+        education: overviewData?.education?.length
+          ? overviewData.education.map((edu) => ({
+              ...edu,
+              graduationYear: Number(edu.graduationYear) || 0,
+            }))
+          : [{ degree: "", institution: "", graduationYear: 0 }],
 
-  // const onSubmit = (data) => {
-  //   const finalData = {
-  //     ...data,
-  //     desiredRole,
-  //     skills,
-  //   };
-  //   console.log("Submitted Form Data:", finalData);
-  // };
+        certifications: overviewData?.certifications?.length
+          ? overviewData.certifications.map((cert) => ({
+              ...cert,
+              graduationYear: Number(cert.graduationYear) || 0,
+            }))
+          : [{ name: "", institution: "", graduationYear: 0 }],
+
+        experience: overviewData?.workExperiences?.length
+          ? overviewData.workExperiences.map((exp) => ({
+              ...exp,
+              startMonth: getMonthName(exp.startMonth) || exp.startMonth || 0,
+              endMonth: getMonthName(exp.endMonth) || exp.endMonth || 0,
+            }))
+          : [
+              {
+                title: "",
+                employmentType: "",
+                company: "",
+                startMonth: 0,
+                startYear: 0,
+                endMonth: 0,
+                endYear: 0,
+              },
+            ],
+      });
+
+      setSkills(overviewData?.skills || []);
+      setDesiredRole(overviewData?.desiredRoles || []);
+    }
+  }, [overviewData]);
 
   const convertMonthToNumber = (month) => {
-  const months = {
-    Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
-    Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
-  };
-  return months[month] || null;
-};
-
-const onSubmit = async (data) => {
-  const formattedExperiences = data.experience.map((exp) => ({
-    ...exp,
-    startMonth: convertMonthToNumber(exp.startMonth),
-    endMonth: convertMonthToNumber(exp.endMonth),
-  }));
-
-  const payload = {
-    name: `${data.firstName} ${data.lastName}`,
-    phoneNumber: data.phoneNumber,
-    email: data.email,
-    location: data.location,
-    tagline: data.tagline,
-    primaryInterest: data.primaryInterest,
-    status: data.status,
-    workExperiences: formattedExperiences,
-    desiredRole,
-    skills,
+    const months = {
+      Jan: 1,
+      Feb: 2,
+      Mar: 3,
+      Apr: 4,
+      May: 5,
+      Jun: 6,
+      Jul: 7,
+      Aug: 8,
+      Sep: 9,
+      Oct: 10,
+      Nov: 11,
+      Dec: 12,
+    };
+    return months[month] || 0;
   };
 
-  try {
-    const response = await createJobseekerProfile(payload).unwrap();
-    console.log("✅ Profile created successfully:", response);
-  } catch (err) {
-    console.error("❌ Failed to create profile:", err);
-  }
-};
+  const onSubmit = async (data) => {
+    const formattedExperiences = data.experience.map((exp) => ({
+      ...exp,
+      startMonth: convertMonthToNumber(exp.startMonth),
+      endMonth: convertMonthToNumber(exp.endMonth),
+    }));
 
+    const payload = {
+      firstName: data.firstName,
+      lastName: data.lastName,
+      phoneNumber: data.phoneNumber,
+      email: data.email,
+      location: data.location,
+      tagline: data.tagline,
+      primaryInterest: data.primaryInterest,
+      status: data.status,
+      skills,
+      bio: data.bio,
+      age: data.age,
+      gender: data.gender,
+
+      ...(data.status === "Experienced" && {
+        workExperiences: formattedExperiences,
+      }),
+
+      education: data.education.map((edu) => ({
+        ...edu,
+        graduationYear: edu.graduationYear ? Number(edu.graduationYear) : 0,
+      })),
+      certifications: data.certifications.map((cert) => ({
+        ...cert,
+        graduationYear: cert.graduationYear ? Number(cert.graduationYear) : 0,
+      })),
+      desiredRoles: desiredRole,
+    };
+    console.log("Data before sending to backend:", data);
+    console.log("Payload Sent to Backend:", payload);
+
+    // 👇 Add workExperience only if status is "Experienced"
+    if (data.status === "Experienced") {
+      payload.workExperiences =
+        data.status === "Experienced" ? formattedExperiences : [];
+    }
+
+    try {
+      const response = await userProfileOverview(payload).unwrap();
+      toast.success("Profile saved successfully!");
+      console.log("✅ Profile created successfully:", response);
+    } catch (err) {
+      toast.error(err?.data?.message || "Server Error");
+      console.log("❌ Error creating profile:", err);
+    }
+    console.log("Form Data From Profile:", data);
+  };
+
+  const PrimaryInterest = [
+    "Tech (Developer, Engineer)",
+    "Product Management",
+    "UI/UX Design",
+    "Marketing & Growth",
+    "Sales & BD",
+    "HR & Talent",
+    "Operations",
+    "Finance",
+    "Legal & Compliance",
+    "Content & Copywriting",
+    "Generalist",
+  ];
+  const getGraduationYears = useMemo(() => {
+    return Array.from(
+      { length: endYear - startYear + 1 },
+      (_, i) => startYear + i
+    );
+  }, []);
+  useEffect(() => {
+    setValue("desiredRoles", desiredRole);
+  }, [desiredRole]);
+
+  useEffect(() => {
+    setValue("skills", skills);
+  }, [skills]);
+  const ageOptions = Array.from({ length: 43 }, (_, i) => 18 + i); // [18 to 60]
 
   return (
     <form className="flex flex-col gap-y-4" onSubmit={handleSubmit(onSubmit)}>
@@ -190,11 +335,13 @@ const onSubmit = async (data) => {
               <SelectInput
                 id="age"
                 label="Age"
+                options={ageOptions.map((age) => ({ label: age, value: age }))}
                 register={register}
-                requiredMsg="Age is required"
+                registerOptions={{
+                  required: "Age is required",
+                  setValueAs: (v) => Number(v),
+                }}
                 error={errors.age}
-                className="w-[5.625rem]"
-                options={Array.from({ length: 46 }, (_, i) => i + 15)}
               />
             </div>
             {/* Location */}
@@ -226,7 +373,13 @@ const onSubmit = async (data) => {
               <input
                 type="text"
                 id="email"
-                {...register("email", { required: "Email is required" })}
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: "Invalid email address",
+                  },
+                })}
                 className="profile-input-right font-sans pl-8"
               />
               <span className="absolute text-lightgray-text text-lg left-2 top-8">
@@ -268,23 +421,16 @@ const onSubmit = async (data) => {
               register={register}
               error={errors.gender}
             />
-
-            {/* Interest */}
+            {/* Primary Interest */}
             <SelectInput
               id="primaryInterest"
               label="Primary Interest"
-              options={[
-                "Design",
-                "Health-Tech",
-                "Aviation-Tech",
-                "IT-Tech",
-                "Business",
-                "Content & Copywriting"
-              ]}
               register={register}
-              requiredMsg="Primary interest is required"
+              requiredMsg="Primary Interest is required"
               error={errors.primaryInterest}
+              options={PrimaryInterest.map((v) => ({ label: v, value: v }))}
             />
+
             {/* Status */}
             <SelectInput
               id="status"
@@ -308,25 +454,29 @@ const onSubmit = async (data) => {
             yearLabel="Graduation Year"
             maxItems={2}
             inputFields={[
-              { name: "education", label: "Education" },
+              { name: "degree", label: "Education" },
               { name: "institution", label: "Institution" },
+              { name: "graduationYear", label: "Graduation Year" },
             ]}
           />
 
           {/* Experience Fields - only if status is Experienced */}
           {statusValue === "Experienced" && (
-            <ExperienceFields
-              fields={fields}
-              register={register}
-              remove={remove}
-              append={append}
-            />
+            <>
+              <ExperienceFields
+                fields={fields}
+                register={register}
+                remove={remove}
+                append={append}
+              />
+            </>
           )}
+
           {/* Desired Roles */}
           <>
             <input
               type="hidden"
-              {...register("desiredRole", {
+              {...register("desiredRoles", {
                 validate: () =>
                   desiredRole.length > 0 || "Select at least one desired role",
               })}
@@ -337,7 +487,8 @@ const onSubmit = async (data) => {
               setTags={setDesiredRole}
               onKeyDown={(e) => handleKeyDown(e, desiredRole, setDesiredRole)}
               name="desiredRole"
-              error={errors?.desiredRole}
+              // error={errors?.desiredRole}
+              error={errors?.desiredRoles}
               required
             />
           </>
@@ -373,8 +524,9 @@ const onSubmit = async (data) => {
             yearLabel="Year"
             maxItems={3}
             inputFields={[
-              { name: "certificate", label: "Certification & Licenses" },
+              { name: "name", label: "Certification & Licenses" },
               { name: "institution", label: "Institution" },
+              { name: "graduationYear", label: "Year" },
             ]}
           />
         </div>
@@ -389,7 +541,13 @@ const onSubmit = async (data) => {
         >
           {isLoading ? "Saving..." : "Save"}
         </button>
-        <button className="cta-btn py-2 px-4">Edit</button>
+        <button
+          type="button"
+          className="cta-btn py-2 px-4"
+          onClick={() => setIsEditMode((prev) => !prev)}
+        >
+          {isEditMode ? "Cancel" : "Edit"}
+        </button>
       </div>
     </form>
   );

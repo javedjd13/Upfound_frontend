@@ -15,7 +15,6 @@ const months = [
 
 const years = Array.from({ length: 20 }, (_, i) => 2025 - i);
 
-// Reusable Input / Select Renderer
 const Field = ({
   label,
   name,
@@ -23,33 +22,44 @@ const Field = ({
   type = "text",
   options = [],
   className = "w-full",
-}) => (
-  <div className={className}>
-    <p className="profile-label">{label}</p>
-    {type === "select" ? (
-      <select
-        {...register(name)}
-        className="profile-input font-sans w-full"
-        defaultValue=""
-      >
-        <option value="" disabled>
-          {label.includes("Month") ? "Month" : ""}
-        </option>
-        {options.map((opt) => (
-          <option key={opt} value={opt}>
-            {opt}
+}) => {
+  const isYear = label.toLowerCase().includes("year");
+  const isMonth = label.toLowerCase().includes("month");
+
+  return (
+    <div className={className}>
+      <p className="profile-label">{label}</p>
+      {type === "select" ? (
+        <select
+          {...register(name, isYear || isMonth ? { valueAsNumber: true } : {})}
+          className="profile-input font-sans w-full"
+          defaultValue=""
+        >
+          <option value="" disabled>
+            {label.includes("Month") ? "Month" : "Select"}
           </option>
-        ))}
-      </select>
-    ) : (
-      <input
-        type="text"
-        {...register(name)}
-        className="profile-input font-sans w-full"
-      />
-    )}
-  </div>
-);
+          {options.map((opt, idx) => (
+            // <option
+            //   key={opt}
+            //   value={isYear || isMonth ? idx + 1 : opt} // 👈 month = 1-based
+            // >
+            //   {opt}
+            // </option>
+            <option key={opt} value={isMonth ? idx + 1 : isYear ? opt : opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <input
+          type="text"
+          {...register(name)}
+          className="profile-input font-sans w-full"
+        />
+      )}
+    </div>
+  );
+};
 
 const ExperienceFields = ({ fields, register, remove, append }) => {
   return (
@@ -57,7 +67,7 @@ const ExperienceFields = ({ fields, register, remove, append }) => {
       {fields.map((item, index) => (
         <div
           key={item.id}
-          className="flex flex-wrap gap-2 justify-evenly items-end w-full"
+          className="flex flex-wrap gap-2 justify-between items-end w-full"
         >
           {/* Basic Fields */}
           <Field
@@ -88,7 +98,7 @@ const ExperienceFields = ({ fields, register, remove, append }) => {
             register={register}
             type="select"
             options={months}
-            className="w-[5.1375rem]"
+            className="w-[5.9375rem]"
           />
           <Field
             label="Start Year"
@@ -96,7 +106,7 @@ const ExperienceFields = ({ fields, register, remove, append }) => {
             register={register}
             type="select"
             options={years}
-            className="w-[4.9375rem]"
+            className="w-[5.9375rem]"
           />
 
           {/* End Date */}
@@ -106,7 +116,7 @@ const ExperienceFields = ({ fields, register, remove, append }) => {
             register={register}
             type="select"
             options={months}
-            className="w-[4.0625rem]"
+            className="w-[5.9375rem]"
           />
           <Field
             label="End Year"
@@ -114,7 +124,7 @@ const ExperienceFields = ({ fields, register, remove, append }) => {
             register={register}
             type="select"
             options={years}
-            className="w-[4.0625rem]"
+            className="w-[5.9375rem]"
           />
 
           {/* Remove Button */}
