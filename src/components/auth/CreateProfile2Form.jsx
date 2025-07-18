@@ -1,16 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { toast } from "react-hot-toast";
 import profile from "../../assets/profile.png";
 import pen from "../../assets/icons/pen.svg";
-import { useSelector } from "react-redux";
-import { useCreateRecruiterProfileMutation } from "../../redux/apis/profileApi";
-import { useCreateJobseekerProfileMutation } from "../../redux/apis/profileApi";
+import { useCreateRecruiterProfileMutation, useCreateJobseekerProfileMutation } from "../../redux/apis/profileApi";
 import Loader from "../common/Loader";
 
-import { toast } from "react-hot-toast";
-
-const primaryInterestOptions = [
+// Constants
+const PRIMARY_INTEREST_OPTIONS = [
   "Tech (Developer, Engineer)",
   "Product Management",
   "UI/UX Design",
@@ -24,49 +23,57 @@ const primaryInterestOptions = [
   "Generalist",
 ];
 
+const MONTHS = [
+  { name: "Jan", value: 1 },
+  { name: "Feb", value: 2 },
+  { name: "Mar", value: 3 },
+  { name: "Apr", value: 4 },
+  { name: "May", value: 5 },
+  { name: "Jun", value: 6 },
+  { name: "Jul", value: 7 },
+  { name: "Aug", value: 8 },
+  { name: "Sep", value: 9 },
+  { name: "Oct", value: 10 },
+  { name: "Nov", value: 11 },
+  { name: "Dec", value: 12 },
+];
+
+const YEARS = Array.from({ length: 20 }, (_, i) => new Date().getFullYear() - i);
+
+const EMPLOYMENT_TYPES = [
+  { value: "Full-Time", label: "Full-Time" },
+  { value: "Part-Time", label: "Part-Time" },
+  { value: "Internship", label: "Internship" },
+  { value: "Contract", label: "Contract" },
+];
+
+const STATUS_OPTIONS = [
+  { value: "Fresher", label: "Fresher" },
+  { value: "Experienced", label: "Experienced" },
+];
+
 const CreateProfile2Form = () => {
   const navigate = useNavigate();
-
   const userType = useSelector((state) => state.auth.userType);
   const createFormData = useSelector((state) => state.handle.createFormData);
 
-  useEffect(() => {
-    if (!createFormData) {
-      navigate("/create-profile1");
-    }
-  }, [createFormData]);
-
-  // const [createRecruiterProfile, { data, error, isLoading }] =
-  //   useCreateRecruiterProfileMutation();
-
-  const [createRecruiterProfile, { isLoading: recruiterLoading }] =
-    useCreateRecruiterProfileMutation();
-
-  const [createJobseekerProfile, { isLoading: jobseekerLoading }] =
-    useCreateJobseekerProfileMutation();
+  const [createRecruiterProfile, { isLoading: recruiterLoading }] = useCreateRecruiterProfileMutation();
+  const [createJobseekerProfile, { isLoading: jobseekerLoading }] = useCreateJobseekerProfileMutation();
 
   const isLoading = recruiterLoading || jobseekerLoading;
+  const [preview, setPreview] = useState(profile);
 
-  const {
-    register,
-    handleSubmit,
-    control,
-    setValue,
-    watch,
-    formState: { errors },
-  } = useForm({
+  const { register, handleSubmit, control, setValue, watch, formState: { errors } } = useForm({
     defaultValues: {
-      workExperiences: [
-        {
-          title: "",
-          employmentType: "",
-          company: "",
-          startMonth: "",
-          startYear: "",
-          endMonth: "",
-          endYear: "",
-        },
-      ],
+      workExperiences: [{
+        title: "",
+        employmentType: "",
+        company: "",
+        startMonth: "",
+        startYear: "",
+        endMonth: "",
+        endYear: "",
+      }],
     },
   });
 
@@ -75,76 +82,48 @@ const CreateProfile2Form = () => {
     name: "workExperiences",
   });
 
-  const [preview, setPreview] = useState(profile);
   const profileImage = watch("profileImage");
-
-
   const statusValue = watch("status");
 
-
+  // Check if form data exists
   useEffect(() => {
-    if (profileImage && profileImage[0]) {
+    if (!createFormData) {
+      navigate("/create-profile1");
+    }
+  }, [createFormData, navigate]);
+
+  // Handle image preview
+  useEffect(() => {
+    if (profileImage?.[0]) {
       const file = profileImage[0];
-      setPreview(URL.createObjectURL(file));
+      const objectUrl = URL.createObjectURL(file);
+      setPreview(objectUrl);
+      
+      // Cleanup
+      return () => URL.revokeObjectURL(objectUrl);
     }
   }, [profileImage]);
 
-  // const onSubmit = async (data) => {
-  //   const formData = new FormData();
-
-  //   // console.log("Previous data : ", previousData);
-  //   formData.append("name", previousData?.name);
-  //   formData.append("phoneNumber", previousData?.phoneNumber);
-  //   formData.append("emailId", previousData?.emailId);
-  //   formData.append("location", previousData?.location);
-  //   if (userType === "RECRUITER") {
-  //     formData.append("companyName", previousData?.companyName);
-  //     formData.append("role", previousData?.role);
-  //     formData.append("about", data.role);
-  //   }
-  //   if (userType === "JOBSEEKER") {
-  //     formData.append("interest", data.interest);
-  //     formData.append("status", data.status);
-  //     if (data.status === "Experienced") {
-  //       formData.append("experience", JSON.stringify(data.experience));
-  //     }
-  //   }
-  //   if (data.profileImage) {
-  //     formData.append("profileImage", data.profileImage[0]);
-  //   }
-
-  //   formData.append("tagline", data.tagline);
-
-  //   console.log("Form Submitted", formData);
-
-  //   try {
-  //     const response = await createRecruiterProfile(formData).unwrap();
-  //     console.log("Profile created:", response);
-  //     // console.log("Data in profie:" , data)
-  //     alert("Profile created successfully!");
-  //     // Send formData to backend here...
-  //     navigate("/community");
-  //   } catch (err) {
-  //     console.error("Error creating recruiter profile:", err);
-  //     alert("Error creating profile.");
-  //   }
-  // };
+  const transformWorkExperiences = (experiences) => {
+    return experiences.map(exp => ({
+      ...exp,
+      startMonth: MONTHS.find(m => m.name === exp.startMonth)?.value || null,
+      endMonth: MONTHS.find(m => m.name === exp.endMonth)?.value || null,
+    }));
+  };
 
   const onSubmit = async (optionalData) => {
     const previousDataOb = {
       name: createFormData?.name,
       phoneNumber: createFormData?.phoneNumber,
-
       location: createFormData?.location,
       ...(userType === "RECRUITER" && {
         emailId: createFormData?.emailId,
         companyName: createFormData?.companyName,
         designation: createFormData?.designation,
       }),
-
       ...(userType === "JOBSEEKER" && {
         email: createFormData?.emailId,
-   
       }),
     };
 
@@ -153,45 +132,44 @@ const CreateProfile2Form = () => {
       ...optionalData,
     };
 
-    const formData = new FormData();
-
-    for (let key in payload) {
-      if (key === "workExperiences" && Array.isArray(payload[key])) {
-        formData.append(key, JSON.stringify(payload[key]));
-      } else if (payload[key] !== undefined) {
-        formData.append(key, payload[key]);
-      }
+    // Transform work experiences if needed
+    if (payload.workExperiences) {
+      payload.workExperiences = transformWorkExperiences(payload.workExperiences);
     }
 
-  
+    const formData = new FormData();
+    Object.entries(payload).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        if (key === "workExperiences") {
+          formData.append(key, JSON.stringify(value));
+        } else {
+          formData.append(key, value);
+        }
+      }
+    });
 
-    const imageFile =
-      optionalData?.profileImage?.[0] || watch("profileImage")?.[0];
+    // Handle profile image
+    const imageFile = optionalData?.profileImage?.[0];
     if (imageFile) {
       formData.append("profileImage", imageFile);
     }
 
-  
-  
-
-    console.log("Final payload  sent to backend:", payload);
-   console.log("FormData contents:");
-for (let pair of formData.entries()) {
-  console.log(`${pair[0]}: ${pair[1]}`);
-}
-
     try {
-      let response;
-      if (userType === "RECRUITER") {
-        response = await createRecruiterProfile(payload).unwrap();
-      } else if (userType === "JOBSEEKER") {
-        response = await createJobseekerProfile(formData).unwrap();
-      }
+      const response = userType === "RECRUITER" 
+        ? await createRecruiterProfile(formData).unwrap()
+        : await createJobseekerProfile(formData).unwrap();
 
-      // console.log("Profile created:", response);
 
-      toast.success("Profile Created Successfully");
-      navigate("/community");
+    toast.success("Profile Created Successfully", {
+      duration: 2000, // Show for 2 seconds
+      position: 'top-center'
+    });
+
+    // Wait for the toast to complete before navigating
+    await new Promise(resolve => setTimeout(resolve, 2100)); // Slightly longer than toast duration
+    
+    // Navigate to community
+    navigate("/community", { replace: true });
     } catch (err) {
       console.error("Error creating profile:", err);
       toast.error("Problem while creating profile, try again");
@@ -223,14 +201,12 @@ for (let pair of formData.entries()) {
     onSubmit({});
   };
 
+
   if (isLoading) return <Loader />;
 
   return (
-    <div className="w-full flex flex-col items-center gap-y-8 ">
-      <form
-        className="flex flex-col gap-y-4 w-full"
-        onSubmit={handleSubmit(handleNext)}
-      >
+    <div className="w-full flex flex-col items-center gap-y-8">
+      <form className="flex flex-col gap-y-4 w-full" onSubmit={handleSubmit(handleNext)}>
         {/* Profile Image */}
         <div className="flex flex-col items-center">
           <label className="cursor-pointer relative flex flex-col items-center gap-y-2">
@@ -244,22 +220,16 @@ for (let pair of formData.entries()) {
               accept="image/*"
               {...register("profileImage")}
               className="hidden"
-              onChange={(e) =>
-                setValue("profileImage", Array.from(e.target.files))
-              }
+              onChange={(e) => setValue("profileImage", e.target.files ? Array.from(e.target.files) : [])}
             />
             <span className="text-[12px] flex items-center gap-x-1 text-black-200 font-semibold text-center">
               <img src={pen} alt="pen" />
               Add Profile Picture
             </span>
           </label>
-          {/* {errors.profileImage && (
-          <p className="text-red-500 text-sm">
-            {errors.profileImage.message}
-          </p>
-        )} */}
         </div>
-        {/* -- about yourself ----- */}
+
+        {/* About Yourself (Recruiter only) */}
         {userType === "RECRUITER" && (
           <label htmlFor="about">
             <p className="label-text">About Yourself</p>
@@ -270,47 +240,41 @@ for (let pair of formData.entries()) {
             />
           </label>
         )}
+
         {/* Tagline */}
         <label htmlFor="tagline">
           <p className="label-text">Tagline</p>
           <textarea
             id="tagline"
-            className={`w-full border border-white-400 rounded py-1 px-3  resize-none
-            ${userType === "RECRUITER" ? "" : "h-24"}
-            `}
+            className={`w-full border border-white-400 rounded py-1 px-3 resize-none ${
+              userType === "RECRUITER" ? "" : "h-24"
+            }`}
             {...register("tagline")}
           />
-          {/* {errors.tagline && (
-          <p className="text-red-500 text-sm">{errors.tagline.message}</p>
-        )} */}
         </label>
-        {/* Primary Interest Dropdown */}
+
+        {/* Primary Interest (Jobseeker only) */}
         {userType === "JOBSEEKER" && (
           <label htmlFor="interest">
-            <p className="label-text font-urbanist ">Primary Interest</p>
+            <p className="label-text font-urbanist">Primary Interest</p>
             <select
               id="interest"
               className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
               defaultValue=""
               {...register("primaryInterest")}
             >
-              <option value="" disabled className="">
-                Primary Interest
-              </option>
-              {primaryInterestOptions.map((option) => (
-                <option key={option} className="" value={option}>
-                  {option}
-                </option>
+              <option value="" disabled>Primary Interest</option>
+              {PRIMARY_INTEREST_OPTIONS.map((option) => (
+                <option key={option} value={option}>{option}</option>
               ))}
             </select>
             {errors.primaryInterest && (
-              <p className="text-red-500 text-sm">
-                {errors.primaryInterest.message}
-              </p>
+              <p className="text-red-500 text-sm">{errors.primaryInterest.message}</p>
             )}
           </label>
         )}
-        {/* Status Dropdown */}
+
+        {/* Status (Jobseeker only) */}
         {userType === "JOBSEEKER" && (
           <label htmlFor="status">
             <p className="label-text">Status*</p>
@@ -320,11 +284,10 @@ for (let pair of formData.entries()) {
               defaultValue=""
               {...register("status", { required: "Status is required" })}
             >
-              <option value="" disabled>
-                Status
-              </option>
-              <option value="Fresher">Fresher</option>
-              <option value="Experienced">Experienced</option>
+              <option value="" disabled>Status</option>
+              {STATUS_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
             </select>
             {errors.status && (
               <p className="text-red-500 text-sm">{errors.status.message}</p>
@@ -332,155 +295,103 @@ for (let pair of formData.entries()) {
           </label>
         )}
 
-        {/* Work Experience - Conditional & Dynamic */}
+        {/* Work Experience (Conditional & Dynamic) */}
         {statusValue === "Experienced" && (
-          <div className=" pt-4">
+          <div className="pt-4">
             <h3 className="font-semibold text-lg">Work Experience</h3>
 
             {fields.map((item, index) => (
-              <div
-                key={item.id}
-                className="pt-8 pb-2 relative text-base font-medium flex flex-col gap-y-4"
-              >
+              <div key={item.id} className="pt-8 pb-2 relative text-base font-medium flex flex-col gap-y-4">
                 {/* Title */}
                 <label>
-                  <p className="">Title</p>
+                  <p>Title</p>
                   <input
                     type="text"
                     {...register(`workExperiences.${index}.title`)}
-                    className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
+                    className="w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
                 </label>
 
                 {/* Employment Type */}
                 <label>
-                  <p className="">Employment Type</p>
+                  <p>Employment Type</p>
                   <select
                     {...register(`workExperiences.${index}.employmentType`)}
                     className="form-select w-full border border-white-400 rounded py-3 px-3 drop text-[12px]"
                     defaultValue=""
                   >
-                    <option value="" disabled>
-                      Employment type
-                    </option>
-                    <option value="Full-Time">Full-Time</option>
-                    <option value="Part-Time">Part-Time</option>
-                    <option value="Internship">Internship</option>
-                    <option value="Contract">Contract</option>
+                    <option value="" disabled>Employment type</option>
+                    {EMPLOYMENT_TYPES.map((type) => (
+                      <option key={type.value} value={type.value}>{type.label}</option>
+                    ))}
                   </select>
                 </label>
 
                 {/* Company */}
                 <label>
-                  <p className="">Company or Organization</p>
+                  <p>Company or Organization</p>
                   <input
                     type="text"
                     {...register(`workExperiences.${index}.company`)}
-                    className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
+                    className="w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
                 </label>
 
                 {/* Start & End Date */}
                 <div className="flex gap-4">
                   <div className="w-1/2">
-                    <p className="">Start Month</p>
+                    <p>Start Month</p>
                     <select
                       {...register(`workExperiences.${index}.startMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
-                      <option value="" disabled>
-                        Month
-                      </option>
-                      {[
-                        "Jan",
-                        "Feb",
-                        "Mar",
-                        "Apr",
-                        "May",
-                        "Jun",
-                        "Jul",
-                        "Aug",
-                        "Sep",
-                        "Oct",
-                        "Nov",
-                        "Dec",
-                      ].map((m) => (
-                        <option key={m} value={m}>
-                          {m}
-                        </option>
+                      <option value="" disabled>Month</option>
+                      {MONTHS.map((month) => (
+                        <option key={month.value} value={month.name}>{month.name}</option>
                       ))}
                     </select>
                   </div>
                   <div className="w-1/2">
-                    <p className="">Start Year</p>
+                    <p>Start Year</p>
                     <select
                       {...register(`workExperiences.${index}.startYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
-                      <option value="" disabled>
-                        Year
-                      </option>
-                      {Array.from({ length: 20 }, (_, i) => 2025 - i).map(
-                        (year) => (
-                          <option key={year} value={year}>
-                            {year}
-                          </option>
-                        )
-                      )}
+                      <option value="" disabled>Year</option>
+                      {YEARS.map((year) => (
+                        <option key={year} value={year}>{year}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
                 <div className="flex gap-4">
                   <div className="w-1/2">
-                    <p className="">End Month</p>
+                    <p>End Month</p>
                     <select
                       {...register(`workExperiences.${index}.endMonth`)}
-                      className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px] "
+                      className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
-                      <option value="" disabled>
-                        Month
-                      </option>
-                      {[
-                        "Jan",
-                        "Feb",
-                        "Mar",
-                        "Apr",
-                        "May",
-                        "Jun",
-                        "Jul",
-                        "Aug",
-                        "Sep",
-                        "Oct",
-                        "Nov",
-                        "Dec",
-                      ].map((m) => (
-                        <option key={m} value={m}>
-                          {m}
-                        </option>
+                      <option value="" disabled>Month</option>
+                      {MONTHS.map((month) => (
+                        <option key={month.value} value={month.name}>{month.name}</option>
                       ))}
                     </select>
                   </div>
                   <div className="w-1/2">
-                    <p className="">End Year</p>
+                    <p>End Year</p>
                     <select
                       {...register(`workExperiences.${index}.endYear`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue=""
                     >
-                      <option value="" disabled>
-                        Year
-                      </option>
-                      {Array.from({ length: 20 }, (_, i) => 2025 - i).map(
-                        (year) => (
-                          <option key={year} value={year}>
-                            {year}
-                          </option>
-                        )
-                      )}
+                      <option value="" disabled>Year</option>
+                      {YEARS.map((year) => (
+                        <option key={year} value={year}>{year}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -500,27 +411,26 @@ for (let pair of formData.entries()) {
             <button
               type="button"
               className="text-orange-600 mt-2 text-sm font-semibold"
-              onClick={() =>
-                append({
-                  title: "",
-                  employmentType: "",
-                  company: "",
-                  startMonth: "",
-                  startYear: "",
-                  endMonth: "",
-                  endYear: "",
-                })
-              }
+              onClick={() => append({
+                title: "",
+                employmentType: "",
+                company: "",
+                startMonth: "",
+                startYear: "",
+                endMonth: "",
+                endYear: "",
+              })}
             >
               + Add more
             </button>
           </div>
         )}
+
         {/* Buttons */}
         <div className="flex items-center w-full justify-between mt-8 text-xl">
           <button
             type="button"
-            disabled={recruiterLoading || jobseekerLoading}
+            disabled={isLoading}
             onClick={handleSkip}
             className="cta-btn px-12 py-2"
           >
@@ -529,7 +439,7 @@ for (let pair of formData.entries()) {
 
           <button
             type="submit"
-            disabled={recruiterLoading || jobseekerLoading}
+            disabled={isLoading}
             className="cta-btn px-12 py-2"
           >
             Next
