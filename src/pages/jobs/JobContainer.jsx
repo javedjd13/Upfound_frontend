@@ -335,7 +335,15 @@ const JobContainer = () => {
         ) : filteredJobData.length !== 0 ? (
           <div className="flex flex-col gap-y-10 ">
             <Outlet context={{ filteredJobData, startupData }} />
-            {(filteredJobData.length >= 10 ||
+
+            <div className="flex justify-center ">
+              <Pagination
+                currentPage={pageInfo?.currentPage || 1}
+                totalPages={pageInfo?.totalPages || 1}
+                onPageChange={(newPage) => setCurrentPage(newPage)}
+              />
+            </div>
+            {/* {(filteredJobData.length >= 10 ||
               (pageInfo?.currentPage > 1 && filteredJobData.length >= 1)) && (
               <div className="flex justify-center ">
                 <Pagination
@@ -344,7 +352,7 @@ const JobContainer = () => {
                   onPageChange={(newPage) => setCurrentPage(newPage)}
                 />
               </div>
-            )}
+            )} */}
           </div>
         ) : (
           <div className="h-[400px] flex pl-140 items-center text-lg font-semibold">

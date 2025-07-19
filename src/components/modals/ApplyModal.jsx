@@ -392,7 +392,7 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
       >
         {status === "submitted" ? (
           <div
-            onClick={() => navigate("/your-jobs/my-applications")}
+            onClick={() => navigate("/my-applications")}
             className="flex flex-col items-center gap-y-4 py-10 px-6 cursor-pointer"
           >
             <span className="text-4xl text-green-600">

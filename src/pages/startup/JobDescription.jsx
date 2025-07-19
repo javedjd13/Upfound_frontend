@@ -35,7 +35,7 @@ const JobDescription = ({ setActiveTab }) => {
       (simJob) => simJob._id !== jobId
     );
 
-    // console.log("similarJobfilter data : ", similarJobData?.data);
+    console.log("similarJobfilter data : ", similarJobData?.data);
 
     // if(similarJobfilterData){
     //   console.log("123 : ", similarJobfilterData)

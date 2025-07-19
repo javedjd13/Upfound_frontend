@@ -68,7 +68,7 @@ const StartupContainer = () => {
       setAlreadyApplied(exist);
       
     }
-  }, [applyJobData]);
+  }, [applyJobData, location.pathname, jobId]);
 
   // Keep active tab in sync
   useEffect(() => {
@@ -140,7 +140,7 @@ const StartupContainer = () => {
             {/* ----- title part ---- */}
 
             <div className="flex items-center gap-x-8 ">
-              <div className="w-[80px] rounded-[6px] bg-lightgray-200">
+              <div className="w-[80px] h-[80px] rounded-[6px] bg-lightgray-200">
                 <img
                   src={singleStartupData?.companyPic || company}
                   alt={singleStartupData?.companyName}

@@ -39,7 +39,7 @@ const YourJobContainer = () => {
 
   return (
     <div
-      className={` mt-6 bg-offwhite-bg py-12
+      className={` mt-6 bg-offwhite-bg py-12 
     ${sidebarOpen ? "w-full" : "w-[88%]"}
     `}
     >
@@ -75,8 +75,8 @@ const YourJobContainer = () => {
         {/* ----- Main content  ----- */}
 
         <div
-          className={`  flex flex-col gap-y-8 borer
-          ${sidebarOpen ? "w-[800px] " : "w-[720px] "}
+          className={`  flex flex-col gap-y-8 
+          ${sidebarOpen ? "w-[850px] " : "w-[800px] "}
 
           `}
         >

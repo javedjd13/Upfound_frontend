@@ -29,7 +29,7 @@ const OpenRoles = ({
       className="cursor-pointer border border-lightgray-100 bg-white hover:bg-lightgray-200 transition-all duration-300 rounded-[5px] py-4 px-4 flex justify-between items-center w-full"
     >
       <div className="flex gap-x-12  w-[85%]  items-center">
-        <h2 className="w-[25%] text-base font-medium capitalize">
+        <h2 className="w-[25%] text-base font-medium capitalize overflow-hidden">
           {data?.jobRole}
         </h2>
 

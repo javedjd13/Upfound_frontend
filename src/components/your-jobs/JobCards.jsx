@@ -18,12 +18,12 @@ const JobCards = ({ data, savedJob }) => {
     // Here add logic to save the job, e.g., API call
   };
 
-  // console.log("data of applied jobs : ", data);
+  console.log("data of applied jobs : ", data);
 
   
 
   return (
-    <div className="border-[0.5px] border-lightgray-100 rounded-[20px] bg-white-100 card-shadow w-full p-4 flex flex-col gap-y-4">
+    <div className="border-[0.5px] border-lightgray-100 rounded-[20px] bg-white-100 card-shadow w-full p-4 flex flex-col gap-y-4 min-h-[160px]">
       {/* ------ top part ------ */}
 
       <div className="flex gap-x-4 justify-between">
@@ -49,7 +49,11 @@ const JobCards = ({ data, savedJob }) => {
             <h2 className="text-lg font-bold ">
               {data?.companyId?.companyName}
             </h2>
-            <p className="text-sm font-medium "> {data?.jobId?.jobRole}</p>
+            <p className="text-sm font-medium  flex gap-x-2">
+              <span>{data?.jobId?.jobRole}</span>
+              <span>|</span>
+              <span>{data?.jobId?.workMode}</span>
+            </p>
           </div>
         </div>
 
@@ -70,7 +74,7 @@ const JobCards = ({ data, savedJob }) => {
                 className={`text-sm text-white-100 font-medium flex items-center py-2 px-4 rounded-[8px]
                 ${
                   data?.jobId?.jobStatus?.toLowerCase() === "review"
-                    ? "bg-green-600 "
+                    ? "bg-orange-200 "
                     : data?.jobId?.jobStatus?.toLowerCase() === "shortlist"
                     ? "bg-green-600 "
                     : "bg-red-600 "
@@ -85,7 +89,7 @@ const JobCards = ({ data, savedJob }) => {
                 </span>
                 <span className=" text-xl">
                   {data?.jobId?.jobStatus?.toLowerCase() === "review" ? (
-                 <span> </span>
+                    <span> </span>
                   ) : data?.jobId?.jobStatus?.toLowerCase() === "review" ? (
                     <BsExclamationLg />
                   ) : (
@@ -99,9 +103,9 @@ const JobCards = ({ data, savedJob }) => {
           {/* ---- menu dots ---- */}
 
           {/* here we add menu options (function) for the job card  */}
-          <span>
+          {/* <span>
             <BsThreeDotsVertical className="text-2xl text-lightgray-text cursor-pointer" />
-          </span>
+          </span> */}
         </div>
       </div>
 
