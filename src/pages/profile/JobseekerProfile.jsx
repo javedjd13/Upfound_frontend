@@ -215,17 +215,25 @@ const JobseekerProfile = () => {
                   <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
                 )}
               </li>
-
               <li className="flex flex-col gap-y-1  w-full px-2 font-extralight">
-                <span className="font-normal text-lightgray-text">
-                  Secondary Link:
-                </span>
-                {userData.secondaryLink ? (
+                {userData.portfolioLink ? (
                   <a
-                    href={userData.secondaryLink}
+                    href={userData.portfolioLink}
                     className="text-link underline"
                   >
-                    {userData.secondaryLink}
+                    {userData.portfolioLink}
+                  </a>
+                ) : (
+                  <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
+                )}
+              </li>
+              <li className="flex flex-col gap-y-1  w-full px-2 font-extralight">
+                {userData.portfolioLink ? (
+                  <a
+                    href={userData.portfolioLink}
+                    className="text-link underline"
+                  >
+                    {userData.portfolioLink}
                   </a>
                 ) : (
                   <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>

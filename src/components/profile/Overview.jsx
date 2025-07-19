@@ -27,7 +27,6 @@ const Overview = ({ setActiveTab }) => {
     skills = [],
     preferences = [],
     cultures = [],
-    education = [],
     certifications = [],
     nextJobGoals,
     preferredWorkEnvironment,
@@ -35,11 +34,13 @@ const Overview = ({ setActiveTab }) => {
     workStylePreference,
   } = data || {};
 
+  const education = data?.userEducation?.[0]?.education?.[0] || {};
+
   const {
     degree: eduDegree,
-    institute: eduInstitute,
+    institution: eduInstitute,
     graduationYear: yearOfPassing,
-  } = education?.[0] || {};
+  } = education;
 
   const {
     name: certName,
