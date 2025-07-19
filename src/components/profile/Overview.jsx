@@ -27,7 +27,6 @@ const Overview = ({ setActiveTab }) => {
     skills = [],
     preferences = [],
     cultures = [],
-    education = [],
     certifications = [],
     nextJobGoals,
     preferredWorkEnvironment,
@@ -35,11 +34,13 @@ const Overview = ({ setActiveTab }) => {
     workStylePreference,
   } = data || {};
 
+  const education = data?.userEducation?.[0]?.education?.[0] || {};
+
   const {
     degree: eduDegree,
-    institute: eduInstitute,
+    institution: eduInstitute,
     graduationYear: yearOfPassing,
-  } = education?.[0] || {};
+  } = education;
 
   const {
     name: certName,
@@ -158,8 +159,7 @@ const Overview = ({ setActiveTab }) => {
               href={documentUrl || "/"}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-sm text-lightgray-text-2 flex gap-x-1 underline"
-            >
+              className="font-semibold text-sm text-lightgray-text-2 flex gap-x-1 underline">
               {resume ? "Download Resume" : "No Resume Uploaded"}
             </a>
           </div>
@@ -186,8 +186,7 @@ const Overview = ({ setActiveTab }) => {
         <div className="flex flex-col justify-center items-center h-[240px]">
           <span
             onClick={() => setActiveTab("Profile")}
-            className="text-xl cursor-pointer py-3 px-6 bg-orange-200 text-white-100 rounded-[15px]"
-          >
+            className="text-xl cursor-pointer py-3 px-6 bg-orange-200 text-white-100 rounded-[15px]">
             Complete your profile to check overview
           </span>
         </div>

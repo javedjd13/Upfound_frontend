@@ -207,25 +207,30 @@ const JobseekerProfile = () => {
                 {userData.portfolioLink ? (
                   <a
                     href={userData.portfolioLink}
-                    className="text-link underline"
-                  >
+                    className="text-link underline">
                     {userData.portfolioLink}
                   </a>
                 ) : (
                   <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
                 )}
               </li>
-
               <li className="flex flex-col gap-y-1  w-full px-2 font-extralight">
-                <span className="font-normal text-lightgray-text">
-                  Secondary Link:
-                </span>
-                {userData.secondaryLink ? (
+                {userData.portfolioLink ? (
                   <a
-                    href={userData.secondaryLink}
-                    className="text-link underline"
-                  >
-                    {userData.secondaryLink}
+                    href={userData.portfolioLink}
+                    className="text-link underline">
+                    {userData.portfolioLink}
+                  </a>
+                ) : (
+                  <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
+                )}
+              </li>
+              <li className="flex flex-col gap-y-1  w-full px-2 font-extralight">
+                {userData.portfolioLink ? (
+                  <a
+                    href={userData.portfolioLink}
+                    className="text-link underline">
+                    {userData.portfolioLink}
                   </a>
                 ) : (
                   <span className="py-4 w-full border border-lightgray-200 rounded-md "></span>
@@ -253,8 +258,7 @@ const JobseekerProfile = () => {
 
         <div
           className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-6 flex flex-col gap-y-4 border border-lightgray-200
-        "
-        >
+        ">
           {/* ------ tab ------ */}
           <div className="flex gap-x-10  border-b border-lightgray-200 ">
             {tabs.map((tab) => (
@@ -267,8 +271,7 @@ const JobseekerProfile = () => {
                         ? "border-orange-100"
                         : "border-white-100"
                     }
-                    `}
-              >
+                    `}>
                 {tab}
               </button>
             ))}
