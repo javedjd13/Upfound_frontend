@@ -1,18 +1,16 @@
 import React, { useEffect } from "react";
-import company from '../../assets/company.png';
-import { startupData } from "../../data/startup-data";
+import company from "../../assets/company.png";
+// import { startupData } from "../../data/startup-data";
 import { useParams } from "react-router";
 import { Outlet } from "react-router";
-import { useNavigate , useLocation} from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import { useState } from "react";
-import ApplyModal from "../../components/modals/applyModal";
+import ApplyModal from "../../components/modals/CompleteProfile";
 import CompleteProfile from "../../components/modals/CompleteProfile";
-import {toast} from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
 import Loader from "../../components/common/Loader";
-
-
 
 const StartupContainer = () => {
   const navigate = useNavigate();
@@ -44,7 +42,7 @@ const StartupContainer = () => {
   //   jobId || location.pathname.includes("jobs") ? "jobs" : "overview"
   // );
 
-    const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState("overview");
 
   const tabs = [
     {
@@ -124,8 +122,7 @@ const StartupContainer = () => {
         className={`
       bg-white rounded-2xl  pt-8 pb-10  px-10 overflow-auto  relative border border-lightgray-200
       ${sidebarOpen ? "w-[88%] ml-20" : "w-[86%] ml-10"}
-        `}
-      >
+        `}>
         <div className=" mx-auto  flex flex-col gap-y-8 justify-between relative ">
           {/* ----- top part ------ */}
 
@@ -158,15 +155,13 @@ const StartupContainer = () => {
               {jobId ? (
                 <button
                   // onClick={() => applyHandler(jobId)}
-                  className="cta-btn py-2 px-4 "
-                >
+                  className="cta-btn py-2 px-4 ">
                   Apply
                 </button>
               ) : (
                 <button
                   onClick={shareHandle}
-                  className=" border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300"
-                >
+                  className=" border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300">
                   Share
                 </button>
               )}
@@ -174,8 +169,7 @@ const StartupContainer = () => {
               {/* ------ save btn ----- */}
               <button
                 onClick={saveHandle}
-                className="border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300"
-              >
+                className="border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300">
                 Save
               </button>
             </div>
@@ -197,8 +191,7 @@ const StartupContainer = () => {
                 onClick={() => {
                   setActiveTab(tab.value);
                   navigate(tab.path);
-                }}
-              >
+                }}>
                 {tab.label}
               </button>
             ))}

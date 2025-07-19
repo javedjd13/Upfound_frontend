@@ -5,7 +5,7 @@ import FaIcon from "../../assets/icons/facebook.svg";
 import XIcon from "../../assets/icons/x.svg";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-hot-toast";
-import { setCompanyFormData } from "../../redux/slices/handleSlice";
+// import { setCompanyFormData } from "../../redux/slices/handleSlice";
 import { setCompanyProfile } from "../../redux/slices/profileSlice";
 import { useCreateCompanyMutation } from "../../redux/apis/companyApi";
 import { setIsEditing } from "../../redux/slices/handleSlice";

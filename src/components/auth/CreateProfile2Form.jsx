@@ -30,6 +30,24 @@ const CreateProfile2Form = () => {
   const userType = useSelector((state) => state.auth.userType);
   const createFormData = useSelector((state) => state.handle.createFormData);
 
+  const monthToNumber = (month) => {
+    const months = {
+      Jan: 1,
+      Feb: 2,
+      Mar: 3,
+      Apr: 4,
+      May: 5,
+      Jun: 6,
+      Jul: 7,
+      Aug: 8,
+      Sep: 9,
+      Oct: 10,
+      Nov: 11,
+      Dec: 12,
+    };
+    return months[month] || 0;
+  };
+
   useEffect(() => {
     if (!createFormData) {
       navigate("/create-profile1");
@@ -83,47 +101,6 @@ const CreateProfile2Form = () => {
       setPreview(URL.createObjectURL(file));
     }
   }, [profileImage]);
-
-  // const onSubmit = async (data) => {
-  //   const formData = new FormData();
-
-  //   // console.log("Previous data : ", previousData);
-  //   formData.append("name", previousData?.name);
-  //   formData.append("phoneNumber", previousData?.phoneNumber);
-  //   formData.append("emailId", previousData?.emailId);
-  //   formData.append("location", previousData?.location);
-  //   if (userType === "RECRUITER") {
-  //     formData.append("companyName", previousData?.companyName);
-  //     formData.append("role", previousData?.role);
-  //     formData.append("about", data.role);
-  //   }
-  //   if (userType === "JOBSEEKER") {
-  //     formData.append("interest", data.interest);
-  //     formData.append("status", data.status);
-  //     if (data.status === "Experienced") {
-  //       formData.append("experience", JSON.stringify(data.experience));
-  //     }
-  //   }
-  //   if (data.profileImage) {
-  //     formData.append("profileImage", data.profileImage[0]);
-  //   }
-
-  //   formData.append("tagline", data.tagline);
-
-  //   console.log("Form Submitted", formData);
-
-  //   try {
-  //     const response = await createRecruiterProfile(formData).unwrap();
-  //     console.log("Profile created:", response);
-  //     // console.log("Data in profie:" , data)
-  //     alert("Profile created successfully!");
-  //     // Send formData to backend here...
-  //     navigate("/community");
-  //   } catch (err) {
-  //     console.error("Error creating recruiter profile:", err);
-  //     alert("Error creating profile.");
-  //   }
-  // };
 
   const onSubmit = async (optionalData) => {
     const previousDataOb = {
@@ -200,8 +177,17 @@ const CreateProfile2Form = () => {
     if (userType === "JOBSEEKER") {
       payload.primaryInterest = data.primaryInterest;
       payload.status = data.status;
+      // if (data.status === "Experienced") {
+      //   payload.workExperiences = data.workExperiences; // array of objects
+      // }
       if (data.status === "Experienced") {
-        payload.workExperiences = data.workExperiences; // array of objects
+        payload.workExperiences = data.workExperiences.map((exp) => ({
+          ...exp,
+          startMonth: monthToNumber(exp.startMonth),
+          endMonth: monthToNumber(exp.endMonth),
+          startYear: Number(exp.startYear),
+          endYear: Number(exp.endYear),
+        }));
       }
     }
 

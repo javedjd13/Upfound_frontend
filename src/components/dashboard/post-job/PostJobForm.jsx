@@ -60,8 +60,6 @@ const defaultValues = {
 };
 
 const PostJobForm = () => {
-
-
   const WORK_MODES = [
     { label: "Remote", value: "Remote" },
     { label: "Hybrid", value: "Hybrid" },
@@ -98,7 +96,7 @@ const PostJobForm = () => {
 
   const location = useLocation();
   const postJobData = location.state;
-  
+
   const [activeTab, setActiveTab] = useState("overview");
   const [previewData, setPreviewData] = useState(null);
   const [jobData, setJobData] = useState(null);
@@ -119,9 +117,6 @@ const PostJobForm = () => {
       setSkills(postJobData?.skills || []);
     }
   }, [postJobData, location, isEditing]);
-
-  
-
 
   const onSubmit = async (values) => {
     console.log("Submitted values:", values);
@@ -260,7 +255,6 @@ const PostJobForm = () => {
               type="number"
               {...register(name)}
               placeholder={placeholder}
-             
               step="any"
               className={`w-full border rounded-[.4375rem] p-2 focus:outline-none ${
                 errors[name] ? "border-white-400" : "border-white-400"
