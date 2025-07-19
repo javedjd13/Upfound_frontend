@@ -70,12 +70,12 @@ const SignUpForm = () => {
         }
       } catch (err) {
 
-        console.log("No profile found, redirecting to create profile...");
+        // console.log("No profile found, redirecting to create profile...");
         dispatch(setNewUser(true));
         navigate("/create-profile1");
       }
     } else {
-      console.log("comes in login else part , not exist user")
+      // console.log("comes in login else part , not exist user")
       dispatch(setNewUser(true));
       navigate("/create-profile1");
     }

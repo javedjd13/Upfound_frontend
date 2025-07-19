@@ -41,34 +41,65 @@ export const jobApi = Apiservices.injectEndpoints({
 
     // jobseekers job apis
 
+    getJobSkills: builder.query({
+      query: () => "/job/job-skills",
+      providesTags: [TAGS.JOB],
+    }),
+
     getPopularJobs: builder.query({
-      query: () => "/job/popular",
+      query: (page = 1) => `/job/popular?page=${page}`,
       providesTags: [TAGS.JOB],
     }),
 
     getNewJobs: builder.query({
-      query: () => "/job/newJobs",
-      providesTags: [TAGS.JOB],
-    }),
-
-    getNewJobs: builder.query({
-      query: () => "/job/newJobs",
+      query: (page = 1) => `/job/newJobs?page=${page}`,
       providesTags: [TAGS.JOB],
     }),
 
     getProfileBasedJobs: builder.query({
-      query: () => "/job/profileBased-jobs",
+      query: (page = 1) => `/job/profileBased-jobs?page=${page}`,
       providesTags: [TAGS.JOB],
     }),
 
     getAllStartups: builder.query({
-      query: () => "/job/all-startups",
+      query: (page = 1) => `/job/all-startups?page=${page}`,
       providesTags: [TAGS.JOB, TAGS.COMPANY],
     }),
 
     getStartupDetailsById: builder.query({
       query: (startupId) => `/job/startup/${startupId}`,
-      providesTags: [ TAGS.COMPANY],
+      providesTags: [TAGS.COMPANY],
+    }),
+
+    getSimilarJobs: builder.query({
+      query: (jobId) => `/job/similar-jobs/${jobId}`,
+      providesTags: [TAGS.JOB],
+    }),
+
+    getJobById: builder.query({
+      query: (jobId) => `/job/${jobId}`,
+      providesTags: (result, error, jobId) => [
+        TAGS.JOB,
+        { type: TAGS.JOB.type, id: jobId },
+      ],
+    }),
+
+    applyJob: builder.mutation({
+      query: ({ id, data }) => ({
+        url: `/job/apply/${id}`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: (result, error, { id }) => [
+        TAGS.USET,
+        TAGS.JOB,
+        { type: TAGS.JOB.type, id },
+      ],
+    }),
+
+    getAppliedJobs: builder.query({
+      query: () => "job/applied-jobs",
+      providesTags: [TAGS.JOB],
     }),
   }),
 });
@@ -78,10 +109,14 @@ export const {
   useGetJobByIdQuery,
   useUpdateJobMutation,
   useGetAllJobsByCompanyQuery,
+  useGetJobSkillsQuery,
   useGetPopularJobsQuery,
   useGetNewJobsQuery,
   useGetProfileBasedJobsQuery,
   useGetAllStartupsQuery,
   useGetStartupDetailsByIdQuery,
+  useGetSimilarJobsQuery,
+  useApplyJobMutation,
+  useGetAppliedJobsQuery,
 
 } = jobApi;

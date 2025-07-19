@@ -11,38 +11,26 @@ import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
 import Loader from "../../components/common/Loader";
+import { formatExperience } from "../../utils/formatExperience";
+import { useGetAppliedJobsQuery } from "../../redux/apis/jobApi";
 
 const StartupContainer = () => {
   const navigate = useNavigate();
   const location = useLocation();
-
+  const [alreadyApplied, setAlreadyApplied] = useState([]);
   const { sidebarOpen } = useSelector((state) => state.handle);
 
-  //here based on params we call api for startup
   const { startupId, jobId } = useParams();
-  const [openApplyModal, setOpenApplyModal] = useState(false);
-  const [completeProfile, setCompleteProfile] = useState(false);
-
-  let jobData = "";
-
-  const { data, isLoading } = useGetStartupDetailsByIdQuery(startupId);
-
-  if (data) {
-    console.log("Clg ke andr ka data : ", data?.data);
-  }
-
+  const { data, isLoading: startupLoading } =
+    useGetStartupDetailsByIdQuery(startupId);
   const singleStartupData = data?.data;
 
-  //   if(jobId){
-  //     jobData = singleStartupData.jobs.filter(
-  //       (job) => job.id == jobId)[0];
-  //  }
+  const { data: applyJobData, isLoading: applyLoading } =
+    useGetAppliedJobsQuery();
 
-  // const [activeTab, setActiveTab] = useState(
-  //   jobId || location.pathname.includes("jobs") ? "jobs" : "overview"
-  // );
+  const isLoading = startupLoading || applyLoading;
 
-  const [activeTab, setActiveTab] = useState("overview");
+  // console.log("startup data : ", singleStartupData);
 
   const tabs = [
     {
@@ -55,67 +43,84 @@ const StartupContainer = () => {
       value: "jobs",
       path: `/startups/${startupId}/jobs`,
     },
-    {
-      label: "Culture and Benefits",
-      value: "culture",
-      path: `/startups/${startupId}/cultureandbenefits`,
-    },
+    // {
+    //   label: "Culture and Benefits",
+    //   value: "culture",
+    //   path: `/startups/${startupId}/cultureandbenefits`,
+    // },
   ];
 
-  // keep activeTab in sync with route
+  const [activeTab, setActiveTab] = useState("overview");
+  const [jobData, setJobData] = useState(null);
+  const [isApplyId, setIsApplyId] = useState("");
+  // const [applyQuestion, setApplyQuestion] = useState([]);
+  const [completeProfile, setCompleteProfile] = useState(false);
+
+  const currentURL = `${window.location.origin}${location.pathname}`;
+
+  //check this job is already applied or not
+  useEffect(() => {
+    if (Array.isArray(applyJobData?.data)) {
+      const exist = applyJobData.data.some((job) => job.jobId._id === jobId);
+
+      setAlreadyApplied(exist);
+    }
+  }, [applyJobData, location.pathname, jobId]);
+
+  // Keep active tab in sync
   useEffect(() => {
     if (jobId) {
       setActiveTab("jobs");
     } else if (location.pathname.includes("jobs")) {
       setActiveTab("jobs");
-    } else if (location.pathname.includes("culture")) {
-      setActiveTab("culture");
     } else {
       setActiveTab("overview");
     }
   }, [location.pathname, jobId]);
 
-  const currentURL = `${window.location.origin}${location.pathname}`;
+  // When jobId changes, update jobData
+  useEffect(() => {
+    if (singleStartupData && jobId) {
+      const selectedJob = singleStartupData.jobIds?.find(
+        (job) => job._id === jobId
+      );
+      setJobData(selectedJob || null);
+    } else {
+      setJobData(null);
+    }
+  }, [singleStartupData, jobId]);
 
   const shareHandle = async () => {
-    if (navigator.share) {
-      try {
+    try {
+      if (navigator.share) {
         await navigator.share({
           title: document.title,
           text: "Check this out!",
           url: currentURL,
         });
-        // toast.success("Link shared successfully!");
-      } catch (err) {
-        // console.error("Share failed:", err.message);
-        toast.error("Share failed. Please try again.");
-      }
-    } else {
-      // Fallback: copy to clipboard
-      try {
+      } else {
         await navigator.clipboard.writeText(currentURL);
         toast.success("Link copied to clipboard!");
-      } catch (err) {
-        // console.error("Copy failed:", err.message);
-        toast.error("Copy failed. Please try again.");
       }
+    } catch {
+      toast.error("Share failed. Please try again.");
     }
   };
 
-  const saveHandle = () => {};
-
   const applyHandler = (jobId) => {
-    // here first we have to check job seeker profile is completed or not
-    //if not completed
+    if (alreadyApplied) {
+      return toast.error("You already applied for this job");
+    }
 
-    // setCompleteProfile(true);
-
-    //if completed
-
-    setOpenApplyModal(true);
+    if ("profile logic here") {
+      setIsApplyId(jobId);
+    } else {
+      setCompleteProfile(true);
+    }
   };
 
   if (isLoading) return <Loader />;
+
   return (
     <div className=" pt-12 pb-12 w-full  bg-offwhite-bg  ">
       <div
@@ -130,7 +135,7 @@ const StartupContainer = () => {
             {/* ----- title part ---- */}
 
             <div className="flex items-center gap-x-8 ">
-              <div className="w-[80px] rounded-[6px] bg-lightgray-200">
+              <div className="w-[80px] h-[80px] rounded-[6px] bg-lightgray-200">
                 <img
                   src={singleStartupData?.companyPic || company}
                   alt={singleStartupData?.companyName}
@@ -143,7 +148,23 @@ const StartupContainer = () => {
                   {singleStartupData?.companyName}
                 </h1>
                 {jobId && (
-                  <h2 className="text-xl font-light capitalize">{`${jobData?.role} (${jobData?.experience} experience)`}</h2>
+                  <div className="flex gap-x-2 items-center">
+                    <h2 className="text-xl font-light capitalize">
+                      {jobData?.jobRole}
+                    </h2>
+                    <p className="flex gap-x-1 font-medium text-lightgray-text">
+                      <span>
+                        {`(${formatExperience(jobData?.workExperience)} | `}
+                      </span>
+                      {jobData?.salaryFrom === 0 && jobData?.salaryTo === 0 ? (
+                        <span>No Salary | </span>
+                      ) : (
+                        <span>{` ${jobData?.salaryFrom} - ${jobData?.salaryTo} /month | `}</span>
+                      )}
+                      <span>{jobData?.workMode} |</span>
+                      <span>{`${jobData?.typeOfPosition})`}</span>
+                    </p>
+                  </div>
                 )}
               </div>
             </div>
@@ -155,8 +176,14 @@ const StartupContainer = () => {
               {jobId ? (
                 <button
                   onClick={() => applyHandler(jobId)}
-                  className="cta-btn py-2 px-4 ">
-                  Apply
+                  className={` py-2 px-4 
+                    ${
+                      alreadyApplied
+                        ? " opacity-70 cursor-not-allowed border rounded-[7px] bg-orange-200 text-white-100"
+                        : "cta-btn"
+                    }
+                    `}>
+                  {alreadyApplied ? "Already Applied" : "Apply"}
                 </button>
               ) : (
                 <button
@@ -167,11 +194,11 @@ const StartupContainer = () => {
               )}
 
               {/* ------ save btn ----- */}
-              <button
+              {/* <button
                 onClick={saveHandle}
                 className="border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300">
                 Save
-              </button>
+              </button> */}
             </div>
           </div>
 
@@ -211,10 +238,11 @@ const StartupContainer = () => {
         </div>
       </div>
 
-      {openApplyModal && (
+      {isApplyId && (
         <ApplyModal
-          isOpen={openApplyModal}
-          onClose={() => setOpenApplyModal(false)}
+          isApplyId={isApplyId}
+          jobData={jobData}
+          onClose={() => setIsApplyId("")}
         />
       )}
 

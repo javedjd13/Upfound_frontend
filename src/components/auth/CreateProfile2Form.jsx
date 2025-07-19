@@ -10,6 +10,8 @@ import Loader from "../common/Loader";
 
 import { toast } from "react-hot-toast";
 
+
+
 const primaryInterestOptions = [
   "Tech (Developer, Engineer)",
   "Product Management",
@@ -84,6 +86,7 @@ const CreateProfile2Form = () => {
       ],
     },
   });
+
 
   const { fields, append, remove } = useFieldArray({
     control,

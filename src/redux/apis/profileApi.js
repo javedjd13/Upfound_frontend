@@ -3,8 +3,7 @@ import { TAGS } from "../tags";
 
 export const profileApi = Apiservices.injectEndpoints({
   endpoints: (builder) => ({
-
-    //recruiter  profile api 
+    //recruiter  profile api
 
     createRecruiterProfile: builder.mutation({
       query: (profileData) => ({
@@ -30,7 +29,7 @@ export const profileApi = Apiservices.injectEndpoints({
     }),
 
     // jobeeker profile api
-    
+
     createJobseekerProfile: builder.mutation({
       query: (profileData) => ({
         url: "/user/profile",
@@ -82,6 +81,10 @@ export const profileApi = Apiservices.injectEndpoints({
       }),
       invalidatesTags: [TAGS.USER],
     }),
+    // getJobseekerProfileDetails: builder.query({
+    //   query: () => "/user/profile",
+    //   providesTags: [TAGS.USER],
+    // }),
   }),
 });
 
@@ -97,8 +100,5 @@ export const {
   useAddJobseekerCultureMutation,
   useGetJobseekerProfileQuery,
   useUserProfileOverviewMutation,
-
-
+  // useGetJobseekerProfileDetailsQuery
 } = profileApi;
-
-

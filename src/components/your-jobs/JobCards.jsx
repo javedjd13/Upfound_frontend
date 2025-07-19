@@ -10,7 +10,7 @@ import { IoIosClose } from "react-icons/io";
 
 const JobCards = ({ data, savedJob }) => {
   const [saveStartup, setSaveStartup] = useState(
-    savedJob ? data.saved : false
+    false
   );
 
   const handleSave = () => {
@@ -18,10 +18,12 @@ const JobCards = ({ data, savedJob }) => {
     // Here add logic to save the job, e.g., API call
   };
 
+  console.log("data of applied jobs : ", data);
+
   
 
   return (
-    <div className="border-[0.5px] border-lightgray-100 rounded-[20px] bg-white-100 card-shadow w-full p-4 flex flex-col gap-y-4">
+    <div className="border-[0.5px] border-lightgray-100 rounded-[20px] bg-white-100 card-shadow w-full p-4 flex flex-col gap-y-4 min-h-[160px]">
       {/* ------ top part ------ */}
 
       <div className="flex gap-x-4 justify-between">
@@ -31,8 +33,12 @@ const JobCards = ({ data, savedJob }) => {
 
           <div className="w-[50px] h-[50px] rounded-[8px] overflow-hidden ">
             <img
-              src={company}
-              alt="company logo"
+              src={
+                data?.companyId?.companyPic
+                  ? data?.companyId?.companyPic
+                  : company
+              }
+              alt={data?.companyId?.companyName}
               className="w-full h-full rounded-[8px] object-cover"
             />
           </div>
@@ -40,8 +46,14 @@ const JobCards = ({ data, savedJob }) => {
           {/* ---- company name  and role ---- */}
 
           <div className="flex flex-col gap-y-1 text-lightgray-text">
-            <h2 className="text-lg font-bold ">{data.company}</h2>
-            <p className="text-sm font-medium ">{data.role}</p>
+            <h2 className="text-lg font-bold ">
+              {data?.companyId?.companyName}
+            </h2>
+            <p className="text-sm font-medium  flex gap-x-2">
+              <span>{data?.jobId?.jobRole}</span>
+              <span>|</span>
+              <span>{data?.jobId?.workMode}</span>
+            </p>
           </div>
         </div>
 
@@ -58,19 +70,27 @@ const JobCards = ({ data, savedJob }) => {
             </span>
           ) : (
             <div className="">
-              <button className={`text-sm text-white-100 font-medium flex items-center py-2 px-4 rounded-[8px]
-                ${data.status.toLowerCase() === "applied"
-                  ? "bg-green-600 "
-                    : data.status.toLowerCase() === "pending"
-                    ? "bg-yellow-600 "
-                    : "bg-red-600 "}
+              <button
+                className={`text-sm text-white-100 font-medium flex items-center py-2 px-4 rounded-[8px]
+                ${
+                  data?.jobId?.jobStatus?.toLowerCase() === "review"
+                    ? "bg-orange-200 "
+                    : data?.jobId?.jobStatus?.toLowerCase() === "shortlist"
+                    ? "bg-green-600 "
+                    : "bg-red-600 "
+                }
 
-                `}>
-                <span>{data.status}</span>
+                `}
+              >
+                <span>
+                  {data?.jobId?.jobStatus?.toLowerCase() === "review"
+                    ? "Applied"
+                    : data?.jobId?.jobStatus}
+                </span>
                 <span className=" text-xl">
-                  {data.status.toLowerCase() === "applied" ? (
-                    <IoCheckmark />
-                  ) : data.status.toLowerCase() === "pending" ? (
+                  {data?.jobId?.jobStatus?.toLowerCase() === "review" ? (
+                    <span> </span>
+                  ) : data?.jobId?.jobStatus?.toLowerCase() === "review" ? (
                     <BsExclamationLg />
                   ) : (
                     <IoIosClose />
@@ -83,18 +103,18 @@ const JobCards = ({ data, savedJob }) => {
           {/* ---- menu dots ---- */}
 
           {/* here we add menu options (function) for the job card  */}
-          <span>
+          {/* <span>
             <BsThreeDotsVertical className="text-2xl text-lightgray-text cursor-pointer" />
-          </span>
+          </span> */}
         </div>
       </div>
 
       {/* ---- bottom part ---- */}
 
       <div className="text-[13px] text-lightgray-text font-medium">
-        {data.description.length > 200
-          ? data.description.slice(0, 200) + "..."
-          : data.description}
+        {data?.jobId?.jobDescription?.length > 250
+          ? data?.jobId?.jobDescription?.slice(0, 250) + "..."
+          : data?.jobId?.jobDescription}
       </div>
     </div>
   );

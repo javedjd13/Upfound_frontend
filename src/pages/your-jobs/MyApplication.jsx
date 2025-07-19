@@ -1,5 +1,7 @@
-import React from "react";
-import JobCards from "../../components/your-jobs/jobCards";
+import React, { useEffect, useState } from "react";
+import JobCards from "../../components/your-jobs/JobCards";
+import { useGetAppliedJobsQuery } from "../../redux/apis/jobApi";
+import Loader from "../../components/common/Loader";
 
 const MyApplication = () => {
   // This component can be used to display the user's job applications
@@ -49,6 +51,23 @@ const MyApplication = () => {
     },
   ];
 
+  // const [applyJob , setApplyJob] = useState([]);
+
+  const { data: applyJobData, isLoading: applyJobLoading } =
+    useGetAppliedJobsQuery();
+
+  // useEffect(()=> {
+  //   if(applyJobData?.data){
+  //     setApplyJob(applyJobData?.data);
+
+  //   }
+
+  // } , [applyJobData])
+
+  const isLoading = applyJobLoading;
+
+  if (isLoading) return <Loader />;
+
   return (
     <div
       className={` w-full flex 
@@ -57,17 +76,18 @@ const MyApplication = () => {
         ? "h-full"
         : "h-[400px] justify-center items-center rounded-[20px] bg-white-100 card-shadow "
     }
-    `}
-    >
-      {applicationsData.length > 0 ? (
+    `}>
+      {applyJobData?.data?.length > 0 ? (
         <div className="flex flex-col gap-y-4 w-full">
-          {applicationsData.map((application) => (
-            <JobCards key={application.id} data={application} savedJob={false} />
+          {applyJobData?.data?.map((application, idx) => (
+            <JobCards key={idx} data={application} savedJob={false} />
           ))}
         </div>
       ) : (
-        <div className="p-4 text-center ">
-          <h2 className="text-xl font-semibold">No Applications Found</h2>
+        <div className="p-4 text-center h-[300px] flex flex-col gap-y-4 items-center justify-center w-full">
+          <h2 className="text-xl font-semibold text-center">
+            No Applications Found
+          </h2>
           <p className="text-gray-600">
             You have not applied for any jobs yet.
           </p>

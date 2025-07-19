@@ -1,11 +1,14 @@
 import React from "react";
+import { useState } from "react";
 import companyLogo from "../../assets/company.png";
 import { dateFormatter } from "../../utils/dateFormatter";
 import { useNavigate } from "react-router";
 import { formatExperience } from "../../utils/formatExperience";
+import CompleteProfile from "../modals/CompleteProfile";
 
 const SingleJobCard = ({ data, startupData }) => {
   const navigate = useNavigate();
+   const [completeProfile, setCompleteProfile] = useState(false);
   // const startupDataBasedOnJob = startupData.filter((startup) =>
   //   startup.jobs.some((job) => job.id === data.id)
   // )[0];
@@ -14,10 +17,15 @@ const SingleJobCard = ({ data, startupData }) => {
 
   // console.log("data in card : ", data);
 
+  //here first we call jobseekr api to check profile data is presnet or not
+  const profile = "";
+
+
+
   const companyDetails = data?.companyId;
 
   return (
-    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col gap-y-6 justify-between ">
+    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col gap-y-6 justify-between font-urbanist">
       {/* ------ upper part ----- */}
 
       <div className="flex justify-between w-full ">
@@ -45,7 +53,7 @@ const SingleJobCard = ({ data, startupData }) => {
               {/* ----- company name and job name --- */}
 
               <div className="flex flex-col  text-black-100 capitalize">
-                <h1 className="text-[26px] font-semibold ">
+                <h1 className="text-[26px] font-medium ">
                   {companyDetails?.companyName}
                 </h1>
                 <h2 className="text-xl font-medium ">{data?.jobRole}</h2>
@@ -104,16 +112,16 @@ const SingleJobCard = ({ data, startupData }) => {
       </div>
 
       {/* ----- middle part ----- */}
-      <div className="flex flex-col text-lg text-lightgray-text">
-        <p className="flex flex-col text-lightgray-text">
-          <span className="font-bold">Job Summary:</span>
-          <span>
+      <div className="flex flex-col text-lg text-lightgray-text overflow-hidden">
+        <div className="flex flex-col text-lightgray-text">
+          <p className="font-bold">Job Summary:</p>
+          <p>
             {/* //here we change summary to description when backend connected */}
-            {data?.jobDescription.length > 180
-              ? data?.jobDescription.substring(0, 180) + "..."
+            {data?.jobDescription?.length > 180
+              ? data?.jobDescription?.substring(0, 180) + "..."
               : data?.jobDescription}
-          </span>
-        </p>
+          </p>
+        </div>
       </div>
 
       {/* ------ bottom part ------ */}
@@ -123,16 +131,20 @@ const SingleJobCard = ({ data, startupData }) => {
           <span className="font-bold text-green-500">70%</span> AI Fit Score
         </p> */}
 
-        <button
-          onClick={() => navigate("/profile")}
-          className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300"
-        >
-          Check your AI fit score
-        </button>
+        {!profile && (
+          <button
+            onClick={() => setCompleteProfile(true)}
+            className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300"
+          >
+            Check your AI fit score
+          </button>
+        )}
 
         <span
           className="font-bold text-orange-100 underline cursor-pointer"
-          onClick={()=> navigate(`/startups/${companyDetails?._id}/jobs/${data?._id}`)}
+          onClick={() =>
+            navigate(`/startups/${companyDetails?._id}/jobs/${data?._id}`)
+          }
           // onClick={() =>
           //   navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)
           // }
@@ -140,6 +152,10 @@ const SingleJobCard = ({ data, startupData }) => {
           View Details
         </span>
       </div>
+
+      {completeProfile && (
+        <CompleteProfile setCompleteProfile={setCompleteProfile} />
+      )}
     </div>
   );
 };

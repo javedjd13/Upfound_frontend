@@ -22,10 +22,10 @@ export const jobseekerSidebarData = [
     valueMatch: ["/"],
     icon: BiSolidHomeCircle,
     dropdown: [
-      {
-        title: "Home1",
-        path: "/",
-      },
+      // {
+      //   title: "Home1",
+      //   path: "/",
+      // },
     ],
   },
   {
@@ -34,14 +34,14 @@ export const jobseekerSidebarData = [
     valueMatch: ["/community"],
     icon: IoPeopleSharp,
     dropdown: [
-      {
-        title: "community1",
-        path: "/community",
-      },
-      {
-        title: "community2",
-        path: "/community",
-      },
+      // {
+      //   title: "community1",
+      //   path: "/community",
+      // },
+      // {
+      //   title: "community2",
+      //   path: "/community",
+      // },
     ],
   },
   {
@@ -50,14 +50,14 @@ export const jobseekerSidebarData = [
     valueMatch: ["/comapnies"],
     icon: HiMiniBuildingOffice2,
     dropdown: [
-      {
-        title: "company1",
-        path: "/companies",
-      },
-      {
-        title: "company2",
-        path: "/companies",
-      },
+      // {
+      //   title: "company1",
+      //   path: "/companies",
+      // },
+      // {
+      //   title: "company2",
+      //   path: "/companies",
+      // },
     ],
   },
   {
@@ -71,30 +71,30 @@ export const jobseekerSidebarData = [
     ],
     icon: MdOutlineWork,
     dropdown: [
-      {
-        title: "job1",
-        path: "/jobs",
-      },
-      {
-        title: "job2",
-        path: "/jobs",
-      },
+      // {
+      //   title: "job1",
+      //   path: "/jobs",
+      // },
+      // {
+      //   title: "job2",
+      //   path: "/jobs",
+      // },
     ],
   },
   {
-    title: "Saved Jobs",
-    path: "/saved-jobs",
-    valueMatch: ["/saved-jobs"],
+    title: "My Applications",
+    path: "/my-applications",
+    valueMatch: ["/my-applications"],
     icon: IoBookmark,
     dropdown: [
-      {
-        title: "saved-job1",
-        path: "/saved-jobs1",
-      },
-      {
-        title: "saved-job2",
-        path: "/saved-jobs2",
-      },
+      // {
+      //   title: "my-applications1",
+      //   path: "/my-applications1",
+      // },
+      // {
+      //   title: "my-applications2",
+      //   path: "/my-applications2",
+      // },
     ],
   },
   // {

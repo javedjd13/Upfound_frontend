@@ -12,7 +12,7 @@ const Startups = () => {
           const { filteredJobData} = useOutletContext();
 
 
-// console.log("filterde Data in startups : ", filteredJobData);
+console.log("filterde Data in startups : ", filteredJobData);
 
     return (
       <div

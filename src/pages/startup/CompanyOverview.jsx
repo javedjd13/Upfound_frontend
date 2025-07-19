@@ -15,7 +15,7 @@ const CompanyOverview = () => {
     <div className="flex gap-x-8 justify-between">
       {/* ------ company details ----- */}
 
-      <div className="w-[60%] flex flex-col gap-y-4 ">
+      <div className="w-[60%] flex flex-col gap-y-6 ">
         <p className="text-sm leading-[22px] text-justify font-normal text-lightgray-text">
           {singleStartupData?.companySummary}
         </p>
@@ -25,12 +25,12 @@ const CompanyOverview = () => {
         {/* ------- open roles ----- */}
 
         <div className="flex flex-col gap-y-3 w-full">
-          <h2 className="text-sm font-medium">Open Roles</h2>
+          <h2 className="text-base font-medium">Open Roles</h2>
 
           {/* ---- all listing roles ---- */}
 
           <div className="flex flex-col gap-y-2 w-full">
-            {/* {singleStartupData.jobs.map((item, idx) => (
+            {singleStartupData?.jobIds?.map((item, idx) => (
               <OpenRoles
                 key={idx}
                 companyData={singleStartupData}
@@ -38,7 +38,7 @@ const CompanyOverview = () => {
                 setActiveTab={setActiveTab}
                 // setOpenJobsDescription = {setOpenJobsDescription}
               />
-            ))} */}
+            ))}
           </div>
         </div>
       </div>
@@ -65,7 +65,7 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Size:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {/* {singleStartupData?.companyType} */}
+              {singleStartupData?.companySize}
             </span>
           </div>
           <div className="flex gap-x-1 items-center">
@@ -78,7 +78,7 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Funding Details:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              LoremIpsum
+              {singleStartupData?.fundingDetails ? singleStartupData?.fundingDetails : " -"}
             </span>
           </div>
         </div>

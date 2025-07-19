@@ -93,11 +93,19 @@ const Navbar = ({ setShowSignoutModal }) => {
                     ? navigate("/dashboard/your-profile")
                     : navigate("/profile")
                 }
-                src={profileData ? profileData?.profilePicture : profileImage}
+                src={
+                  profileData?.profilePicture
+                    ? profileData?.profilePicture
+                    : profileImage
+                }
                 // alt="profile"
                 className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer  bg-white-100 "
               />
-              {profileData ? <span>{profileData?.name}</span> : <span></span>}
+              {profileData ? (
+                <span>{profileData?.name || "Your Name"} </span>
+              ) : (
+                <span></span>
+              )}
               <span
                 onClick={() => setOpenDropdown((prev) => !prev)}
                 className="text-3xl text-white cursor-pointer">

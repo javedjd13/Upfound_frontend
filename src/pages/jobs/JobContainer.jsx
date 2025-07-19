@@ -6,13 +6,12 @@ import { useGetAllStartupsQuery } from "../../redux/apis/jobApi";
 import { useGetNewJobsQuery } from "../../redux/apis/jobApi";
 import { useGetProfileBasedJobsQuery } from "../../redux/apis/jobApi";
 import { useGetPopularJobsQuery } from "../../redux/apis/jobApi";
-// import Loader from "../../components/common/Loader";
+import Loader from "../../components/common/Loader";
 import { filterData } from "../../utils/filteredData";
 import { useMemo } from "react";
 import { category } from "../../data/jobs-category";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import {
-
   salaryOptions,
   skillOptions,
   workModeOptions,
@@ -21,15 +20,16 @@ import {
   startupTypeOptions,
   startupStageOptions,
 } from "../../data/jobs-data";
-
 // import { useParams } from "react-router";
 import { useNavigate } from "react-router";
 import { Outlet } from "react-router";
+import { useGetCitiesMutation } from "../../redux/apis/locationApi";
+import { useGetJobSkillsQuery } from "../../redux/apis/jobApi";
+import Pagination from "../../components/common/Pagination";
 
-  // { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
+// { title: "Popular Jobs", value: "popular", path: "/jobs/popular" },
 
 const cityOptions = [
-
   { label: "Mumbai", value: "Mumbai" },
   { label: "Bangalore", value: "Bangalore" },
   { label: "Delhi", value: "Delhi" },
@@ -42,6 +42,7 @@ const cityOptions = [
 const JobContainer = () => {
   const navigate = useNavigate();
 
+  const [currentPage, setCurrentPage] = useState(1);
   const currentTab = location.pathname.split("/").pop();
   const [selectedTab, setSelectedTab] = useState(currentTab || "popular");
   const { sidebarOpen } = useSelector((state) => state.handle);
@@ -57,30 +58,66 @@ const JobContainer = () => {
     startupStage: "",
   });
 
-  //all jobs api
+  //------------- location part ----------
+
+  const [cityResponse, setCityResponse] = useState(cityOptions);
+  const [skillResponse, setSkillResponse] = useState([]);
+
+  const [getCities, { isLoading: cityLoading }] = useGetCitiesMutation();
+  const { data: skillsData, isLoading: skillsLoading } = useGetJobSkillsQuery();
+
+  useEffect(() => {
+    const fetchCities = async () => {
+      try {
+        const response = await getCities({ country: "India" }).unwrap();
+        setCityResponse(response.data);
+        // console.log("response : ", response);
+      } catch (err) {
+        console.error("Failed to fetch cities:", err);
+      }
+    };
+    fetchCities();
+  }, [getCities]);
+
+  useEffect(() => {
+    if (skillsData?.data?.skills) {
+      setSkillResponse(skillsData.data.skills);
+    }
+  }, [skillsData]);
+
+  //--------------------------------all jobs api-------------------------
 
   const { data: popularJobs = [], isLoading: popularLoading } =
-    useGetPopularJobsQuery(undefined, {
+    useGetPopularJobsQuery(currentPage, {
       skip: selectedTab !== "popular",
     });
   const { data: newJobs = [], isLoading: newJobLoading } = useGetNewJobsQuery(
-    undefined,
+    currentPage,
     {
       skip: selectedTab !== "new",
     }
   );
   const { data: basedProfileJobs = [], isLoading: basedProfileLoading } =
-    useGetProfileBasedJobsQuery(undefined, {
+    useGetProfileBasedJobsQuery(currentPage, {
       skip: selectedTab !== "based_profile",
     });
   const { data: startupJobs = [], isLoading: startupLoading } =
-    useGetAllStartupsQuery(undefined, {
+    useGetAllStartupsQuery(currentPage, {
       skip: selectedTab !== "startups",
     });
 
   //common loading
   const isLoading =
-    popularLoading || newJobLoading || basedProfileLoading || startupLoading;
+    popularLoading ||
+    newJobLoading ||
+    basedProfileLoading ||
+    startupLoading ||
+    cityLoading ||
+    skillsLoading;
+
+  // if (!isLoading && popularJobs) {
+  //   console.log("JObs ki apis se ata : ", popularJobs?.data);
+  // }
 
   //api data based on tab
   const jobsData =
@@ -92,30 +129,36 @@ const JobContainer = () => {
       ? basedProfileJobs?.data?.data || []
       : startupJobs?.data?.startups || [];
 
-  // if(startupJobs){
-  //   console.log("Job ka data : ", popularJobs)
+  const pageInfo =
+    selectedTab === "popular"
+      ? popularJobs?.data?.paginationInfo || null
+      : selectedTab === "new"
+      ? newJobs?.data?.paginationInfo || null
+      : selectedTab === "based_profile"
+      ? basedProfileJobs?.data?.paginationInfo || null
+      : startupJobs?.data?.paginationInfo || null;
 
-  // }
-
-  //reset filter in startup page and set the tab
+  //reset filter
   useEffect(() => {
-
-      setFilters({
-        salary: "",
-        experience: "",
-        skills: [],
-        workMode: "",
-        role: "",
-        location: [],
-        startupType: "",
-        startupStage: "",
-      });
-    
+    setFilters({
+      salary: "",
+      experience: "",
+      skills: [],
+      workMode: "",
+      role: "",
+      location: [],
+      startupType: "",
+      startupStage: "",
+    });
 
     // Set the selected tab based on the current path
     const currentPath = location.pathname.split("/").pop();
     setSelectedTab(currentPath || "popular");
-  }, [selectedTab, location.pathname]);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedTab]);
 
   const handleChange = (field) => (e) => {
     setFilters((prev) => ({ ...prev, [field]: e.target.value }));
@@ -124,7 +167,6 @@ const JobContainer = () => {
   const filteredJobData = useMemo(() => {
     return filterData(jobsData, filters, selectedTab);
   }, [jobsData, filters, selectedTab]);
-
 
   // console.log("filtered data : ", filteredJobData);
 
@@ -142,9 +184,6 @@ const JobContainer = () => {
       ))}
     </select>
   );
-
-  // const { data: cityOptions = [], isLoading, isError } = useGetCitiesQuery();
-  // console.log("Formatted city options:", cityOptions);
 
   // const [filtering, setFiltering] = useState(false);
 
@@ -188,11 +227,11 @@ const JobContainer = () => {
       {/* ------ all filters  ------ */}
 
       <div
-        className={`flex justify-center flex-wrap gap-x-10 gap-y-6 ${
+        className={`flex justify-center gap-x-10 gap-y-6 ${
           sidebarOpen ? "w-[96%] pl-8" : "w-[88%] pl-2"
         }`}
       >
-        <div className="flex gap-x-4 flex-wrap">
+        <div className="flex gap-x-4 flex-wrap gap-y-6 justify-center">
           {selectedTab !== "startups" ? (
             <>
               {renderSelect("Salary Range", "salary", salaryOptions)}
@@ -204,10 +243,12 @@ const JobContainer = () => {
               {renderSelect("Work mode", "workMode", workModeOptions)}
               {renderSelect("Role", "role", roleOptions)}
 
-              <MultiSelectDropdown
+              {/* When we have array of object so call it like this */}
+
+              {/* <MultiSelectDropdown
                 label="Skills"
-                options={skillOptions}
-                value={skillOptions.filter((opt) =>
+                options={skillResponse}
+                value={skillResponse?.filter((opt) =>
                   filters.skills.includes(opt.value)
                 )}
                 onChange={(selected) =>
@@ -219,17 +260,34 @@ const JobContainer = () => {
                 onApply={(selected) =>
                   console.log("Selected Skills:", selected)
                 }
-              />
+              /> */}
+              {/* when we have array of strings */}
               <MultiSelectDropdown
-                label="Location"
-                options={cityOptions}
-                value={cityOptions.filter((opt) =>
-                  filters.location.includes(opt.value)
+                label="Skills"
+                options={skillResponse}
+                value={skillResponse?.filter((opt) =>
+                  filters.skills.includes(opt)
                 )}
                 onChange={(selected) =>
                   setFilters((prev) => ({
                     ...prev,
-                    location: selected.map((opt) => opt.value),
+                    skills: selected.map((opt) => opt),
+                  }))
+                }
+                onApply={(selected) =>
+                  console.log("Selected Skills:", selected)
+                }
+              />
+              <MultiSelectDropdown
+                label="Location"
+                options={cityResponse}
+                value={cityResponse?.filter((opt) =>
+                  filters.location.includes(opt)
+                )}
+                onChange={(selected) =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    location: selected.map((opt) => opt),
                   }))
                 }
                 onApply={(selected) =>
@@ -269,13 +327,38 @@ const JobContainer = () => {
 
       {/* ------- all filtered jobs ------ */}
 
-      <div className="w-full  min-h-[400px] relative">
-        {isLoading && (
-          <div className="absolute inset-0 flex justify-center items-center bg-offwhite-bg bg-opacity-50 z-10">
+      <div className="w-full  min-h-[400px] relative ">
+        {isLoading ? (
+          <div className="absolute inset-0 flex justify-center items-center  bg-opacity-50 z-10">
             <span className="loader"></span>
           </div>
+        ) : filteredJobData.length !== 0 ? (
+          <div className="flex flex-col gap-y-10 ">
+            <Outlet context={{ filteredJobData, startupData }} />
+
+            <div className="flex justify-center ">
+              <Pagination
+                currentPage={pageInfo?.currentPage || 1}
+                totalPages={pageInfo?.totalPages || 1}
+                onPageChange={(newPage) => setCurrentPage(newPage)}
+              />
+            </div>
+            {/* {(filteredJobData.length >= 10 ||
+              (pageInfo?.currentPage > 1 && filteredJobData.length >= 1)) && (
+              <div className="flex justify-center ">
+                <Pagination
+                  currentPage={pageInfo?.currentPage || 1}
+                  totalPages={pageInfo?.totalPages || 1}
+                  onPageChange={(newPage) => setCurrentPage(newPage)}
+                />
+              </div>
+            )} */}
+          </div>
+        ) : (
+          <div className="h-[400px] flex pl-140 items-center text-lg font-semibold">
+            No Jobs Found
+          </div>
         )}
-        <Outlet context={{ filteredJobData, startupData }} />
       </div>
     </div>
   );

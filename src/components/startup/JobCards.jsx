@@ -27,7 +27,7 @@ const JobCards = ({ jobData }) => {
 
         <div className="text-lightgray-text text-base font-medium flex gap-x-1">
           <p className="flex items-center">
-            <span>Exp - {formatExperience(jobData?.workExperience)}</span>
+            <span>Exp- {formatExperience(jobData?.workExperience)}</span>
           </p>
 
           <p className="flex items-center gap-x-2">
@@ -84,7 +84,7 @@ const JobCards = ({ jobData }) => {
             }}
             className="uppercase cta-btn py-2 px-6 text-base"
           >
-            Apply
+            Show Details
           </button>
         </div>
       </div>

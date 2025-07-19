@@ -6,13 +6,11 @@ import { Navigate } from "react-router";
 function OpenRoute({ children }) {
   const { token } = useSelector((state) => state.auth);
 
-
   if (!token) {
     return children;
   } else {
     return <Navigate to={"/community"} />;
   }
-
 }
 
 export default OpenRoute;
