@@ -150,7 +150,7 @@ const JobCard = ({ jobData, token }) => {
         </div>
 
         {/* ----- top 2 ---- */}
-        <p>{`Applicants Applied: ${jobData.response.length}`}</p>
+        <p>{`Applicants Applied: ${jobData.applicantId.length}`}</p>
       </div>
 
       {/* ---- bottom part ----- */}

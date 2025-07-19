@@ -9,14 +9,11 @@ const ManagePostJob = () => {
 
   useEffect(() => {
     const fetchJobs = async () => {
-      const res = await axios.get(
-        "http://localhost:5030/api/v1/job/company/6873fbad161bf562296f71fd?date=asc",
-        {
-          headers: {
-            Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODczNTI2YjVlZWE2MWUyNWM2YmYzODMiLCJyb2xlIjoiSk9CU0VFS0VSIiwiaWF0IjoxNzUyNTk3NTE3LCJleHAiOjE3NTI2ODM5MTd9.lrGlAayGYaJQBPdW_q2rxe9i6rV50DsZSjGExcKZlpI"}`,
-          },
-        }
-      );
+      const res = await axios.get("http://localhost:5030/api/v1/job/company/", {
+        headers: {
+          Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODdiNTFlNjkyY2JiZTA0NzIzYzY2MWIiLCJyb2xlIjoiUkVDUlVJVEVSIiwiaWF0IjoxNzUyOTE3Mzc0LCJleHAiOjE3NTMwMDM3NzR9.44EyYwWwrALhORXPUifNrjIm6Z1SRMllcdtOAwsU0Ys"}`,
+        },
+      });
 
       if (res.data.success) {
         setTotalJobs(res.data.data.totalCount);
@@ -36,7 +33,7 @@ const ManagePostJob = () => {
           status: job.jobStatus,
           workType: job.typeOfPosition,
           datePosted: job.createdAt.split("T")[0],
-          response: ["sfasdfads"],
+          applicantId: job.applicantId,
         }));
         setJobs(mappedJobs);
       } else {

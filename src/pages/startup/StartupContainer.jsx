@@ -154,7 +154,7 @@ const StartupContainer = () => {
               {/* ----- share or apply btn ----- */}
               {jobId ? (
                 <button
-                  // onClick={() => applyHandler(jobId)}
+                  onClick={() => applyHandler(jobId)}
                   className="cta-btn py-2 px-4 ">
                   Apply
                 </button>

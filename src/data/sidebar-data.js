@@ -84,9 +84,7 @@ export const jobseekerSidebarData = [
   {
     title: "Saved Jobs",
     path: "/saved-jobs",
-    valueMatch: [
-    "/saved-jobs"
-    ],
+    valueMatch: ["/saved-jobs"],
     icon: IoBookmark,
     dropdown: [
       {
@@ -140,10 +138,10 @@ export const recruiterSidebarData = [
     valueMatch: ["/"],
     icon: BiSolidHomeCircle,
     dropdown: [
-      {
-        title: "Home1",
-        path: "/",
-      },
+      // {
+      //   title: "Home1",
+      //   path: "/",
+      // },
     ],
   },
 
@@ -159,10 +157,10 @@ export const recruiterSidebarData = [
     ],
     icon: MdSpaceDashboard,
     dropdown: [
-      {
-        title: "Dashboard1",
-        path: "/dashboard1",
-      },
+      // {
+      //   title: "Dashboard1",
+      //   path: "/dashboard1",
+      // },
     ],
   },
   {
@@ -171,14 +169,14 @@ export const recruiterSidebarData = [
     valueMatch: ["/your-startup", ,],
     icon: HiMiniBuildingOffice2,
     dropdown: [
-      {
-        title: "your-startup1",
-        path: "/your-startup1",
-      },
-      {
-        title: "your-startup2",
-        path: "/your-startup2",
-      },
+      // {
+      //   title: "your-startup1",
+      //   path: "/your-startup1",
+      // },
+      // {
+      //   title: "your-startup2",
+      //   path: "/your-startup2",
+      // },
     ],
   },
   {
@@ -187,14 +185,14 @@ export const recruiterSidebarData = [
     valueMatch: ["/community"],
     icon: IoPeopleSharp,
     dropdown: [
-      {
-        title: "community1",
-        path: "/community",
-      },
-      {
-        title: "community2",
-        path: "/community",
-      },
+      // {
+      //   title: "community1",
+      //   path: "/community",
+      // },
+      // {
+      //   title: "community2",
+      //   path: "/community",
+      // },
     ],
   },
 
@@ -204,14 +202,14 @@ export const recruiterSidebarData = [
     valueMatch: ["/job-center"],
     icon: MdOutlineWork,
     dropdown: [
-      {
-        title: "job-center1",
-        path: "/job-center1",
-      },
-      {
-        title: "job-center2",
-        path: "/job-center2",
-      },
+      // {
+      //   title: "job-center1",
+      //   path: "/job-center1",
+      // },
+      // {
+      //   title: "job-center2",
+      //   path: "/job-center2",
+      // },
     ],
   },
   // {
