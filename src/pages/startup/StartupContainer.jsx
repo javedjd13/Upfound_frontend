@@ -27,9 +27,9 @@ const StartupContainer = () => {
 
   const { data, isLoading } = useGetStartupDetailsByIdQuery(startupId);
 
-  // if (data) {
-  //   console.log("Clg ke andr ka data : ", data?.data);
-  // }
+  if (data) {
+    console.log("Clg ke andr ka data : ", data?.data);
+  }
 
   const singleStartupData = data?.data;
 
