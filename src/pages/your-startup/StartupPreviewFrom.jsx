@@ -22,9 +22,6 @@ const StartupPreviewForm = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-
-  
-
   if (!companyData) {
     // console.log("rerun bhejo");
     return <Navigate to="/your-startup" />;
@@ -42,8 +39,8 @@ const StartupPreviewForm = () => {
     navigate("/your-startup");
   };
 
-  const [createCompany, { isLoading: createLoading }] = useCreateCompanyMutation();
-
+  const [createCompany, { isLoading: createLoading }] =
+    useCreateCompanyMutation();
 
   const isLoading = createLoading;
 
@@ -100,8 +97,7 @@ const StartupPreviewForm = () => {
 
   console.log("company data : ", companyData);
 
-
-  if(createLoading) return <Loader/>
+  if (createLoading) return <Loader />;
 
   return (
     <div className="max-w-5xl mx-auto bg-white  rounded-xl p-6 md:p-10 ">
@@ -125,8 +121,7 @@ const StartupPreviewForm = () => {
 
           <a
             href={`mailto:${companyData.companyEmail}`}
-            className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700"
-          >
+            className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700">
             {companyData.companyEmail}
           </a>
 
@@ -136,8 +131,7 @@ const StartupPreviewForm = () => {
                 key={idx}
                 href={link.href}
                 target="_blank"
-                rel="noopener noreferrer"
-              >
+                rel="noopener noreferrer">
                 <img
                   src={link.src}
                   alt={link.alt}
@@ -179,8 +173,7 @@ const StartupPreviewForm = () => {
           <button
             onClick={handleNext}
             type="button"
-            className="cta-btn rounded px-6 py-2 text-sm"
-          >
+            className="cta-btn rounded px-6 py-2 text-sm">
             Next
           </button>
         )}
@@ -188,8 +181,7 @@ const StartupPreviewForm = () => {
         <button
           type="button"
           onClick={handleEdit}
-          className="cta-btn px-6 py-2 text-sm"
-        >
+          className="cta-btn px-6 py-2 text-sm">
           Edit
         </button>
       </div>

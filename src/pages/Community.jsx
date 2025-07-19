@@ -82,6 +82,7 @@ const postsData = {
     },
   ],
 };
+console.log("🚀 ~ postsData:", postsData)
 
 const Community = () => {
   // const navigate = useNavigate();

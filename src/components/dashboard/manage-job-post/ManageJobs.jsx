@@ -2,7 +2,7 @@ import React from "react";
 import { useState } from "react";
 import JobCard from "./JobCard";
 
-const ManageJobs = ({ jobData }) => {
+const ManageJobs = ({ jobData, totalJobs, openCount }) => {
   const dateFilterOptions = [
     { label: "Today", value: "today" },
     { label: "Yesterday", value: "yesterday" },
@@ -13,7 +13,6 @@ const ManageJobs = ({ jobData }) => {
 
   const [selectedDateFilter, setSelectedDateFilter] = useState("");
 
-  const activeJobs = jobData.filter((job) => job.status === "active").length;
   return (
     <div className="w-full flex flex-col gap-y-6 ">
       {/* ------- counts --- */}
@@ -22,7 +21,7 @@ const ManageJobs = ({ jobData }) => {
         <div className="flex gap-x-4 items-center text-xl font-semibold">
           <p className=" text-lightgray-text ">Number of jobs posted</p>
           <span className="py-1 px-4 flex justify-center items-center text-black rounded-[6px] border border-orange-100">
-            {jobData.length}
+            {totalJobs}
           </span>
         </div>
 
@@ -30,7 +29,7 @@ const ManageJobs = ({ jobData }) => {
         <div className="flex gap-x-4 items-center text-xl font-semibold">
           <p className=" text-lightgray-text ">Number of active posted</p>
           <span className="py-1 px-4 flex justify-center items-center text-black rounded-[6px] border border-orange-100">
-            {activeJobs}
+            {openCount}
           </span>
         </div>
       </div>

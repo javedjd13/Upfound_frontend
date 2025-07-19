@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 
 const JobCard = ({ jobData, token }) => {
   const navigate = useNavigate();
-
+  console.log("JobCard jobData:", jobData);
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState(null);
 
@@ -89,7 +89,7 @@ const JobCard = ({ jobData, token }) => {
               {jobData.role}
             </h2>
 
-            <div className="flex gap-x-2 items-center">
+            {/* <div className="flex gap-x-2 items-center">
               <span>{jobData.workMode}</span>
               <p className="flex items-center gap-x-1">
                 <span className="text-[10px]">
@@ -104,6 +104,36 @@ const JobCard = ({ jobData, token }) => {
                 </span>
                 <span>{`${jobData.minSalary} - ${jobData.maxSalary} + ${jobData.equity}`}</span>
               </p>
+            </div> */}
+            <div class="font-sans text-gray-800 p-4">
+              <div class="flex flex-wrap items-center justify-start gap-x-8 gap-y-2">
+                <div class="flex items-center">
+                  <span class="font-bold mr-2">Exp -</span>
+                  <span>{jobData.workExperience}</span>
+                </div>
+
+                <div class="flex items-center">
+                  <span class="font-bold mr-2">Salary:</span>
+                  <span>
+                    {jobData.minSalary} - {jobData.maxSalary}
+                  </span>
+                </div>
+
+                <div class="flex items-center">
+                  <span class="font-bold mr-2">Equity:</span>
+                  <span>{jobData.equity}</span>
+                </div>
+
+                <div class="flex items-center">
+                  <span class="font-bold mr-2">Work Mode -</span>
+                  <span>{jobData.workMode}</span>
+                </div>
+
+                <div class="flex items-center">
+                  <span class="font-bold mr-2">Work Type -</span>
+                  <span>{jobData.workType}</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -120,7 +150,7 @@ const JobCard = ({ jobData, token }) => {
         </div>
 
         {/* ----- top 2 ---- */}
-        <p>{`Description: ${jobData.description}`}</p>
+        <p>{`Applicants Applied: ${jobData.response.length}`}</p>
       </div>
 
       {/* ---- bottom part ----- */}

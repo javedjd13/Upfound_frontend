@@ -4,6 +4,8 @@ import ManageJobs from "../../components/dashboard/manage-job-post/ManageJobs";
 
 const ManagePostJob = () => {
   const [jobs, setJobs] = useState([]);
+  const [totalJobs, setTotalJobs] = useState(0);
+  const [openCount, setOpenCount] = useState(0);
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -16,23 +18,30 @@ const ManagePostJob = () => {
         }
       );
 
-      const mappedJobs = res.data.data.jobs.map((job) => ({
-        id: job._id,
-        role: job.jobRole,
-        country: job.country,
-        city: job.city,
-        // postedBy: "John Doe",
-        workMode: job.workMode?.toLowerCase(),
-        minSalary: job.salaryFrom,
-        maxSalary: job.salaryTo,
-        equity: `${job.equityFrom}% - ${job.equityTo}%`,
-        description: job.jobDescription,
-        status: job.jobStatus,
-        datePosted: job.createdAt.split("T")[0],
-        response: [],
-      }));
-
-      setJobs(mappedJobs);
+      if (res.data.success) {
+        setTotalJobs(res.data.data.totalCount);
+        setOpenCount(res.data.data.openCount);
+        const mappedJobs = res.data.data.jobs.map((job) => ({
+          id: job._id,
+          role: job.jobRole,
+          country: job.country,
+          city: job.city,
+          // postedBy: "John Doe",
+          workMode: job.workMode?.toLowerCase(),
+          workExperience: job.workExperience,
+          minSalary: job.salaryFrom,
+          maxSalary: job.salaryTo,
+          equity: `${job.equityFrom}% - ${job.equityTo}%`,
+          description: job.jobDescription,
+          status: job.jobStatus,
+          workType: job.typeOfPosition,
+          datePosted: job.createdAt.split("T")[0],
+          response: ["sfasdfads"],
+        }));
+        setJobs(mappedJobs);
+      } else {
+        console.error("Failed to fetch jobs:", res.data.message);
+      }
     };
 
     fetchJobs();
@@ -40,7 +49,7 @@ const ManagePostJob = () => {
 
   return (
     <div className="w-full bg-white-100 rounded-[20px] py-8 px-8 container-shadow">
-      <ManageJobs jobData={jobs} />
+      <ManageJobs jobData={jobs} totalJobs={totalJobs} openCount={openCount} />
     </div>
   );
 };
