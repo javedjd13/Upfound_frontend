@@ -1,4 +1,4 @@
-// import { get } from "lodash";
+import { get } from "lodash";
 
 const TextInput = ({
   id,
@@ -9,7 +9,7 @@ const TextInput = ({
   className = "",
   ...rest
 }) => {
-  // const errorMessage = get(errors, id)?.message;
+  const errorMessage = get(errors, id)?.message;
 
   return (
     <div className={`flex flex-col gap-y-1 w-full ${className}`}>

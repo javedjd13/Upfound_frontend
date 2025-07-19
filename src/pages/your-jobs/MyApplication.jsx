@@ -72,7 +72,7 @@ const MyApplication = () => {
     <div
       className={` w-full flex 
     ${
-      applicationsData.length > 0
+      applyJobData?.data?.length > 0
         ? "h-full"
         : "h-[400px] justify-center items-center rounded-[20px] bg-white-100 card-shadow "
     }

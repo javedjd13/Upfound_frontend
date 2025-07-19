@@ -478,7 +478,7 @@ const Profile = () => {
               type="hidden"
               {...register("desiredRoles", {
                 validate: () =>
-                  desiredRole.length > 0 || "Select at least one desired role",
+                  desiredRole.length > -1 || "Select at least one desired role",
               })}
             />
             <TagsInput
@@ -537,15 +537,13 @@ const Profile = () => {
         <button
           className="cta-btn py-2 px-4"
           type="submit"
-          disabled={isLoading}
-        >
+          disabled={isLoading}>
           {isLoading ? "Saving..." : "Save"}
         </button>
         <button
           type="button"
           className="cta-btn py-2 px-4"
-          onClick={() => setIsEditMode((prev) => !prev)}
-        >
+          onClick={() => setIsEditMode((prev) => !prev)}>
           {isEditMode ? "Cancel" : "Edit"}
         </button>
       </div>

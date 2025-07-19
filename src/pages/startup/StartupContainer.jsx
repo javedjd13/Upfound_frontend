@@ -5,7 +5,7 @@ import { useParams } from "react-router";
 import { Outlet } from "react-router";
 import { useNavigate, useLocation } from "react-router";
 import { useState } from "react";
-import ApplyModal from "../../components/modals/CompleteProfile";
+import ApplyModal from "../../components/modals/ApplyModal";
 import CompleteProfile from "../../components/modals/CompleteProfile";
 import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
@@ -29,8 +29,6 @@ const StartupContainer = () => {
     useGetAppliedJobsQuery();
 
   const isLoading = startupLoading || applyLoading;
-
-  // console.log("startup data : ", singleStartupData);
 
   const tabs = [
     {
@@ -111,7 +109,7 @@ const StartupContainer = () => {
     if (alreadyApplied) {
       return toast.error("You already applied for this job");
     }
-
+    setIsApplyId(jobId);
     if ("profile logic here") {
       setIsApplyId(jobId);
     } else {
