@@ -246,7 +246,7 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
   const { startupId, jobId } = useParams();
   const navigate = useNavigate();
 
-  // console.log("apply id : ", isApplyId);
+  // console.log("jobdata id : ", jobData);
 
   const { data: jobseekerProfile } = useGetJobseekerProfileQuery();
   const [applyJob, { isLoading: applyLoading }] = useApplyJobMutation();
