@@ -336,7 +336,7 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
       setIsLoading(true);
 
       if (file) {
-        // Use FormData when a new file is uploaded
+      
         const formData = new FormData();
         formData.append("resume", file);
         formData.append("answer", JSON.stringify(answers)); // answers is array of strings
