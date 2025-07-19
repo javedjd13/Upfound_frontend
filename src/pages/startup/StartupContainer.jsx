@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import company from "../../assets/company.png";
-import { startupData } from "../../data/startup-data";
+// import { startupData } from "../../data/startup-data";
 import { useParams } from "react-router";
 import { Outlet } from "react-router";
 import { useNavigate, useLocation } from "react-router";
@@ -12,38 +12,26 @@ import { useSelector } from "react-redux";
 import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
 import Loader from "../../components/common/Loader";
 import { formatExperience } from "../../utils/formatExperience";
+import { useGetAppliedJobsQuery } from "../../redux/apis/jobApi";
+
 
 const StartupContainer = () => {
   const navigate = useNavigate();
   const location = useLocation();
-
+  const [alreadyApplied, setAlreadyApplied] = useState([]);
   const { sidebarOpen } = useSelector((state) => state.handle);
 
-  //here based on params we call api for startup
   const { startupId, jobId } = useParams();
-  const [isApplyId, setIsApplyId] = useState("");
-  const [applyQuestion , setApplyQuestion] = useState([]);
-  const [completeProfile, setCompleteProfile] = useState(false);
-  const [jobData, setJobData] = useState(null);
-
-  const { data, isLoading } = useGetStartupDetailsByIdQuery(startupId);
-
-  // if (data) {
-  //   console.log("Clg ke andr ka data : ", data?.data);
-  // }
-
+  const { data, isLoading: startupLoading } =
+    useGetStartupDetailsByIdQuery(startupId);
   const singleStartupData = data?.data;
 
-  //   if(jobId){
-  //     jobData = singleStartupData.jobs.filter(
-  //       (job) => job.id == jobId)[0];
-  //  }
+  const { data: applyJobData, isLoading: applyLoading } =
+    useGetAppliedJobsQuery();
 
-  // const [activeTab, setActiveTab] = useState(
-  //   jobId || location.pathname.includes("jobs") ? "jobs" : "overview"
-  // );
+  const isLoading = startupLoading || applyLoading;
 
-  const [activeTab, setActiveTab] = useState("overview");
+  // console.log("startup data : ", singleStartupData);
 
   const tabs = [
     {
@@ -56,80 +44,87 @@ const StartupContainer = () => {
       value: "jobs",
       path: `/startups/${startupId}/jobs`,
     },
-    {
-      label: "Culture and Benefits",
-      value: "culture",
-      path: `/startups/${startupId}/cultureandbenefits`,
-    },
+    // {
+    //   label: "Culture and Benefits",
+    //   value: "culture",
+    //   path: `/startups/${startupId}/cultureandbenefits`,
+    // },
   ];
 
-  // keep activeTab in sync with route
-  useEffect(() => {
-    if (jobId) {
-      if (singleStartupData) {
-        const selectedJob = singleStartupData?.jobIds?.filter(
-          (job) => job._id === jobId
-        );
-
-        // console.log("selectedJob Startup:", selectedJob[0]);
-
-        setJobData(selectedJob[0]);
-      }
-
-      setActiveTab("jobs");
-    } else if (location.pathname.includes("jobs")) {
-      setActiveTab("jobs");
-    } else if (location.pathname.includes("culture")) {
-      setActiveTab("culture");
-    } else {
-      setActiveTab("overview");
-    }
-  }, [location.pathname, jobId, startupId, activeTab]);
+  const [activeTab, setActiveTab] = useState("overview");
+  const [jobData, setJobData] = useState(null);
+  const [isApplyId, setIsApplyId] = useState("");
+  // const [applyQuestion, setApplyQuestion] = useState([]);
+  const [completeProfile, setCompleteProfile] = useState(false);
 
   const currentURL = `${window.location.origin}${location.pathname}`;
 
+  //check this job is already applied or not
+  useEffect(() => {
+    if (Array.isArray(applyJobData?.data)) {
+   
+      const exist = applyJobData.data.some((job) => job.jobId._id === jobId);
+ 
+      setAlreadyApplied(exist);
+      
+    }
+  }, [applyJobData]);
+
+  // Keep active tab in sync
+  useEffect(() => {
+    if (jobId) {
+      setActiveTab("jobs");
+    } else if (location.pathname.includes("jobs")) {
+      setActiveTab("jobs");
+    } else {
+      setActiveTab("overview");
+    }
+  }, [location.pathname, jobId]);
+
+  // When jobId changes, update jobData
+  useEffect(() => {
+    if (singleStartupData && jobId) {
+      const selectedJob = singleStartupData.jobIds?.find(
+        (job) => job._id === jobId
+      );
+      setJobData(selectedJob || null);
+    } else {
+      setJobData(null);
+    }
+  }, [singleStartupData, jobId]);
+
   const shareHandle = async () => {
-    if (navigator.share) {
-      try {
+    try {
+      if (navigator.share) {
         await navigator.share({
           title: document.title,
           text: "Check this out!",
           url: currentURL,
         });
-        // toast.success("Link shared successfully!");
-      } catch (err) {
-        // console.error("Share failed:", err.message);
-        toast.error("Share failed. Please try again.");
-      }
-    } else {
-      // Fallback: copy to clipboard
-      try {
+      } else {
         await navigator.clipboard.writeText(currentURL);
         toast.success("Link copied to clipboard!");
-      } catch (err) {
-        // console.error("Copy failed:", err.message);
-        toast.error("Copy failed. Please try again.");
       }
+    } catch {
+      toast.error("Share failed. Please try again.");
     }
   };
 
-  const saveHandle = () => {};
-
-  const profile = "hello";
-
   const applyHandler = (jobId) => {
-    if (profile) {
+
+    if(alreadyApplied){
+      return toast.error("You already applied for this job")
+    }
+
+    if ("profile logic here") {
       setIsApplyId(jobId);
-      //here we add questions for applying by using setApplyQuestion
     } else {
       setCompleteProfile(true);
     }
   };
 
-
-  // console.log(singleStartupData)
-  // console.log("Job detail :", jobData)
   if (isLoading) return <Loader />;
+
   return (
     <div className=" pt-12 pb-12 w-full  bg-offwhite-bg  ">
       <div
@@ -158,9 +153,9 @@ const StartupContainer = () => {
                   {singleStartupData?.companyName}
                 </h1>
                 {jobId && (
-                  <div className="flex gap-x-1 items-center">
+                  <div className="flex gap-x-2 items-center">
                     <h2 className="text-xl font-light capitalize">
-                      {jobData?.jobRole} Ui UX Designer
+                      {jobData?.jobRole}
                     </h2>
                     <p className="flex gap-x-1 font-medium text-lightgray-text">
                       <span>
@@ -186,9 +181,14 @@ const StartupContainer = () => {
               {jobId ? (
                 <button
                   onClick={() => applyHandler(jobId)}
-                  className="cta-btn py-2 px-4 "
+                 
+                  className={` py-2 px-4 
+                    ${
+                      alreadyApplied ? " opacity-70 cursor-not-allowed border rounded-[7px] bg-orange-200 text-white-100" : 'cta-btn'
+                    }
+                    `}
                 >
-                  Apply
+                  {alreadyApplied ? "Already Applied" : "Apply"}
                 </button>
               ) : (
                 <button
@@ -249,6 +249,7 @@ const StartupContainer = () => {
       {isApplyId && (
         <ApplyModal
           isApplyId={isApplyId}
+          jobData={jobData}
           onClose={() => setIsApplyId("")}
         />
       )}

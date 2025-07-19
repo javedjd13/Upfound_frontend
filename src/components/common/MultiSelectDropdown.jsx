@@ -19,6 +19,9 @@ const MultiSelectDropdown = ({
   // Detect if it's array of strings
   const isStringArray = typeof options[0] === "string";
 
+  // console.log("options :", options);
+  // console.log(isStringArray);
+
   // Helper: get label and value consistently
   const getLabel = (opt) => (isStringArray ? opt : opt.label);
   const getValue = (opt) => (isStringArray ? opt : opt.value);
@@ -76,7 +79,7 @@ const MultiSelectDropdown = ({
             {filteredOptions.map((opt) => (
               <label
                 key={getValue(opt)}
-                className="flex items-center gap-2 text-[13px] cursor-pointer"
+                className="flex items-center gap-2 text-[13px] cursor-pointer capitalize"
               >
                 <input
                   type="checkbox"
@@ -86,9 +89,9 @@ const MultiSelectDropdown = ({
                       : value.some((v) => v.value === getValue(opt))
                   }
                   onChange={() => toggleOption(getValue(opt))}
-                  className="cursor-pointer"
+                  className="cursor-pointer "
                 />
-                {getLabel(opt)}
+                {getLabel(opt)} 
               </label>
             ))}
           </div>

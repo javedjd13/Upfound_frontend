@@ -75,7 +75,7 @@ const YourJobContainer = () => {
         {/* ----- Main content  ----- */}
 
         <div
-          className={`  flex flex-col gap-y-4 borer
+          className={`  flex flex-col gap-y-8 borer
           ${sidebarOpen ? "w-[800px] " : "w-[720px] "}
 
           `}

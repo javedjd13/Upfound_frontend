@@ -86,9 +86,9 @@ const App = () => {
 
   // console.log("userType:", userType);
   // console.log("newUser: ", newUser);
-  // if (token) {
-  //   console.log("token:", token);
-  // }
+  if (token) {
+    console.log("token:", token);
+  }
 
 
 
@@ -102,7 +102,7 @@ const App = () => {
   return (
     <div className="max-w-screen min-h-screen font-urbanist overflow-x-hidden text-black-100">
       <Toaster position="top-center" reverseOrder={false} />
-      <Suspense fallback={<Loader />}>
+      {/* <Suspense fallback={<Loader />}> */}
         <Routes>
           <Route path="/" element={<Home />} />
 
@@ -178,7 +178,7 @@ const App = () => {
 
                   <Route element={<YourJobContainer />}>
                     <Route
-                      path="/your-jobs/my-applications"
+                      path="/my-applications"
                       element={<MyApplication />}
                     />
                     <Route
@@ -231,7 +231,7 @@ const App = () => {
             </Route>
           </Route>
         </Routes>
-      </Suspense>
+      {/* </Suspense> */}
     </div>
   );
 };

@@ -84,7 +84,7 @@ const JobCards = ({ jobData }) => {
             }}
             className="uppercase cta-btn py-2 px-6 text-base"
           >
-            Apply
+            Show Details
           </button>
         </div>
       </div>

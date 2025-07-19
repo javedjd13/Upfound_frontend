@@ -20,8 +20,8 @@ const SimilarJobsCard = ({idx , data , startupData}) => {
 
           <div className="w-[28px] h-[28px] ">
             <img
-              src={company}
-              alt="company-logo"
+              src={startupData?.companyPic ? startupData?.companyPic : company}
+              alt={startupData?.companyName}
               className="w-full h-full object-cover rounded-[8px]"
             />
           </div>
@@ -29,7 +29,7 @@ const SimilarJobsCard = ({idx , data , startupData}) => {
           {/* ----- title ---- */}
 
           {/* here we write company name of given job */}
-          <h2 className="text-sm font-medium">Sublime Labs Tech</h2>
+          <h2 className="text-sm font-medium">{startupData?.companyName}</h2>
         </div>
         <span>
           <BsThreeDotsVertical className="text-lg cursor-pointer text-lightgray-text" />
@@ -42,8 +42,13 @@ const SimilarJobsCard = ({idx , data , startupData}) => {
         <p className="text-[12px] capitalize font-medium text-black-100">
           {data.role}
         </p>
-        <p className="text-[12px]">{data.location}</p>
-        <p className="text-[12px]">{`${data.minSalary}-${data.maxSalary} LPA`}</p>
+        <p className="text-[12px]">{data?.location}</p>
+        <p className="text-[12px]">
+          {" "}
+          {data?.salaryFrom === 0 && data?.salaryTo === 0
+            ? "No Salary"
+            : `${data?.salaryFrom} - ${data?.salaryTo} /month`}
+        </p>
       </div>
     </div>
   );

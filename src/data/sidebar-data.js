@@ -82,20 +82,18 @@ export const jobseekerSidebarData = [
     ],
   },
   {
-    title: "Saved Jobs",
-    path: "/saved-jobs",
-    valueMatch: [
-    "/saved-jobs"
-    ],
+    title: "My Applications",
+    path: "/my-applications",
+    valueMatch: ["/my-applications"],
     icon: IoBookmark,
     dropdown: [
       {
-        title: "saved-job1",
-        path: "/saved-jobs1",
+        title: "my-applications1",
+        path: "/my-applications1",
       },
       {
-        title: "saved-job2",
-        path: "/saved-jobs2",
+        title: "my-applications2",
+        path: "/my-applications2",
       },
     ],
   },

@@ -142,11 +142,11 @@ const Sidebar = () => {
                           initial={{ opacity: 0 }}
                           animate={{
                             opacity: 1,
-                            transition: { delay: 0.24 },
+                            transition: { delay: 0.29 },
                           }}
                           exit={{ opacity: 0 }}
                           // transition={{ delay: 0.1 }}
-                          transition={{ duration: 0.15 }}
+                          transition={{ duration: 0.05 }}
                           className="text-lg "
                         >
                           {item.title}

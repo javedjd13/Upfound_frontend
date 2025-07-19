@@ -2,12 +2,13 @@ import React from 'react'
 import { useOutletContext } from 'react-router'
 import { useParams , Link} from 'react-router';
 import { useState } from 'react';
-import { MdArrowDropDown } from "react-icons/md";
-import facebook from "../../assets/icons/facebook.svg";
-import linkedin from "../../assets/icons/linkedin.svg";
-import x from "../../assets/icons/x.svg";
+// import { MdArrowDropDown } from "react-icons/md";
+// import facebook from "../../assets/icons/facebook.svg";
+// import linkedin from "../../assets/icons/linkedin.svg";
+// import x from "../../assets/icons/x.svg";
 import JobCards from '../../components/startup/JobCards';
 import JobDescription from './JobDescription';
+import WebsiteCard from '../../components/startup/WebsiteCard';
 
 const StartupJobs = () => {
      const { singleStartupData  , setActiveTab  } = useOutletContext();
@@ -31,7 +32,7 @@ const StartupJobs = () => {
 
                {/* ----- center part ----- */}
 
-               <div className="w-[60%] flex flex-col">
+               <div className="w-[60%] flex flex-col  overflow-hidden">
                  {jobs.map((job, idx) => (
                      <JobCards key={idx} jobData={job}/>
                  ))}
@@ -52,7 +53,9 @@ const StartupJobs = () => {
                    </div>
 
                    {/* ------ websites --- */}
-                   <div className="flex flex-col gap-y-3">
+
+                   <WebsiteCard data={singleStartupData} isBorder={false} isPadding={false} />
+                   {/* <div className="flex flex-col gap-y-3">
                      <div className="flex flex-col gap-y-2">
                        <h2 className="text-base font-semibold text-lightgray-text">
                          Websites
@@ -94,7 +97,7 @@ const StartupJobs = () => {
                          </Link>
                        </div>
                      </div>
-                   </div>
+                   </div> */}
                  </div>
                </div>
              </div>

@@ -30,7 +30,7 @@ const OpenRoles = ({
     >
       <div className="flex gap-x-12  w-[85%]  items-center">
         <h2 className="w-[25%] text-base font-medium capitalize">
-          {data?.role}
+          {data?.jobRole}
         </h2>
 
         <div className="flex w-[55%] text-[12px] font-normal text-lightgray-text ">
@@ -39,8 +39,8 @@ const OpenRoles = ({
           </span>
           <span className="pl-4 pr-4 border-r border-lightgray-200 ">
             {data?.salaryFrom === 0 && data?.salaryTo === 0
-              ? `${data?.salaryFrom} - ${data?.salaryTo} /month`
-              : "No Salary"}
+              ? "No Salary"
+              : `${data?.salaryFrom} - ${data?.salaryTo} /month`}
           </span>
           <span className="pl-4">{data?.workMode}</span>
         </div>

@@ -1,66 +1,81 @@
 import React, { useEffect, useState } from "react";
-import Founders from "../../components/startup/Founders";
+// import Founders from "../../components/startup/Founders";
 import OpenRoles from "../../components/startup/OpenRoles";
 import { useParams } from "react-router";
-import { startupData } from "../../data/startup-data";
+// import { startupData } from "../../data/startup-data";
 import SimilarJobsCard from "../../components/startup/SimilarJobsCard";
+import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
+import { useGetSimilarJobsQuery } from "../../redux/apis/jobApi";
 
-//
+import Loader from "../../components/common/Loader";
+import WebsiteCard from "../../components/startup/WebsiteCard";
 
-// {
-//   role: "frontend Designer",
-//   location: "Remote",
-//   country: "India",
-//   city: ["Delhi", "Mumbai", "Pune"],
-//   minSalary: 7,
-//   maxSalary: 9,
-//   equity: "0.1%",
-//   experience: "2-3 years",
-//   domain: "Product Design",
-//   employmentType: "contract",
-//   aboutRole:
-//     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt. Lorem ipsum dolor sit amet. ",
-//   jobDescription:
-//     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ",
+const JobDescription = ({ setActiveTab }) => {
 
-//   datePosted: "2025-05-22T00:00:00Z",
-// },
-
-const JobDescription = ({ setActiveTab, startup }) => {
+  const [similarJobsArr, setSimilarJobsArr] = useState([]);
   const [jobData, setJobData] = useState(null);
-  // const [selectedStartupData, setSelectedStartupData] = useState(startup);
-
   const { startupId, jobId } = useParams();
+
+  const { data: startupData, isLoading: startupLoading } =
+    useGetStartupDetailsByIdQuery(startupId);
+  const { data: similarJobData, isLoading: similarJobLoading } =
+    useGetSimilarJobsQuery(jobId);
+
+  // if (data) {
+  //   console.log("Clg ke andr ka data : ", data?.data);
+  // }
+
+
+  const startup = startupData?.data;
+
+
+
+  useEffect(() => {
+    const similarJobfilterData = similarJobData?.data?.filter(
+      (simJob) => simJob._id !== jobId
+    );
+
+    // console.log("similarJobfilter data : ", similarJobData?.data);
+
+    // if(similarJobfilterData){
+    //   console.log("123 : ", similarJobfilterData)
+    // }
+
+    setSimilarJobsArr(similarJobfilterData);
+  }, [similarJobData]);
+
+  const isLoading = startupLoading || similarJobLoading ;
 
   // console.log("Description mei : ", startup);
 
   useEffect(() => {
-   
-    const selectedJob = startup?.jobIds?.filter(
-      (job) => job._id === jobId
-    );
-   
-    setJobData(selectedJob[0]);
+    if (jobId) {
+
+      const selectedJob = startup?.jobIds?.filter((job) => job._id === jobId);
+      if (selectedJob) {
+        setJobData(selectedJob[0]);
+      }
+    }
+
+    // setJobData(selectedJob[0]);
 
     // console.log("selected Job:", selectedJob)
   }, [startupId, jobId]);
 
-
-
-
   //here  we fetch similar jobs data from api
-   const similarJobs = [...new Set(startupData.flatMap((item) => item.jobs))];
+
+  if (isLoading) return <Loader />;
 
   return (
     <div className="flex justify-between gap-x-12 ">
       {/* ------ jobs descriptions ----- */}
 
-      <div className="w-[65%]  flex flex-col gap-y-6">
+      <div className="w-[65%]  flex flex-col gap-y-8">
         {/* ----- about the role section ---- */}
 
         <div className="flex flex-col gap-y-3">
           <h2 className="font-semibold text-lg">About the Role</h2>
-          <p className="text-lightgray-text text-sm leading-[22px]">
+          <p className="text-lightgray-text text-sm leading-[22px] overflow-hidden">
             {jobData?.jobDescription}
           </p>
         </div>
@@ -79,27 +94,49 @@ const JobDescription = ({ setActiveTab, startup }) => {
 
         {/* ---- all listing roles ---- */}
 
-        <div className="flex flex-col gap-y-2 w-full">
-          {startup?.jobIds?.map((item, idx) => (
-            <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
-          ))}
+        <div className="flex flex-col w-full gap-y-4">
+          <h2 className="text-base font-medium">Open Roles</h2>
+
+          <div className="flex flex-col gap-y-2">
+            {startup?.jobIds?.map((item, idx) => (
+              <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
+            ))}
+          </div>
         </div>
       </div>
 
       {/* ----- similar job section ---- */}
 
-      <div className="w-[30%]  flex flex-col gap-y-3 ">
-        <h2 className="text-lg font-semibold">Similar Jobs</h2>
-        <div className="flex flex-col border border-lightgray-100 rounded-t-[20px]">
-          {similarJobs.map((job, idx) => (
-            <SimilarJobsCard
-              key={idx}
-              idx={idx}
-              data={job}
-              startupData={startup}
-            />
-          ))}
+      <div className="w-[30%]  flex flex-col gap-y-6 ">
+        <div className="flex flex-col gap-y-3">
+          <h2 className="text-lg font-semibold">Similar Jobs</h2>
+          <div
+            className={`flex flex-col border border-lightgray-100 
+            ${
+              similarJobsArr && similarJobsArr.length > 0
+                ? "rounded-t-[20px]"
+                : "rounded-[20px]"
+            }
+            `}
+          >
+            {similarJobsArr && similarJobsArr.length > 0 ? (
+              similarJobsArr.map((job, idx) => (
+                <SimilarJobsCard
+                  key={idx}
+                  idx={idx}
+                  data={job}
+                  startupData={startup}
+                />
+              ))
+            ) : (
+              <div className="h-[150px] flex items-center justify-center font-semibold">
+                No Similar Jobs Found
+              </div>
+            )}
+          </div>
         </div>
+        {/* ----- website and social links ----- */}
+        <WebsiteCard data={startup} />
       </div>
     </div>
   );

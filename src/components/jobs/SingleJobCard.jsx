@@ -25,7 +25,7 @@ const SingleJobCard = ({ data, startupData }) => {
   const companyDetails = data?.companyId;
 
   return (
-    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col gap-y-6 justify-between ">
+    <div className="border border-lightgray-100 rounded-[20px] bg-white-100 py-4 px-4 flex flex-col gap-y-6 justify-between font-urbanist">
       {/* ------ upper part ----- */}
 
       <div className="flex justify-between w-full ">
@@ -53,7 +53,7 @@ const SingleJobCard = ({ data, startupData }) => {
               {/* ----- company name and job name --- */}
 
               <div className="flex flex-col  text-black-100 capitalize">
-                <h1 className="text-[26px] font-semibold ">
+                <h1 className="text-[26px] font-medium ">
                   {companyDetails?.companyName}
                 </h1>
                 <h2 className="text-xl font-medium ">{data?.jobRole}</h2>
@@ -112,16 +112,16 @@ const SingleJobCard = ({ data, startupData }) => {
       </div>
 
       {/* ----- middle part ----- */}
-      <div className="flex flex-col text-lg text-lightgray-text">
-        <p className="flex flex-col text-lightgray-text">
-          <span className="font-bold">Job Summary:</span>
-          <span>
+      <div className="flex flex-col text-lg text-lightgray-text overflow-hidden">
+        <div className="flex flex-col text-lightgray-text">
+          <p className="font-bold">Job Summary:</p>
+          <p>
             {/* //here we change summary to description when backend connected */}
             {data?.jobDescription?.length > 180
               ? data?.jobDescription?.substring(0, 180) + "..."
               : data?.jobDescription}
-          </span>
-        </p>
+          </p>
+        </div>
       </div>
 
       {/* ------ bottom part ------ */}

@@ -2,16 +2,18 @@ import { toLPA } from "./toLPA";
 
 export const filterData = (data, filters, selectedTab) => {
 
-  // console.log("data in filter : ", data);
-  // console.log("filter in filter: ", filters);
-  // console.log("selectedtab in filter : ", selectedTab);
+
   if (selectedTab === "startups") {
+
+  //  console.log("startup ka filter data :", data);
+  //   console.log("startup ka filter :", filters.startupType);
     return data.filter((startup) => {
+    
       // Filter by Startup Type
       if (
         filters.startupType &&
         filters.startupType.length &&
-        !filters.startupType.includes(startup.companyType)
+        !filters.startupType.includes(startup.companyType.toLowerCase())
       )
         return false;
 
@@ -27,7 +29,7 @@ export const filterData = (data, filters, selectedTab) => {
       if (
         filters.startupStage &&
         filters.startupStage.length &&
-        !filters.startupStage.includes(startup.companyStage)
+        !filters.startupStage.includes(startup.stage)
       )
         return false;
 
@@ -39,6 +41,8 @@ export const filterData = (data, filters, selectedTab) => {
 
        const hasEquity = job.equityFrom > 0;
        const hasStipend = job.salaryFrom > 0;
+
+ 
 
   
       // Filter by Salary 
@@ -85,8 +89,11 @@ export const filterData = (data, filters, selectedTab) => {
         filters.skills &&
         filters.skills.length &&
         !filters.skills.every((skill) => job.skills.includes(skill))
-      )
-        return false;
+      ){
+       
+          return false;
+      }
+      
 
       // Filter by Work Type
       if (

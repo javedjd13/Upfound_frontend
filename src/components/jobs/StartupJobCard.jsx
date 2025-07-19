@@ -9,7 +9,7 @@ const StartupJobCard = ({ data }) => {
   const navigate = useNavigate();
   // const [saveStartup, setSaveStartup] = useState(true);
 
-  // console.log(data);
+  console.log("Startup k data : ", data);
 
   // const year = 2024;
 
@@ -37,7 +37,7 @@ const StartupJobCard = ({ data }) => {
 
             <div className="flex flex-col  text-black-100">
               <h1 className="text-[26px] font-medium ">{data?.name}</h1>
-              {/* <h2 className="text-base font-medium">{data.companyType}</h2> */}
+              <h2 className="text-base font-medium capitalize">{data?.companyType}</h2>
               {/* <h2 className="text-base font-medium text-lightgray-text">{`${data.city}, ${data.country}`}</h2> */}
               <h2 className="text-base font-medium text-lightgray-text">
                 {data?.location}
@@ -72,7 +72,7 @@ const StartupJobCard = ({ data }) => {
         </p>
 
         {/* //here we have to add founded year */}
-        <p className=" font-semibold">{`Founded in 2014`}</p>
+        {/* <p className=" font-semibold">{`Founded in 2014`}</p> */}
 
         <p className=" font-semibold">
           Open positions : <span>{data?.openPositions}</span>

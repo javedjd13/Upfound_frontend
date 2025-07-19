@@ -67,12 +67,20 @@ const PostJobForm = () => {
     { label: "Hybrid", value: "Hybrid" },
     { label: "Onsite", value: "Onsite" },
   ];
-  const POSITION_TYPE = [
-    { label: "Interns", value: "Interns" },
-    { label: "Full-Time Team", value: "Full-Time Team" },
-    { label: "Co-Founders", value: "Co-Founders" },
-    { label: "Freelancers", value: "Freelancers" },
-    { label: "Advisors / Mentors", value: "Advisors / Mentors" },
+  // const POSITION_TYPE = [
+  //   { label: "Interns", value: "Interns" },
+  //   { label: "Full-Time Team", value: "Full-Time Team" },
+  //   { label: "Co-Founders", value: "Co-Founders" },
+  //   { label: "Freelancers", value: "Freelancers" },
+  //   { label: "Advisors / Mentors", value: "Advisors / Mentors" },
+  // ];
+
+   const POSITION_TYPE = [
+    { value: "Internships", label: "Internships" },
+    { value: "Full-time", label: "Full-time" },
+    { value: "Freelance", label: "Freelance" },
+    { value: "Part-Time", label: "Part-Time" },
+    { value: "Co-Founder", label: "Co-Founder" },
   ];
 
   const experienceOptions = [
