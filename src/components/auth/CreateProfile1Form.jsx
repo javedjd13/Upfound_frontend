@@ -26,7 +26,7 @@ const CreateProfile1Form = () => {
 
   return (
     <div className="w-full flex flex-col items-center gap-y-8">
-      <button
+      {/* <button
         className="cta-btn"
         onClick={() => {
           console.log("Logout mei");
@@ -35,7 +35,7 @@ const CreateProfile1Form = () => {
         }}
       >
         Logout
-      </button>
+      </button> */}
       <div className="flex flex-col gap-y-3 items-center text-center">
         <h1 className="text-[34px] font-bold leading-[30px]">
           Profile Information

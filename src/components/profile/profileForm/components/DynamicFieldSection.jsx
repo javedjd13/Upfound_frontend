@@ -13,6 +13,7 @@ const DynamicFieldSection = ({
   maxItems = 3,
   yearLabel = "graduationYear", //default fallback
   inputFields, // array of { name, label }
+  disabled = false, // to control if fields are editable
 }) => {
   return (
     <div className="flex flex-col gap-y-4">
@@ -33,6 +34,7 @@ const DynamicFieldSection = ({
                   label={fieldLabel}
                   register={register}
                   required
+                  disabled={disabled}
                   className="w-2xs"
                   errors={errors}
                 />
@@ -55,7 +57,8 @@ const DynamicFieldSection = ({
                   }`}
                   label={yearLabel}
                   register={register}
-                  requiredMsg={`${yearLabel} is required`}
+                  disabled = {disabled}
+                  // requiredMsg={`${yearLabel} is required`}
                   error={
                     errors?.[fieldName]?.[index]?.[
                       inputFields.find(

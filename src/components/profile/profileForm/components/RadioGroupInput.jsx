@@ -1,4 +1,4 @@
-const RadioGroupInput = ({ label, name, options = [], register, error }) => {
+const RadioGroupInput = ({ label, disabled = false, name, options = [], register, error }) => {
   return (
     <div className="flex flex-col gap-y-1 w-max">
       {label && (
@@ -20,6 +20,7 @@ const RadioGroupInput = ({ label, name, options = [], register, error }) => {
               value={option}
               {...register(name, { required: `${label} is required` })}
               className="cursor-pointer"
+              disabled={disabled}
             />
             {option}
           </label>

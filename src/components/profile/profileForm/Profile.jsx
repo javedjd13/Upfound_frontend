@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useMemo, setValue } from "react";
-import { useForm, useFieldArray, useWatch } from "react-hook-form";
+import { useState, useEffect, useMemo, setValue, useRef } from "react";
+import { useForm, useFieldArray, useWatch, set } from "react-hook-form";
 import { IoLocation } from "react-icons/io5";
 import { HiOutlineEnvelope } from "react-icons/hi2";
 import TextInput from "./components/TextInput";
@@ -16,7 +16,7 @@ import {
 } from "../../../redux/apis/profileApi";
 import toast from "react-hot-toast";
 
-const Profile = () => {
+const Profile = ({ setActiveTab }) => {
   const {
     register,
     handleSubmit,
@@ -55,7 +55,21 @@ const Profile = () => {
       ],
       desiredRoles: [],
       skills: [],
-      experience: [],
+      workExperience: [
+        {
+          workExperiences: [
+            {
+              title: "",
+              employmentType: "",
+              company: "",
+              startMonth: 0,
+              startYear: 0,
+              endMonth: 0,
+              endYear: 0,
+            },
+          ],
+        },
+      ],
     },
   });
 
@@ -95,7 +109,8 @@ const Profile = () => {
 
   const [desiredRole, setDesiredRole] = useState([]);
   const [skills, setSkills] = useState([]);
-  const [isEditMode, setIsEditMode] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(true);
+  // const [profileInitialized, setProfileInitialized] = useState(false);
 
   // const statusValue = watch("status");
   const statusValue = useWatch({
@@ -127,66 +142,103 @@ const Profile = () => {
   // this add from profileApi
   const { data: overviewData, isLoading } = useGetJobseekerProfileQuery();
   const { _id } = overviewData.data || {};
-  console.log("user destructure", _id);
+  // console.log("user destructure", _id);
+  const hasInitialData = useRef(false); // 👈 useRef to track first render only
+
+  console.log("Profile Overview Data: ", overviewData?.data);
   useEffect(() => {
-    if (overviewData) {
-      const nameParts = overviewData?.name?.split(" ") || [];
+    if (overviewData?.data) {
+      // setProfileInitialized(true);
+
+      const nameParts = overviewData?.data?.name?.split(" ") || [];
 
       reset({
         userId: _id || "",
         firstName: nameParts[0] || "",
         lastName: nameParts.slice(1).join(" ") || "",
-        phoneNumber: overviewData?.phoneNumber || "",
-        email: overviewData?.email || "",
-        location: overviewData?.location || "",
-        tagline: overviewData?.tagline || "",
-        primaryInterest: overviewData?.primaryInterest || "",
-        status: overviewData?.status || "",
-        desiredRoles: overviewData?.desiredRoles || [],
-        skills: overviewData?.skills || [],
-        bio: overviewData?.bio || "",
-        age: overviewData?.age || 0,
-        gender: overviewData?.gender || "",
-        education: overviewData?.education?.length
-          ? overviewData.education.map((edu) => ({
-              ...edu,
-              graduationYear: Number(edu.graduationYear) || 0,
-            }))
-          : [{ degree: "", institution: "", graduationYear: 0 }],
+        phoneNumber: overviewData?.data?.phoneNumber || "",
+        email: overviewData?.data?.email || "",
+        location: overviewData?.data?.location || "",
+        tagline: overviewData?.data?.tagline || "",
+        primaryInterest: overviewData?.data?.primaryInterest || "",
+        status: overviewData?.data?.status || "",
+        desiredRoles: overviewData?.data?.desiredRoles || [],
+        skills: overviewData?.data?.skills || [],
+        bio: overviewData?.data?.bio || "",
+        age: overviewData?.data?.age || 0,
+        gender: overviewData?.data?.gender || "",
+        education:
+          overviewData?.data?.userEducation?.length > 0
+            ? overviewData.data.userEducation
+                .map((eduEntry) => eduEntry.education[0]) // har object ke andar ek hi education hai
+                .filter(Boolean) // null/undefined hata do
+                .map((edu) => ({
+                  ...edu,
+                  graduationYear: Number(edu.graduationYear) || 0,
+                }))
+            : [{ degree: "", institution: "", graduationYear: 0 }],
 
-        certifications: overviewData?.certifications?.length
-          ? overviewData.certifications.map((cert) => ({
+        certifications: overviewData?.data?.certifications?.length
+          ? overviewData?.data?.certifications.map((cert) => ({
               ...cert,
               graduationYear: Number(cert.graduationYear) || 0,
             }))
           : [{ name: "", institution: "", graduationYear: 0 }],
 
-        experience: overviewData?.workExperiences?.length
-          ? overviewData.workExperiences.map((exp) => ({
-              ...exp,
-              startMonth: getMonthName(exp.startMonth) || exp.startMonth || 0,
-              endMonth: getMonthName(exp.endMonth) || exp.endMonth || 0,
-            }))
-          : [
-              {
-                title: "",
-                employmentType: "",
-                company: "",
-                startMonth: 0,
-                startYear: 0,
-                endMonth: 0,
-                endYear: 0,
-              },
-            ],
+        // experience:
+        //   overviewData?.data?.workExperience?.length &&
+        //   Array.isArray(overviewData?.data?.workExperience[0]?.workExperiences)
+        //     ? overviewData.data.workExperience[0].workExperiences.map(
+        //         (exp) => ({
+        //           ...exp,
+        //           startMonth:
+        //             typeof exp.startMonth === "string"
+        //               ? getMonthName[exp.startMonth]
+        //               : exp.startMonth,
+        //           endMonth:
+        //             typeof exp.endMonth === "string"
+        //               ? getMonthName[exp.endMonth]
+        //               : exp.endMonth ?? 0,
+        //         })
+        //       )
+        experience:
+          overviewData?.data?.workExperience?.length &&
+          Array.isArray(overviewData?.data?.workExperience[0]?.workExperiences)
+            ? overviewData.data.workExperience[0].workExperiences.map(
+                (exp) => ({
+                  ...exp,
+                  startMonth:
+                    getMonthName?.[exp.startMonth] ||
+                    Number(exp.startMonth) ||
+                    0,
+                  endMonth:
+                    getMonthName?.[exp.endMonth] || Number(exp.endMonth) || 0,
+                })
+              )
+            : [
+                {
+                  title: "",
+                  employmentType: "",
+                  company: "",
+                  startMonth: 0,
+                  startYear: 0,
+                  endMonth: 0,
+                  endYear: 0,
+                },
+              ],
       });
 
-      setSkills(overviewData?.skills || []);
-      setDesiredRole(overviewData?.desiredRoles || []);
+      setSkills(overviewData?.data?.skills || []);
+      setDesiredRole(overviewData?.data?.desiredRoles || []);
+      setIsEditMode(true); // ← This is already present
     }
   }, [overviewData]);
+  console.log(overviewData?.data?.workExperience);
+  const convertMonthToNumber = (m) => {
+    if (!m) return 0; // handle null, undefined, ""
+    if (typeof m === "number") return m;
 
-  const convertMonthToNumber = (month) => {
-    const months = {
+    const monthMap = {
       Jan: 1,
       Feb: 2,
       Mar: 3,
@@ -200,7 +252,8 @@ const Profile = () => {
       Nov: 11,
       Dec: 12,
     };
-    return months[month] || 0;
+
+    return monthMap[m] || 0;
   };
 
   const onSubmit = async (data) => {
@@ -225,7 +278,12 @@ const Profile = () => {
       gender: data.gender,
 
       ...(data.status === "Experienced" && {
-        workExperiences: formattedExperiences,
+        workExperiences: [
+          {
+            workExperience:
+              data.status === "Experienced" ? formattedExperiences : [],
+          },
+        ],
       }),
 
       education: data.education.map((edu) => ({
@@ -241,16 +299,13 @@ const Profile = () => {
     console.log("Data before sending to backend:", data);
     console.log("Payload Sent to Backend:", payload);
 
-    // 👇 Add workExperience only if status is "Experienced"
-    if (data.status === "Experienced") {
-      payload.workExperiences =
-        data.status === "Experienced" ? formattedExperiences : [];
-    }
-
     try {
       const response = await userProfileOverview(payload).unwrap();
       toast.success("Profile saved successfully!");
       console.log("✅ Profile created successfully:", response);
+      // 🔐 Make form read-only after saving
+      setIsEditMode(false); // ← This is already present
+      setActiveTab("Preferences");
     } catch (err) {
       toast.error(err?.data?.message || "Server Error");
       console.log("❌ Error creating profile:", err);
@@ -292,6 +347,7 @@ const Profile = () => {
         {/* Left Column (Bio + Tagline) */}
         <div className="flex flex-col gap-y-3">
           <TextareaInput
+            disabled={!isEditMode}
             id="bio"
             label="Your Bio"
             register={register}
@@ -301,10 +357,10 @@ const Profile = () => {
           />
           <TextareaInput
             id="tagline"
+            disabled={!isEditMode}
             label="Your Tagline"
             register={register}
             errors={errors}
-            required
             height="h-[127px]"
           />
         </div>
@@ -317,6 +373,7 @@ const Profile = () => {
               className=""
               id="firstName"
               label="First Name"
+              disabled={!isEditMode}
               register={register}
               required
               errors={errors}
@@ -325,6 +382,7 @@ const Profile = () => {
               className=""
               id="lastName"
               label="Last Name"
+              disabled={!isEditMode}
               register={register}
               required
               errors={errors}
@@ -350,6 +408,7 @@ const Profile = () => {
                 Location
               </label>
               <input
+                readOnly={!isEditMode}
                 id="location"
                 {...register("location", { required: "Location is required" })}
                 className="profile-input-left font-sans pr-8"
@@ -371,6 +430,7 @@ const Profile = () => {
             <div className="flex flex-col gap-y-1 w-[20%] relative">
               <label className="profile-label">Add E-mail*</label>
               <input
+                readOnly={!isEditMode}
                 type="text"
                 id="email"
                 {...register("email", {
@@ -398,6 +458,7 @@ const Profile = () => {
               <div className="relative">
                 <span className="profile-input-digit absolute left-0">+91</span>
                 <input
+                  readOnly={!isEditMode}
                   type="text"
                   id="phoneNumber"
                   {...register("phoneNumber", {
@@ -415,6 +476,7 @@ const Profile = () => {
 
             {/* Gender */}
             <RadioGroupInput
+              disabled={!isEditMode}
               label="Gender"
               name="gender"
               options={["male", "female", "other"]}
@@ -442,6 +504,19 @@ const Profile = () => {
             />
           </div>
 
+          {/* Experience Fields - only if status is Experienced */}
+          {statusValue === "Experienced" && (
+            <>
+              <ExperienceFields
+                fields={fields}
+                disabled={!isEditMode}
+                register={register}
+                remove={remove}
+                append={append}
+              />
+            </>
+          )}
+
           {/* Education Section - dynamic with max 2 entries */}
           <DynamicFieldSection
             fieldName="education"
@@ -450,6 +525,7 @@ const Profile = () => {
             errors={errors}
             append={appendEducation}
             remove={removeEducation}
+            disabled={!isEditMode}
             yearOptions={graduationYears}
             yearLabel="Graduation Year"
             maxItems={2}
@@ -460,55 +536,55 @@ const Profile = () => {
             ]}
           />
 
-          {/* Experience Fields - only if status is Experienced */}
-          {statusValue === "Experienced" && (
-            <>
-              <ExperienceFields
-                fields={fields}
-                register={register}
-                remove={remove}
-                append={append}
-              />
-            </>
-          )}
-
           {/* Desired Roles */}
           <>
             <input
+              readOnly={!isEditMode}
               type="hidden"
-              {...register("desiredRoles", {
-                validate: () =>
-                  desiredRole.length > -1 || "Select at least one desired role",
-              })}
+              {...register(
+                "desiredRoles"
+                //  {
+                // validate: () =>
+                //   desiredRole.length > 0 || "Select at least one desired role",
+                // }
+              )}
             />
             <TagsInput
               label="Select Your Desired Roles"
               tags={desiredRole}
-              setTags={setDesiredRole}
+              setTags={isEditMode ? setDesiredRole : () => {}}
               onKeyDown={(e) => handleKeyDown(e, desiredRole, setDesiredRole)}
-              name="desiredRole"
-              // error={errors?.desiredRole}
+              name="desiredRoles"
               error={errors?.desiredRoles}
-              required
+              disabled={!isEditMode}
             />
           </>
 
           {/* Skills */}
           <>
             <input
+              readOnly={!isEditMode}
               type="hidden"
-              {...register("skills", {
-                validate: () => skills.length > 0 || "Add at least one skill",
-              })}
+              {...register(
+                "skills"
+                // {
+                // validate: () => skills.length > 0 || "Add at least one skill",
+                // }
+              )}
             />
             <TagsInput
               label="Add Your Skills"
               tags={skills}
-              setTags={setSkills}
-              onKeyDown={(e) => handleKeyDown(e, skills, setSkills)}
+              setTags={isEditMode ? setSkills : () => {}}
+              onKeyDown={
+                isEditMode
+                  ? (e) => handleKeyDown(e, skills, setSkills)
+                  : undefined
+              }
               name="skills"
               error={errors?.skills}
-              required
+              // required
+              disabled={!isEditMode}
             />
           </>
 
@@ -537,7 +613,8 @@ const Profile = () => {
         <button
           className="cta-btn py-2 px-4"
           type="submit"
-          disabled={isLoading}>
+          disabled={isLoading || !isEditMode} // only allow Save when editing
+        >
           {isLoading ? "Saving..." : "Save"}
         </button>
         <button

@@ -1,7 +1,10 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useAddJobseekerCultureMutation } from "../../redux/apis/profileApi";
-import {toast} from 'react-hot-toast'
+import {
+  useAddJobseekerCultureMutation,
+  useGetJobseekerProfileQuery,
+} from "../../redux/apis/profileApi";
+import { toast } from "react-hot-toast";
 import Loader from "../common/Loader";
 
 const cultureQuestions = [
@@ -27,80 +30,164 @@ const cultureQuestions = [
   },
 ];
 
-const Culture = () => {
+const Culture = ({profileData , setActiveTab}) => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
 
-  const [addJobseekerCulture , {isLoading}] = useAddJobseekerCultureMutation();
+  const [isEditable, setIsEditable] = useState(true);
+  const [addJobseekerCulture, { isLoading: isAdding }] =
+    useAddJobseekerCultureMutation();
 
-  const onSubmit = async(data) => {
-    console.log("data of culture: ", data);
+  // const { data: profileData, isLoading: isProfileLoading } =
+  //   useGetJobseekerProfileQuery();
 
-    try{
+  // useEffect(() => {
+  //   if (profileData?.data) {
+  //     const {
+  //       nextJobGoals = "",
+  //       preferredWorkEnvironment = "",
+  //       workMotivation = "",
+  //       workStylePreference = "",
+  //     } = profileData.data;
+
+  //     reset({
+  //       nextJobGoals,
+  //       preferredWorkEnvironment,
+  //       workMotivation,
+  //       workStylePreference,
+  //     });
+  //     setIsEditable(false); // 👈 make it editable again on load
+  //   }
+  // }, [profileData, reset]);
+
+
+  //reset the form 
+    useEffect(() => {
+      if (
+        profileData.workMotivation   ||
+        profileData.workStylePreference ||
+        (profileData.preferredWorkEnvironment && profileData.nextJobGoals)
+      ) {
+        setIsEditable(false);
+        reset({
+          nextJobGoals: profileData.nextJobGoals || "",
+          workMotivation: profileData.workMotivation || "",
+          workStylePreference: profileData.workStylePreference || "",
+          preferredWorkEnvironment: profileData.preferredWorkEnvironment || "",
+        });
+      } else {
+        setIsEditable(true);
+        reset({
+          nextJobGoals: "",
+          workMotivation: "",
+          workStylePreference: "",
+          preferredWorkEnvironment: "",
+        });
+      }
+    }, [profileData, reset]);
+
+  const onSubmit = async (data) => {
+    try {
       await addJobseekerCulture(data).unwrap();
-      toast.success("Culture Added Successfully")
-      
-
-    }catch(err){
-      console.error("Error while sending cultures data : ", err);
-      toast.error("Something went wrong , try again!")
+      toast.success("Culture Added Successfully");
+      setIsEditable(false);
+      setActiveTab("Overview");
+    } catch (err) {
+      console.error("Error while sending culture data: ", err);
+      toast.error("Something went wrong, try again!");
     }
+  };
 
-  }
+  const handleEdit = () => {
+    toast("You can now edit your culture preferences");
+    setIsEditable(true);
+  };
 
-  if(isLoading) return <Loader/>
+  if (isAdding ) return <Loader />;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-y-6">
-      <div className="flex flex-col gap-y-4">
-        {/* ------ all questions------ */}
-        {cultureQuestions.map((question, idx) => (
-          <div key={idx} className="flex flex-col gap-y-1">
-            <label
-              htmlFor={question.name}
-              className="text-sm text-lightgray-text font-semibold"
-            >
-              {question.label}
-            </label>
-
-            <input
-              type="text"
-              id={question.name}
-              // {...register(question.name, {
-              //   required: question.isRequired,
-              //   message: "This field is required",
-              // })}
-              {...register(
-                question.name,
-                question.isRequired
-                  ? { required: "This field is required" }
-                  : {}
+    <>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-y-6">
+        <div className="flex flex-col gap-y-4">
+          {cultureQuestions.map((question, idx) => (
+            <div key={idx} className="flex flex-col gap-y-1">
+              <label
+                htmlFor={question.name}
+                className="text-sm text-lightgray-text font-semibold"
+              >
+                {question.label}
+              </label>
+              <input
+                type="text"
+                id={question.name}
+                {...register(
+                  question.name,
+                  question.isRequired
+                    ? { required: "This field is required" }
+                    : {}
+                )}
+                readOnly={!isEditable}
+                className={`border rounded-[7px] border-lightgray-icon py-2 px-4 outline-none ${
+                  !isEditable ? "bg-gray-100 cursor-not-allowed" : ""
+                }`}
+              />
+              {errors[question.name] && (
+                <p className="text-red-500 text-sm">
+                  {errors[question.name]?.message}
+                </p>
               )}
-              className="border rounded-[7px] border-lightgray-icon py-2 px-4 outline-none"
-            />
+            </div>
+          ))}
+        </div>
 
-            {errors[question.name] && question.isRequired && (
-              <p className="text-red-500 text-sm">
-                {errors[question.name].message}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
+        <div className="flex justify-end gap-x-4 mt-4">
+          {/* {isEditable ? (
+            <>
+              <button type="submit" className="cta-btn py-2 px-4">
+                Save
+              </button>
+              <button
+                type="button"
+                className="cta-btn py-2 px-4 cursor-pointer"
+                onClick={() => {
+                  setIsEditable(false);
+                  reset(profileData?.data); // revert to original
+                }}
+              >
+                Cancel
+              </button>
+            </>
+          ) : (
+            <p
+              type="text"
+              className="cta-btn py-2 px-4 cursor-pointer"
+              onClick={() => setIsEditable(true)}
+            >
+              Edit
+            </p>
+          )} */}
 
-      {/* ---- btns --- */}
-
-      <div className="flex justify-end gap-x-4 ">
-        <button type="submit" className="cta-btn py-2 px-4">
-          Save
-        </button>
-
-        <button className="cta-btn py-2 px-4">Edit</button>
-      </div>
-    </form>
+          {!isEditable && (
+            <button
+              type="button"
+              className="cta-btn py-2 px-4"
+              onClick={handleEdit}
+            >
+              Edit
+            </button>
+          )}
+          {isEditable && (
+            <button type="submit" className="cta-btn py-2 px-4">
+              Save
+            </button>
+          )}
+        </div>
+      </form>
+    </>
   );
 };
 

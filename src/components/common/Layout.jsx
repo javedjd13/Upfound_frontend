@@ -24,14 +24,15 @@ const Layout = () => {
   const isRecruiterHeaderPage =
     path.includes("/your-startup") || path.includes("/dashboard");
   const isCommunityPage = path === "/community";
+  const isProfilePage = path.includes("/profile");
 
   // 👉 Calculate sidebar width based on page and sidebar state
   const sidebarWidth = useMemo(() => {
     if (sidebarOpen) return isJobPage ? 310 : 300;
-    if (isCommunityPage) return 140;
+    if (isCommunityPage || isProfilePage) return 140;
     if (startupId) return 170;
     return 240;
-  }, [sidebarOpen, isJobPage, isCommunityPage, startupId]);
+  }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, startupId]);
 
   // 👉 Calculate content width based on sidebar
   const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
@@ -73,7 +74,7 @@ const Layout = () => {
 
         {/*  Main outlet content */}
         <div
-          className={`overflow-x-hidden w-full bg-offwhite-bg pr-${
+          className={`overflow-x-hidden w-full bg-offwhite-bg  pr-${
             isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "8"
           } ${outletWidthClass}`}
         >

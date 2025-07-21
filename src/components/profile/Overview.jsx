@@ -1,15 +1,18 @@
 import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 import Loader from "../common/Loader";
-
 const Overview = ({ setActiveTab }) => {
   const { data: apiData, isLoading, isError } = useGetJobseekerProfileQuery();
+
+ 
+  // 🟡 Show loader if loading
   if (isLoading) return <Loader />;
+  // 🔴 If error, show error message
   if (isError)
-    return <div>Failed to load profile. {"Please try again later."}</div>;
-
+    return <div>Failed to load profile. Please try again later.</div>;
   const data = apiData?.data;
-  // console.log("Profile Overview Data 1st: ", data);
-
+  // console.log("Profile Overview Data 1st: ", data)
+  // 🔵 If data is not available yet or is completely empty, don't render anything
+  if (!data || Object.keys(data).length === 0) return null;
   // Nested destructuring
   const {
     name,
@@ -25,8 +28,6 @@ const Overview = ({ setActiveTab }) => {
     resume,
     desiredRoles = [],
     skills = [],
-    preferences = [],
-    cultures = [],
     certifications = [],
     nextJobGoals,
     preferredWorkEnvironment,
@@ -37,154 +38,199 @@ const Overview = ({ setActiveTab }) => {
     startupStagePreference,
     jobType,
   } = data || {};
-
   const education = data?.userEducation?.[0]?.education?.[0] || {};
-
   const {
     degree: eduDegree,
     institution: eduInstitute,
     graduationYear: yearOfPassing,
   } = education;
-
   const {
     name: certName,
     institution: certInstitute,
     graduationYear: yearOfCertification,
   } = certifications?.[0] || {};
+  const joinValues = (values = []) =>
+    values.filter((val) => val && val.trim() !== "").join(" | ");
 
+
+  // console.log("Resume url: ", documentUrl); 
   return (
     <div>
-      {name ? (
+      {bio && documentUrl && activelyLooking && nextJobGoals ? (
         <div className="flex flex-col gap-y-4">
           {/* ----- name part ---- */}
           <div className="flex gap-x-8 items-center">
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">Name</span>
-              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-                {name}
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">Age</span>
-              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-                {age || "N/A"}
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">Location</span>
-              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-                {location || "N/A"}
-              </span>
-            </div>
+            {/* name */}
+            {name && (
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">Name</span>
+                <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                  {name}
+                </span>
+              </div>
+            )}
+            {/* age */}
+            {age && (
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">Age</span>
+                <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                  {age}
+                </span>
+              </div>
+            )}
+            {/* location */}
+            {location && (
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">Location</span>
+                <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                  {location}
+                </span>
+              </div>
+            )}
           </div>
-
           {/* ---- about me part ---- */}
-          <div className="flex flex-col gap-y-1">
-            <span className="text-base font-semibold">About Me</span>
-            <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-              {bio || "N/A"}
-            </span>
-          </div>
-
+          {bio && (
+            <div className="flex flex-col gap-y-1">
+              <span className="text-base font-semibold">About Me</span>
+              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                {bio}
+              </span>
+            </div>
+          )}
           {/* ----- email & contact ---- */}
           <div className="flex gap-x-8 items-center">
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">E-mail</span>
-              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-                {email}
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">Phone</span>
-              <span className="text-justify font-semibold text-sm text-lightgray-text-2">{`+91 ${phoneNumber}`}</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-semibold">Gender</span>
-              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-                {gender || "N/A"}
-              </span>
-            </div>
+            {/* email */}
+            {email && (
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">E-mail</span>
+                <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                  {email}
+                </span>
+              </div>
+            )}
+
+            {/* phoneNumber */}
+            {phoneNumber && (
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">Phone</span>
+                <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                  {`+91 ${phoneNumber}`}
+                </span>
+              </div>
+            )}
+            {/* gender */}
+            {gender && (
+              <div className="flex flex-col">
+                <span className="text-base font-semibold">Gender</span>
+                <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                  {gender}
+                </span>
+              </div>
+            )}
             <div className="flex flex-col">
               <span className="text-base font-semibold">Status</span>
               <span className="text-justify font-semibold text-sm text-lightgray-text-2">
-                {status || "N/A"}
+                {status}
               </span>
             </div>
           </div>
-
           {/* ----- primary interest ---- */}
-          <div className="flex flex-col">
-            <span className="text-base font-semibold">Primary Interests</span>
-            <p className="font-semibold text-sm text-lightgray-text-2">
-              {primaryInterest || "N/A"}
-            </p>
-          </div>
-
+          {primaryInterest && (
+            <div className="flex flex-col">
+              <span className="text-base font-semibold">Primary Interest</span>
+              <span className="text-justify font-semibold text-sm text-lightgray-text-2">
+                {primaryInterest}
+              </span>
+            </div>
+          )}
           {/* ----- education ---- */}
-          <div className="flex flex-col">
-            <span className="text-base font-semibold">Education</span>
-            <p className="font-semibold text-sm text-lightgray-text-2">
-              {eduDegree || "N/A"} | {eduInstitute || "N/A"} |{" "}
-              {yearOfPassing || "N/A"}
-            </p>
-          </div>
-
+          {(eduDegree || eduInstitute || yearOfPassing) && (
+            <div className="flex flex-col">
+              <span className="text-base font-semibold">Education</span>
+              <p className="font-semibold text-sm text-lightgray-text-2">
+                {`${eduDegree} | ${eduInstitute} | ${yearOfPassing}`}
+              </p>
+            </div>
+          )}
           {/* ----- desired role ---- */}
-          <div className="flex flex-col gap-y-1">
-            <span className="text-base font-semibold">Desired Role</span>
-            <p className="font-semibold text-sm text-lightgray-text-2">
-              {desiredRoles.length > 0 ? desiredRoles.join(", ") : "N/A"}
-            </p>
-          </div>
-
+          {desiredRoles.length > 0 && (
+            <div className="flex flex-col gap-y-1">
+              <span className="text-base font-semibold">Desired Role</span>
+              <p className="font-semibold text-sm text-lightgray-text-2">
+                {joinValues(desiredRoles)}
+              </p>
+            </div>
+          )}
           {/* ----- skills ---- */}
-          <div className="flex flex-col">
-            <span className="text-base font-semibold">Skills</span>
-            <span className="font-semibold text-sm text-lightgray-text-2">
-              {skills.length > 0 ? skills.join(", ") : "N/A"}
-            </span>
-          </div>
-
+          {skills && skills.length > 0 && (
+            <div className="flex flex-col gap-y-1">
+              <span className="text-base font-semibold">Skills</span>
+              <p className="font-semibold text-sm text-lightgray-text-2">
+                {joinValues(skills)}
+              </p>
+            </div>
+          )}
           {/* ----- certification ---- */}
-          <div className="flex flex-col">
-            <span className="text-base font-semibold">
-              Certifications & Licenses
-            </span>
-            <p className="font-semibold text-sm text-lightgray-text-2">
-              {certName || "N/A"} | {certInstitute || "N/A"} |{" "}
-              {yearOfCertification || "N/A"}
-            </p>
-          </div>
-
+          {(certName || certInstitute || yearOfCertification) && (
+            <div className="flex flex-col">
+              <span className="text-base font-semibold">Certifications</span>
+              <span className="font-semibold text-sm text-lightgray-text-2">
+                {`${certName} | ${certInstitute} | ${yearOfCertification}`}
+              </span>
+            </div>
+          )}
           {/* ----- resume ---- */}
-          <div className="flex flex-col gap-y-1">
-            <span className="text-base font-semibold">Resume</span>
-            <a
-              href={documentUrl || "/"}
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-sm text-lightgray-text-2 flex gap-x-1 underline">
-              {resume ? "Download Resume" : "No Resume Uploaded"}
-            </a>
-          </div>
-
+          {documentUrl && (
+            <div className="flex flex-col gap-y-1">
+              <span className="text-base font-semibold">Resume</span>
+              <a
+                href={documentUrl || "/"}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-sm text-lightgray-text-2 flex gap-x-1 underline"
+              >
+                {documentUrl ? "Download Resume" : "No Resume Uploaded"}
+              </a>
+            </div>
+          )}
           {/* ----- preferences ---- */}
-          <div className="flex flex-col">
-            <span className="text-base font-semibold">Preferences</span>
-            <span className="font-semibold text-sm text-lightgray-text-2">
-              {` ${activelyLooking} | ${workArrangement} | ${startupStagePreference} | ${jobType} `}
-            </span>
-          </div>
-
+          {(activelyLooking ||
+            workArrangement ||
+            startupStagePreference ||
+            jobType) && (
+            <div className="flex flex-col">
+              <span className="text-base font-semibold">Preferences</span>
+              <span className="font-semibold text-sm text-lightgray-text-2">
+                {[
+                  `
+                  ${activelyLooking} |
+                  ${workArrangement} |
+                  ${startupStagePreference} |
+                  ${jobType}
+                `,
+                ]}
+              </span>
+            </div>
+          )}
           {/* ----- cultures ---- */}
-          <div className="flex flex-col">
-            <span className="text-base font-semibold">Cultures</span>
-            <span className="font-semibold text-sm text-lightgray-text-2 linespace-4">
-              {`${nextJobGoals || ""} | ${preferredWorkEnvironment || ""} | ${
-                workMotivation || ""
-              } | ${workStylePreference || ""}`}
-            </span>
-          </div>
+          {(nextJobGoals ||
+            workMotivation ||
+            workStylePreference ||
+            preferredWorkEnvironment) && (
+            <div className="flex flex-col">
+              <span className="text-base font-semibold">Cultures</span>
+              <span className="font-semibold text-sm text-lightgray-text-2 linespace-4">
+                {[
+                  `
+                  ${nextJobGoals} |
+                  ${workMotivation} |
+                  ${workStylePreference} |
+                  ${preferredWorkEnvironment}
+                `,
+                ]}
+              </span>
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex flex-col justify-center items-center h-[240px]">
@@ -198,5 +244,4 @@ const Overview = ({ setActiveTab }) => {
     </div>
   );
 };
-
 export default Overview;

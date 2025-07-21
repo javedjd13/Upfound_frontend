@@ -1,10 +1,19 @@
-const TextareaInput = ({ id, label, register, required, errors, height }) => (
+const TextareaInput = ({
+  id,
+  label,
+  register,
+  required,
+  errors,
+  height,
+  disabled = false,
+}) => (
   <div className="flex flex-col gap-y-1">
     <label htmlFor={id} className="profile-label">
       {label}
     </label>
     <textarea
       id={id}
+       disabled={disabled}
       {...register(id, required && { required: `${label} is required` })}
       className={`profile-input font-sans ${height}`}
       placeholder={`Write a brief summary about yourself`}
