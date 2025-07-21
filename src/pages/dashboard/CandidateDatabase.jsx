@@ -1,39 +1,34 @@
-import React from "react";
-import { useSelector } from "react-redux";
-import { useState , useEffect } from "react";
-import CandidateData from "../../components/dashboard/candidate-database/CandidateData";
-import { managePostJobData } from "../../data/manage-job-data";
+import React, { useState, useEffect } from "react";
+import CandidateData from "../../components/dashboard/manage-job-post/applicants";
+import axios from "axios";
+import { useLocation } from "react-router-dom";
 
 const CandidateDatabase = () => {
-  const { sidebarOpen } = useSelector((state) => state.handle);
-
+  const [candidateData, setCandidateData] = useState([]);
+  const location = useLocation();
+  const jobId = location.state?.jobId;
+  console.log("jobId", jobId);
   const [filters, setFilters] = useState({
     remoteOnly: false,
     experience: "",
     salary: "",
     skills: "",
+    roleInterest: "",
+    city: "",
+    status: "", // ⬅️ NEW
   });
 
-  const salary = [
-    {
-      title: "Greater than 3 LPA",
-      value: 3,
-    },
-    {
-      title: "Greater than 5 LPA",
-      value: 5,
-    },
-    {
-      title: "Greater than 7 LPA",
-      value: 7,
-    },
-    {
-      title: "Greater than 9 LPA",
-      value: 9,
-    },
+  const locationOptions = [
+    { value: "Mumbai", label: "Mumbai" },
+    { value: "Delhi", label: "Delhi" },
+    { value: "Bangalore", label: "Bangalore" },
+    { value: "Hyderabad", label: "Hyderabad" },
   ];
 
-  // ${sidebarOpen ? "w-[96%] pl-8 " : "w-[88%] pl-2"}
+  const interestOptions = [
+    { value: "Sales", label: "Sales" },
+    { value: "Developer", label: "Developer" },
+  ];
 
   const skillOptions = [
     { value: "Figma", label: "Figma" },
@@ -48,161 +43,116 @@ const CandidateDatabase = () => {
   ];
 
   useEffect(() => {
-    // Set the selected tab based on the current path
+    const fetchApplicants = async () => {
+      try {
+        const queryParams = new URLSearchParams();
 
-    setFilters({
-      remoteOnly: false,
-      // easyApply: false,
-      experience: "",
-      // companyRating: "",
-      salary: "",
-      skills: "",
-    });
-  }, [location.pathname]);
+        Object.entries(filters).forEach(([key, value]) => {
+          if (value) queryParams.append(key, value);
+        });
 
+        const response = await axios.post(
+          `http://localhost:5030/api/v1/job/company/candidatedata?${queryParams.toString()}`,
+          {
+            jobId,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODdlMGE3NDAxM2I3NTEyM2ViNWY5MDQiLCJyb2xlIjoiUkVDUlVJVEVSIiwiaWF0IjoxNzUzMDkwNjc2LCJleHAiOjE3NTMxNzcwNzZ9.7pVxTbOZrAO_v3X1hJLx1OEN3vvmRcfMxvHEGflwNRQ"}`,
+            },
+          }
+        );
 
-  const candidateData = managePostJobData[0].response;
-  // console.log(candidateData)
+        const { data } = response.data;
+
+        const formattedData = data.map((applicant) => {
+          const profile = applicant.profile || {};
+          const documents = applicant.documents || [];
+          const latestResume = documents.find(
+            (doc) => doc.documnetType === "RESUME"
+          );
+          const preference = applicant.preference || {};
+          const jobApplieddoc = applicant.appliedJobs || {};
+          return {
+            id: applicant.userId,
+            firstName: profile.name?.split(" ")[0] || "N/A",
+            lastName: profile.name?.split(" ")[1] || "",
+            profilePic:
+              profile.profilePicture ||
+              "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+            activelyLooking: preference.activelyLooking || "N/A",
+            gender: profile.gender || "N/A",
+            city: profile.location || "N/A",
+            roleInterest: profile.primaryInterest || "N/A",
+            primaryInterest: profile.primaryInterest || "N/A",
+            skills: applicant.technicalProfile?.skills || [],
+            portfolioLink:
+              Object.values(applicant.socialLinks?.projectLink || {})[0] || "",
+            experience:
+              applicant.workExperiences?.[0]?.workExperiences?.[0]?.title ||
+              "Fresher",
+            education:
+              applicant.education?.[0]?.education?.[0]?.degree ||
+              "Not Provided",
+            certificates:
+              applicant.technicalProfile?.certifications?.[0]?.name || "N/A",
+            resume: latestResume?.documentUrl || "Not Uploaded",
+            phoneNumber: profile.phoneNumber || "N/A",
+            email: profile.email || "N/A",
+            jobStatus: jobApplieddoc?.jobStatus || "APPLIED",
+          };
+        });
+
+        setCandidateData(formattedData);
+      } catch (error) {
+        console.error("Error fetching applicants", error);
+      }
+    };
+
+    fetchApplicants();
+  }, [filters]);
+  if (!jobId) {
+    return (
+      <div className="text-red-500 font-semibold p-4">
+        Job ID is missing. Please navigate from a job post.
+      </div>
+    );
+  }
 
   return (
     <div className="w-full flex flex-col gap-y-6">
-      {/* ----- all fiters ----- */}
+      {/* ----- Status Filter Buttons ----- */}
 
-      <div className="flex justify-between ">
-        {/* ---- filters --- */}
-        <div
-          className={`  flex justify-center flex-wrap gap-x-10 gap-y-6 
-           
-            `}
-        >
-          <button
-            disabled
-            className="border border-lightgray-100 rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
-          >
-            All filters
-          </button>
-
+      {/* ----- Filters Section ----- */}
+      <div className="flex justify-between">
+        <div className="flex justify-center flex-wrap gap-x-10 gap-y-6">
           <div className="flex gap-x-4">
-            {/* ----- Remote only ---- */}
-
-            <button
-              onClick={() =>
-                setFilters((prev) => ({
-                  ...prev,
-                  remoteOnly: !prev.remoteOnly,
-                }))
-              }
-              className={`border border-lightgray-100 rounded-[7px]  cursor-pointer py-2 px-4  font-semibold text-[12px] font-sans
-                ${
-                  filters.remoteOnly
-                    ? "bg-orange-100 text-white-100"
-                    : "bg-white-100 text-lightgray-text"
-                } 
-                `}
-            >
-              Remote Only
-            </button>
-
-            {/* ---- easy apply ----- */}
-            {/* 
-            <button
-              onClick={() =>
-                setFilters((prev) => ({ ...prev, easyApply: !prev.easyApply }))
-              }
-              className={`border border-lightgray-100 rounded-[7px]  bg-white-100 py-2 px-6 text-lightgray-text font-semibold text-[12px] font-sans`}
-            >
-              Easy Apply Only
-            </button> */}
-
-            {/* ------ Salary range ------ */}
-
+            {/* ---- Interests ---- */}
             <select
-              className={`border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 text-lightgray-text   py-2 px-4  font-semibold text-[12px]  font-sans
-                 
-                `}
-              onChange={(e) =>
-                setFilters((prev) => ({ ...prev, salary: e.target.value }))
-              }
-            >
-              <option value="">Salary Range</option>
-              {salary.map((item, idx) => (
-                <option key={idx} value={item.value}>
-                  {item.title}
-                </option>
-              ))}
-            </select>
-
-            {/* ------ Experience Level ----- */}
-
-            <select
-              className={`border border-lightgray-100 cursor-pointer rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
+              className="border border-lightgray-100 rounded-[7px] cursor-pointer bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
               onChange={(e) =>
                 setFilters((prev) => ({
                   ...prev,
-                  experience: e.target.value,
+                  roleInterest: e.target.value,
                 }))
-              }
-            >
-              <option value="">Experience Level</option>
-              {experienceOptions.map((item, idx) => (
+              }>
+              <option value="">Interests</option>
+              {interestOptions.map((item, idx) => (
                 <option key={idx} value={item.value}>
                   {item.label}
                 </option>
               ))}
             </select>
 
-            {/* Multi-select Experience Dropdown */}
-            {/* <div className="w-[180px]  text-[12px]">
-              <Select
-                isMulti
-                options={experienceOptions}
-                components={{
-                  Option: CustomOption,
-                  ValueContainer: CustomValueContainer,
-                }}
-                closeMenuOnSelect={false}
-                hideSelectedOptions={false}
-                className={"outline:none"}
-                styles={customStyles}
-                onChange={(selected) => {
-                  const exp = selected.map((opt) => opt.value);
-                  console.log("Exp value: ", exp);
-                  setFilters((prev) => ({
-                    ...prev,
-                    experience: selected.map((opt) => opt.value),
-                  }));
-                }}
-                value={experienceOptions.filter((opt) =>
-                  filters.experience.includes(opt.value)
-                )}
-              />
-            </div> */}
-
-            {/* ------ Company Rating ------ */}
-
-            {/* <select
-            className={`border border-lightgray-100 rounded-[7px] cursor-pointer  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
-            onClick={(e) =>
-              setFilters((prev) => ({ ...prev, companyRating: e.target.value }))
-            }
-          >
-            <option value="">Company Rating</option>
-            {companyRating.map((item, idx) => (
-              <option key={idx} value={item.value}>
-                {item.title}
-              </option>
-            ))}
-          </select> */}
-
-            {/* ------ Skills ------ */}
-
+            {/* ---- Skills ---- */}
             <select
-              className={`border border-lightgray-100 rounded-[7px] cursor-pointer bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
-
-              // onChange={(e) =>
-              //   setFilters((prev) => ({ ...prev, salary: e.target.value }))
-              // }
-            >
+              className="border border-lightgray-100 rounded-[7px] cursor-pointer bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
+              onChange={(e) =>
+                setFilters((prev) => ({
+                  ...prev,
+                  skills: e.target.value,
+                }))
+              }>
               <option value="">Skills</option>
               {skillOptions.map((item, idx) => (
                 <option key={idx} value={item.value}>
@@ -211,42 +161,67 @@ const CandidateDatabase = () => {
               ))}
             </select>
 
-            {/* Multi-select Skills Dropdown */}
-            {/* <div
-              className={`rounded-[7px]  bg-white-100 text-lightgray-text font-semibold text-[12px]  font-inter`}
-            >
-              <Select
-                isMulti
-                options={skillOptions}
-                className={"outline:none"}
-                placeholder="Select Skills"
-                onChange={(selectedOptions) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    skills: selectedOptions.map((opt) => opt.value),
-                  }))
-                }
-              />
-            </div> */}
+            {/* ---- Location ---- */}
+            <select
+              className="border border-lightgray-100 rounded-[7px] cursor-pointer bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
+              onChange={(e) =>
+                setFilters((prev) => ({
+                  ...prev,
+                  city: e.target.value,
+                }))
+              }>
+              <option value="">Location</option>
+              {locationOptions.map((item, idx) => (
+                <option key={idx} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+
+            {/* ---- Experience ---- */}
+            <select
+              className="border border-lightgray-100 cursor-pointer rounded-[7px] bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
+              onChange={(e) =>
+                setFilters((prev) => ({
+                  ...prev,
+                  experience: e.target.value,
+                }))
+              }>
+              <option value="">Experience Level</option>
+              {experienceOptions.map((item, idx) => (
+                <option key={idx} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
-
-        {/* ---- export btn -- */}
-
-        {/* ----- Export As---- */}
-
-        <div>
-          <select className="border border-lightgray-100 px-6 py-2 rounded-[7px]  text-[12px] drop ">
-            <option>Export As</option>
-          </select>
-        </div>
       </div>
-
-      {/* ----- all data of candidates ---- */}
-
-     
-        <CandidateData data={candidateData}/>
-      
+      <div className="flex gap-x-4 mb-4">
+        {[
+          { label: "ALL CANDIDATES", value: "" },
+          { label: "Approved", value: "SHORTLISTED" },
+          { label: "Rejected", value: "REJECTED" },
+        ].map((item) => (
+          <button
+            key={item.label}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                status: item.value,
+              }))
+            }
+            className={`px-6 py-2 rounded-lg border text-sm font-semibold transition-all duration-200 ${
+              filters.status === item.value
+                ? "bg-orange-100 text-white-100 border-orange-100"
+                : "bg-white-100 text-black-100 border-black-100"
+            }`}>
+            {item.label}
+          </button>
+        ))}
+      </div>
+      {/* ----- Candidate Data Component ----- */}
+      <CandidateData data={candidateData} jobId={jobId} />
     </div>
   );
 };

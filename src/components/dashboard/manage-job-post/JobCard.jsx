@@ -1,18 +1,20 @@
 import React, { useState } from "react";
-import { GoDotFill } from "react-icons/go";
 import { dateFormatter } from "../../../utils/dateFormatter";
 import { useNavigate } from "react-router";
-
-const JobCard = ({ jobData, token }) => {
+import { toast } from "react-hot-toast";
+const JobCard = ({ jobData }) => {
   const navigate = useNavigate();
-  console.log("JobCard jobData:", jobData);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [selectedStatus, setSelectedStatus] = useState(null);
+  const [selectedStatus, setSelectedStatus] = useState("");
 
-  const handleStatusChange = (newStatus) => {
-    setSelectedStatus(newStatus);
-    setShowConfirm(true);
+  const handleStatusSelect = (e) => {
+    const newStatus = e.target.value;
+    if (newStatus !== "") {
+      setSelectedStatus(newStatus);
+      setShowConfirm(true);
+    }
   };
+  const [currentStatus, setCurrentStatus] = useState(jobData.status);
 
   const confirmStatusChange = async () => {
     try {
@@ -22,7 +24,7 @@ const JobCard = ({ jobData, token }) => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODczNTI2YjVlZWE2MWUyNWM2YmYzODMiLCJyb2xlIjoiSk9CU0VFS0VSIiwiaWF0IjoxNzUyNTk3NTE3LCJleHAiOjE3NTI2ODM5MTd9.lrGlAayGYaJQBPdW_q2rxe9i6rV50DsZSjGExcKZlpI"}`,
+            Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODdlMGE3NDAxM2I3NTEyM2ViNWY5MDQiLCJyb2xlIjoiUkVDUlVJVEVSIiwiaWF0IjoxNzUzMDkwNjc2LCJleHAiOjE3NTMxNzcwNzZ9.7pVxTbOZrAO_v3X1hJLx1OEN3vvmRcfMxvHEGflwNRQ"}`,
           },
           body: JSON.stringify({
             jobId: jobData.id,
@@ -33,129 +35,118 @@ const JobCard = ({ jobData, token }) => {
 
       const data = await response.json();
       if (response.ok) {
-        alert(`Job status updated to ${selectedStatus}`);
-        window.location.reload(); // reload or you can refetch jobs instead
+        toast.success(`Job status updated to ${selectedStatus}`);
+        setCurrentStatus(selectedStatus); // ✅ update local UI
       } else {
-        alert(data.message || "Failed to update job status");
+        toast.error(data.message || "Failed to update job status");
       }
     } catch (err) {
       console.error(err);
-      alert("Something went wrong!");
+      toast.error("Something went wrong!");
     } finally {
       setShowConfirm(false);
-      setSelectedStatus(null);
+      setSelectedStatus("");
     }
   };
 
   const cancelStatusChange = () => {
     setShowConfirm(false);
-    setSelectedStatus(null);
+    setSelectedStatus("");
   };
 
-  const renderStatusActions = () => {
-    if (jobData.status === "REVIEW") return null;
+  const renderStatusDropdown = () => {
+    if (jobData.status === "REVIEW" || jobData.status === "DELETED") {
+      return;
+    }
 
     let options = [];
 
     if (jobData.status === "ACTIVE") {
-      options = ["PAUSED", "DELETED"];
+      options = ["", "PAUSED", "DELETED"];
     } else if (jobData.status === "PAUSED") {
-      options = ["ACTIVE", "DELETED"];
+      options = ["", "ACTIVE", "DELETED"];
     }
 
     return (
-      <div className="flex gap-x-2">
+      <select
+        value=""
+        onChange={handleStatusSelect}
+        className="border rounded px-2 py-1 text-sm bg-white">
         {options.map((status) => (
-          <button
-            key={status}
-            onClick={() => handleStatusChange(status)}
-            className="py-1 px-3 bg-gray-200 rounded hover:bg-gray-300 text-sm">
-            {status}
-          </button>
+          <option key={status} value={status} disabled={status === ""}>
+            {status === "" ? "Change Status" : status}
+          </option>
         ))}
-      </div>
+      </select>
     );
   };
 
   return (
     <div className="border border-lightgray-200 rounded-[10px] py-4 px-4 flex flex-col gap-y-8 justify-between text-lightgray-text-3">
-      {/* ----- top part ---- */}
+      {/* Top Part */}
       <div className="flex flex-col gap-y-4">
-        {/* ----- top 1 ---- */}
         <div className="flex justify-between">
-          {/* ----- left side ---- */}
+          {/* Left Info */}
           <div className="flex flex-col gap-y-1 capitalize">
             <h2 className="text-lg font-semibold text-black-100">
               {jobData.role}
             </h2>
 
-            {/* <div className="flex gap-x-2 items-center">
-              <span>{jobData.workMode}</span>
-              <p className="flex items-center gap-x-1">
-                <span className="text-[10px]">
-                  <GoDotFill />
-                </span>
-                <span>{`${jobData.country}`}</span>
-              </p>
-
-              <p className="flex items-center gap-x-1">
-                <span className="text-[10px]">
-                  <GoDotFill />
-                </span>
-                <span>{`${jobData.minSalary} - ${jobData.maxSalary} + ${jobData.equity}`}</span>
-              </p>
-            </div> */}
-            <div class="font-sans text-gray-800 p-4">
-              <div class="flex flex-wrap items-center justify-start gap-x-8 gap-y-2">
-                <div class="flex items-center">
-                  <span class="font-bold mr-2">Exp -</span>
+            <div className="font-sans text-gray-800">
+              <div className="flex flex-wrap items-center justify-start gap-x-8 gap-y-2">
+                <div className="flex items-center">
+                  <span className="font-bold mr-2">Exp -</span>
                   <span>{jobData.workExperience}</span>
                 </div>
 
-                <div class="flex items-center">
-                  <span class="font-bold mr-2">Salary:</span>
+                <div className="flex items-center">
+                  <span className="font-bold mr-2">Salary:</span>
                   <span>
                     {jobData.minSalary} - {jobData.maxSalary}
                   </span>
                 </div>
 
-                <div class="flex items-center">
-                  <span class="font-bold mr-2">Equity:</span>
+                <div className="flex items-center">
+                  <span className="font-bold mr-2">Equity:</span>
                   <span>{jobData.equity}</span>
                 </div>
 
-                <div class="flex items-center">
-                  <span class="font-bold mr-2">Work Mode -</span>
+                <div className="flex items-center">
+                  <span className="font-bold mr-2">Work Mode -</span>
                   <span>{jobData.workMode}</span>
                 </div>
 
-                <div class="flex items-center">
-                  <span class="font-bold mr-2">Work Type -</span>
+                <div className="flex items-center">
+                  <span className="font-bold mr-2">Work Type -</span>
                   <span>{jobData.workType}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* --- right side ---- */}
-          <div className="flex gap-x-4 capitalize items-center">
+          {/* Right Info */}
+          <div className="flex flex-col gap-1 items-end">
             <span
-              className={`text-[15px] text-white-100 py-[2px] px-2 w-max h-max rounded-[16px]
-                ${jobData.status === "ACTIVE" ? "bg-green-600" : "bg-red-600"}
-              `}>
-              {jobData.status}
+              className={`text-[15px] text-white py-[2px] px-2 rounded-[16px] w-max
+    ${
+      currentStatus === "ACTIVE"
+        ? "bg-green-600"
+        : currentStatus === "PAUSED"
+        ? "bg-yellow-600"
+        : "bg-red-600"
+    }`}>
+              {currentStatus}
             </span>
+
             <span className="text-sm">{dateFormatter(jobData.datePosted)}</span>
           </div>
         </div>
 
-        {/* ----- top 2 ---- */}
-        <p>{`Applicants Applied: ${jobData.applicantId.length}`}</p>
+        <p>{`Applicants Applied: ${jobData?.applicantId?.length || 0}`}</p>
       </div>
 
-      {/* ---- bottom part ----- */}
+      {/* Bottom Part */}
       <div className="flex justify-between items-center">
-        {/* ----- left side --- */}
         <div className="flex gap-x-10 font-normal">
           <span>
             {`Published on: ${jobData.datePosted
@@ -165,19 +156,25 @@ const JobCard = ({ jobData, token }) => {
           </span>
         </div>
 
-        {/* ---- right side ---- */}
         <div className="flex gap-x-6 items-center text-black-100">
-          {renderStatusActions()}
+          {/* ✅ Dropdown Selector */}
+          {renderStatusDropdown()}
 
           <button
-            onClick={() => navigate("/dashboard/candidate-database")}
+            onClick={() =>
+              navigate("/dashboard/candidate-database", {
+                state: { jobId: jobData.id }, // replace with actual jobId variable
+              })
+            }
             className="py-1 px-4 cta-btn font-semibold">
             Find Talent
           </button>
 
           <button
             onClick={() =>
-              navigate(`/dashboard/manage-posted-jobs/${jobData.id}/responses`)
+              navigate("/dashboard/manage-posted-jobs/responses", {
+                state: { applicantIds: jobData.applicantId },
+              })
             }
             className="py-1 px-4 cta-btn font-semibold">
             Check Responses
@@ -185,7 +182,7 @@ const JobCard = ({ jobData, token }) => {
         </div>
       </div>
 
-      {/* Confirm popup */}
+      {/* Confirm Modal */}
       {showConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded shadow flex flex-col gap-y-4 w-[300px]">

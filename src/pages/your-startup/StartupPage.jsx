@@ -43,8 +43,15 @@ const schema = Yup.object().shape({
 
 // Add this after useForm
 
-const COMPANY_STAGES = ["Idea Stage", "MVP Ready", "Product Launched", "Revenue Generating", "Growth Stage" , "Funded"];
-const COMPANY_SIZES = ["1-5", "5-10", "11-50" , "50-100" , "100+"];
+const COMPANY_STAGES = [
+  "Idea Stage",
+  "MVP Ready",
+  "Product Launched",
+  "Revenue Generating",
+  "Growth Stage",
+  "Funded",
+];
+const COMPANY_SIZES = ["1-5", "5-10", "11-50", "50-100", "100+"];
 const COMPANY_TYPES = [
   { value: "edtech", label: "EdTech" },
   { value: "healthtech", label: "HealthTech" },
@@ -446,7 +453,9 @@ const StartupPage = () => {
                   {" "}
                   <option value="">Select...</option>
                   {COMPANY_TYPES.map((t, idx) => (
-                    <option key={idx} value={t.value}>{t.label}</option>
+                    <option key={idx} value={t.value}>
+                      {t.label}
+                    </option>
                   ))}
                 </select>
 
@@ -527,12 +536,20 @@ const StartupPage = () => {
             )}
 
             {companyData?.data && !isEditing && (
-              <button
-                type="button"
-                onClick={handleNext}
-                className="px-4 py-2 cta-btn">
-                Save & Next to Hire
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="px-4 py-2 cta-btn">
+                  Save & Next to Hire
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/your-startup/preview")}
+                  className="px-4 py-2 cta-btn">
+                  Preview Company
+                </button>
+              </>
             )}
           </div>
         </div>

@@ -198,8 +198,8 @@ export const recruiterSidebarData = [
 
   {
     title: "Job Center",
-    path: "/job-center",
-    valueMatch: ["/job-center"],
+    path: "/dashboard/manage-posted-jobs",
+    valueMatch: ["/dashboard/manage-posted-jobs"],
     icon: MdOutlineWork,
     dropdown: [
       // {

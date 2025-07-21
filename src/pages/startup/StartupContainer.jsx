@@ -106,7 +106,7 @@ const StartupContainer = () => {
   };
 
   const applyHandler = (jobId) => {
-    if (alreadyApplied) {
+    if (!alreadyApplied) {
       return toast.error("You already applied for this job");
     }
     setIsApplyId(jobId);

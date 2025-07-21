@@ -1,15 +1,11 @@
 import React from "react";
-import candidate from "../../../assets/candidate.png";
 import { GoDotFill } from "react-icons/go";
 import { TbMessageFilled } from "react-icons/tb";
 import { useNavigate } from "react-router";
 
-const ResponseCard = ({
-  responseData,
-  onStatusChange,
-  isCheckResponse = false,
-}) => {
+const ResponseCard = ({ responseData, onStatusChange }) => {
   const navigate = useNavigate();
+  console.log("job idssss ------------------------", responseData.id);
   return (
     <div className="border border-lightgray-200 rounded-[10px] py-8 px-8 bg-white-100 flex flex-col gap-y-6">
       {/* --------- profile and basic details ----- */}
@@ -20,8 +16,8 @@ const ResponseCard = ({
 
           <div className="w-[45px] h-[45px] rounded-full">
             <img
-              src={candidate}
-              alt="candidate"
+              src={responseData.profilePic}
+              alt="Img"
               className="w-full h-full object-cover rounded-full"
             />
           </div>
@@ -45,7 +41,7 @@ const ResponseCard = ({
               </p>
 
               <span className="text-sm font-medium text-orange-200">
-                Open to work
+                {responseData.activelyLooking}
               </span>
             </div>
           </div>
@@ -53,7 +49,7 @@ const ResponseCard = ({
 
         {/* ---------- ai Fit Score ----- */}
         <p className="text-lg text-lightgray-text-2 font-medium">
-          <span className="text-green-600 font-bold">70% </span>
+          <span className="text-green-600 font-bold">N/A </span>
           AI Fit Score
         </p>
       </div>
@@ -90,8 +86,7 @@ const ResponseCard = ({
           <p>Portfolio Link:</p>
           <a
             href="/"
-            className="text-[11px] text-lightgray-text-2 font-medium underline"
-          >
+            className="text-[11px] text-lightgray-text-2 font-medium underline">
             {responseData.portfolioLink}
           </a>
         </div>
@@ -121,8 +116,7 @@ const ResponseCard = ({
           <p>Resume:</p>
           <a
             href="/"
-            className="text-[11px] text-lightgray-text-2 font-medium underline"
-          >
+            className="text-[11px] text-lightgray-text-2 font-medium underline">
             {responseData.resume}
           </a>
         </div>
@@ -140,63 +134,48 @@ const ResponseCard = ({
       {/* ----- all btns and chat option ----- */}
 
       <div className="flex justify-end gap-x-6 items-center">
-        <span
+        {/* <span
           onClick={() => navigate("/chat")}
-          className="text-4xl text-black-100 cursor-pointer"
-        >
+          className="text-4xl text-black-100 cursor-pointer">
           <TbMessageFilled />
-        </span>
-
-        {isCheckResponse ? (
+        </span> */}
+        {responseData.jobStatus === "APPLIED" ? (
           <div className="flex gap-x-6 items-center text-base font-semibold">
             <button
               onClick={() => onStatusChange(responseData.id, "shortlisted")}
-              className={`border  text-center rounded-[6px] py-2 px-6  hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300
-                ${
-                  responseData.selectionStatus === "shortlisted"
-                    ? "bg-orange-100 border-orange-100 text-white-100"
-                    : "bg-white-100 border-black-100 text-black-100"
-                }
-                `}
-            >
-              {responseData.selectionStatus === "shortlisted"
+              className={`border text-center rounded-[6px] py-2 px-6 hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300
+        ${
+          responseData.jobStatus === "shortlisted"
+            ? "bg-orange-100 border-orange-100 text-white-100"
+            : "bg-white-100 border-black-100 text-black-100"
+        }
+      `}>
+              {responseData.jobStatus === "shortlisted"
                 ? "Shortlisted"
                 : "Shortlist"}
             </button>
 
             <button
               onClick={() => onStatusChange(responseData.id, "rejected")}
-              className={`border  text-center rounded-[6px]  py-2 px-6  hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300
-                ${
-                  responseData.selectionStatus === "rejected"
-                    ? "bg-orange-100 border-orange-100 text-white-100"
-                    : "bg-white-100 border-black-100 text-black-100"
-                }
-                `}
-            >
-              {responseData.selectionStatus === "rejected"
-                ? "Rejected"
-                : "Reject"}
+              className={`border text-center rounded-[6px] py-2 px-6 hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300
+        ${
+          responseData.jobStatus === "rejected"
+            ? "bg-orange-100 border-orange-100 text-white-100"
+            : "bg-white-100 border-black-100 text-black-100"
+        }
+      `}>
+              {responseData.jobStatus === "rejected" ? "Rejected" : "Reject"}
             </button>
           </div>
         ) : (
           <div className="flex gap-x-6 items-center text-base font-semibold">
             <button
-              onClick={() => onStatusChange()}
-              className={`border  text-center rounded-[6px] py-2 px-6  hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300
-                
-                `}
-            >
-              Approve
-            </button>
-
-            <button
-              onClick={() => onStatusChange()}
-              className={`border  text-center rounded-[6px]  py-2 px-6  hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300
-              
-                `}
-            >
-              Not Interested
+              className={`border text-center rounded-[6px] py-2 px-6 hover:bg-orange-100 hover:border-orange-100 hover:text-white-100 transition-all duration-300`}>
+              {responseData.jobStatus === "SHORTLISTED"
+                ? "APPROVED"
+                : responseData.jobStatus === "REJECTED"
+                ? "REJECTED"
+                : "N/A"}
             </button>
           </div>
         )}

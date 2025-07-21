@@ -4,19 +4,16 @@ import { jobData } from "../data/jobs-data";
 import Select, { components } from "react-select";
 import SingleJobCard from "../components/jobs/SingleJobCard";
 import StartupJobCard from "../components/jobs/StartupJobCard";
-import { useSelector , useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { setCompanyTab } from "../redux/slices/handleSlice";
 import { startupData } from "../data/startup-data";
 import { useParams } from "react-router";
 import { useNavigate } from "react-router";
 import { Outlet } from "react-router";
 
-
-
 const Jobs = () => {
-
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   // const [selectedTab, setSelectedTab] = useState("popular");
   const { sidebarOpen, companyTab } = useSelector((state) => state.handle);
 
@@ -27,9 +24,6 @@ const Jobs = () => {
   //     dispatch(setCompanyTab("startup"));
   //   }
   // }, []);
-
-
-  
 
   const [filters, setFilters] = useState({
     remoteOnly: false,
@@ -52,10 +46,8 @@ const Jobs = () => {
   //   )
   //     return false;
 
-
   const filteredJobs = jobData.filter((job) => {
-
-      if (job.category !== companyTab) return false;
+    if (job.category !== companyTab) return false;
     if (filters.remoteOnly && !job.isRemote) return false;
     // if (filters.easyApply && !job.easyApply) return false;
     if (filters.salary) {
@@ -92,7 +84,6 @@ const Jobs = () => {
 
     return true;
   });
-
 
   const category = [
     {
@@ -152,7 +143,7 @@ const Jobs = () => {
   ];
 
   const skillOptions = [
-    { value: "Figma", label: "Figma" },
+    { value: "Figmasss", label: "Figma" },
     { value: "React", label: "React" },
     { value: "JavaScript", label: "JavaScript" },
     { value: "UI Design", label: "UI Design" },
@@ -163,11 +154,10 @@ const Jobs = () => {
     { value: "2 - 4 years", label: "2 - 4 years" },
   ];
 
-
   const customStyles = {
     option: (provided, state) => ({
       ...provided,
-    
+
       fontSize: "14px",
       backgroundColor: state.isSelected
         ? "white" // Removes the blue background
@@ -220,8 +210,7 @@ const Jobs = () => {
     <div
       className={`w-full h-full  bg-offwhite-bg pb-12
       ${sidebarOpen ? "" : ""}
-    `}
-    >
+    `}>
       {/* setSelectedTab(item.value) */}
       {/* --------- tabs ------ */}
 
@@ -229,18 +218,17 @@ const Jobs = () => {
         {category.map((item, idx) => (
           <button
             key={idx}
-            onClick={() =>{ 
+            onClick={() => {
               dispatch(setCompanyTab(item.value));
-              navigate(item.path)
-            } }
+              navigate(item.path);
+            }}
             className={` border-b-4
                      ${
                        item.value === companyTab
                          ? "border-orange-100"
                          : "border-white"
                      }
-                    `}
-          >
+                    `}>
             {item.title}
           </button>
         ))}
@@ -251,12 +239,10 @@ const Jobs = () => {
       <div
         className={`  flex justify-center flex-wrap gap-x-10 gap-y-6  py-10 pr-2
           ${sidebarOpen ? "w-[96%] pl-8 " : "w-[88%] pl-2"}
-          `}
-      >
+          `}>
         <button
           disabled
-          className="border border-lightgray-100 rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans"
-        >
+          className="border border-lightgray-100 rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px] font-sans">
           All filters
         </button>
 
@@ -273,8 +259,7 @@ const Jobs = () => {
                   ? "bg-orange-100 text-white-100"
                   : "bg-white-100 text-lightgray-text"
               } 
-              `}
-          >
+              `}>
             Remote Only
           </button>
 
@@ -297,8 +282,7 @@ const Jobs = () => {
               `}
             onChange={(e) =>
               setFilters((prev) => ({ ...prev, salary: e.target.value }))
-            }
-          >
+            }>
             <option value="">Salary Range</option>
             {salary.map((item, idx) => (
               <option key={idx} value={item.value}>
@@ -313,8 +297,7 @@ const Jobs = () => {
             className={`border border-lightgray-100 cursor-pointer rounded-[7px]  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
             onChange={(e) =>
               setFilters((prev) => ({ ...prev, experience: e.target.value }))
-            }
-          >
+            }>
             <option value="">Experience Level</option>
             {experienceOptions.map((item, idx) => (
               <option key={idx} value={item.value}>
@@ -356,8 +339,7 @@ const Jobs = () => {
             className={`border border-lightgray-100 rounded-[7px] cursor-pointer  bg-white-100 py-2 px-4 text-lightgray-text font-semibold text-[12px]  font-sans`}
             onClick={(e) =>
               setFilters((prev) => ({ ...prev, companyRating: e.target.value }))
-            }
-          >
+            }>
             <option value="">Company Rating</option>
             {companyRating.map((item, idx) => (
               <option key={idx} value={item.value}>
@@ -410,12 +392,8 @@ const Jobs = () => {
           
             ${sidebarOpen ? "w-[96%]  " : "w-[88%] "}
           
-          `}
-      >
-        
-     <Outlet/>
-
-      
+          `}>
+        <Outlet />
       </div>
     </div>
   );
