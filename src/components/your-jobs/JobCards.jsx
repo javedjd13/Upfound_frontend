@@ -9,9 +9,8 @@ import { BsExclamationLg } from "react-icons/bs";
 import { IoIosClose } from "react-icons/io";
 
 const JobCards = ({ data, savedJob }) => {
-  const [saveStartup, setSaveStartup] = useState(
-    false
-  );
+  console.log("data checkkhi", data);
+  const [saveStartup, setSaveStartup] = useState(false);
 
   const handleSave = () => {
     setSaveStartup(!saveStartup);
@@ -19,8 +18,6 @@ const JobCards = ({ data, savedJob }) => {
   };
 
   console.log("data of applied jobs : ", data);
-
-  
 
   return (
     <div className="border-[0.5px] border-lightgray-100 rounded-[20px] bg-white-100 card-shadow w-full p-4 flex flex-col gap-y-4 min-h-[160px]">
@@ -64,8 +61,7 @@ const JobCards = ({ data, savedJob }) => {
           {savedJob ? (
             <span
               onClick={handleSave}
-              className="text-2xl curosor-pointer text-lightgray-text"
-            >
+              className="text-2xl curosor-pointer text-lightgray-text">
               {saveStartup ? <IoBookmark /> : <IoBookmarkOutline />}
             </span>
           ) : (
@@ -80,17 +76,16 @@ const JobCards = ({ data, savedJob }) => {
                     : "bg-red-600 "
                 }
 
-                `}
-              >
+                `}>
                 <span>
-                  {data?.jobId?.jobStatus?.toLowerCase() === "review"
+                  {data?.jobStatus?.toLowerCase() === "review"
                     ? "Applied"
-                    : data?.jobId?.jobStatus}
+                    : data?.jobStatus}
                 </span>
                 <span className=" text-xl">
-                  {data?.jobId?.jobStatus?.toLowerCase() === "review" ? (
+                  {data?.jobStatus?.toLowerCase() === "review" ? (
                     <span> </span>
-                  ) : data?.jobId?.jobStatus?.toLowerCase() === "review" ? (
+                  ) : data?.jobStatus?.toLowerCase() === "review" ? (
                     <BsExclamationLg />
                   ) : (
                     <IoIosClose />

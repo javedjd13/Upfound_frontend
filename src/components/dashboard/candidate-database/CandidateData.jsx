@@ -28,6 +28,7 @@ const CandidateData = ({ data, jobId }) => {
       );
 
       toast.success("Candidate status updated!");
+      window.location.reload();
       console.log("Candidate status updated:", response.data);
     } catch (error) {
       console.error("Error updating status:", error);

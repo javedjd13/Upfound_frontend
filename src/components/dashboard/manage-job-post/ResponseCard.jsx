@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 
 const ResponseCard = ({ responseData, onStatusChange }) => {
   const navigate = useNavigate();
-  console.log("job idssss ------------------------", responseData.id);
+  console.log("job idssss ------------------------", responseData);
   return (
     <div className="border border-lightgray-200 rounded-[10px] py-8 px-8 bg-white-100 flex flex-col gap-y-6">
       {/* --------- profile and basic details ----- */}

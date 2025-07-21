@@ -27,8 +27,9 @@ const JobApplicantsRecruiter = () => {
         );
 
         const { data } = response.data;
+        console.log("=====================", data);
         const formattedData = data.map((applicant) => {
-          const profile = applicant.profile?.[0] || {};
+          const profile = applicant.profile || {};
           const documents = applicant.documents || [];
           const latestResume = documents.find(
             (doc) => doc.documnetType === "RESUME"
