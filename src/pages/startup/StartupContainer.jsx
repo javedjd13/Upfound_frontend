@@ -5,7 +5,7 @@ import { useParams } from "react-router";
 import { Outlet } from "react-router";
 import { useNavigate, useLocation } from "react-router";
 import { useState } from "react";
-import ApplyModal from "../../components/modals/ApplyModal";
+import ApplyModal from "../../components/modals/applyModal";
 import CompleteProfile from "../../components/modals/CompleteProfile";
 import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
@@ -13,6 +13,7 @@ import { useGetStartupDetailsByIdQuery } from "../../redux/apis/jobApi";
 import Loader from "../../components/common/Loader";
 import { formatExperience } from "../../utils/formatExperience";
 import { useGetAppliedJobsQuery } from "../../redux/apis/jobApi";
+import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 
 const StartupContainer = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const StartupContainer = () => {
   const { sidebarOpen } = useSelector((state) => state.handle);
 
   const { startupId, jobId } = useParams();
+
   const { data, isLoading: startupLoading } =
     useGetStartupDetailsByIdQuery(startupId);
   const singleStartupData = data?.data;
@@ -28,7 +30,13 @@ const StartupContainer = () => {
   const { data: applyJobData, isLoading: applyLoading } =
     useGetAppliedJobsQuery();
 
-  const isLoading = startupLoading || applyLoading;
+  const { data: jobseekerProfile, isLoading: profileLoading } =
+    useGetJobseekerProfileQuery();
+
+  const isLoading = startupLoading || applyLoading || profileLoading;
+  const profileData = jobseekerProfile?.data;
+
+  // console.log("startup data : ", singleStartupData);
 
   const tabs = [
     {
@@ -50,7 +58,7 @@ const StartupContainer = () => {
 
   const [activeTab, setActiveTab] = useState("overview");
   const [jobData, setJobData] = useState(null);
-  const [isApplyId, setIsApplyId] = useState("");
+  const [isApplyOpen, setIsApplyOpen] = useState(false);
   // const [applyQuestion, setApplyQuestion] = useState([]);
   const [completeProfile, setCompleteProfile] = useState(false);
 
@@ -105,13 +113,19 @@ const StartupContainer = () => {
     }
   };
 
-  const applyHandler = (jobId) => {
-    if (!alreadyApplied) {
+  console.log("profile details : ", profileData);
+
+  const applyHandler = () => {
+    if (alreadyApplied) {
       return toast.error("You already applied for this job");
     }
-    setIsApplyId(jobId);
-    if ("profile logic here") {
-      setIsApplyId(jobId);
+    if (
+      profileData?.bio &&
+      profileData?.documentUrl &&
+      profileData?.activelyLooking &&
+      profileData?.nextJobGoals
+    ) {
+      setIsApplyOpen(true);
     } else {
       setCompleteProfile(true);
     }
@@ -173,7 +187,7 @@ const StartupContainer = () => {
               {/* ----- share or apply btn ----- */}
               {jobId ? (
                 <button
-                  onClick={() => applyHandler(jobId)}
+                  onClick={() => applyHandler()}
                   className={` py-2 px-4 
                     ${
                       alreadyApplied
@@ -194,7 +208,8 @@ const StartupContainer = () => {
               {/* ------ save btn ----- */}
               {/* <button
                 onClick={saveHandle}
-                className="border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300">
+                className="border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300"
+              >
                 Save
               </button> */}
             </div>
@@ -236,12 +251,8 @@ const StartupContainer = () => {
         </div>
       </div>
 
-      {isApplyId && (
-        <ApplyModal
-          isApplyId={isApplyId}
-          jobData={jobData}
-          onClose={() => setIsApplyId("")}
-        />
+      {isApplyOpen && (
+        <ApplyModal jobData={jobData} onClose={() => setIsApplyOpen(false)} />
       )}
 
       {completeProfile && (

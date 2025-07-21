@@ -5,22 +5,17 @@ import { dateFormatter } from "../../utils/dateFormatter";
 import { useNavigate } from "react-router";
 import { formatExperience } from "../../utils/formatExperience";
 import CompleteProfile from "../modals/CompleteProfile";
+import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 
-const SingleJobCard = ({ data, startupData }) => {
+const SingleJobCard = ({ data }) => {
   const navigate = useNavigate();
-   const [completeProfile, setCompleteProfile] = useState(false);
-  // const startupDataBasedOnJob = startupData.filter((startup) =>
-  //   startup.jobs.some((job) => job.id === data.id)
-  // )[0];
+  const [completeProfile, setCompleteProfile] = useState(false);
 
-  // console.log("Filtered Startup Data:", startupDataBasedOnJob);
+  // console.log("data in single job card : ", data);
 
-  // console.log("data in card : ", data);
+  const { data: jobseekerProfile } = useGetJobseekerProfileQuery();
 
-  //here first we call jobseekr api to check profile data is presnet or not
-  const profile = "";
-
-
+  const profileData = jobseekerProfile?.data;
 
   const companyDetails = data?.companyId;
 
@@ -38,7 +33,7 @@ const SingleJobCard = ({ data, startupData }) => {
             <div className="flex gap-x-4  items-center ">
               {/* ----- company logo ---- */}
 
-              <div className="w-[80px] h-[80px] ">
+              <div className="w-[80px] h-[80px] bg-lightgray-200 rounded-[3px]">
                 <img
                   src={
                     companyDetails?.companyPic
@@ -131,11 +126,27 @@ const SingleJobCard = ({ data, startupData }) => {
           <span className="font-bold text-green-500">70%</span> AI Fit Score
         </p> */}
 
-        {!profile && (
+        {/* {!profile && (
           <button
             onClick={() => setCompleteProfile(true)}
             className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300"
           >
+            Check your AI fit score
+          </button>
+        )} */}
+
+        {profileData?.bio &&
+        profileData?.documentUrl &&
+        profileData?.activelyLooking &&
+        profileData?.nextJobGoals ? (
+          <p className="text-lightgray-text">
+            {/* Here we write AI fit score */}
+            <span className="font-bold text-green-500">70%</span> AI Fit Score
+          </p>
+        ) : (
+          <button
+            onClick={() => setCompleteProfile(true)}
+            className="px-4 py-2 bg-orange-200 text-white-100 text-base flex justify-center items-center font-semibold rounded-2xl hover:scale-105 transition-200 duration-300">
             Check your AI fit score
           </button>
         )}
@@ -144,11 +155,7 @@ const SingleJobCard = ({ data, startupData }) => {
           className="font-bold text-orange-100 underline cursor-pointer"
           onClick={() =>
             navigate(`/startups/${companyDetails?._id}/jobs/${data?._id}`)
-          }
-          // onClick={() =>
-          //   navigate(`/startups/${startupDataBasedOnJob.id}/jobs/${data.id}`)
-          // }
-        >
+          }>
           View Details
         </span>
       </div>
