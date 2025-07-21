@@ -7,7 +7,11 @@ import { toast } from "react-hot-toast";
 const CandidateData = ({ data, jobId }) => {
   const location = useLocation();
   const pathname = location.pathname;
+  const persistRoot = localStorage.getItem("persist:root");
+  const parsedRoot = JSON.parse(persistRoot);
+  const authData = JSON.parse(parsedRoot.auth); // "auth" itself is a stringified object
 
+  const token = authData.token;
   const handleCandidate = async (id, newStatus) => {
     console.log("id", id, newStatus);
     let apiUrl = "";
@@ -31,7 +35,7 @@ const CandidateData = ({ data, jobId }) => {
     try {
       const response = await axios.post(apiUrl, requestBody, {
         headers: {
-          Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODdlMGE3NDAxM2I3NTEyM2ViNWY5MDQiLCJyb2xlIjoiUkVDUlVJVEVSIiwiaWF0IjoxNzUzMDkwNjc2LCJleHAiOjE3NTMxNzcwNzZ9.7pVxTbOZrAO_v3X1hJLx1OEN3vvmRcfMxvHEGflwNRQ"}`,
+          Authorization: `Bearer ${token}`,
         },
       });
 

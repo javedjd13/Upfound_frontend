@@ -6,7 +6,11 @@ const JobCard = ({ jobData }) => {
   const navigate = useNavigate();
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState("");
+  const persistRoot = localStorage.getItem("persist:root");
+  const parsedRoot = JSON.parse(persistRoot);
+  const authData = JSON.parse(parsedRoot.auth); // "auth" itself is a stringified object
 
+  const token = authData.token;
   const handleStatusSelect = (e) => {
     const newStatus = e.target.value;
     if (newStatus !== "") {
@@ -24,7 +28,7 @@ const JobCard = ({ jobData }) => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODdlMGE3NDAxM2I3NTEyM2ViNWY5MDQiLCJyb2xlIjoiUkVDUlVJVEVSIiwiaWF0IjoxNzUzMDkwNjc2LCJleHAiOjE3NTMxNzcwNzZ9.7pVxTbOZrAO_v3X1hJLx1OEN3vvmRcfMxvHEGflwNRQ"}`,
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
             jobId: jobData.id,
