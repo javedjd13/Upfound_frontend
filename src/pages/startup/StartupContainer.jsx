@@ -36,7 +36,7 @@ const StartupContainer = () => {
   const isLoading = startupLoading || applyLoading || profileLoading;
   const profileData = jobseekerProfile?.data;
 
-  // console.log("startup data : ", singleStartupData);
+  console.log("startup data : ", singleStartupData);
 
   const tabs = [
     {
@@ -199,7 +199,7 @@ const StartupContainer = () => {
                 </button>
               ) : (
                 <button
-                  disabled={!jobData}
+                  // disabled={!jobData }
                   onClick={shareHandle}
                   className={`border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max 
                     ${

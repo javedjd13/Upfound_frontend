@@ -24,18 +24,24 @@ const StartupJobs = () => {
        return (
          <div className="">
            {startupId && jobId ? (
-             <JobDescription setActiveTab={setActiveTab} startup={singleStartupData} />
+             <JobDescription
+               setActiveTab={setActiveTab}
+               startup={singleStartupData}
+             />
            ) : (
              <div className=" flex gap-x-8 justify-between relative">
                {/* ------- filter box ----- */}
 
-
                {/* ----- center part ----- */}
 
-               <div className="w-[60%] flex flex-col  overflow-hidden">
-                 {jobs.map((job, idx) => (
-                     <JobCards key={idx} jobData={job}/>
-                 ))}
+               <div className="w-[60%] flex flex-col  overflow-hidden ">
+                 {jobs?.length > 0 ? (
+                   jobs.map((job, idx) => <JobCards key={idx} jobData={job} />)
+                 ) : (
+                   <div className="h-[200px] flex justify-center items-center font-semibold ">
+                     <p>No Jobs Available</p>
+                   </div>
+                 )}
                </div>
 
                {/* ----- about part ----- */}
@@ -54,7 +60,17 @@ const StartupJobs = () => {
 
                    {/* ------ websites --- */}
 
-                   <WebsiteCard data={singleStartupData} isBorder={false} isPadding={false} />
+                   {
+                      singleStartupData?.websiteLink ||
+                      singleStartupData?.socialLink?.length > 0 ? (
+                        <WebsiteCard
+                          data={singleStartupData}
+                          isBorder={false}
+                          isPadding={false}
+                        />
+                      ) : null
+                   }
+
                    {/* <div className="flex flex-col gap-y-3">
                      <div className="flex flex-col gap-y-2">
                        <h2 className="text-base font-semibold text-lightgray-text">

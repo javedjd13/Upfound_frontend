@@ -7,7 +7,7 @@ import WebsiteCard from '../../components/startup/WebsiteCard';
 const CompanyOverview = () => {
 
   const { singleStartupData ,  setActiveTab  } = useOutletContext();
-
+ console.log("single startup data in overview: ", singleStartupData);
   return (
     <div className="flex gap-x-8 justify-between">
       {/* ------ company details ----- */}
@@ -25,18 +25,15 @@ const CompanyOverview = () => {
           <h2 className="text-base font-medium">Open Roles</h2>
 
           {/* ---- all listing roles ---- */}
-
-          <div className="flex flex-col gap-y-2 w-full">
-            {singleStartupData?.jobIds?.map((item, idx) => (
-              <OpenRoles
-                key={idx}
-                companyData={singleStartupData}
-                data={item}
-                setActiveTab={setActiveTab}
-                // setOpenJobsDescription = {setOpenJobsDescription}
-              />
-            ))}
-          </div>
+          {singleStartupData?.jobIds?.length > 0 ? (
+            <div className="flex flex-col gap-y-2">
+              {singleStartupData?.jobIds?.map((item, idx) => (
+                <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-lightgray-text ">No open roles available</p>
+          )}
         </div>
       </div>
 
@@ -75,12 +72,21 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Funding Details:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {singleStartupData?.fundingDetails ? singleStartupData?.fundingDetails : " -"}
+              {singleStartupData?.fundingDetails
+                ? singleStartupData?.fundingDetails
+                : " -"}
             </span>
           </div>
         </div>
 
-        <WebsiteCard data={singleStartupData} />
+        {singleStartupData?.websiteLink ||
+        singleStartupData?.socialLink?.length > 0 ? (
+          <WebsiteCard
+            data={singleStartupData}
+            isBorder={true}
+            isPadding={true}
+          />
+        ) : null}
       </div>
     </div>
   );

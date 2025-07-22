@@ -49,7 +49,7 @@ const Layout = () => {
 
       {/*  Main layout container */}
       <div
-        className={`flex mt-14 pt-4 gap-x-${
+        className={`flex mt-14 pt-4  gap-x-${
           isCommunityPage
             ? "2"
             : isJobPage || isStartupPage || isRecruiterHeaderPage
