@@ -8,9 +8,6 @@ const CompanyOverview = () => {
 
   const { singleStartupData ,  setActiveTab  } = useOutletContext();
 
-  console.log("COmpany overviw mei : ", singleStartupData);
-
-
   return (
     <div className="flex gap-x-8 justify-between">
       {/* ------ company details ----- */}

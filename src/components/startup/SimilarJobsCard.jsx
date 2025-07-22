@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router';
 
 const SimilarJobsCard = ({idx , data , startupData}) => {
 
-  console.log("data in similar jobs :", data)
+  // console.log("data in similar jobs :", data)
 
   const navigate = useNavigate();
 

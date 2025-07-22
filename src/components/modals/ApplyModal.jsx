@@ -365,6 +365,11 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
 
       toast.success("Application Submitted Successfully");
       setStatus("submitted");
+
+          setTimeout(() => {
+            navigate("/my-applications");
+          }, 1100); 
+
     } catch (err) {
       console.error(err);
       setError((prev) => ({ ...prev, submit: "Submission failed." }));

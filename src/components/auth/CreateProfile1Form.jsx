@@ -26,7 +26,7 @@ const CreateProfile1Form = () => {
   };
 
   return (
-    <div className="w-full flex flex-col items-center gap-y-8">
+    <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 px-14 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
       {/* <button
         className="cta-btn"
         onClick={() => {

@@ -1,17 +1,24 @@
 import React, { useState } from "react";
 import companyLogo from "../../assets/company.png";
-import { IoBookmark } from "react-icons/io5";
-import { IoBookmarkOutline } from "react-icons/io5";
+// import { IoBookmark } from "react-icons/io5";
+// import { IoBookmarkOutline } from "react-icons/io5";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useNavigate } from "react-router";
+import { startupTypeOptions } from "../../data/jobs-data";
 
 const StartupJobCard = ({ data }) => {
   const navigate = useNavigate();
   // const [saveStartup, setSaveStartup] = useState(true);
 
-  console.log("Startup k data : ", data);
+  // console.log("Startup k data : ", data);
 
   // const year = 2024;
+
+  const companyType = startupTypeOptions.find(
+    (option) => option.value === data?.companyType
+  )?.label;
+
+
 
   return (
     <div className="min-h-[234px] py-4 px-4 rounded-[20px] border border-lightgray-100 flex flex-col gap-y-4 justify-between bg-white-100 ">
@@ -25,11 +32,11 @@ const StartupJobCard = ({ data }) => {
           <div className="flex gap-x-4  items-center">
             {/* ----- company logo ---- */}
 
-            <div className="w-[80px] h-[80px] ">
+            <div className="w-[80px] h-[80px] bg-lightgray-200 rounded-[6px]">
               <img
                 src={data?.companyPic || companyLogo}
                 alt={data?.name}
-                className="w-full h-full aspect-square object-cover rounded-[3px]"
+                className="w-full h-full aspect-square object-cover rounded-[6px]"
               />
             </div>
 
@@ -37,9 +44,9 @@ const StartupJobCard = ({ data }) => {
 
             <div className="flex flex-col  text-black-100">
               <h1 className="text-[26px] font-medium ">{data?.name}</h1>
-              <h2 className="text-base font-medium capitalize">{data?.companyType}</h2>
+              <h2 className="text-xl font-medium capitalize">{companyType ? companyType : data?.companyType}</h2>
               {/* <h2 className="text-base font-medium text-lightgray-text">{`${data.city}, ${data.country}`}</h2> */}
-              <h2 className="text-base font-medium text-lightgray-text">
+              <h2 className="text-lg font-medium text-lightgray-text">
                 {data?.location}
               </h2>
             </div>
@@ -48,7 +55,7 @@ const StartupJobCard = ({ data }) => {
 
         {/* ----- menu options ----- */}
 
-        <div className=" flex gap-x-4 cursor-pointer">
+        {/* <div className=" flex gap-x-4 cursor-pointer"> */}
           {/* <span
             onClick={() => setSaveStartup(!saveStartup)}
             className="text-2xl"
@@ -56,10 +63,10 @@ const StartupJobCard = ({ data }) => {
             {saveStartup ? <IoBookmark /> : <IoBookmarkOutline />}
           </span> */}
 
-          <span className="text-xl">
+          {/* <span className="text-xl">
             <BsThreeDotsVertical />
-          </span>
-        </div>
+          </span> */}
+        {/* </div> */}
       </div>
 
       {/* ---- middle part ----- */}

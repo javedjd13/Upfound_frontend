@@ -131,7 +131,7 @@ const Preferences = ({profileData , setActiveTab}) => {
                 onFocus={() => console.log("Dropdown focused")}
                 onBlur={() => console.log("Dropdown lost focus")}
                 disabled={!isEditable}
-                className={`w-full border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter ${
+                className={`w-full border border-lightgray-icon py-3 px-4 rounded-[7px] text-sm font-semibold text-lightgray-text font-inter drop ${
                   !isEditable ? "bg-lightgray-200 cursor-not-allowed" : ""
                 }`}
               >

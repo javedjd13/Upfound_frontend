@@ -29,7 +29,7 @@ const OtpForm = () => {
 
   }
   return (
-    <div className="w-full flex flex-col items-center  gap-y-8">
+    <div className="w-full flex flex-col items-center  gap-y-8  border-[0.5px] border-white-200 px-14 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
       {/* ----- title and subtitle ------ */}
 
       <div className="flex flex-col gap-y-6 items-center text-center ">
@@ -46,7 +46,6 @@ const OtpForm = () => {
       {/* ------ for otp inputs ---- */}
 
       <div>
-
         <OTPInput
           value={otp}
           onChange={setOtp}

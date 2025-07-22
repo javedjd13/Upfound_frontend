@@ -305,7 +305,7 @@ const Profile = ({ setActiveTab }) => {
       console.log("✅ Profile created successfully:", response);
       // 🔐 Make form read-only after saving
       setIsEditMode(false); // ← This is already present
-      setActiveTab("Preferences");
+      setActiveTab("Resume");
     } catch (err) {
       toast.error(err?.data?.message || "Server Error");
       console.log("❌ Error creating profile:", err);

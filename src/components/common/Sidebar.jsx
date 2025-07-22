@@ -128,7 +128,12 @@ const Sidebar = () => {
                         className={`
                       text-[26px]
                       ${
-                        item.valueMatch.includes(path)
+                        item.valueMatch.some((match) => {
+                          if (match === "/") {
+                            return path === "/";
+                          }
+                          return path.startsWith(match);
+                        })
                           ? "text-black-100"
                           : "text-lightgray-icon"
                       }

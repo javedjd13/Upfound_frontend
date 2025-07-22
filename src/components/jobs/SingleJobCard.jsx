@@ -33,7 +33,7 @@ const SingleJobCard = ({ data }) => {
             <div className="flex gap-x-4  items-center ">
               {/* ----- company logo ---- */}
 
-              <div className="w-[80px] h-[80px] bg-lightgray-200 rounded-[3px]">
+              <div className="w-[80px] h-[80px] bg-lightgray-200 rounded-[6px]">
                 <img
                   src={
                     companyDetails?.companyPic
@@ -41,7 +41,7 @@ const SingleJobCard = ({ data }) => {
                       : companyLogo
                   }
                   alt={companyDetails?.companyName}
-                  className="w-full h-full aspect-square object-cover rounded-[3px]"
+                  className="w-full h-full aspect-square object-cover rounded-[6px]"
                 />
               </div>
 
@@ -109,8 +109,8 @@ const SingleJobCard = ({ data }) => {
       {/* ----- middle part ----- */}
       <div className="flex flex-col text-lg text-lightgray-text overflow-hidden">
         <div className="flex flex-col text-lightgray-text">
-          <p className="font-bold">Job Summary:</p>
-          <p>
+          <p className="font-semibold">Job Summary:</p>
+          <p className="font-normal">
             {/* //here we change summary to description when backend connected */}
             {data?.jobDescription?.length > 180
               ? data?.jobDescription?.substring(0, 180) + "..."

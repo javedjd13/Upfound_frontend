@@ -72,6 +72,7 @@ const COMPANY_TYPES = [
   { value: "martech_adtech", label: "MarTech / AdTech" },
   { value: "cybersecurity", label: "Cybersecurity" },
   { value: "others", label: "Others" },
+  ,
 ];
 
 const StartupPage = () => {

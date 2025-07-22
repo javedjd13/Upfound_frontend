@@ -54,7 +54,7 @@ const JobDescription = ({ setActiveTab }) => {
       const selectedJob = startup?.jobIds?.filter((job) => job._id === jobId);
       if (selectedJob) {
         setJobData(selectedJob[0]);
-        console.log("selected Job:", selectedJob[0]);
+        // console.log("selected Job:", selectedJob[0]);
       }
       
     }

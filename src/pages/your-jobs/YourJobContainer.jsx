@@ -82,7 +82,7 @@ const YourJobContainer = () => {
         >
 
           <div>
-            <p className="text-[15px] font-medium border-b-3 border-orange-200 w-max">My Appliaction</p>
+            <p className="text-[15px] font-medium border-b-3 border-orange-100 w-max">My Appliaction</p>
           </div>
           <div className="bg-white-100 rounded-[20px] py-6 px-4 container-shadow">
             <Outlet />

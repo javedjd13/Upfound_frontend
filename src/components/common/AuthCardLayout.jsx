@@ -20,7 +20,7 @@ const AuthCardLayout = ({ children }) => {
     <div className="w-full  min-h-screen  flex items-center justify-center relative py-12">
       {/* --------- main box ----- */}
 
-      <div className="border-[0.5px] border-white-200  w-[464px] shadow-xl shadow-shadow-shade-100 rounded-[18px] bg-white-100 px-14 py-14 flex flex-col items-center   ">
+      <div className=" w-[464px]  bg-white-100  flex flex-col items-center   ">
         {children}
       </div>
 

@@ -150,7 +150,7 @@ const StartupContainer = () => {
                 <img
                   src={singleStartupData?.companyPic || company}
                   alt={singleStartupData?.companyName}
-                  className="object-cover w-full h-full"
+                  className="object-cover w-full h-full rounded-[6px]"
                 />
               </div>
 
