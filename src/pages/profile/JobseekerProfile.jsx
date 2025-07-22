@@ -170,7 +170,7 @@ const JobseekerProfile = () => {
   // console.log("Api Data from JobSeekerProfile Component side", apiData);
 
   return (
-    <div className=" w-[1200px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
+    <div className=" w-[1300px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
       <div className="w-full   flex flex-col gap-y-8 ">
         {/* ------ top part ----- */}
 
