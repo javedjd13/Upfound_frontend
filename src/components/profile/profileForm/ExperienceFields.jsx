@@ -72,33 +72,6 @@ const ExperienceFields = ({
     <div className="flex flex-col gap-y-4">
       {/* Add More Button - Only for last row */}
 
-      {/* 🔸 Add More Button - Top Right */}
-      {fields.length < 3 && (
-        <div
-          className="
-        flex justify-end
-        "
-        >
-          <button
-            type="button"
-            onClick={() =>
-              append({
-                title: "",
-                employmentType: "",
-                company: "",
-                startMonth: "",
-                startYear: "",
-                endMonth: "",
-                endYear: "",
-              })
-            }
-            className="text-orange-600 text-sm font-semibold"
-          >
-            + Add more
-          </button>
-        </div>
-      )}
-
       {/* 🔸 All Input Rows */}
       {fields.map((item, index) => (
         <div
@@ -177,6 +150,28 @@ const ExperienceFields = ({
           )}
         </div>
       ))}
+      {/* 🔸 Add More Button - Top Right */}
+      {fields.length < 3 && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() =>
+              append({
+                title: "",
+                employmentType: "",
+                company: "",
+                startMonth: "",
+                startYear: "",
+                endMonth: "",
+                endYear: "",
+              })
+            }
+            className="text-orange-600 text-sm font-semibold"
+          >
+            + Add more
+          </button>
+        </div>
+      )}
     </div>
   );
 };
