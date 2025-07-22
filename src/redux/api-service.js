@@ -5,7 +5,7 @@ const baseQuery = fetchBaseQuery({
   credentials: "include", // ✅ sends cookies / session by default
   prepareHeaders: (headers, { getState }) => {
     const token = getState().auth.token;
-    console.log("Token in header:", token);
+
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
     }

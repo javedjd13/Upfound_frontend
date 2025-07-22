@@ -26,9 +26,9 @@ const WebsiteCard = ({ data , isBorder = true , isPadding = true }) => {
           Websites
         </h2>
         {data?.websiteLink && (
-          <Link to={data.websites} className="text-blue-700 underline">
+          <a href={data.websiteLink} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
             {data?.websiteLink}
-          </Link>
+          </a>
         )}
       </div>
 

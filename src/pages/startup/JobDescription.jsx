@@ -35,7 +35,7 @@ const JobDescription = ({ setActiveTab }) => {
       (simJob) => simJob._id !== jobId
     );
 
-    console.log("similarJobfilter data : ", similarJobData?.data);
+
 
     // if(similarJobfilterData){
     //   console.log("123 : ", similarJobfilterData)
@@ -54,7 +54,9 @@ const JobDescription = ({ setActiveTab }) => {
       const selectedJob = startup?.jobIds?.filter((job) => job._id === jobId);
       if (selectedJob) {
         setJobData(selectedJob[0]);
+        console.log("selected Job:", selectedJob[0]);
       }
+      
     }
 
     // setJobData(selectedJob[0]);
@@ -67,78 +69,93 @@ const JobDescription = ({ setActiveTab }) => {
   if (isLoading) return <Loader />;
 
   return (
-    <div className="flex justify-between gap-x-12 ">
-      {/* ------ jobs descriptions ----- */}
+    <>
+    {
+      jobData ? (
+ <div className="flex justify-between gap-x-12 ">
+        {/* ------ jobs descriptions ----- */}
 
-      <div className="w-[65%]  flex flex-col gap-y-8">
-        {/* ----- about the role section ---- */}
+        <div className="w-[65%]  flex flex-col gap-y-8">
+          {/* ----- about the role section ---- */}
 
-        <div className="flex flex-col gap-y-3">
-          <h2 className="font-semibold text-lg">About the Role</h2>
-          <p className="text-lightgray-text text-sm leading-[22px] overflow-hidden">
-            {jobData?.jobDescription}
-          </p>
-        </div>
+          <div className="flex flex-col gap-y-3">
+            <h2 className="font-semibold text-lg">About the Role</h2>
+            <p className="text-lightgray-text text-sm leading-[22px] overflow-hidden">
+              {jobData?.jobDescription}
+            </p>
+          </div>
 
-        {/* ------ company overview ----- */}
+          {/* ------ company overview ----- */}
 
-        <div className="flex flex-col gap-y-3">
-          <h2 className="font-semibold text-lg">Company Overview</h2>
-          <p className="text-lightgray-text text-sm leading-[22px]">
-            {startup?.companySummary}
-          </p>
-        </div>
+          <div className="flex flex-col gap-y-3">
+            <h2 className="font-semibold text-lg">Company Overview</h2>
+            <p className="text-lightgray-text text-sm leading-[22px]">
+              {startup?.companySummary}
+            </p>
+          </div>
 
-        {/* ---- founders --- */}
-        {/* {selectedStartupData && <Founders data={selectedStartupData} />} */}
+          {/* ---- founders --- */}
+          {/* {selectedStartupData && <Founders data={selectedStartupData} />} */}
 
-        {/* ---- all listing roles ---- */}
+          {/* ---- all listing roles ---- */}
 
-        <div className="flex flex-col w-full gap-y-4">
-          <h2 className="text-base font-medium">Open Roles</h2>
+          <div className="flex flex-col w-full gap-y-4">
+            <h2 className="text-base font-medium">Open Roles</h2>
 
-          <div className="flex flex-col gap-y-2">
-            {startup?.jobIds?.map((item, idx) => (
-              <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
-            ))}
+            <div className="flex flex-col gap-y-2">
+              {startup?.jobIds?.map((item, idx) => (
+                <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ----- similar job section ---- */}
+        {/* ----- similar job section ---- */}
 
-      <div className="w-[30%]  flex flex-col gap-y-6 ">
-        <div className="flex flex-col gap-y-3">
-          <h2 className="text-lg font-semibold">Similar Jobs</h2>
-          <div
-            className={`flex flex-col border border-lightgray-100 
+        <div className="w-[30%]  flex flex-col gap-y-6 ">
+          <div className="flex flex-col gap-y-3">
+            <h2 className="text-lg font-semibold">Similar Jobs</h2>
+            <div
+              className={`flex flex-col border border-lightgray-100 
             ${
               similarJobsArr && similarJobsArr.length > 0
                 ? "rounded-t-[20px]"
                 : "rounded-[20px]"
             }
             `}
-          >
-            {similarJobsArr && similarJobsArr.length > 0 ? (
-              similarJobsArr.map((job, idx) => (
-                <SimilarJobsCard
-                  key={idx}
-                  idx={idx}
-                  data={job}
-                  startupData={startup}
-                />
-              ))
-            ) : (
-              <div className="h-[150px] flex items-center justify-center font-semibold">
-                No Similar Jobs Found
-              </div>
-            )}
+            >
+              {similarJobsArr && similarJobsArr.length > 0 ? (
+                similarJobsArr.map((job, idx) => (
+                  <SimilarJobsCard
+                    key={idx}
+                    idx={idx}
+                    data={job}
+                    startupData={startup}
+                  />
+                ))
+              ) : (
+                <div className="h-[150px] flex items-center justify-center font-semibold">
+                  No Similar Jobs Found
+                </div>
+              )}
+            </div>
           </div>
+          {/* ----- website and social links ----- */}
+          <WebsiteCard data={startup} />
         </div>
-        {/* ----- website and social links ----- */}
-        <WebsiteCard data={startup} />
       </div>
-    </div>
+      ) : (
+        <div className="h-[200px] flex flex-col items-center justify-center gap-y-4">
+          <h2 className="font-semibold text-lg">Job Not Found</h2>
+          <p className="text-lightgray-text text-sm leading-[22px]">
+            We're sorry, but the job you are looking for does not exist.
+          </p>
+        </div>
+
+      )
+    }
+     
+    </>
   );
 };
 

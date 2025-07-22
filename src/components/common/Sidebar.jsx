@@ -28,9 +28,9 @@ const Sidebar = () => {
   const location = useLocation();
   let path  = location.pathname; 
 
-  if(path.includes("/jobs") || path.includes("/startups")) {
-    path = "/jobs/popular"
-  }
+  // if(path.includes("/jobs") || path.includes("/startups")) {
+  //   path = "/jobs/popular"
+  // }
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -42,9 +42,9 @@ const Sidebar = () => {
     setOpenDropdown((prev) => (prev === title ? null : title));
   };
 
-  const jobPages =
-    location.pathname.includes("/jobs") ||
-    location.pathname.includes("/startup");
+  // const jobPages =
+  //   location.pathname.includes("/jobs") ||
+  //   location.pathname.includes("/startup");
 
   // Reset dropdown when sidebar closes
   useEffect(() => {

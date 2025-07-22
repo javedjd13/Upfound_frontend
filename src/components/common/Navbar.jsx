@@ -3,7 +3,8 @@ import upfoundLogo from "../../assets/upfound-logo.svg";
 import { CiSearch } from "react-icons/ci";
 import messageIcon from "../../assets/icons/message.svg";
 import notification from "../../assets/icons/notification.svg";
-import profileImage from "../../assets/user.png";
+// import profileImage from "../../assets/user.png";
+import profile from '../../assets/profile.png'
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
@@ -96,7 +97,7 @@ const Navbar = ({ setShowSignoutModal }) => {
                 src={
                   profileData?.profilePicture
                     ? profileData?.profilePicture
-                    : profileImage
+                    : profile
                 }
                 // alt="profile"
                 className="xmd:w-10 xmd:h-10 w-8 h-8 rounded-full cursor-pointer  bg-white-100 "

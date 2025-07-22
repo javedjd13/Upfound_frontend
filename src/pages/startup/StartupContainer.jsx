@@ -113,8 +113,6 @@ const StartupContainer = () => {
     }
   };
 
-  console.log("profile details : ", profileData);
-
   const applyHandler = () => {
     if (alreadyApplied) {
       return toast.error("You already applied for this job");
@@ -139,7 +137,8 @@ const StartupContainer = () => {
         className={`
       bg-white rounded-2xl  pt-8 pb-10  px-10 overflow-auto  relative border border-lightgray-200
       ${sidebarOpen ? "w-[88%] ml-20" : "w-[86%] ml-10"}
-        `}>
+        `}
+      >
         <div className=" mx-auto  flex flex-col gap-y-8 justify-between relative ">
           {/* ----- top part ------ */}
 
@@ -159,7 +158,7 @@ const StartupContainer = () => {
                 <h1 className="text-4xl  font-medium">
                   {singleStartupData?.companyName}
                 </h1>
-                {jobId && (
+                {jobId && jobData && (
                   <div className="flex gap-x-2 items-center">
                     <h2 className="text-xl font-light capitalize">
                       {jobData?.jobRole}
@@ -185,7 +184,7 @@ const StartupContainer = () => {
 
             <div className="flex items-start  gap-x-6 ">
               {/* ----- share or apply btn ----- */}
-              {jobId ? (
+              {jobId && jobData ? (
                 <button
                   onClick={() => applyHandler()}
                   className={` py-2 px-4 
@@ -194,13 +193,22 @@ const StartupContainer = () => {
                         ? " opacity-70 cursor-not-allowed border rounded-[7px] bg-orange-200 text-white-100"
                         : "cta-btn"
                     }
-                    `}>
+                    `}
+                >
                   {alreadyApplied ? "Already Applied" : "Apply"}
                 </button>
               ) : (
                 <button
+                  disabled={!jobData}
                   onClick={shareHandle}
-                  className=" border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max hover:bg-black-100 hover:text-white-100 transition-all duration-300">
+                  className={`border-[1.3px] border-black-100 rounded-[5px] py-2 px-4 text-base font-bold bg-white-100 w-max 
+                    ${
+                      !jobData && jobId
+                        ? "opacity-40  cursor-not-allowed"
+                        : "cursor-pointer hover:bg-black-100 hover:text-white-100 transition-all duration-300"
+                    }
+                    `}
+                >
                   Share
                 </button>
               )}
@@ -231,7 +239,8 @@ const StartupContainer = () => {
                 onClick={() => {
                   setActiveTab(tab.value);
                   navigate(tab.path);
-                }}>
+                }}
+              >
                 {tab.label}
               </button>
             ))}

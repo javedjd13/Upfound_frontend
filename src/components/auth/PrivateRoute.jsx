@@ -32,12 +32,10 @@ const PrivateRoute = () => {
   }
 
   // If token is present, allow access
-  if (token && profileData) {
-
-   
+  if (token && profileData?.location) {
     return <Outlet />;
-  } else if (token && !profileData) {
-    
+  } else if (token && !profileData?.location) {
+    // If token is present but profile is incomplete, redirect to profile creation
    
     return <Navigate to="/create-profile1" />;
   }

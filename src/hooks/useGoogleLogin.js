@@ -22,7 +22,7 @@ export const useGoogleLogin = () => {
         ? userType.toUpperCase()
         : "JOBSEEKER";
 
-      console.log("Typetosend in google: ", typeToSend);
+      // console.log("Typetosend in google: ", typeToSend);
       // call backend API
       const response = await loginWithGoogleApi({
         code: user.accessToken,

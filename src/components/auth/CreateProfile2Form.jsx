@@ -321,16 +321,26 @@ const CreateProfile2Form = () => {
                   <p className="">Title</p>
                   <input
                     type="text"
-                    {...register(`workExperiences.${index}.title`)}
+                    {...register(`workExperiences.${index}.title` , {
+                      required: "Title is required",
+                    })}
                     className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
+                  {errors.workExperiences?.[index]?.title && (
+                    <p className="text-red-500 text-sm">
+                      {errors.workExperiences[index].title.message}
+                    </p>
+                  )}
+
                 </label>
 
                 {/* Employment Type */}
                 <label>
                   <p className="">Employment Type</p>
                   <select
-                    {...register(`workExperiences.${index}.employmentType`)}
+                    {...register(`workExperiences.${index}.employmentType` , {
+                      required: "Employment type is required",
+                    })}
                     className="form-select w-full border border-white-400 rounded py-3 px-3 drop text-[12px]"
                     defaultValue="">
                     <option value="" disabled>
@@ -341,6 +351,11 @@ const CreateProfile2Form = () => {
                     <option value="Internship">Internship</option>
                     <option value="Contract">Contract</option>
                   </select>
+                  {errors.workExperiences?.[index]?.employmentType && (
+                    <p className="text-red-500 text-sm">
+                      {errors.workExperiences[index].employmentType.message}
+                    </p>
+                  )}
                 </label>
 
                 {/* Company */}
@@ -348,9 +363,16 @@ const CreateProfile2Form = () => {
                   <p className="">Company or Organization</p>
                   <input
                     type="text"
-                    {...register(`workExperiences.${index}.company`)}
+                    {...register(`workExperiences.${index}.company` , {
+                      required: "Company name is required",
+                    })}
                     className=" w-full border border-white-400 rounded py-2 px-3 text-[12px]"
                   />
+                  {errors.workExperiences?.[index]?.company && (
+                    <p className="text-red-500 text-sm">
+                      {errors.workExperiences[index].company.message}
+                    </p>
+                  )}
                 </label>
 
                 {/* Start & End Date */}
@@ -378,16 +400,19 @@ const CreateProfile2Form = () => {
                         "Nov",
                         "Dec",
                       ].map((m , idx) => (
-                        <option key={m} value={idx+1}>
+                        <option key={idx} value={m}>
                           {m}
                         </option>
                       ))}
                     </select>
+                  
                   </div>
                   <div className="w-1/2">
                     <p className="">Start Year</p>
                     <select
-                      {...register(`workExperiences.${index}.startYear`)}
+                      {...register(`workExperiences.${index}.startYear`, {
+                        required: "Start year is required",
+                      })}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue="">
                       <option value="" disabled>
@@ -400,7 +425,13 @@ const CreateProfile2Form = () => {
                           </option>
                         )
                       )}
+
                     </select>
+                    {errors.workExperiences?.[index]?.startYear && (
+                      <p className="text-red-500 text-sm">
+                        {errors.workExperiences[index].startYear.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -428,7 +459,7 @@ const CreateProfile2Form = () => {
                         "Nov",
                         "Dec",
                       ].map((m , idx) => (
-                        <option key={m} value={idx+1}>
+                        <option key={idx} value={m}>
                           {m}
                         </option>
                       ))}
@@ -437,7 +468,9 @@ const CreateProfile2Form = () => {
                   <div className="w-1/2">
                     <p className="">End Year</p>
                     <select
-                      {...register(`workExperiences.${index}.endYear`)}
+                      {...register(`workExperiences.${index}.endYear`, {
+                        required: "End year is required",
+                      })}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
                       defaultValue="">
                       <option value="" disabled>
@@ -451,6 +484,11 @@ const CreateProfile2Form = () => {
                         )
                       )}
                     </select>
+                    {errors.workExperiences?.[index]?.endYear && (
+                      <p className="text-red-500 text-sm">
+                        {errors.workExperiences[index].endYear.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 

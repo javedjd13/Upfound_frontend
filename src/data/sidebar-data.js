@@ -46,8 +46,8 @@ export const jobseekerSidebarData = [
   },
   {
     title: "Companies",
-    path: "/companies",
-    valueMatch: ["/comapnies"],
+    path: "/startups",
+    valueMatch: ["/startups"],
     icon: HiMiniBuildingOffice2,
     dropdown: [
       // {
@@ -67,7 +67,6 @@ export const jobseekerSidebarData = [
       "/jobs/popular",
       "/jobs/new",
       "/jobs/based_profile",
-      "/jobs/startups",
     ],
     icon: MdOutlineWork,
     dropdown: [

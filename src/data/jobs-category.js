@@ -17,6 +17,6 @@ export const category = [
   {
     title: "Explore Start Ups",
     value: "startups",
-    path: "/jobs/startups",
+    path: "/startups",
   },
 ];

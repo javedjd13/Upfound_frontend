@@ -8,6 +8,7 @@ import Layout from "./components/common/Layout";
 import Home from "./pages/Home";
 import OpenRoute from "./components/auth/OpenRoute";
 import PrivateRoute from "./components/auth/PrivateRoute";
+import ProfileRoute from "./components/auth/ProfileRoute";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -89,9 +90,9 @@ const App = () => {
 
   // console.log("userType:", userType);
   // console.log("newUser: ", newUser);
-  if (token) {
-    console.log("token:", token);
-  }
+  // if (token) {
+  //   console.log("token:", token);
+  // }
 
   useEffect(() => {
     window.scrollTo({
@@ -131,7 +132,14 @@ const App = () => {
             </OpenRoute>
           }
         />
-        <Route path="/create-profile1" element={<CreateProfile1 />} />
+        <Route
+          path="/create-profile1"
+          element={
+            <ProfileRoute>
+              <CreateProfile1 />
+            </ProfileRoute>
+          }
+        />
         <Route path="/create-profile2" element={<CreateProfile2 />} />
 
         {/* ------------------ Protected Routes ------------------ */}
@@ -153,7 +161,7 @@ const App = () => {
                     path="/jobs/based_profile"
                     element={<BasedProfile />}
                   />
-                  <Route path="/jobs/startups" element={<Startups />} />
+                  <Route path="/startups" element={<Startups />} />
                 </Route>
 
                 <Route element={<StartupContainer />}>
