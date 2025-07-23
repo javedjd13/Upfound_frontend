@@ -3,11 +3,17 @@ import { useOutletContext } from 'react-router'
 import Founders from '../../components/startup/Founders';
 import OpenRoles from '../../components/startup/OpenRoles';
 import WebsiteCard from '../../components/startup/WebsiteCard';
+import { startupTypeOptions } from '../../data/jobs-data';
 
 const CompanyOverview = () => {
 
   const { singleStartupData ,  setActiveTab  } = useOutletContext();
- console.log("single startup data in overview: ", singleStartupData);
+//  console.log("single startup data in overview: ", singleStartupData);
+
+  const companyType = startupTypeOptions.find(
+    (option) => option.value === singleStartupData?.companyType
+  )?.label;
+
   return (
     <div className="flex gap-x-8 justify-between">
       {/* ------ company details ----- */}
@@ -45,7 +51,7 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Company Type:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {singleStartupData?.companyType}
+              {companyType}
             </span>
           </div>
 
