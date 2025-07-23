@@ -105,7 +105,7 @@ const ManageJobs = ({ jobData, totalJobs, openCount, onDateFilterChange }) => {
           jobData.map((job, idx) => <JobCard key={idx} jobData={job} />)
         ) : (
           <div className="text-center text-gray-500 text-sm py-4">
-            No jobs found.
+            No jobs found
           </div>
         )}
       </div>
