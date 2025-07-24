@@ -98,7 +98,7 @@ const ManageProfileForm = () => {
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "workExperience",
+    name: "workExperiences",
   });
 
   useEffect(() => {
@@ -140,8 +140,10 @@ const ManageProfileForm = () => {
 
   useEffect(() => {
     if (profileData?.data) {
+      console.log("profile : ", profileData?.data);
       reset(profileData.data);
       setImage(profileData.data.profilePicture || ProfileLogo);
+
       setIsCreate(!profileData.data.tagline);
     }
   }, [profileData]);
@@ -186,6 +188,8 @@ const ManageProfileForm = () => {
     };
     // setSubmittedData(fullData);
 
+    console.log("data : ",data )
+
     try {
       const formData = new FormData();
 
@@ -199,6 +203,10 @@ const ManageProfileForm = () => {
 
       if (imageFile) {
         formData.append("updatedProfileImage", imageFile);
+      }
+
+      if(formData){
+        console.log("formData ", formData);
       }
 
       const response = await updateProfile(formData).unwrap();
@@ -248,7 +256,8 @@ const ManageProfileForm = () => {
                 <button
                   type="button"
                   onClick={triggerFileInput}
-                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist">
+                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist"
+                >
                   Edit <FiEdit2 className="w-3 h-3" />
                 </button>
                 {/* <button
@@ -260,7 +269,7 @@ const ManageProfileForm = () => {
               </div>
               <input
                 type="file"
-                accept="image/*"
+                accept="image/png, image/jpeg, image/webp"
                 ref={fileInputRef}
                 onChange={handleImageUpload}
                 className="hidden"
@@ -399,7 +408,8 @@ const ManageProfileForm = () => {
                       endMonth: "",
                       endYear: "",
                     })
-                  }>
+                  }
+                >
                   add more
                 </button>
               </div>
@@ -407,7 +417,8 @@ const ManageProfileForm = () => {
               {fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="border border-lightgray-100 p-4 rounded-lg mb-4">
+                  className="border border-lightgray-100 p-4 rounded-lg mb-4"
+                >
                   <div className="flex gap-x-4">
                     <Field
                       label="Title"
@@ -519,7 +530,8 @@ const ManageProfileForm = () => {
                     <button
                       type="button"
                       onClick={() => remove(index)}
-                      className="text-red-500 mt-2">
+                      className="text-red-500 mt-2"
+                    >
                       Remove
                     </button>
                   )}
@@ -637,14 +649,16 @@ const ManageProfileForm = () => {
           {/* {isEditing || isCreate ? ( */}
           <button
             type="submit"
-            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
+            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
+          >
             Save
           </button>
           {/* ) : ( */}
           <button
             type="button"
             onClick={handleEdit}
-            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
+            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
+          >
             Edit
           </button>
           {/* )} */}
