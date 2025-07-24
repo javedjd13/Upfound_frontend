@@ -90,9 +90,9 @@ const App = () => {
 
   // console.log("userType:", userType);
   // console.log("newUser: ", newUser);
-  // if (token) {
-  //   console.log("token:", token);
-  // }
+  if (token) {
+    console.log("token:", token);
+  }
 
   useEffect(() => {
     window.scrollTo({

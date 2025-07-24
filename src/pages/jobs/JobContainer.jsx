@@ -46,6 +46,14 @@ const JobContainer = () => {
   const currentTab = location.pathname.split("/").pop();
   const [selectedTab, setSelectedTab] = useState(currentTab || "popular");
   const { sidebarOpen } = useSelector((state) => state.handle);
+
+    useEffect(() => {
+      window.scrollTo({
+        top: 10,
+      });
+    }, [currentPage]);
+
+
   // Filters state
   const [filters, setFilters] = useState({
     salary: "",
@@ -57,6 +65,8 @@ const JobContainer = () => {
     startupType: "",
     startupStage: "",
   });
+
+  
 
   //------------- location part ----------
 

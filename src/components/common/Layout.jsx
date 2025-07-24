@@ -62,7 +62,7 @@ const Layout = () => {
           initial={false}
           animate={{ width: sidebarWidth }}
           transition={{ duration: 0.4, type: "tween" }}
-          className={`min-h-screen ${isCommunityPage ? "" : "bg-offwhite-bg"}`}
+          className={`min-h-screen  ${isCommunityPage ? "" : "bg-offwhite-bg"}`}
         >
           {/*  Optional top bar on specific pages */}
           {(isJobPage ||
