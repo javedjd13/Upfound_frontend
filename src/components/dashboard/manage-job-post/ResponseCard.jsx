@@ -93,9 +93,18 @@ const ResponseCard = ({ responseData, onStatusChange }) => {
 
         <div className="flex gap-x-2 items-center">
           <p>Work Experience:</p>
-          <p className="text-[11px] text-lightgray-text-2 font-medium">
+
+          {
+            responseData.experience.toLowerCase() === "fresher" ? ( <p className="text-[11px] text-lightgray-text-2 font-medium">
             {responseData.experience}
-          </p>
+          </p>) : (
+            <p>
+              
+            </p>
+          )
+          }
+
+         
         </div>
 
         <div className="flex gap-x-2 items-center">
