@@ -83,6 +83,7 @@ const StartupPage = () => {
   const [hasSubmitted, setHasSubmitted] = useState("");
   const [companyNameLive, setCompanyNameLive] = useState("");
   const [companyTypeLive, setCompanyTypeLive] = useState("");
+  // const [imageErr , setImageErr] = useState("");
 
   const {
     register,
@@ -170,6 +171,14 @@ const StartupPage = () => {
     const formData = new FormData();
     formData.append("socialLink", JSON.stringify(socialLinks));
 
+        if (imageFile) {
+          formData.append("companyPic", imageFile);
+        }else{
+          // setImageErr("Please upload a company logo");
+          toast.error("Please upload a company logo");
+          return;
+        }
+
     // add other fields as needed
     for (let key in data) {
       if (key !== "socialLink") {
@@ -177,9 +186,9 @@ const StartupPage = () => {
       }
     }
 
-    if (imageFile) {
-      formData.append("companyPic", imageFile);
-    }
+    // if (imageFile) {
+    //   formData.append("companyPic", imageFile);
+    // }
 
     try {
       if (companyData?.data && isEditing) {
@@ -271,7 +280,7 @@ const StartupPage = () => {
             <h1 className="text-[33px] font-semibold leading-[100%] tracking-[0.02em] text-black-100 mb-1">
               {companyNameLive || "Company Name"}
             </h1>
-            <p className="font-medium text-lightgray-100 text-base leading-[100%] tracking-[0.02em]">
+            <p className="font-medium text-lightgray-100 text-base leading-[100%] tracking-[0.02em] capitalize">
               {companyTypeLive || "Company type"}
             </p>
 
