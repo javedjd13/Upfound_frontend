@@ -206,7 +206,7 @@ const JobseekerProfile = () => {
                   Edit <MdEdit />
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/png, image/jpeg, image/webp"
                     className="hidden"
                     onChange={handleImageChange}
                   />
@@ -355,7 +355,9 @@ const JobseekerProfile = () => {
                           }
                           readOnly={readonlyFields.includes(index)}
                           className={`w-full border border-lightgray-200 rounded-md px-3 py-2 text-sm text-darkgray-text 
-    // ${readonlyFields.includes(index) ? "bg-gray-100 cursor-not-allowed" : ""}`}
+    // ${
+      readonlyFields.includes(index) ? "bg-gray-100 cursor-not-allowed" : ""
+    }`}
                         />
 
                         {projectLinks.length > 1 && (
@@ -397,7 +399,8 @@ const JobseekerProfile = () => {
 
         <div
           className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-6 flex flex-col gap-y-4 border border-lightgray-200
-        ">
+        "
+        >
           {/* ------ tab ------ */}
           <div className="flex gap-x-10  border-b border-lightgray-200 ">
             {tabs.map((tab) => (
@@ -410,7 +413,8 @@ const JobseekerProfile = () => {
                         ? "border-orange-100"
                         : "border-white-100"
                     }
-                    `}>
+                    `}
+              >
                 {tab}
               </button>
             ))}

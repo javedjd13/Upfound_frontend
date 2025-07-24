@@ -218,7 +218,7 @@ const CreateProfile2Form = () => {
             />
             <input
               type="file"
-              accept="image/*"
+              accept="image/png, image/jpeg, image/webp"
               {...register("profileImage")}
               className="hidden"
               onChange={(e) =>
