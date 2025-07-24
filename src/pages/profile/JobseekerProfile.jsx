@@ -116,15 +116,19 @@ const JobseekerProfile = () => {
     }
   };
 
-
+  const normalizeLinks = (projectLink) => {
+    if (Array.isArray(projectLink)) return projectLink;
+    if (typeof projectLink === "object") {
+      return Object.values(projectLink);
+    }
+    return [];
+  };
 
   useEffect(() => {
-    if (Array.isArray(apiData?.links) && apiData.links.length > 0) {
-      setProjectLinks(apiData.links);
-    } else {
-      setProjectLinks([""]);
+    if (Array.isArray(apiData?.links)) {
+      setProjectLinks(apiData.links.length > 0 ? apiData.links : [""]);
     }
-  }, [apiData]);
+  }, [apiData?.links]);
 
   const handleRemoveLink = (indexToRemove) => {
     const updatedLinks = projectLinks.filter(
@@ -152,21 +156,13 @@ const JobseekerProfile = () => {
 
     try {
       const response = await uploadJobseekerProfilePicture(formData).unwrap();
-
-      // console.log("response:", response);
-      // if (response?.imageUrl) {
-      //   toast.success("Profile picture updated!");
-      // } else {
-      //   toast.error("Upload failed.");
-      // }
-       toast.success("Profile picture updated!");
+      toast.success("Profile picture updated!");
     } catch (err) {
       toast.error("Something went wrong.");
       console.error(err);
     }
   };
 
-  
   // console.log("Api Data from JobSeekerProfile Component side", apiData);
 
   return (
@@ -348,14 +344,15 @@ const JobseekerProfile = () => {
                         <input
                           type="url"
                           placeholder={`Enter project link ${index + 1}`}
-                          // value={link}
-                          defaultValue={link}
+                          value={link}
                           onChange={(e) =>
                             handleLinkChange(index, e.target.value)
                           }
                           readOnly={readonlyFields.includes(index)}
                           className={`w-full border border-lightgray-200 rounded-md px-3 py-2 text-sm text-darkgray-text 
-    // ${readonlyFields.includes(index) ? "bg-gray-100 cursor-not-allowed" : ""}`}
+    // ${
+      readonlyFields.includes(index) ? "bg-gray-100 cursor-not-allowed" : ""
+    }`}
                         />
 
                         {projectLinks.length > 1 && (
@@ -397,7 +394,8 @@ const JobseekerProfile = () => {
 
         <div
           className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-6 flex flex-col gap-y-4 border border-lightgray-200
-        ">
+        "
+        >
           {/* ------ tab ------ */}
           <div className="flex gap-x-10  border-b border-lightgray-200 ">
             {tabs.map((tab) => (
@@ -410,7 +408,8 @@ const JobseekerProfile = () => {
                         ? "border-orange-100"
                         : "border-white-100"
                     }
-                    `}>
+                    `}
+              >
                 {tab}
               </button>
             ))}

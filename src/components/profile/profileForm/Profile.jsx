@@ -191,11 +191,9 @@ const Profile = ({ setActiveTab }) => {
                 (exp) => ({
                   ...exp,
                   startMonth:
-                    getMonthName?.[exp.startMonth] ||
-                    Number(exp.startMonth) ||
-                    0,
+                    getMonthName?.[exp.startMonth],
                   endMonth:
-                    getMonthName?.[exp.endMonth] || Number(exp.endMonth) || 0,
+                    getMonthName?.[exp.endMonth],
                 })
               )
             : [
@@ -236,7 +234,7 @@ const Profile = ({ setActiveTab }) => {
       Dec: 12,
     };
 
-    return monthMap[m] || 0;
+    return monthMap[m];
   };
 
   const onSubmit = async (data) => {
