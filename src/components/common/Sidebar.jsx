@@ -217,6 +217,7 @@ const Sidebar = () => {
           })}
 
           {/* -----handle btn ----- */}
+          
           <button
             onClick={handleSidebarOpen}
             className="absolute -right-5 top-5 z-[1200]  rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center shadow-lightgray-100 bg-white-100"
