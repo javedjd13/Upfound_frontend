@@ -232,7 +232,6 @@
 // };
 
 // export default ApplyModal;
-
 import { useParams, useNavigate } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiUpload } from "react-icons/fi";
@@ -242,18 +241,14 @@ import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 import { useApplyJobMutation } from "../../redux/apis/jobApi";
 import { toast } from "react-hot-toast";
 
-const ApplyModal = ({ isApplyId, onClose, jobData }) => {
-  const { startupId, jobId } = useParams();
+const ApplyModal = ({ onClose, jobData }) => {
+  // const { startupId, jobId } = useParams();
   const navigate = useNavigate();
 
   // console.log("jobdata id : ", jobData);
 
   const { data: jobseekerProfile } = useGetJobseekerProfileQuery();
-  const [applyJob, { isLoading: applyLoading }] = useApplyJobMutation();
-
-  // if(jobseekerProfile){
-  //   console.log("Jobseekr ka prfile: ", jobseekerProfile);
-  // }
+  const [applyJob] = useApplyJobMutation();
 
   // const questions = [
   //   "Why are you interested in this role?",
@@ -262,10 +257,8 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
   // ];
 
   const [step, setStep] = useState(0);
-  const [questions, setQuestions] = useState(jobData?.applicantQuestion || []);
-  const [answers, setAnswers] = useState(
-    new Array(jobData?.applicantQuestion?.length || 0).fill("")
-  );
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState([]); // Initialize with empty array to match questions length l
   const [file, setFile] = useState(null);
   const [existingFileUrl, setExistingFileUrl] = useState(null);
   const [error, setError] = useState({ file: "", answers: "" });
@@ -273,6 +266,16 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState("processing");
   const [submitErrorVisible, setSubmitErrorVisible] = useState(false);
+
+  useEffect(() => {
+    if (jobData?.applicantQuestion) {
+      const filteredQuestions = jobData.applicantQuestion.filter(
+        (q) => q.trim() !== ""
+      );
+      setQuestions(filteredQuestions);
+      setAnswers(new Array(filteredQuestions.length).fill(""));
+    }
+  }, [jobData]);
 
   useEffect(() => {
     if (jobseekerProfile?.data?.documentUrl) {
@@ -288,6 +291,10 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
 
   const handleFileChange = (e) => {
     if (step < questions.length) return;
+
+    if (existingFileUrl) {
+      setExistingFileUrl(null);
+    }
 
     const uploadedFile = e.target.files[0];
     if (!uploadedFile) return;
@@ -308,9 +315,9 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
     setError((prev) => ({ ...prev, file: "" }));
   };
 
-  const handleDeleteFile = () => {
-    setFile(null);
-  };
+  // const handleDeleteFile = () => {
+  //   setFile(null);
+  // };
 
   const handleNext = () => {
     if (!answers[step]) {
@@ -330,13 +337,12 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
       return;
     }
 
-    console.log("file : ", file);
+    // console.log("file : ", file);
 
     try {
       setIsLoading(true);
 
       if (file) {
-      
         const formData = new FormData();
         formData.append("resume", file);
         formData.append("answer", JSON.stringify(answers)); // answers is array of strings
@@ -355,7 +361,7 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
           answer: answers, // already array
         };
 
-        console.log("Sending as JSON:", payload);
+        // console.log("Sending as JSON:", payload);
 
         await applyJob({
           id: jobData._id,
@@ -366,10 +372,9 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
       toast.success("Application Submitted Successfully");
       setStatus("submitted");
 
-          setTimeout(() => {
-            navigate("/my-applications");
-          }, 1100); 
-
+      setTimeout(() => {
+        navigate("/my-applications");
+      }, 1500);
     } catch (err) {
       console.error(err);
       setError((prev) => ({ ...prev, submit: "Submission failed." }));
@@ -519,10 +524,7 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
                     type="file"
                     accept=".pdf,.doc,.docx,.txt"
                     className="hidden"
-                    onChange={(e) => {
-                      setFile(e.target.files[0]);
-                      setExistingFileUrl(null); // clear existing when uploading new
-                    }}
+                    onChange={handleFileChange}
                   />
                 </div>
               ) : (
@@ -550,7 +552,7 @@ const ApplyModal = ({ isApplyId, onClose, jobData }) => {
                     type="file"
                     accept=".pdf,.doc,.docx,.txt"
                     className="hidden"
-                    onChange={(e) => setFile(e.target.files[0])}
+                    onChange={handleFileChange}
                     disabled={step < questions.length}
                   />
                 </label>

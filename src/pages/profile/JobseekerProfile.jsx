@@ -202,7 +202,7 @@ const JobseekerProfile = () => {
                   Edit <MdEdit />
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/png, image/jpeg, image/webp"
                     className="hidden"
                     onChange={handleImageChange}
                   />
