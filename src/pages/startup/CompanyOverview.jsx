@@ -1,17 +1,31 @@
-import React from 'react'
-import { useOutletContext } from 'react-router'
-import Founders from '../../components/startup/Founders';
-import OpenRoles from '../../components/startup/OpenRoles';
-import WebsiteCard from '../../components/startup/WebsiteCard';
-import { startupTypeOptions } from '../../data/jobs-data';
+import React from "react";
+import { useOutletContext } from "react-router";
+import Founders from "../../components/startup/Founders";
+import OpenRoles from "../../components/startup/OpenRoles";
+import WebsiteCard from "../../components/startup/WebsiteCard";
+import { startupTypeOptions } from "../../data/jobs-data";
 
 const CompanyOverview = () => {
+  const { singleStartupData, setActiveTab } = useOutletContext();
+  //  console.log("single startup data in overview: ", singleStartupData);
 
-  const { singleStartupData ,  setActiveTab  } = useOutletContext();
-//  console.log("single startup data in overview: ", singleStartupData);
 
-  const companyType = startupTypeOptions.find(
-    (option) => option.value === singleStartupData?.companyType
+  const {
+    companySummary,
+    companySize,
+    companyStage,
+    companyType,
+    fundingDetails,
+    jobIds,
+    location,
+    socialLink,
+    websiteLink,
+  } = singleStartupData?.companyDetails || {};
+
+  const founderData = singleStartupData?.recruiterProfile || {};
+
+  const companyTypeLabel = startupTypeOptions.find(
+    (option) => option.value === companyType
   )?.label;
 
   return (
@@ -20,10 +34,10 @@ const CompanyOverview = () => {
 
       <div className="w-[60%] flex flex-col gap-y-6 ">
         <p className="text-sm leading-[22px] text-justify font-normal text-lightgray-text">
-          {singleStartupData?.companySummary}
+          {companySummary}
         </p>
 
-        {/* <Founders data={singleStartupData} /> */}
+        {founderData && <Founders data={founderData} />}
 
         {/* ------- open roles ----- */}
 
@@ -31,9 +45,9 @@ const CompanyOverview = () => {
           <h2 className="text-base font-medium">Open Roles</h2>
 
           {/* ---- all listing roles ---- */}
-          {singleStartupData?.jobIds?.length > 0 ? (
+          {jobIds?.length > 0 ? (
             <div className="flex flex-col gap-y-2">
-              {singleStartupData?.jobIds?.map((item, idx) => (
+              {jobIds?.map((item, idx) => (
                 <OpenRoles key={idx} data={item} setActiveTab={setActiveTab} />
               ))}
             </div>
@@ -51,44 +65,42 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Company Type:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {companyType}
+              {companyTypeLabel}
             </span>
           </div>
 
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Stage:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {singleStartupData?.companyStage}
+              {companyStage}
             </span>
           </div>
 
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Size:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {singleStartupData?.companySize}
+              {companySize}
             </span>
           </div>
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Location:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {singleStartupData?.location}
+              {location}
             </span>
           </div>
 
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Funding Details:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {singleStartupData?.fundingDetails
-                ? singleStartupData?.fundingDetails
-                : " -"}
+              {fundingDetails ? fundingDetails : " -"}
             </span>
           </div>
         </div>
 
-        {singleStartupData?.websiteLink ||
-        singleStartupData?.socialLink?.length > 0 ? (
+        {websiteLink || socialLink?.length > 0 ? (
           <WebsiteCard
-            data={singleStartupData}
+            websiteLink={websiteLink}
+            socialLink={socialLink}
             isBorder={true}
             isPadding={true}
           />
@@ -96,6 +108,6 @@ const CompanyOverview = () => {
       </div>
     </div>
   );
-}
+};
 
-export default CompanyOverview
+export default CompanyOverview;

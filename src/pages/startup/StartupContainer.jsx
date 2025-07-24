@@ -36,7 +36,15 @@ const StartupContainer = () => {
   const isLoading = startupLoading || applyLoading || profileLoading;
   const profileData = jobseekerProfile?.data;
 
-  console.log("startup data : ", singleStartupData);
+  // console.log("startup data : ", singleStartupData);
+
+  const {
+    companyName,
+    companyPic,
+
+    
+
+  } = singleStartupData?.companyDetails || {};
 
   const tabs = [
     {
@@ -87,7 +95,7 @@ const StartupContainer = () => {
   // When jobId changes, update jobData
   useEffect(() => {
     if (singleStartupData && jobId) {
-      const selectedJob = singleStartupData.jobIds?.find(
+      const selectedJob = singleStartupData?.companyDetails?.jobIds?.find(
         (job) => job._id === jobId
       );
       setJobData(selectedJob || null);
@@ -148,15 +156,15 @@ const StartupContainer = () => {
             <div className="flex items-center gap-x-8 ">
               <div className="w-[80px] h-[80px] rounded-[6px] bg-lightgray-200">
                 <img
-                  src={singleStartupData?.companyPic || company}
-                  alt={singleStartupData?.companyName}
+                  src={companyPic || company}
+                  alt={companyName}
                   className="object-cover w-full h-full rounded-[6px]"
                 />
               </div>
 
               <div className=" flex flex-col gap-y-2 ">
                 <h1 className="text-4xl  font-medium">
-                  {singleStartupData?.companyName}
+                  {companyName}
                 </h1>
                 {jobId && jobData && (
                   <div className="flex gap-x-2 items-center">

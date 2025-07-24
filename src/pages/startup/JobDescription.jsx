@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-// import Founders from "../../components/startup/Founders";
+import Founders from "../../components/startup/Founders";
 import OpenRoles from "../../components/startup/OpenRoles";
 import { useParams } from "react-router";
 // import { startupData } from "../../data/startup-data";
@@ -21,12 +21,20 @@ const JobDescription = ({ setActiveTab }) => {
   const { data: similarJobData, isLoading: similarJobLoading } =
     useGetSimilarJobsQuery(jobId);
 
-  // if (data) {
-  //   console.log("Clg ke andr ka data : ", data?.data);
-  // }
+
 
 
   const startup = startupData?.data;
+
+
+  const {
+    companySummary,
+    jobIds,
+    websiteLink,
+    socialLink,
+  } = startup?.companyDetails || {}
+
+  const founderData = startup?.recruiterProfile || {};
 
 
 
@@ -51,7 +59,7 @@ const JobDescription = ({ setActiveTab }) => {
   useEffect(() => {
     if (jobId) {
 
-      const selectedJob = startup?.jobIds?.filter((job) => job._id === jobId);
+      const selectedJob = jobIds?.filter((job) => job._id === jobId);
       if (selectedJob) {
         setJobData(selectedJob[0]);
         // console.log("selected Job:", selectedJob[0]);
@@ -89,21 +97,21 @@ const JobDescription = ({ setActiveTab }) => {
             <div className="flex flex-col gap-y-3">
               <h2 className="font-semibold text-lg">Company Overview</h2>
               <p className="text-lightgray-text text-sm leading-[22px]">
-                {startup?.companySummary}
+                {companySummary}
               </p>
             </div>
 
             {/* ---- founders --- */}
-            {/* {selectedStartupData && <Founders data={selectedStartupData} />} */}
+            {founderData && <Founders data={founderData} />}
 
             {/* ---- all listing roles ---- */}
 
             <div className="flex flex-col w-full gap-y-4">
               <h2 className="text-base font-medium">Open Roles</h2>
 
-              {startup?.jobIds?.length > 0 ? (
+              {jobIds?.length > 0 ? (
                 <div className="flex flex-col gap-y-2">
-                  {startup?.jobIds?.map((item, idx) => (
+                  {jobIds?.map((item, idx) => (
                     <OpenRoles
                       key={idx}
                       data={item}
@@ -148,16 +156,14 @@ const JobDescription = ({ setActiveTab }) => {
               </div>
             </div>
             {/* ----- website and social links ----- */}
-            {
-              startup?.websiteLink || startup?.socialLink?.length > 0 ? (
-                <WebsiteCard
-                  data={startup}
-                  isBorder={true}
-                  isPadding={true}
-                />
-              ) : null
-            }
-            
+            {websiteLink || socialLink?.length > 0 ? (
+              <WebsiteCard
+                websiteLink={websiteLink}
+                socialLink={socialLink}
+                isBorder={true}
+                isPadding={true}
+              />
+            ) : null}
           </div>
         </div>
       ) : (

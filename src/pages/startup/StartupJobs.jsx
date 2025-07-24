@@ -12,9 +12,16 @@ import WebsiteCard from '../../components/startup/WebsiteCard';
 
 const StartupJobs = () => {
      const { singleStartupData  , setActiveTab  } = useOutletContext();
-     const jobs = singleStartupData?.jobIds;
+     const jobs = singleStartupData?.companyDetails?.jobIds;
 
     //  console.log("single startup ka dat: ", singleStartupData)
+
+    const {
+      companySummary,
+      websiteLink,
+      socialLink,
+
+    } = singleStartupData?.companyDetails || {};
      
 
      const {startupId , jobId} = useParams();
@@ -26,7 +33,7 @@ const StartupJobs = () => {
            {startupId && jobId ? (
              <JobDescription
                setActiveTab={setActiveTab}
-               startup={singleStartupData}
+              //  startup={singleStartupData}
              />
            ) : (
              <div className=" flex gap-x-8 justify-between relative">
@@ -54,16 +61,18 @@ const StartupJobs = () => {
                        About the Company
                      </h2>
                      <p className="text-sm font-normal text-lightgray-text leading-[22px] text-justify">
-                       {singleStartupData?.companySummary}
+                       {companySummary}
                      </p>
                    </div>
 
                    {/* ------ websites --- */}
 
                    {
-                      singleStartupData?.websiteLink ||
-                      singleStartupData?.socialLink?.length > 0 ? (
+                      websiteLink ||
+                      socialLink?.length > 0 ? (
                         <WebsiteCard
+                        websiteLink={websiteLink}
+                        socialLink={socialLink}
                           data={singleStartupData}
                           isBorder={false}
                           isPadding={false}

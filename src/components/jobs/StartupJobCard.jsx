@@ -10,7 +10,7 @@ const StartupJobCard = ({ data }) => {
   const navigate = useNavigate();
   // const [saveStartup, setSaveStartup] = useState(true);
 
-  // console.log("Startup k data : ", data);
+  console.log("Startup k data : ", data);
 
   // const year = 2024;
 

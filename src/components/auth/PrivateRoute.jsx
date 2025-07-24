@@ -36,7 +36,7 @@ const PrivateRoute = () => {
     return <Outlet />;
   } else if (token && !profileData?.location) {
     // If token is present but profile is incomplete, redirect to profile creation
-   
+  //  console.log("token hai")
     return <Navigate to="/create-profile1" />;
   }
 
