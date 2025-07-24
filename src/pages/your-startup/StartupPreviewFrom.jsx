@@ -6,6 +6,8 @@ import companyLogo from "../../assets/company-preview.png";
 import LinkedInIcon from "../../assets/icons/linkedin.svg";
 import FaIcon from "../../assets/icons/facebook.svg";
 import XIcon from "../../assets/icons/x.svg";
+import Instagram from '../../assets/icons/insta.svg';
+import extraLink from '../../assets/icons/extra-link.svg';
 import { toast } from "react-hot-toast";
 
 const StartupPreviewForm = () => {
@@ -29,8 +31,9 @@ const StartupPreviewForm = () => {
             },
           }
         );
-
+    
         setCompanyData(res.data.data);
+        // toast.success("Company profile updated successfully");
         console.log("companyData-----------", companyData);
       } catch (err) {
         console.error("Error fetching company profile:", err);
@@ -69,23 +72,23 @@ const StartupPreviewForm = () => {
     </div>
   );
 
-  const socialLinks = [
-    {
-      src: LinkedInIcon,
-      alt: "LinkedIn",
-      href: companyData?.socialLink?.[0] || "",
-    },
-    {
-      src: XIcon,
-      alt: "Twitter",
-      href: companyData?.socialLink?.[1] || "",
-    },
-    {
-      src: FaIcon,
-      alt: "Facebook",
-      href: "",
-    },
-  ];
+  // const socialLinks = [
+  //   {
+  //     src: LinkedInIcon,
+  //     alt: "LinkedIn",
+  //     href: companyData?.socialLink?.[0] || "",
+  //   },
+  //   {
+  //     src: XIcon,
+  //     alt: "Twitter",
+  //     href: companyData?.socialLink?.[1] || "",
+  //   },
+  //   {
+  //     src: FaIcon,
+  //     alt: "Facebook",
+  //     href: "",
+  //   },
+  // ];
 
   if (loading) return <Loader />;
   //   if (!companyData) return <Navigate to="/your-startup" />;
@@ -111,25 +114,51 @@ const StartupPreviewForm = () => {
 
           <a
             href={`mailto:${companyData.workEmail}`}
-            className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700">
+            className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700"
+          >
             {companyData.workEmail}
           </a>
 
           <div className="flex gap-4 mt-2">
-            {socialLinks.map((link, idx) => (
+            {companyData?.socialLink?.map((link, idx) => (
+              <a
+                key={idx}
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-[24px] h-[24px]"
+              >
+                <img
+                  src={
+                    link.includes("linkedin")
+                      ? LinkedInIcon
+                      : link.includes("x")
+                      ? XIcon
+                      : link.includes("facebook")
+                      ? FaIcon
+                      : link.includes("instagram")
+                      ? Instagram
+                      : extraLink
+                  }
+                  alt={link.name}
+                  className="w-full h-full object-cover"
+                />
+              </a>
+            ))}
+            {/* {socialLinks.map((link, idx) => (
               <a
                 key={idx}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer">
-                {/* <img
+                <img
                   src={link.src}
                   alt={link.alt}
                   className="w-[1.875rem] h-[1.875rem] rounded-md object-contain"
-                /> */}
+                />
                 {link.href}
               </a>
-            ))}
+            ))} */}
           </div>
         </div>
       </div>
@@ -157,13 +186,15 @@ const StartupPreviewForm = () => {
         <button
           type="button"
           onClick={() => navigate("/dashboard/post-jobs")}
-          className="px-4 py-2 cta-btn">
+          className="px-4 py-2 cta-btn"
+        >
           Save & Next to Hire
         </button>
         <button
           type="button"
           onClick={handleEdit}
-          className="cta-btn px-6 py-2 text-sm">
+          className="cta-btn px-6 py-2 text-sm"
+        >
           Edit
         </button>
       </div>
