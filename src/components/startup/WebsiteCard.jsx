@@ -41,7 +41,7 @@ const WebsiteCard = ({
         <h2 className="text-base text-lightgray-text font-semibold">
           Connect with Us!
         </h2>
-        <div className="flex items-center gap-x-4">
+        <div className="flex items-center gap-x-2">
           {socialLink?.length > 0 ? (
             socialLink?.map((link, idx) => (
               <a
