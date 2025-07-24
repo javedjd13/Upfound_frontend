@@ -184,23 +184,6 @@ const Profile = ({ setActiveTab }) => {
               graduationYear: Number(cert.graduationYear) || 0,
             }))
           : [{ name: "", institution: "", graduationYear: 0 }],
-
-        // experience:
-        //   overviewData?.data?.workExperience?.length &&
-        //   Array.isArray(overviewData?.data?.workExperience[0]?.workExperiences)
-        //     ? overviewData.data.workExperience[0].workExperiences.map(
-        //         (exp) => ({
-        //           ...exp,
-        //           startMonth:
-        //             typeof exp.startMonth === "string"
-        //               ? getMonthName[exp.startMonth]
-        //               : exp.startMonth,
-        //           endMonth:
-        //             typeof exp.endMonth === "string"
-        //               ? getMonthName[exp.endMonth]
-        //               : exp.endMonth ?? 0,
-        //         })
-        //       )
         experience:
           overviewData?.data?.workExperience?.length &&
           Array.isArray(overviewData?.data?.workExperience[0]?.workExperiences)
@@ -208,11 +191,9 @@ const Profile = ({ setActiveTab }) => {
                 (exp) => ({
                   ...exp,
                   startMonth:
-                    getMonthName?.[exp.startMonth] ||
-                    Number(exp.startMonth) ||
-                    0,
+                    getMonthName?.[exp.startMonth],
                   endMonth:
-                    getMonthName?.[exp.endMonth] || Number(exp.endMonth) || 0,
+                    getMonthName?.[exp.endMonth],
                 })
               )
             : [
@@ -253,7 +234,7 @@ const Profile = ({ setActiveTab }) => {
       Dec: 12,
     };
 
-    return monthMap[m] || 0;
+    return monthMap[m];
   };
 
   const onSubmit = async (data) => {
@@ -620,7 +601,8 @@ const Profile = ({ setActiveTab }) => {
         <button
           type="button"
           className="cta-btn py-2 px-4"
-          onClick={() => setIsEditMode((prev) => !prev)}>
+          onClick={() => setIsEditMode((prev) => !prev)}
+        >
           {isEditMode ? "Cancel" : "Edit"}
         </button>
       </div>

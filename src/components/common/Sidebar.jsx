@@ -152,7 +152,7 @@ const Sidebar = () => {
                           exit={{ opacity: 0 }}
                           // transition={{ delay: 0.1 }}
                           transition={{ duration: 0.05 }}
-                          className="text-lg "
+                          className="text-lg"
                         >
                           {item.title}
                         </motion.a>

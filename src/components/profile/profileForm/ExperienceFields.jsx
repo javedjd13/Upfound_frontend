@@ -70,12 +70,14 @@ const ExperienceFields = ({
 }) => {
   return (
     <div className="flex flex-col gap-y-4">
+      {/* Add More Button - Only for last row */}
+
+      {/* 🔸 All Input Rows */}
       {fields.map((item, index) => (
         <div
           key={item.id}
           className="flex flex-wrap justify-between items-end w-full"
         >
-          {/* Basic Fields */}
           <Field
             label="Title"
             name={`experience.${index}.title`}
@@ -99,8 +101,6 @@ const ExperienceFields = ({
             disabled={disabled}
             className="w-[8.75rem]"
           />
-
-          {/* Start Date */}
           <Field
             label="Start Month"
             name={`experience.${index}.startMonth`}
@@ -119,8 +119,6 @@ const ExperienceFields = ({
             options={years}
             className="w-[5.9375rem]"
           />
-
-          {/* End Date */}
           <Field
             label="End Month"
             name={`experience.${index}.endMonth`}
@@ -140,7 +138,7 @@ const ExperienceFields = ({
             className="w-[5.9375rem]"
           />
 
-          {/* Remove Button */}
+          {/* 🔸 Remove Button per row */}
           {fields.length > 1 && (
             <button
               type="button"
@@ -152,28 +150,28 @@ const ExperienceFields = ({
           )}
         </div>
       ))}
-
-      {/* Add More Button - Only for last row */}
-
-      <div className="flex w-full justify-end">
-        <button
-          type="button"
-          onClick={() =>
-            append({
-              title: "",
-              employmentType: "",
-              company: "",
-              startMonth: "",
-              startYear: "",
-              endMonth: "",
-              endYear: "",
-            })
-          }
-          className="text-orange-600 text-sm font-semibold self-center"
-        >
-          + Add more
-        </button>
-      </div>
+      {/* 🔸 Add More Button - Top Right */}
+      {fields.length < 3 && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() =>
+              append({
+                title: "",
+                employmentType: "",
+                company: "",
+                startMonth: "",
+                startYear: "",
+                endMonth: "",
+                endYear: "",
+              })
+            }
+            className="text-orange-600 text-sm font-semibold"
+          >
+            + Add more
+          </button>
+        </div>
+      )}
     </div>
   );
 };

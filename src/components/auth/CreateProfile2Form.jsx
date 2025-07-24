@@ -183,8 +183,6 @@ const CreateProfile2Form = () => {
       if (data.status === "Experienced") {
         payload.workExperiences = data.workExperiences.map((exp) => ({
           ...exp,
-          // startMonth: monthToNumber(exp.startMonth),
-          // endMonth: monthToNumber(exp.endMonth),
           startMonth: exp.startMonth,
           endMonth: exp.endMonth,
           startYear: Number(exp.startYear),
@@ -206,8 +204,7 @@ const CreateProfile2Form = () => {
     <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 px-14 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
       <form
         className="flex flex-col gap-y-4 w-full"
-        onSubmit={handleSubmit(handleNext)}
-      >
+        onSubmit={handleSubmit(handleNext)}>
         {/* Profile Image */}
         <div className="flex flex-col items-center">
           <label className="cursor-pointer relative flex flex-col items-center gap-y-2">
@@ -269,8 +266,7 @@ const CreateProfile2Form = () => {
               id="interest"
               className="form-select w-full border border-white-400 bg-white-100 rounded py-3 px-3 drop"
               defaultValue=""
-              {...register("primaryInterest")}
-            >
+              {...register("primaryInterest")}>
               <option value="" disabled className="">
                 Primary Interest
               </option>
@@ -295,8 +291,7 @@ const CreateProfile2Form = () => {
               id="status"
               className="form-select w-full border border-white-400 rounded py-3 px-3 drop"
               defaultValue=""
-              {...register("status", { required: "Status is required" })}
-            >
+              {...register("status", { required: "Status is required" })}>
               <option value="" disabled>
                 Status
               </option>
@@ -317,8 +312,7 @@ const CreateProfile2Form = () => {
             {fields.map((item, index) => (
               <div
                 key={item.id}
-                className="pt-8 pb-2 relative text-base font-medium flex flex-col gap-y-4"
-              >
+                className="pt-8 pb-2 relative text-base font-medium flex flex-col gap-y-4">
                 {/* Title */}
                 <label>
                   <p className="">Title</p>
@@ -344,8 +338,7 @@ const CreateProfile2Form = () => {
                       required: "Employment type is required",
                     })}
                     className="form-select w-full border border-white-400 rounded py-3 px-3 drop text-[12px]"
-                    defaultValue=""
-                  >
+                    defaultValue="">
                     <option value="" disabled>
                       Employment type
                     </option>
@@ -385,8 +378,7 @@ const CreateProfile2Form = () => {
                     <select
                       {...register(`workExperiences.${index}.startMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Month
                       </option>
@@ -404,7 +396,7 @@ const CreateProfile2Form = () => {
                         "Nov",
                         "Dec",
                       ].map((m, idx) => (
-                        <option key={idx} value={m}>
+                        <option key={m} value={idx + 1}>
                           {m}
                         </option>
                       ))}
@@ -417,8 +409,7 @@ const CreateProfile2Form = () => {
                         required: "Start year is required",
                       })}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Year
                       </option>
@@ -444,8 +435,7 @@ const CreateProfile2Form = () => {
                     <select
                       {...register(`workExperiences.${index}.endMonth`)}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px] "
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Month
                       </option>
@@ -463,7 +453,7 @@ const CreateProfile2Form = () => {
                         "Nov",
                         "Dec",
                       ].map((m, idx) => (
-                        <option key={idx} value={m}>
+                        <option key={m} value={idx + 1}>
                           {m}
                         </option>
                       ))}
@@ -476,8 +466,7 @@ const CreateProfile2Form = () => {
                         required: "End year is required",
                       })}
                       className="form-select w-full border border-white-400 rounded py-2 px-3 drop text-[12px]"
-                      defaultValue=""
-                    >
+                      defaultValue="">
                       <option value="" disabled>
                         Year
                       </option>
@@ -501,8 +490,7 @@ const CreateProfile2Form = () => {
                   <button
                     type="button"
                     onClick={() => remove(index)}
-                    className="absolute top-4 right-2 text-red-600 text-sm"
-                  >
+                    className="absolute top-4 right-2 text-red-600 text-sm">
                     Remove
                   </button>
                 )}
@@ -522,8 +510,7 @@ const CreateProfile2Form = () => {
                   endMonth: "",
                   endYear: "",
                 })
-              }
-            >
+              }>
               + Add more
             </button>
           </div>
@@ -534,16 +521,14 @@ const CreateProfile2Form = () => {
             type="button"
             disabled={recruiterLoading || jobseekerLoading}
             onClick={handleSkip}
-            className="cta-btn px-12 py-2"
-          >
+            className="cta-btn px-12 py-2">
             Skip
           </button>
 
           <button
             type="submit"
             disabled={recruiterLoading || jobseekerLoading}
-            className="cta-btn px-12 py-2"
-          >
+            className="cta-btn px-12 py-2">
             Next
           </button>
         </div>
