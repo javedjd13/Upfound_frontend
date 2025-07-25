@@ -29,10 +29,10 @@ const validationSchema = Yup.object().shape({
       title: Yup.string().required("Title is required"),
       employmentType: Yup.string().required("Employment type is required"),
       company: Yup.string().required("Company is required"),
-      startMonth: Yup.string().required("Start month is required"),
-      startYear: Yup.string().required("Start year is required"),
-      endMonth: Yup.string().required("End month is required"),
-      endYear: Yup.string().required("End year is required"),
+      startMonth: Yup.mixed().required("Start month is required"),
+      startYear: Yup.mixed().required("Start year is required"),
+      endMonth: Yup.mixed().required("End month is required"),
+      endYear: Yup.mixed().required("End year is required"),
     })
   ),
   // experiences: Yup.array().of(
@@ -136,15 +136,35 @@ const ManageProfileForm = () => {
     "Dec",
   ];
 
-  const YEAR = Array.from({ length: 20 }, (_, i) => 2025 - i);
+  const currentYear = new Date().getFullYear();
+  const YEAR = Array.from({ length: 20 }, (_, i) => currentYear - i);
 
   useEffect(() => {
     if (profileData?.data) {
-      console.log("profile : ", profileData?.data);
-      reset(profileData.data);
-      setImage(profileData.data.profilePicture || ProfileLogo);
+      const raw = profileData.data;
 
-      setIsCreate(!profileData.data.tagline);
+      const transformedWorkExperiences = raw.workExperiences?.map((exp) => ({
+        ...exp,
+        startMonth:
+          typeof exp.startMonth === "number"
+            ? MONTH[exp.startMonth - 1]
+            : exp.startMonth,
+        endMonth:
+          typeof exp.endMonth === "number"
+            ? MONTH[exp.endMonth - 1]
+            : exp.startMonth,
+      }));
+
+      const transformedData = {
+        ...raw,
+        workExperiences: transformedWorkExperiences,
+      };
+
+
+      console.log("Transform data :", transformedData);
+      reset(transformedData);
+      setImage(raw.profilePicture || ProfileLogo);
+      setIsCreate(!raw.tagline);
     }
   }, [profileData]);
 
@@ -180,15 +200,22 @@ const ManageProfileForm = () => {
       [fieldName]: "",
     }));
   };
-
   const onSubmit = async (data) => {
+    // Ensure all month/year fields are numbers
+
+    console.log("Wrorkexp : ", data)
+    const workExperiences = data.workExperiences.map((exp) => ({
+      ...exp,
+      startMonth: parseInt(exp.startMonth),
+      startYear: parseInt(exp.startYear),
+      endMonth: exp.endMonth !== "" ? parseInt(exp.endMonth) : "",
+      endYear: exp.endYear !== "" ? parseInt(exp.endYear) : "",
+    }));
+
     const payload = {
       ...data,
-      // updatedProfileImage: imageFile,
+      workExperiences,
     };
-    // setSubmittedData(fullData);
-
-    console.log("data : ",data )
 
     try {
       const formData = new FormData();
@@ -206,22 +233,27 @@ const ManageProfileForm = () => {
       }
 
       if(formData){
-        console.log("formData ", formData);
+        console.log("formdata : ", formData);
       }
+
+      console.log("payload:", payload)
 
       const response = await updateProfile(formData).unwrap();
       toast.success("Profile updated successfully!");
-      setIsEditing(false);
+
     } catch (err) {
       console.error("Error submitting:", err);
       toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsEditing(false); // ✅ only once, always runs
     }
 
-    setIsEditing(false);
+  
   };
 
   const handleEdit = () => {
     setIsEditing(true);
+    toast.success("Now, you can edit your info")
     // setIsCreate(false);
     console.log("Edit button clicked");
     // setShowEditMsg({});
@@ -469,6 +501,7 @@ const ManageProfileForm = () => {
                           name={`workExperiences.${index}.startMonth`}
                           options={MONTH}
                           register={register}
+                          isMonth={true}
                           errors={errors}
                           isEditing={isEditing}
                           isCreate={isCreate}
@@ -482,6 +515,7 @@ const ManageProfileForm = () => {
                           name={`workExperiences.${index}.startYear`}
                           options={YEAR}
                           register={register}
+                          isMonth={false}
                           errors={errors}
                           isEditing={isEditing}
                           isCreate={isCreate}
@@ -502,6 +536,7 @@ const ManageProfileForm = () => {
                           name={`workExperiences.${index}.endMonth`}
                           options={MONTH}
                           register={register}
+                          isMonth={true}
                           errors={errors}
                           isEditing={isEditing}
                           isCreate={isCreate}
@@ -516,6 +551,7 @@ const ManageProfileForm = () => {
                           options={YEAR}
                           register={register}
                           errors={errors}
+                          isMonth={false}
                           isEditing={isEditing}
                           isCreate={isCreate}
                           handleFocus={handleFocus}
@@ -773,7 +809,8 @@ const FieldDropdown = ({
       disabled={!isEditing && !isCreate}
       className={`w-full border rounded-[.4375rem] p-2 drop ${
         errors[name] ? "border-red-400" : "border-white-400"
-      }`}>
+      }`}
+    >
       <option value="">Select...</option>
       {options.map((opt) => (
         <option key={opt.value} value={opt.value}>
@@ -799,6 +836,8 @@ const FieldDropdownExp = ({
   errors,
   isEditing,
   isCreate,
+
+  isMonth,
   handleFocus,
   handleBlur,
   showEditMsg,
@@ -811,17 +850,20 @@ const FieldDropdownExp = ({
       </label>
 
       <select
-        {...register(name)}
+        {...register(name, {
+          setValueAs: (v) => (isMonth ? Number(v) || undefined : v),
+        })}
         // defaultValue={value}
         onFocus={() => handleFocus(name)}
         onBlur={() => handleBlur(name)}
         disabled={!isEditing && !isCreate}
         className={`w-full border rounded-[.4375rem] p-2 drop ${
           error ? "border-red-400" : "border-white-400"
-        }`}>
+        }`}
+      >
         <option value="">Select...</option>
         {options.map((opt, idx) => (
-          <option key={idx} value={opt}>
+          <option key={idx} value={isMonth ? idx + 1 : opt}>
             {opt}
           </option>
         ))}

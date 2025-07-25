@@ -19,24 +19,25 @@ function ProfileRoute({ children }) {
       skip: userType !== "JOBSEEKER" || !token,
     });
 
+  const info = recruiterProfile || jobseekerProfile;
   const profileData =
     userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
 
-
+  console.log("profile data : ", profileData);
 
   const isLoading = isLoadingRecruiter || isLoadingJobseeker;
+  if (isLoading) return <Loader />;
 
-  if (isLoading) {
-    return <Loader />;
+  if (!info.success) {
+    return <Navigate to="/" />;
   }
+ 
 
-  if (token && !profileData?.location) {
-    return children;
-  } else if (token && profileData) {
-    return <Navigate to={"/community"} />;
-  } else {
-    return <Navigate to={"/"} />;
-  }
+  if (!token) return <Navigate to="/" />;
+
+  if (!profileData?.location) return children;
+
+  return <Navigate to="/community" />;
 }
 
 export default ProfileRoute;

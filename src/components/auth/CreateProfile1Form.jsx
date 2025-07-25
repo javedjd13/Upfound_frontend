@@ -123,7 +123,7 @@ const CreateProfile1Form = () => {
         {/* your role */}
         {userType === "RECRUITER" && (
           <label htmlFor="role">
-            <p className="label-text">Your Role*</p>
+            <p className="label-text">Designation*</p>
             <input
               type="text"
               id="role"

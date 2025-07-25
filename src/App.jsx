@@ -88,7 +88,7 @@ const App = () => {
 
   const location = useLocation();
 
-  // console.log("userType:", userType);
+  console.log("userType:", userType);
   // console.log("newUser: ", newUser);
   if (token) {
     console.log("token:", token);
