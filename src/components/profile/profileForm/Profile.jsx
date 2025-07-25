@@ -38,7 +38,7 @@ const Profile = ({ setActiveTab }) => {
       bio: "",
       age: 0,
       gender: "",
-      profilePicture: "", // Optional
+      profilePicture: "",
       education: [
         {
           degree: "",
@@ -190,10 +190,8 @@ const Profile = ({ setActiveTab }) => {
             ? overviewData.data.workExperience[0].workExperiences.map(
                 (exp) => ({
                   ...exp,
-                  startMonth:
-                    getMonthName?.[exp.startMonth],
-                  endMonth:
-                    getMonthName?.[exp.endMonth],
+                  startMonth: getMonthName?.[exp.startMonth],
+                  endMonth: getMonthName?.[exp.endMonth],
                 })
               )
             : [
@@ -601,8 +599,7 @@ const Profile = ({ setActiveTab }) => {
         <button
           type="button"
           className="cta-btn py-2 px-4"
-          onClick={() => setIsEditMode((prev) => !prev)}
-        >
+          onClick={() => setIsEditMode((prev) => !prev)}>
           {isEditMode ? "Cancel" : "Edit"}
         </button>
       </div>

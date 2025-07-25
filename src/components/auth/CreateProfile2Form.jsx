@@ -183,8 +183,8 @@ const CreateProfile2Form = () => {
       if (data.status === "Experienced") {
         payload.workExperiences = data.workExperiences.map((exp) => ({
           ...exp,
-          startMonth: exp.startMonth,
-          endMonth: exp.endMonth,
+          startMonth: Number(exp.startMonth),
+          endMonth: Number(exp.endMonth),
           startYear: Number(exp.startYear),
           endYear: Number(exp.endYear),
         }));
