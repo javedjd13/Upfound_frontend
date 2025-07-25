@@ -1,5 +1,8 @@
 import React from "react";
-import { jobseekerSidebarData , recruiterSidebarData } from "../../data/sidebar-data";
+import {
+  jobseekerSidebarData,
+  recruiterSidebarData,
+} from "../../data/sidebar-data";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import menu from "../../assets/icons/menu.svg";
@@ -11,7 +14,6 @@ import { setSidebarOpen } from "../../redux/slices/handleSlice";
 import { useLocation } from "react-router";
 // import { HiBuildingOffice2 } from "react-icons/hi2";
 
-
 // import Home from '../assets/icons/home.svg';
 // import Community from "../assets/icons/community.svg";
 // import Company from "../assets/icons/company.svg";
@@ -19,17 +21,15 @@ import { useLocation } from "react-router";
 // import Notification from "../assets/icons/notification-black.svg";
 // import Message from "../assets/icons/message-black.svg";
 
-
-
 const Sidebar = () => {
   // const {sidebarOpen} = useSelector((state)=> state.handle)
 
   const userType = useSelector((state) => state.auth.userType);
   const location = useLocation();
-  let path  = location.pathname; 
+  let path = location.pathname;
 
-  if(path.includes("/jobs") || path.includes("/startups")) {
-    path = "/jobs/popular"
+  if (path.includes("/jobs") || path.includes("/startups")) {
+    path = "/jobs/popular";
   }
 
   const navigate = useNavigate();
@@ -66,8 +66,8 @@ const Sidebar = () => {
     }
   };
 
-
-  const sidebarData = userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData
+  const sidebarData =
+    userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
 
   return (
     <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">
@@ -94,15 +94,13 @@ const Sidebar = () => {
       {/* ---------- sidebar ------ */}
       <motion.div
         initial={{ width: 65 }}
-        animate={{ width: isOpen ? 265 : 65 }}
+        animate={{ width: isOpen ? 206 : 65 }}
         transition={{ duration: 0.5, type: "tween" }}
         className={`h-full  w-[240px]  shadow-lg border-1 border-lightgray-icon fixed top-18 z-[1100]  bg-white-100 text-lg 
           
           `}
       >
         <div className="flex flex-col gap-y-3 pt-20  px-2  relative bg-white-100 w-full h-full">
-
-          
           {sidebarData.map((item, idx) => {
             const IconComponent = item.icon;
             return (

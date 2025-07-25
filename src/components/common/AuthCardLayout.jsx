@@ -12,15 +12,11 @@ const AuthCardLayout = ({ children }) => {
   const dispatch = useDispatch();
   const location = useLocation();
 
-
-
-  
-
   return (
     <div className="w-full  min-h-screen  flex items-center justify-center relative py-12">
       {/* --------- main box ----- */}
 
-      <div className="border-[0.5px] border-white-200  w-[464px] shadow-xl shadow-shadow-shade-100 rounded-[18px] bg-white-100 px-14 py-14 flex flex-col items-center   ">
+      <div className="border-[0.5px] border-white-200  w-[29rem] max-sm:w-[22rem] shadow-xl shadow-shadow-shade-100 rounded-[18px] bg-white-100 px-14 max-sm:px-8 py-14 max-sm:py-[8] flex flex-col items-center   ">
         {children}
       </div>
 
@@ -35,7 +31,6 @@ const AuthCardLayout = ({ children }) => {
                   navigate("/signup");
                   // localStorage.setItem("userType", JSON.stringify("recruiter"));
                   dispatch(setUserType("RECRUITER"));
-                  
                 }}
                 className="text-orange-200 underline cursor-pointer"
               >
