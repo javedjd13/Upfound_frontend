@@ -1,10 +1,7 @@
-import React from 'react'
-import JobCards from "../../components/your-jobs/jobCards";
+import React from "react";
+import JobCards from "../../components/your-jobs/JobCards.jsx";
 
 const SavedJobs = () => {
-  // This component can be used to display the user's save jobs
-  // Fetch the saved job data from an API and display them here
-
   const savedJobData = [
     // Example data structure
     {
@@ -60,8 +57,7 @@ const SavedJobs = () => {
       ? "h-full"
       : "h-[400px] justify-center items-center rounded-[20px] bg-white-100 card-shadow "
   }
-  `}
-    >
+  `}>
       {savedJobData.length > 0 ? (
         <div className="flex flex-col gap-y-4 w-full">
           {savedJobData.map((data) => (
@@ -75,13 +71,11 @@ const SavedJobs = () => {
       ) : (
         <div className="p-4 text-center ">
           <h2 className="text-xl font-semibold">No Saved Jobs Found</h2>
-          <p className="text-gray-600">
-            You have not saved any jobs yet.
-          </p>
+          <p className="text-gray-600">You have not saved any jobs yet.</p>
         </div>
       )}
     </div>
   );
-}
+};
 
-export default SavedJobs
+export default SavedJobs;
