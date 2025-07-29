@@ -16,9 +16,11 @@ const CandidateData = ({ data, jobId }) => {
     console.log("id", id, newStatus);
     let apiUrl = "";
     if (pathname.includes("manage-posted-jobs")) {
-      apiUrl = "http://localhost:5030/api/v1/job/applicationStatus";
+      apiUrl = `${import.meta.env.VITE_BASE_URL}job/applicationStatus`;
     } else if (pathname.includes("candidate-database")) {
-      apiUrl = "http://localhost:5030/api/v1/job/candidate/applicationStatus";
+      apiUrl = `${
+        import.meta.env.VITE_BASE_URL
+      }job/candidate/applicationStatus`;
     } else {
       toast.error("Invalid path: API endpoint not set.");
       return;

@@ -14,7 +14,7 @@ const CandidateData = ({ data, jobId }) => {
 
       const token = authData.token;
       const response = await axios.post(
-        "http://localhost:5030/api/v1/job/applicationStatus",
+        `${import.meta.env.VITE_BASE_URL}/api/v1/job/applicationStatus`,
         {
           _id: jobId,
           jobStatus: newStatus.toUpperCase(),

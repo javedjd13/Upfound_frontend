@@ -6,8 +6,8 @@ import companyLogo from "../../assets/company-preview.png";
 import LinkedInIcon from "../../assets/icons/linkedin.svg";
 import FaIcon from "../../assets/icons/facebook.svg";
 import XIcon from "../../assets/icons/x.svg";
-import Instagram from '../../assets/icons/insta.svg';
-import extraLink from '../../assets/icons/extra-link.svg';
+import Instagram from "../../assets/icons/insta.svg";
+import extraLink from "../../assets/icons/extra-link.svg";
 import { toast } from "react-hot-toast";
 
 const StartupPreviewForm = () => {
@@ -24,14 +24,14 @@ const StartupPreviewForm = () => {
       console.log("companyData", companyData);
       try {
         const res = await axios.get(
-          "http://localhost:5030/api/v1/recruiter/company",
+          `${import.meta.env.VITE_BASE_URL}recruiter/company`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
           }
         );
-    
+
         setCompanyData(res.data.data);
         // toast.success("Company profile updated successfully");
         console.log("companyData-----------", companyData);
@@ -114,8 +114,7 @@ const StartupPreviewForm = () => {
 
           <a
             href={`mailto:${companyData.workEmail}`}
-            className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700"
-          >
+            className="text-[14px] leading-6 font-normal underline font-urbanist text-blue-700">
             {companyData.workEmail}
           </a>
 
@@ -126,8 +125,7 @@ const StartupPreviewForm = () => {
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-[24px] h-[24px]"
-              >
+                className="w-[24px] h-[24px]">
                 <img
                   src={
                     link.includes("linkedin")
@@ -186,15 +184,13 @@ const StartupPreviewForm = () => {
         <button
           type="button"
           onClick={() => navigate("/dashboard/post-jobs")}
-          className="px-4 py-2 cta-btn"
-        >
+          className="px-4 py-2 cta-btn">
           Save & Next to Hire
         </button>
         <button
           type="button"
           onClick={handleEdit}
-          className="cta-btn px-6 py-2 text-sm"
-        >
+          className="cta-btn px-6 py-2 text-sm">
           Edit
         </button>
       </div>

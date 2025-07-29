@@ -23,7 +23,7 @@ const JobCard = ({ jobData }) => {
   const confirmStatusChange = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5030/api/v1/job/update-status",
+        `${import.meta.env.VITE_BASE_URL}job/update-status`,
         {
           method: "POST",
           headers: {
