@@ -1,0 +1,23 @@
+[
+  {
+    "company": "Corementors",
+    "role": "Marketing manager",
+    "location": "Bangalore",
+    "status": "Active",
+    "applications": 92
+  },
+  {
+    "company": "Hirers",
+    "role": "Business manager",
+    "location": "Delhi",
+    "status": "Active",
+    "applications": 80
+  },
+  {
+    "company": "DesignBoat",
+    "role": "UI/UX Designer",
+    "location": "Kochi",
+    "status": "Active",
+    "applications": 30
+  }
+]
