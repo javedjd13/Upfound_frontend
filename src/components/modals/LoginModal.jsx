@@ -29,7 +29,9 @@ const LoginModal = ({ setShowLoginModal }) => {
         exit={{ scale: 0.8, opacity: 0, y: -30 }}
         transition={{ duration: 0.2, ease: "easeInOut" }}
         onClick={(e) => e.stopPropagation()}
-        className="flex flex-col gap-y-6 items-center bg-white rounded-[48px]  px-6 py-8 text-center w-[464px] modal-shadow"
+        //   className="flex flex-col gap-y-6 items-center bg-white rounded-[48px] px-6 py-8 text-center w-[464px] max-[426px]:w-[390px] modal-shadow"
+        // >
+        className="flex flex-col gap-y-6 items-center bg-white rounded-[48px] px-6 py-8 text-center w-full max-w-[464px] modal-shadow"
       >
         <h2 className="text-[34px] font-bold text-center">
           Login/Signup as a Jobseeker or Recruiter

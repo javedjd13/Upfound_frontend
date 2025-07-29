@@ -53,7 +53,7 @@ const MultiSelectDropdown = ({
   return (
     <div
       ref={dropdownRef}
-      className="relative text-sm font-inter min-w-[220px]"
+      className="relative text-sm font-inter min-w-[120px]"
     >
       <button
         onClick={() => setIsOpen(!isOpen)}

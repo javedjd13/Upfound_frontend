@@ -8,16 +8,14 @@ import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "./redux/store";
 import Loader from "./components/common/Loader.jsx";
 
-
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
-      <PersistGate loading={<Loader/>} persistor={persistor}>
+      <PersistGate loading={<Loader />} persistor={persistor}>
         <BrowserRouter>
           <App />
         </BrowserRouter>
-        ;
       </PersistGate>
     </Provider>
   </StrictMode>
-); 
+);
