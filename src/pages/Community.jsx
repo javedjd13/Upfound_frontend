@@ -23,11 +23,11 @@ const postsData = {
       designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
       likes: 240,
       comments: 150,
+      tag: `#jobopening #frontenddeveloper"`,
+
       user: user,
       post_img: postImg,
       share: 6,
@@ -40,10 +40,10 @@ const postsData = {
       // designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
       likes: 180,
+      tag: `#jobopening #frontenddeveloper"`,
+
       comments: 90,
       user: user || logoFall,
       post_img: postImg,
@@ -56,9 +56,8 @@ const postsData = {
       designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
+      tag: `#jobopening #frontenddeveloper"`,
       likes: 180,
       comments: 90,
       user: user,
@@ -72,11 +71,11 @@ const postsData = {
       designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
       likes: 180,
       comments: 90,
+      tag: `#jobopening #frontenddeveloper"`,
+
       user: user,
       post_img: postImg,
       share: 6,
@@ -88,11 +87,11 @@ const postsData = {
       designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
       likes: 180,
       comments: 90,
+      tag: `#jobopening #frontenddeveloper"`,
+
       user: user,
       post_img: postImg,
       share: 6,
@@ -106,10 +105,10 @@ const postsData = {
       designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
       likes: 120,
+      tag: `#jobopening #frontenddeveloper"`,
+
       comments: 60,
       user: user,
       post_img: postImg,
@@ -122,10 +121,10 @@ const postsData = {
       designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
       desc: `"Exciting Opportunity for a Frontend Developer!
 
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!
-      
-      #jobopening #frontenddeveloper"`,
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
       likes: 90,
+      tag: `#jobopening #frontenddeveloper"`,
+
       comments: 40,
       user: user,
       post_img: postImg,
@@ -160,9 +159,9 @@ const Community = () => {
   }, [newUser]);
 
   return (
-    <div className="w-full flex flex-col lg:flex-row lg:gap-x-6 gap-y-6 overflow-x-hidden py-6 px-4 max-sm:mt-4">
+    <div className="w-full flex flex-col lg:flex-row lg:gap-x-10 gap-y-6 overflow-x-hidden py-6 px-4 max-sm:mt-4">
       {/* ------ main community part ----- */}
-      <div className="w-full lg:max-w-[900px] flex flex-col gap-y-6 max-sm:mt-5">
+      <div className="w-full lg:max-w-3xl flex flex-col gap-y-6 max-sm:mt-5">
         {/* ----------- Create Post ---------- */}
         <div>
           <CreatePost />
@@ -200,7 +199,7 @@ const Community = () => {
       </div>
 
       {/* ------- banner part (optional on mobile) ------- */}
-      <div className="w-full max-w-[227px] hidden md:block">
+      <div className="w-full max-w-[302px] hidden md:block">
         <Banner />
       </div>
 
@@ -214,66 +213,6 @@ const Community = () => {
         )}
       </AnimatePresence>
     </div>
-
-    // <div className="w-full flex lg:gap-x-8 gap-x-4 overflow-x-hidden py-6 ">
-    //   {/* ------ main community part ----- */}
-    //   <div className="w-[900px] flex flex-col gap-y-6">
-    //     {/* ----------- Create Post ---------- */}
-    //     <div>
-    //       <CreatePost />
-    //     </div>
-
-    //     {/* ----- Content ----- */}
-
-    //     <div className="flex flex-col gap-y-4 pl-4 ">
-    //       {/* ----- filter tabs ------ */}
-
-    //       <div className="flex gap-x-10 text-sm border-b-1 border-white-400">
-    //         {Object.keys(postsData).map((tab) => (
-    //           <button
-    //             key={tab}
-    //             onClick={() => setActiveTab(tab)}
-    //             className={`border-b-3 transition-all duration-300 pb-1
-    //               ${
-    //                 activeTab === tab
-    //                   ? "border-orange-100"
-    //                   : "border-transparent"
-    //               }
-    //               `}
-    //           >
-    //             {tab}
-    //           </button>
-    //         ))}
-    //       </div>
-
-    //       {/* ----  all posts ---- */}
-
-    //       <div className="flex flex-col gap-y-6">
-    //         {postsData[activeTab].map((post) => (
-    //           <SinglePost data={post} key={post.id} />
-    //         ))}
-    //       </div>
-    //     </div>
-    //   </div>
-
-    //   {/* /* ------- banner part ------ * */}
-
-    //   <div className="w-[270px] h-[700px]">
-    //     <Banner />
-    //   </div>
-
-    //   {/* ------ JObSeeker MOdal ------- */}
-
-    //   <AnimatePresence>
-    //     {showModal && userType === "JOBSEEKER" && (
-    //       <JobseekerModal isOpen={showModal} setShowModal={setShowModal} />
-    //     )}
-
-    //     {showModal && userType === "RECRUITER" && (
-    //       <RecruiterModal isOpen={showModal} setShowModal={setShowModal} />
-    //     )}
-    //   </AnimatePresence>
-    // </div>
   );
 };
 

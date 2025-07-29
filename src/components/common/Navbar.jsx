@@ -62,7 +62,7 @@ const Navbar = ({ setShowSignoutModal }) => {
 
         {/* Search */}
         <div className="relative xlg:w-[580px] xmd:w-[400px] w-[350px] flex items-center">
-          <span className="absolute text-lightgray-text text-lg left-[20px] top-[18px]">
+          <span className="absolute left-[20px] top-1/2 -translate-y-1/2 transform text-lightgray-text text-lg">
             <CiSearch />
           </span>
           <input
@@ -71,6 +71,17 @@ const Navbar = ({ setShowSignoutModal }) => {
             className="outline-none rounded-3xl text-[12px] text-lightgray-text bg-white-200 w-full py-3 pl-14 pr-4"
           />
         </div>
+
+        {/* <div className="relative xlg:w-[580px] xmd:w-[400px] w-[350px] flex items-center">
+          <span className="absolute text-lightgray-text text-lg left-[20px] top-[18px]">
+            <CiSearch />
+          </span>
+          <input
+            type="text"
+            placeholder="Search jobs, discover your community, find companies"
+            className="outline-none rounded-3xl text-[12px] text-lightgray-text bg-white-200 w-full py-3 pl-14 pr-4"
+          />
+        </div> */}
 
         {/* Right Icons */}
         <div className="flex gap-x-5 items-center">

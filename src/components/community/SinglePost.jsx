@@ -62,12 +62,12 @@ import { BsThreeDotsVertical } from "react-icons/bs";
 import { FaHeart } from "react-icons/fa";
 import { BiComment } from "react-icons/bi";
 import { LuShare2 } from "react-icons/lu";
-import commentIcon from "../../assets/frameComment.svg"
-import shareIcon from "../../assets/share.svg"
+import commentIcon from "../../assets/frameComment.svg";
+import shareIcon from "../../assets/share.svg";
 
 const SinglePost = ({ data }) => {
   return (
-    <div className="flex flex-col gap-4 border border-gray-200 rounded-2xl p-4 bg-white w-full">
+    <div className="flex flex-col gap-4 rounded-2xl p-4 w-full bg-white border-[0.5px] border-[#949392] shadow-[0_4px_20px_0px_rgba(0,0,0,0.1)]">
       {/* Top Section */}
       <div className="flex justify-between items-start">
         <div className="flex items-center gap-3">
@@ -77,43 +77,43 @@ const SinglePost = ({ data }) => {
             className="w-12 h-12 rounded-full object-cover"
           />
           <div>
-            <h2 className="font-semibold text-base">{data.name}</h2>
-            <p className="text-xs text-gray-500">{data.designation}</p>
-            <p className="text-[10px] text-gray-400 mt-1">8hr ago</p>
+            <h2 className="font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] mb-1">
+              {data.name}
+            </h2>
+
+            <p className="font-urbanist font-medium text-[12px] leading-[100%] tracking-[0px] text-[#949494]">
+              {data.designation}
+            </p>
+            <p className="font-urbanist font-semibold text-[10px] leading-[100%] tracking-[0px] text-[#949494] mt-1">
+              8hr ago
+            </p>
           </div>
         </div>
-        <BsThreeDotsVertical className="text-gray-500 cursor-pointer" />
+        <BsThreeDotsVertical className="text-[#949494] cursor-pointer" />
       </div>
 
       {/* Description */}
-      <div className="text-[13px] leading-relaxed text-gray-700 whitespace-pre-line">
+      <div className="font-urbanist font-medium text-base leading-[100%] tracking-[0px] text-[#949494] whitespace-pre-line">
         {data.desc}
+        <br />
+        <span className="text-[#3A3ADB] font-urbanist font-medium text-base leading-[100%] tracking-[0px]whitespace-pre-line mt-1">
+          {data.tag}
+        </span>
       </div>
 
-      {/* Optional Post Image */}
-      {/* {data.post_img && (
-        <div className="rounded-md overflow-hidden max-h-64">
-          <img
-            src={data.post_img}
-            alt={data.title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      )} */}
-
       {/* Footer actions */}
-      <div className="flex items-center justify-between border-t pt-3 text-sm text-[#949494]">
-        <button className="flex items-center gap-1 hover:text-red-500 transition">
-          <FaHeart className="text-lg text-red-500" />
+      <div className="flex items-center justify-around border-t pt-3 text-sm text-[#949494]">
+        <button className="flex items-center gap-1 font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] transition">
+          <FaHeart className="text-lg text-[#FA003F]" />
           Like
         </button>
-        <button className="flex items-center gap-1 hover:text-blue-500 transition">
-          {/* <BiComment className="text-lg" /> */}
+
+        <button className="flex items-center gap-1 font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] transition">
           <img src={commentIcon} alt="commentIcon" />
           Comment
         </button>
-        <button className="flex items-center gap-1 hover:text-blue-500 transition">
-          {/* <LuShare2 className="text-lg" /> */}
+
+        <button className="flex items-center gap-1 font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] transition">
           <img src={shareIcon} alt="shareIcon" />
           Share
         </button>
