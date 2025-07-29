@@ -49,6 +49,8 @@ const SignUpForm = () => {
 
   //  Google Sign Up
   const handleGoogleSignIn = async () => {
+
+    console.log("userType : ", userType);
     const data = await loginWithGoogle(userType);
     // console.log("data.existSuer: ", data);
     if (data?.alreadyExistuser) {
