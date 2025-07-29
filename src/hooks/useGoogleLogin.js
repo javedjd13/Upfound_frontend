@@ -30,8 +30,6 @@ export const useGoogleLogin = () => {
         role: typeToSend,
       }).unwrap();
 
-      console.log("response : ", response);
-
       dispatch(setToken(response.data.accessToken));
       dispatch(setUserType(response.data.role));
 

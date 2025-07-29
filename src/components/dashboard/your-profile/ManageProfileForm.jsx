@@ -145,21 +145,14 @@ const ManageProfileForm = () => {
 
       const transformedWorkExperiences = raw.workExperiences?.map((exp) => ({
         ...exp,
-        startMonth:
-          typeof exp.startMonth === "number"
-            ? MONTH[exp.startMonth - 1]
-            : exp.startMonth,
-        endMonth:
-          typeof exp.endMonth === "number"
-            ? MONTH[exp.endMonth - 1]
-            : exp.startMonth,
+        startMonth: exp.startMonth,
+        endMonth: exp.startMonth,
       }));
 
       const transformedData = {
         ...raw,
         workExperiences: transformedWorkExperiences,
       };
-
 
       console.log("Transform data :", transformedData);
       reset(transformedData);
@@ -203,7 +196,7 @@ const ManageProfileForm = () => {
   const onSubmit = async (data) => {
     // Ensure all month/year fields are numbers
 
-    console.log("Wrorkexp : ", data)
+    console.log("Wrorkexp : ", data);
     const workExperiences = data.workExperiences.map((exp) => ({
       ...exp,
       startMonth: parseInt(exp.startMonth),
@@ -232,28 +225,25 @@ const ManageProfileForm = () => {
         formData.append("updatedProfileImage", imageFile);
       }
 
-      if(formData){
+      if (formData) {
         console.log("formdata : ", formData);
       }
 
-      console.log("payload:", payload)
+      console.log("payload:", payload);
 
       const response = await updateProfile(formData).unwrap();
       toast.success("Profile updated successfully!");
-
     } catch (err) {
       console.error("Error submitting:", err);
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsEditing(false); // ✅ only once, always runs
     }
-
-  
   };
 
   const handleEdit = () => {
     setIsEditing(true);
-    toast.success("Now, you can edit your info")
+    toast.success("Now, you can edit your info");
     // setIsCreate(false);
     console.log("Edit button clicked");
     // setShowEditMsg({});
@@ -288,8 +278,7 @@ const ManageProfileForm = () => {
                 <button
                   type="button"
                   onClick={triggerFileInput}
-                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist"
-                >
+                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist">
                   Edit <FiEdit2 className="w-3 h-3" />
                 </button>
                 {/* <button
@@ -440,8 +429,7 @@ const ManageProfileForm = () => {
                       endMonth: "",
                       endYear: "",
                     })
-                  }
-                >
+                  }>
                   add more
                 </button>
               </div>
@@ -449,8 +437,7 @@ const ManageProfileForm = () => {
               {fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="border border-lightgray-100 p-4 rounded-lg mb-4"
-                >
+                  className="border border-lightgray-100 p-4 rounded-lg mb-4">
                   <div className="flex gap-x-4">
                     <Field
                       label="Title"
@@ -566,8 +553,7 @@ const ManageProfileForm = () => {
                     <button
                       type="button"
                       onClick={() => remove(index)}
-                      className="text-red-500 mt-2"
-                    >
+                      className="text-red-500 mt-2">
                       Remove
                     </button>
                   )}
@@ -685,16 +671,14 @@ const ManageProfileForm = () => {
           {/* {isEditing || isCreate ? ( */}
           <button
             type="submit"
-            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
-          >
+            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
             Save
           </button>
           {/* ) : ( */}
           <button
             type="button"
             onClick={handleEdit}
-            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
-          >
+            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
             Edit
           </button>
           {/* )} */}
@@ -809,8 +793,7 @@ const FieldDropdown = ({
       disabled={!isEditing && !isCreate}
       className={`w-full border rounded-[.4375rem] p-2 drop ${
         errors[name] ? "border-red-400" : "border-white-400"
-      }`}
-    >
+      }`}>
       <option value="">Select...</option>
       {options.map((opt) => (
         <option key={opt.value} value={opt.value}>
@@ -859,8 +842,7 @@ const FieldDropdownExp = ({
         disabled={!isEditing && !isCreate}
         className={`w-full border rounded-[.4375rem] p-2 drop ${
           error ? "border-red-400" : "border-white-400"
-        }`}
-      >
+        }`}>
         <option value="">Select...</option>
         {options.map((opt, idx) => (
           <option key={idx} value={isMonth ? idx + 1 : opt}>

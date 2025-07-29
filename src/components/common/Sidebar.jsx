@@ -4,16 +4,15 @@ import {
   recruiterSidebarData,
 } from "../../data/sidebar-data";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import menu from "../../assets/icons/menu.svg";
 import { RiArrowDropDownLine } from "react-icons/ri";
 // import { Link } from "react-router";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { setSidebarOpen } from "../../redux/slices/handleSlice";
 import { useLocation } from "react-router";
 // import { HiBuildingOffice2 } from "react-icons/hi2";
-
 // import Home from '../assets/icons/home.svg';
 // import Community from "../assets/icons/community.svg";
 // import Company from "../assets/icons/company.svg";
@@ -28,22 +27,14 @@ const Sidebar = () => {
   const location = useLocation();
   let path = location.pathname;
 
-  if (path.includes("/jobs") || path.includes("/startups")) {
-    path = "/jobs/popular";
-  }
+  // if(path.includes("/jobs") || path.includes("/startups")) {
+  //   path = "/jobs/popular"
+  // }
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
-
-  const [screenWidth, setScreenWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => setScreenWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const toggleDropDown = (title) => {
     console.log("In toggle : ", title);
@@ -78,14 +69,7 @@ const Sidebar = () => {
     userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
 
   return (
-    <div
-      className={`fixed  z-[1300]  shadow-lg   bg-white-100 border-2 border-red-400
-        ${
-          isMobile
-            ? "bottom-0 left-0 right-0 w-full h-[60px] flex justify-between "
-            : "xmd:top-18 top-16 left-0 h-[calc(100vh-72px)] "
-        }
-        `}>
+    <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">
       {/* -------- sidebar overflow for menu ------ */}
       {/* <motion.div
         initial={{ x: -200 }}
@@ -105,6 +89,7 @@ const Sidebar = () => {
         </button>
       </motion.div> */}
       {/* <div></div> */}
+
       {/* ---------- sidebar ------ */}
       <motion.div
         initial={{ width: 65 }}
@@ -150,7 +135,7 @@ const Sidebar = () => {
                       />
                     </div>
                     <AnimatePresence initial={false}>
-                      {isOpen && isDesktop && (
+                      {isOpen && (
                         <motion.a
                           href={item.path}
                           initial={{ opacity: 0 }}
@@ -224,50 +209,17 @@ const Sidebar = () => {
 
           {/* -----handle btn ----- */}
 
-          {isDesktop && (
-            <button
-              onClick={handleSidebarOpen}
-              className="absolute -right-5 top-5 z-[1200]  rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center shadow-lightgray-100 bg-white-100">
-              <img
-                src={menu}
-                alt="menu-icon"
-                className={`${isOpen ? " rotate-180" : "rotate-0"}`}
-              />
-            </button>
-          )}
+          <button
+            onClick={handleSidebarOpen}
+            className="absolute -right-5 top-5 z-[1200]  rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center shadow-lightgray-100 bg-white-100">
+            <img
+              src={menu}
+              alt="menu-icon"
+              className={`${isOpen ? " rotate-180" : "rotate-0"}`}
+            />
+          </button>
         </div>
       </motion.div>
-      )}
-      {/* Here we write mobile design code */}
-      {isMobile && (
-        <div className="fixed  flex px-3 xsm:px-8 sm:px-12 py-4 justify-between gap-x-2 w-full h-[83px] bottom-0 left-0 shadow-lg border-1 border-lightgray-icon z-[1100]  bg-white-100 ">
-          {sidebarData.map((item, idx) => {
-            const IconComponent = item.icon;
-            return (
-              <Link
-                to={item.path}
-                key={idx}
-                className={`flex flex-col items-center
-                ${
-                  item.valueMatch.some((match) => {
-                    if (match === "/") {
-                      return path === "/";
-                    }
-                    return path.startsWith(match);
-                  })
-                    ? "text-orange-200"
-                    : " text-lightgray-text-3"
-                }
-                `}>
-                <IconComponent className="text-xl xsm:text-[26px] sm:text-[32px]   " />
-                <span className="text-xs sm:text-sm font-semibold">
-                  {item.title}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 };
