@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import OpenRoute from "./components/auth/OpenRoute";
 import PrivateRoute from "./components/auth/PrivateRoute";
 import ProfileRoute from "./components/auth/ProfileRoute";
+import Dashboard from "./pages/admin/Main";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -140,6 +141,15 @@ const App = () => {
             </ProfileRoute>
           }
         />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<Loader />}>
+              <Dashboard />
+            </Suspense>
+          }
+        />
+
         <Route path="/create-profile2" element={<CreateProfile2 />} />
 
         {/* ------------------ Protected Routes ------------------ */}

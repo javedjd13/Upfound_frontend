@@ -4,7 +4,7 @@ import {
   recruiterSidebarData,
 } from "../../data/sidebar-data";
 import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import {motion, AnimatePresence } from "framer-motion";
 import menu from "../../assets/icons/menu.svg";
 import { RiArrowDropDownLine } from "react-icons/ri";
 // import { Link } from "react-router";

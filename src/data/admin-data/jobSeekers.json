@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Basil Siby",
+    "email": "BasilSiby123@gmail.com",
+    "city": "Bangalore",
+    "phone": "9187654321",
+    "score": 91,
+    "status": "Fresher",
+    "resume": "PDF"
+  },
+  {
+    "name": "Dilrag",
+    "email": "DilragMV321@gmail.com",
+    "city": "Kochi",
+    "phone": "9187654321",
+    "score": 80,
+    "status": "Experienced",
+    "resume": "PDF"
+  },
+  {
+    "name": "Vishnu C",
+    "email": "VishnuC231@gmail.com",
+    "city": "Delhi",
+    "phone": "9187654321",
+    "score": 98,
+    "status": "Fresher",
+    "resume": "PDF"
+  }
+]
