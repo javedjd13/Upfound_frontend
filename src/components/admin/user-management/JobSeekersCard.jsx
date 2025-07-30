@@ -5,7 +5,7 @@ import profileImage from "../../../assets/user.jpg"; // Assuming you have a defa
 const JobSeekerCard = () => {
   return (
     <div className="max-w-[997px] mx-auto p-4 space-y-6">
-      <h1 className="text-2xl font-bold text-[#1A1A1A] mb-6">Job Seekers</h1>
+      <h1 className="text-[32px] font-semibold leading-[100%] mb-6">Job Seekers</h1>
 
       {jobSeekers.map((seeker) => (
         <div

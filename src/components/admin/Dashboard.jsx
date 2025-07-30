@@ -6,7 +6,7 @@ import stats from "../../data/admin-data/dashboardStats.json";
 
 const Dashboard = () => {
   return (
-    <div className="p-6 space-y-6">
+    <div className="max-w-[997px] mx-auto p-4 space-y-6">
       <div className="flex flex-wrap gap-4">
         {stats.map((item, idx) => (
           <StatCard

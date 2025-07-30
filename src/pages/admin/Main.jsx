@@ -7,6 +7,7 @@ import Sidebar from "../../components/common/Sidebar";
 import Navbar from "../../components/common/Navbar";
 import AdminDashboard from "../../components/admin/Dashboard";
 import JobSeekerCard from "../../components/admin/user-management/JobSeekersCard";
+import CompanyCard from "../../components/admin/user-management/CompanyCard"; 
 import Loader from "../../components/common/Loader"; // Ensure you have this component
 
 const Dashboard = () => {
@@ -26,7 +27,7 @@ const Dashboard = () => {
   const sidebarWidth = useMemo(() => {
     if (sidebarOpen) return isJobPage ? 310 : 300;
     if (isCommunityPage || isProfilePage) return 140;
-    if (path.includes("/admin")) return 240;
+    if (path.includes("/admin")) return 80;
     return 240;
   }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, path]);
 
@@ -70,7 +71,9 @@ const Dashboard = () => {
             } ${outletWidthClass}`}
           >
             <Routes>
+              <Route index element={<CompanyCard/>} />
               <Route index element={<JobSeekerCard />} />
+              <Route index element={<AdminDashboard/>} />
               <Route path="user-management/job-seekers" element={<JobSeekerCard />} />
               {/* Add more admin routes here */}
             </Routes>
