@@ -16,14 +16,14 @@ import { FaUserCircle } from "react-icons/fa";
 export const adminSidebarData = [
   {
     title: "Home",
-    path: "/admin",
-    valueMatch: ["/admin"],
+    path: "/admin/dashboard",
+    valueMatch: ["/admin/dashboard"],
     icon: BiSolidHomeCircle,
     dropdown: []
   },
   {
     title: "User Management",
-    path: "/admin/user-management",
+    path: "/admin/user-management/job-seekers",
     valueMatch: [
       "/admin/user-management",
       "/admin/user-management/job-seekers",

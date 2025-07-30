@@ -27,7 +27,7 @@ const Dashboard = () => {
   const sidebarWidth = useMemo(() => {
     if (sidebarOpen) return isJobPage ? 310 : 300;
     if (isCommunityPage || isProfilePage) return 140;
-    if (path.includes("/admin")) return 80;
+    if (path.includes("/admin")) return 50;
     return 240;
   }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, path]);
 
@@ -71,10 +71,11 @@ const Dashboard = () => {
             } ${outletWidthClass}`}
           >
             <Routes>
-              <Route index element={<CompanyCard/>} />
-              <Route index element={<JobSeekerCard />} />
-              <Route index element={<AdminDashboard/>} />
+              <Route path="/dashboard"  element={<AdminDashboard/>} />
+              {/* <Route index element={<JobSeekerCard />} />
+              <Route index element={<AdminDashboard/>} /> */}
               <Route path="user-management/job-seekers" element={<JobSeekerCard />} />
+              <Route path="user-management/founders-recruiters" element={<CompanyCard/>} />
               {/* Add more admin routes here */}
             </Routes>
           </div>
