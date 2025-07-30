@@ -5,15 +5,90 @@
 // import Notification from "../assets/icons/notification-black.svg";
 // import Message from "../assets/icons/message-black.svg";
 
-import { BiSolidHomeCircle } from "react-icons/bi";
 
 import { HiMiniBuildingOffice2 } from "react-icons/hi2";
-import { IoPeopleSharp } from "react-icons/io5";
-import { MdOutlineWork } from "react-icons/md";
-// import { IoNotifications } from "react-icons/io5";
-// import { BiSolidMessageMinus } from "react-icons/bi";
-import { MdSpaceDashboard } from "react-icons/md";
-import { IoBookmark } from "react-icons/io5";
+import { IoPeopleSharp, IoBookmark, IoNotifications, IoShieldCheckmarkSharp, IoSettingsSharp } from "react-icons/io5";
+import { MdOutlineWork, MdSpaceDashboard } from "react-icons/md";
+import { BiSolidHomeCircle } from "react-icons/bi";
+import { FaUserCircle } from "react-icons/fa";
+
+
+export const adminSidebarData = [
+  {
+    title: "Home",
+    path: "/admin",
+    valueMatch: ["/admin"],
+    icon: BiSolidHomeCircle,
+    dropdown: []
+  },
+  {
+    title: "User Management",
+    path: "/admin/user-management",
+    valueMatch: [
+      "/admin/user-management",
+      "/admin/user-management/job-seekers",
+      "/admin/user-management/founders-recruiters",
+      "/admin/user-management/community-users"
+    ],
+    icon: IoPeopleSharp,
+    dropdown: [
+      {
+        title: "Job Seekers",
+        path: "/admin/user-management/job-seekers"
+      },
+      {
+        title: "Founders/Recruiters",
+        path: "/admin/user-management/founders-recruiters"
+      },
+      {
+        title: "Community Users",
+        path: "/admin/user-management/community-users"
+      }
+    ]
+  },
+  {
+    title: "Job Management",
+    path: "/admin/job-management",
+    valueMatch: ["/admin/job-management"],
+    icon: MdOutlineWork,
+    dropdown: []
+  },
+  {
+    title: "Community Moderation",
+    path: "/admin/community-moderation",
+    valueMatch: ["/admin/community-moderation"],
+    icon: MdSpaceDashboard,
+    dropdown: []
+  },
+  {
+    title: "Notifications",
+    path: "/admin/notifications",
+    valueMatch: ["/admin/notifications"],
+    icon: IoNotifications,
+    dropdown: []
+  },
+  {
+    title: "Security and abuse",
+    path: "/admin/security",
+    valueMatch: ["/admin/security"],
+    icon: IoShieldCheckmarkSharp,
+    dropdown: []
+  },
+  {
+    title: "Settings",
+    path: "/admin/settings",
+    valueMatch: ["/admin/settings"],
+    icon: IoSettingsSharp,
+    dropdown: []
+  },
+  {
+    title: "Profile",
+    path: "/admin/profile",
+    valueMatch: ["/admin/profile"],
+    icon: FaUserCircle,
+    dropdown: []
+  }
+];
 
 export const jobseekerSidebarData = [
   {
@@ -244,3 +319,5 @@ export const recruiterSidebarData = [
   //   ],
   // },
 ];
+
+

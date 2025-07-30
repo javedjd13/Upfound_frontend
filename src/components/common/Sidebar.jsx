@@ -2,6 +2,7 @@ import React from "react";
 import {
   jobseekerSidebarData,
   recruiterSidebarData,
+  adminSidebarData
 } from "../../data/sidebar-data";
 import { useState, useEffect } from "react";
 import {motion, AnimatePresence } from "framer-motion";
@@ -66,7 +67,10 @@ const Sidebar = () => {
   };
 
   const sidebarData =
-    userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
+  // Here will make changes for all type of users
+    userType === "JOBSEEKER" ? adminSidebarData : recruiterSidebarData;
+    // userType = adminSidebarData
+
 
   return (
     <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">

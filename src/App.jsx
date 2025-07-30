@@ -9,7 +9,7 @@ import Home from "./pages/Home";
 import OpenRoute from "./components/auth/OpenRoute";
 import PrivateRoute from "./components/auth/PrivateRoute";
 import ProfileRoute from "./components/auth/ProfileRoute";
-import Dashboard from "./pages/admin/Main";
+import AdminMain from "./pages/admin/Main";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -104,7 +104,7 @@ const App = () => {
   return (
     <div className="max-w-screen min-h-screen font-urbanist overflow-x-hidden text-black-100">
       <Toaster position="top-center" reverseOrder={false} />
-      {/* <Suspense fallback={<Loader />}> */}
+      <Suspense fallback={<Loader />}>
       <Routes>
         <Route path="/" element={<Home />} />
 
@@ -145,7 +145,7 @@ const App = () => {
           path="/admin"
           element={
             <Suspense fallback={<Loader />}>
-              <Dashboard />
+              <AdminMain />
             </Suspense>
           }
         />
@@ -241,7 +241,7 @@ const App = () => {
           </Route>
         </Route>
       </Routes>
-      {/* </Suspense> */}
+      </Suspense>
     </div>
   );
 };

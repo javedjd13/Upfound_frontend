@@ -1,50 +1,83 @@
-// src/pages/Admin/Dashboard.jsx
-import React, { useState } from "react";
+import React, { useMemo, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { motion } from "framer-motion";
+
 import Sidebar from "../../components/common/Sidebar";
 import Navbar from "../../components/common/Navbar";
 import AdminDashboard from "../../components/admin/Dashboard";
+import JobSeekerCard from "../../components/admin/user-management/JobSeekersCard";
+import Loader from "../../components/common/Loader"; // Ensure you have this component
 
 const Dashboard = () => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const location = useLocation();
+  const { sidebarOpen } = useSelector((state) => state.handle);
+
+  const path = location.pathname;
+
+  const isJobPage = path.includes("/jobs") && !path.includes("/startups");
+  const isStartupPage = path.includes("/startups");
+  const isCommunityPage = path === "/community";
+  const isProfilePage = path.includes("/profile");
+  const isRecruiterHeaderPage =
+    path.includes("/your-startup") || path.includes("/dashboard");
+
+  // Sidebar width logic
+  const sidebarWidth = useMemo(() => {
+    if (sidebarOpen) return isJobPage ? 310 : 300;
+    if (isCommunityPage || isProfilePage) return 140;
+    if (path.includes("/admin")) return 240;
+    return 240;
+  }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, path]);
+
+  const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
 
   return (
-    <div className="flex h-screen overflow-hidden">
-      {/* Sidebar */}
-      <div
-        className={`transition-all duration-300 ${
-          isSidebarOpen ? "w-64" : "w-20"
-        } bg-white border-r`}
-      >
-        <Sidebar
-          isOpen={isSidebarOpen}
-          toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
-        />
-      </div>
+    <Suspense fallback={<Loader />}>
+      <div className="w-full">
+        {/* Top navbar and sidebar */}
+        <Navbar />
+        <Sidebar />
 
-      {/* Main content area */}
-      <div className="flex-1 flex flex-col overflow-auto">
-        {/* Navbar */}
-        <div className="border-b shadow-sm">
-          <Navbar />
-        </div>
-
-        {/* Page Content */}
-        <div className="flex-1 p-6 overflow-y-auto bg-[#F0F0F0] flex justify-center items-start">
-          <div
-            className="rounded-xl"
-            style={{
-              width: "1077px",
-              height: "949px",
-              marginTop: "75px",
-              transition: "margin-left 0.3s ease",
-              marginLeft: isSidebarOpen ? "0px" : "-44px", // Optional shift
-            }}
+        <div
+          className={`flex mt-14 pt-4 gap-x-${
+            isCommunityPage
+              ? "2"
+              : isJobPage || isStartupPage || isRecruiterHeaderPage
+              ? "0"
+              : "10"
+          } bg-offwhite-bg`}
+        >
+          {/* Sidebar space */}
+          <motion.div
+            initial={false}
+            animate={{ width: sidebarWidth }}
+            transition={{ duration: 0.4, type: "tween" }}
+            className={`min-h-screen ${isCommunityPage ? "" : "bg-offwhite-bg"}`}
           >
-            <AdminDashboard isSidebarOpen={isSidebarOpen} />
+            {/* Optional top bar */}
+            {(isJobPage ||
+              (isStartupPage && !path.includes("/admin")) ||
+              isRecruiterHeaderPage) && (
+              <div className="h-[57px] bg-white-100 border-b border-lightgray-200" />
+            )}
+          </motion.div>
+
+          {/* Main content */}
+          <div
+            className={`overflow-x-hidden w-full bg-offwhite-bg pr-${
+              isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "8"
+            } ${outletWidthClass}`}
+          >
+            <Routes>
+              <Route index element={<JobSeekerCard />} />
+              <Route path="user-management/job-seekers" element={<JobSeekerCard />} />
+              {/* Add more admin routes here */}
+            </Routes>
           </div>
         </div>
       </div>
-    </div>
+    </Suspense>
   );
 };
 
