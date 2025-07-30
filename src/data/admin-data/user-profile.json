@@ -1,0 +1,37 @@
+{
+  "name": "Vyshnav M",
+  "role": "HR | Hiring Specialist | Tech",
+  "about": "A passionate management graduate currently working as Specialist HR Ops for a Healthtech startup. I believe in learning new things which will help me to enhance my skills. I always have a keen interest and eager to learn new things and take up new challenges required to perform better.",
+  "experience": [
+    "Health Tech Consulting: Implemented digital health solutions",
+    "Data Analysis: Analyzed datasets for healthcare insights",
+    "Healthcare Innovation: Developed innovative solutions"
+  ],
+  "isVerified": true,
+  "status": {
+    "anonymous": true,
+    "nonAnonymous": false
+  },
+  "joinedCommunities": ["AI-Tech", "Edu-Tech", "Deep-Tech"],
+  "avatar": "/path-to-avatar.jpg",
+  "posts": [
+    {
+      "id": 1,
+      "content": "Thrilled to share our team's cutting-edge health tech project to improve patient outcomes! By analyzing large datasets, we're providing valuable insights to inform their decision-making. Proud to be pushing the boundaries of what's possible in healthcare!",
+      "hashtags": ["#Healthtech", "#AI", "#Innovation"],
+      "timestamp": "8hr ago"
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "content": "Congrats Akshay so Happy For you!!!",
+      "timestamp": "8hr ago"
+    },
+    {
+      "id": 2,
+      "content": "Congrats Akshay so Happy For you!!!",
+      "timestamp": "8hr ago"
+    }
+  ]
+}

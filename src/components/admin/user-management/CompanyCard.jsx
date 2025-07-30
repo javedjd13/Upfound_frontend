@@ -2,6 +2,7 @@ import React from "react";
 import companyData from "../../../data/admin-data/user-management-company.json";
 import profileImage from "../../../assets/user.jpg";
 import { RiDeleteBinFill } from "react-icons/ri";
+import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 // Icons
 import X from "../../../assets/icons/x.svg";
 import facebook from "../../../assets/icons/facebook.svg";
@@ -10,7 +11,17 @@ import linkedin from "../../../assets/icons/linkedin.svg";
 const CompanyCard = () => {
   return (
     <div className="max-w-[997px] mx-auto p-4 space-y-6">
-      <h1 className="text-[32px] font-semibold leading-[100%] ">Recruiters</h1>
+      <div className="flex justify-between items-center flex-wrap gap-3">
+        <h1 className="text-[32px] font-semibold leading-[100%] ">
+          Recruiters
+        </h1>
+        <button className="text-[16px] sm:text-[20px] font-semibold text-[#444648] flex items-center gap-1 leading-none font-urbanist">
+          Filter{" "}
+          <span className="text-xl">
+            <HiAdjustmentsHorizontal />
+          </span>
+        </button>
+      </div>
 
       {companyData.map((company, idx) => (
         <div key={idx} className="mb-16 ">

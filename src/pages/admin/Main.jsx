@@ -8,6 +8,8 @@ import Navbar from "../../components/common/Navbar";
 import AdminDashboard from "../../components/admin/Dashboard";
 import JobSeekerCard from "../../components/admin/user-management/JobSeekersCard";
 import CompanyCard from "../../components/admin/user-management/CompanyCard"; 
+import CommunityUsersTable from "../../components/admin/user-management/CommunityUsersTable";
+import ProfileView from "../../components/admin/user-management/ProfileView";
 import Loader from "../../components/common/Loader"; // Ensure you have this component
 
 const Dashboard = () => {
@@ -76,6 +78,8 @@ const Dashboard = () => {
               <Route index element={<AdminDashboard/>} /> */}
               <Route path="user-management/job-seekers" element={<JobSeekerCard />} />
               <Route path="user-management/founders-recruiters" element={<CompanyCard/>} />
+              <Route path="user-management/community-users" element={<CommunityUsersTable/>} />
+              <Route path="user-management/community-users/user-profile" element={<ProfileView/>} />
               {/* Add more admin routes here */}
             </Routes>
           </div>
