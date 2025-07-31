@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import CreatePost from "../components/community/CreatePost";
 import Banner from "../components/community/Banner";
 import user from "../assets/userIcon2.jpg";
@@ -6,14 +6,14 @@ import postImg from "../assets/post-img.png";
 import { useState } from "react";
 import SinglePost from "../components/community/SinglePost";
 import { AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router";
+// import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import JobseekerModal from "../components/modals/JobseekerModal";
 import RecruiterModal from "../components/modals/RecruiterModal";
-// import { signout } from "../redux/slices/authSlice";
 import { useDispatch } from "react-redux";
-import { setNewUser } from "../redux/slices/authSlice";
 import logoFall from "../assets/profile.png";
+import SharePostPopup from "../components/community/PopUp";
+
 const postsData = {
   Popular: [
     {
@@ -139,9 +139,8 @@ const Community = () => {
   const newUser = useSelector((state) => state.auth.newUser);
 
   const [activeTab, setActiveTab] = useState("Popular");
-
   const [showModal, setShowModal] = useState(false);
-
+  const [showPostPopup, setShowPostPopup] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -159,12 +158,12 @@ const Community = () => {
   }, [newUser]);
 
   return (
-    <div className="w-full flex flex-col lg:flex-row lg:gap-x-10 gap-y-6 overflow-x-hidden py-6 px-4 max-sm:mt-4">
+    <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6 px-4 max-sm:mt-4">
       {/* ------ main community part ----- */}
       <div className="w-full lg:max-w-3xl flex flex-col gap-y-6 max-sm:mt-5">
         {/* ----------- Create Post ---------- */}
         <div>
-          <CreatePost />
+          <CreatePost onOpenPopup={() => setShowPostPopup(true)} />
         </div>
 
         {/* ----- Content ----- */}
@@ -210,6 +209,20 @@ const Community = () => {
         )}
         {showModal && userType === "RECRUITER" && (
           <RecruiterModal isOpen={showModal} setShowModal={setShowModal} />
+        )}
+        {showPostPopup && (
+          <div
+            className="fixed inset-0 bg-transparent border-[.0313rem] border-[#949392] bg-opacity-50 z-50 flex justify-center items-center"
+            style={{ boxShadow: "-60px 100px 100px 0px #00000080" }}
+            onClick={() => setShowPostPopup(false)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#FFFFFF] rounded-2xl shadow-lg w-full max-w-2xl mx-auto"
+            >
+              <SharePostPopup />
+            </div>
+          </div>
         )}
       </AnimatePresence>
     </div>

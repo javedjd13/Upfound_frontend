@@ -17,6 +17,8 @@ const CreateProfile1 = React.lazy(() => import("./pages/auth/CreateProfile1"));
 const CreateProfile2 = React.lazy(() => import("./pages/auth/CreateProfile2"));
 
 const Community = React.lazy(() => import("./pages/Community"));
+const SharePostPopup = React.lazy(() => import("./components/community/PopUp.jsx"));
+// sharePostPopup;
 const JobseekerProfile = React.lazy(() =>
   import("./pages/profile/JobseekerProfile")
 );
@@ -148,6 +150,8 @@ const App = () => {
           <Route element={<Layout />}>
             {/* Common protected route */}
             <Route path="/community" element={<Community />} />
+            {/* add popup here */}
+            <Route path="/sharePostPopup" element={<SharePostPopup />} />
 
             {/* ----------- JobSeeker routes ---------------- */}
             {userType === "JOBSEEKER" && (
