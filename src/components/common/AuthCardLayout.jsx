@@ -17,7 +17,7 @@
 
 //       <div className=" w-[464px]  bg-white-100  flex flex-col items-center   ">
 //         {children}
-//       </div>--
+//       </div>-----
 
 //       {/* ------ recruiter or jobseeker text ------ */}
 //       {(location.pathname === "/signup" || location.pathname === "/login") && (
