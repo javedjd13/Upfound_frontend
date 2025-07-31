@@ -20,7 +20,7 @@ const ActionButtons = memo(({ userId }) => (
       Unblock
     </button>
     <NavLink
-      to={`/user-profile/${userId}`}
+      to={`user-profile`}
       className="h-[24px] px-2 text-[10px] font-medium text-[#F25A29] underline rounded-md flex items-center justify-center"
     >
       View
@@ -76,7 +76,7 @@ const CommunityUsersTable = () => (
             <th className="py-3 px-2 whitespace-nowrap">Communities</th>
             <th className="py-3 px-2 whitespace-nowrap">Posts</th>
             <th className="py-3 px-2 whitespace-nowrap">Comments</th>
-            <th className="py-3 px-2 whitespace-nowrap">Actions</th>
+            <th className="py-3 px-2 whitespace-nowrap"></th>
           </tr>
         </thead>
         <tbody className="text-[14px] sm:text-[16px] font-medium leading-none font-urbanist text-black">

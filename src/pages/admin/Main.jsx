@@ -10,6 +10,8 @@ import JobSeekerCard from "../../components/admin/user-management/JobSeekersCard
 import CompanyCard from "../../components/admin/user-management/CompanyCard"; 
 import CommunityUsersTable from "../../components/admin/user-management/CommunityUsersTable";
 import ProfileView from "../../components/admin/user-management/ProfileView";
+import JobCard from "../../components/admin/JobCard";
+import AppliedCandidates from "../../components/admin/JobAppliedCandidates"; 
 import Loader from "../../components/common/Loader"; // Ensure you have this component
 
 const Dashboard = () => {
@@ -80,6 +82,8 @@ const Dashboard = () => {
               <Route path="user-management/founders-recruiters" element={<CompanyCard/>} />
               <Route path="user-management/community-users" element={<CommunityUsersTable/>} />
               <Route path="user-management/community-users/user-profile" element={<ProfileView/>} />
+              <Route path="job-management" element={<JobCard/>} />
+              <Route path="job-management/applied-candidates" element={<AppliedCandidates/>} />
               {/* Add more admin routes here */}
             </Routes>
           </div>

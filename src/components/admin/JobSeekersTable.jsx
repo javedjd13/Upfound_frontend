@@ -18,26 +18,26 @@ const ActionsCell = () => {
   return (
     <div className="flex items-center gap-3 whitespace-nowrap relative">
       <button
-                    className="text-xs font-medium px-3 py-1 border rounded-md transition-all duration-150
+        className="text-xs font-medium px-3 py-1 border rounded-md transition-all duration-150
                    text-orange-500 group-hover:bg-[#F25A29] group-hover:text-white"
-                    style={{
-                      border: "1px solid #F25A29",
-                      height: "24px",
-                    }}
-                  >
-                    Reset password
-                  </button>
+        style={{
+          border: "1px solid #F25A29",
+          height: "24px",
+        }}
+      >
+        Reset password
+      </button>
 
-                  <button
-                    className="text-xs font-medium px-3 py-1 border rounded-md transition-all duration-150
+      <button
+        className="text-xs font-medium px-3 py-1 border rounded-md transition-all duration-150
                    text-orange-500 group-hover:bg-[#F25A29] group-hover:text-white"
-                    style={{
-                      border: "1px solid #F25A29",
-                      height: "24px",
-                    }}
-                  >
-                    Deactivate
-                  </button>
+        style={{
+          border: "1px solid #F25A29",
+          height: "24px",
+        }}
+      >
+        Deactivate
+      </button>
 
       <span
         onClick={() => setShowDropdown(!showDropdown)}
@@ -79,7 +79,6 @@ const ActionsCell = () => {
 };
 
 const JobSeekersTable = () => {
-  
   return (
     <div
       className="px-6 pt-4 pb-2 "
@@ -93,7 +92,6 @@ const JobSeekersTable = () => {
       }}
     >
       {/* View more aligned top-right */}
-      
 
       <table
         className="w-full text-sm text-left"
@@ -162,7 +160,7 @@ const JobSeekersTable = () => {
               <td className="px-3 align-middle">{seeker.status}</td>
               <td className="px-3 align-middle text-[#444648]">📄 PDF</td>
               <td className="px-3 align-middle">
-                <ActionsCell/>
+                <ActionsCell />
               </td>
             </tr>
           ))}

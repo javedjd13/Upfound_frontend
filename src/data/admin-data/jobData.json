@@ -1,0 +1,49 @@
+[
+  {
+    "companyName": "Corementors",
+    "companyType": "Education Consultation agency",
+    "logo": "/corementors-logo.png",
+    "isVerified": true,
+    "founders": "Tyler Durden",
+    "teamMembers": "John Wick, Patrick",
+    "jobTitle": "UI/UX Designer",
+    "experience": "3 years",
+    "location": "India",
+    "positionType": "Full time",
+    "workMode": "Remote",
+    "salary": "7 - 9 LPA + equity",
+    "skills": [
+      "User Research",
+      "Wireframing",
+      "Visual Design",
+      "Usability testing",
+      "Figma",
+      "Adobe XD"
+    ],
+    "website": "corementorsco.in",
+    "status": "Active"
+  },
+  {
+    "companyName": "Tech Innovators",
+    "companyType": "Software Development",
+    "logo": "/tech-innovators-logo.png",
+    "isVerified": true,
+    "founders": "Alice Smith, Bob Johnson",
+    "teamMembers": "Charlie Brown, Dave Wilson",
+    "jobTitle": "Full Stack Developer",
+    "experience": "5 years",
+    "location": "USA",
+    "positionType": "Full time",
+    "workMode": "Hybrid",
+    "salary": "$80,000 - $100,000 per year",
+    "skills": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "MongoDB",
+      "REST APIs"
+    ],
+    "website": "techinnovators.com",
+    "status": "Active"
+  }
+]
