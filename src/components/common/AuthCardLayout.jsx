@@ -3,7 +3,7 @@
 // import { useNavigate } from "react-router";
 // import { useDispatch } from "react-redux";
 // import { setUserType } from "../../redux/slices/authSlice"; // Adjust the import path
-// import { useLocation } from "react-router";--
+// import { useLocation } from "react-router";
 
 // const AuthCardLayout = ({ children }) => {
 //   // ✅ Redux State
