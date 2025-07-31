@@ -10,8 +10,7 @@
 //   const userType = useSelector((state) => state.auth.userType);
 //   const navigate = useNavigate();
 //   const dispatch = useDispatch();
-//   const location = useLocation();
-
+//   const location = useLocation();----
 //   return (
 //     <div className="w-full  min-h-screen  flex items-center justify-center relative py-12">
 //       {/* --------- main box ----- */}
