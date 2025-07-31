@@ -47,12 +47,11 @@ const JobContainer = () => {
   const [selectedTab, setSelectedTab] = useState(currentTab || "popular");
   const { sidebarOpen } = useSelector((state) => state.handle);
 
-    useEffect(() => {
-      window.scrollTo({
-        top: 10,
-      });
-    }, [currentPage]);
-
+  useEffect(() => {
+    window.scrollTo({
+      top: 10,
+    });
+  }, [currentPage]);
 
   // Filters state
   const [filters, setFilters] = useState({
@@ -65,8 +64,6 @@ const JobContainer = () => {
     startupType: "",
     startupStage: "",
   });
-
-  
 
   //------------- location part ----------
 
@@ -213,7 +210,7 @@ const JobContainer = () => {
     >
       {/* --------- tabs ------ */}
 
-      <div className=" flex pl-48 gap-x-14 pt-6   border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text ">
+      {/* <div className="flex justify-center gap-x-6 sm:gap-x-10 md:gap-x-14 pt-6 border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text mt-10 sm:mt-0">
         {category.map((item, idx) => (
           <button
             key={idx}
@@ -221,7 +218,7 @@ const JobContainer = () => {
               setSelectedTab(item.value);
               navigate(item.path);
             }}
-            className={` border-b-4
+            className={` border-b-4 lg:text-lg text-[.625rem]
                        ${
                          item.value === selectedTab
                            ? "border-orange-100"
@@ -232,108 +229,100 @@ const JobContainer = () => {
             {item.title}
           </button>
         ))}
-      </div>
+      </div> */}
+      <div className="mt-10 sm:mt-0 overflow-x-auto sm:overflow-visible">
+  <div className="flex justify-start sm:justify-center gap-x-6 sm:gap-x-10 md:gap-x-14 pt-6 border-b border-lightgray-200 bg-white-100 text-lg font-medium text-lightgray-text min-w-max whitespace-nowrap px-4 sm:px-0">
+    {category.map((item, idx) => (
+      <button
+        key={idx}
+        onClick={() => {
+          setSelectedTab(item.value);
+          navigate(item.path);
+        }}
+        className={`border-b-4 text-[.625rem] sm:text-sm md:text-base lg:text-lg ${
+          item.value === selectedTab ? "border-orange-100" : "border-white"
+        }`}
+      >
+        {item.title}
+      </button>
+    ))}
+  </div>
+</div>
+
 
       {/* ------ all filters  ------ */}
 
-      <div
-        className={`flex justify-center gap-x-10 gap-y-6 ${
-          sidebarOpen ? "w-[96%] pl-8" : "w-[88%] pl-2"
-        }`}
-      >
-        <div className="flex gap-x-4 flex-wrap gap-y-6 justify-center">
-          {selectedTab !== "startups" ? (
-            <>
-              {renderSelect("Salary Range", "salary", salaryOptions)}
-              {renderSelect(
-                "Experience Level",
-                "experience",
-                experienceOptions
-              )}
-              {renderSelect("Work mode", "workMode", workModeOptions)}
-              {renderSelect("Role", "role", roleOptions)}
+    {/* ------ all filters  ------ */}
+<div
+  className={`w-full px-4 sm:px-6 md:px-8 ${
+    sidebarOpen ? "lg:w-[96%]" : "lg:w-[88%]"
+  } mx-auto`}
+>
+  <div className="flex flex-wrap gap-2 sm:gap-4 md:gap-6 lg:gap-x-8 justify-center">
+    {selectedTab !== "startups" ? (
+      <>
+        {renderSelect("Salary Range", "salary", salaryOptions)}
+        {renderSelect("Experience Level", "experience", experienceOptions)}
+        {renderSelect("Work mode", "workMode", workModeOptions)}
+        {renderSelect("Role", "role", roleOptions)}
 
-              {/* When we have array of object so call it like this */}
-
-              {/* <MultiSelectDropdown
-                label="Skills"
-                options={skillResponse}
-                value={skillResponse?.filter((opt) =>
-                  filters.skills.includes(opt.value)
-                )}
-                onChange={(selected) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    skills: selected.map((opt) => opt.value),
-                  }))
-                }
-                onApply={(selected) =>
-                  console.log("Selected Skills:", selected)
-                }
-              /> */}
-              {/* when we have array of strings */}
-              <MultiSelectDropdown
-                label="Skills"
-                options={skillResponse}
-                value={skillResponse?.filter((opt) =>
-                  filters.skills.includes(opt)
-                )}
-                onChange={(selected) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    skills: selected.map((opt) => opt),
-                  }))
-                }
-                onApply={(selected) =>
-                  console.log("Selected Skills:", selected)
-                }
-              />
-              <MultiSelectDropdown
-                label="Location"
-                options={cityResponse}
-                value={cityResponse?.filter((opt) =>
-                  filters.location.includes(opt)
-                )}
-                onChange={(selected) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    location: selected.map((opt) => opt),
-                  }))
-                }
-                onApply={(selected) =>
-                  console.log("Selected Locations:", selected)
-                }
-              />
-            </>
-          ) : (
-            <>
-              {renderSelect("Startup Type", "startupType", startupTypeOptions)}
-              {renderSelect(
-                "Startup Stage",
-                "startupStage",
-                startupStageOptions
-              )}
-
-              <MultiSelectDropdown
-                label="Location"
-                options={cityOptions}
-                value={cityOptions.filter((opt) =>
-                  filters.location.includes(opt.value)
-                )}
-                onChange={(selected) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    location: selected.map((opt) => opt.value),
-                  }))
-                }
-                onApply={(selected) =>
-                  console.log("Selected Locations:", selected)
-                }
-              />
-            </>
+        <MultiSelectDropdown
+          label="Skills"
+          options={skillResponse}
+          value={skillResponse?.filter((opt) =>
+            filters.skills.includes(opt)
           )}
-        </div>
-      </div>
+          onChange={(selected) =>
+            setFilters((prev) => ({
+              ...prev,
+              skills: selected.map((opt) => opt),
+            }))
+          }
+          onApply={(selected) => console.log("Selected Skills:", selected)}
+        />
+        <MultiSelectDropdown
+          label="Location"
+          options={cityResponse}
+          value={cityResponse?.filter((opt) =>
+            filters.location.includes(opt)
+          )}
+          onChange={(selected) =>
+            setFilters((prev) => ({
+              ...prev,
+              location: selected.map((opt) => opt),
+            }))
+          }
+          onApply={(selected) =>
+            console.log("Selected Locations:", selected)
+          }
+        />
+      </>
+    ) : (
+      <>
+        {renderSelect("Startup Type", "startupType", startupTypeOptions)}
+        {renderSelect("Startup Stage", "startupStage", startupStageOptions)}
+
+        <MultiSelectDropdown
+          label="Location"
+          options={cityOptions}
+          value={cityOptions.filter((opt) =>
+            filters.location.includes(opt.value)
+          )}
+          onChange={(selected) =>
+            setFilters((prev) => ({
+              ...prev,
+              location: selected.map((opt) => opt.value),
+            }))
+          }
+          onApply={(selected) =>
+            console.log("Selected Locations:", selected)
+          }
+        />
+      </>
+    )}
+  </div>
+</div>
+
 
       {/* ------- all filtered jobs ------ */}
 
@@ -365,7 +354,10 @@ const JobContainer = () => {
             )} */}
           </div>
         ) : (
-          <div className="h-[400px] flex pl-140 items-center text-lg font-semibold">
+          // <div className="h-[400px] flex pl-140 items-center text-lg font-semibold">
+          //   No Jobs Found
+          // </div>
+          <div className="h-[400px] flex items-center justify-center text-lg font-semibold text-center w-full">
             No Jobs Found
           </div>
         )}

@@ -4,31 +4,31 @@
   --font-inter: "Inter", "sans-serif";
   --font-urbanist: "Urbanist", "sans-serif";
   --color-orange-100: #e3764b;
-  --color-orange-200: #F24D06;
+  --color-orange-200: #f24d06;
   --color-white-100: #ffffff;
   --color-white-200: #f6f4f3;
   --color-white-300: #fdfcfc;
   --color-white-400: #afafaf;
   --color-white-500: #d4d4d4;
-  --color-white-600: #F8F9FA;
-  --color-offwhite-bg:#F8F9FA ;
+  --color-white-600: #f8f9fa;
+  --color-offwhite-bg: #f8f9fa;
   --color-black-100: #000000;
   --color-black-200: #262626;
   --color-black-300: #454545;
   --color-black-400: #333333;
- 
+
   --color-lightgray-text: #464646;
-  --color-lightgray-text-2: #6C6C6C;
-  --color-lightgray-text-3: #8C8C8C;
+  --color-lightgray-text-2: #6c6c6c;
+  --color-lightgray-text-3: #8c8c8c;
   --color-lightgray-icon: #afafaf;
   --color-lightgray-100: #a0a2a9;
-  --color-lightgray-200: #D9D9D9;
+  --color-lightgray-200: #d9d9d9;
   --color-filter-btn: #a2a2a2;
   --color-hover-active: #e3764b;
   --color-shadow-shade-100: #9b9b9b;
-  --color-hover-pink-100: #F5E7E2;
-  --color-profile-border: #0C8CE8;
-  --color-link: #3E07D7;
+  --color-hover-pink-100: #f5e7e2;
+  --color-profile-border: #0c8ce8;
+  --color-link: #3e07d7;
 
   --breakpoint-xxxl: 1490px;
   --breakpoint-xxl: 1390px;
@@ -52,233 +52,242 @@ button {
   /* font-family: 'Courier New', Courier, monospace; */
 }
 
-.drop{
+.drop {
   font-family: "Urbanist", sans-serif;
-  font-weight:500;
+  font-weight: 500;
 }
 
-.drop-weight{
+.drop-weight {
   font-family: "Urbanist", sans-serif;
-  font-weight:600;
+  font-weight: 600;
 }
 
-
-textarea, input:focus{
+textarea,
+input:focus {
   outline: none;
 }
 
-
-
-.form-input{
+.form-input {
   outline: none;
-  color:#454545;
-  font-size:15px;
+  color: #454545;
+  font-size: 15px;
   border: 1px solid #afafaf;
-  border-radius:7px;
+  border-radius: 7px;
   padding-inline: 12px;
   padding-block: 12px;
 }
 
-.profile-label{
-  color:#414141;
-  font-size:14px;
-  font-weight:600;
+.profile-label {
+  color: #414141;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-select{
+select {
   background-color: white;
 }
 
-.profile-label-radio{
-  color:#555454;
-  font-size:12px;
-  font-weight:500;
+.profile-label-radio {
+  color: #555454;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
-
-.profile-input{
-  border:1px solid #afafaf;
+.profile-input {
+  border: 1px solid #afafaf;
   border-radius: 7px;
-  padding-inline:12px;
+  padding-inline: 12px;
   padding-block: 8px;
-  color:#575757;
-  font-size: 12px; 
+  color: #575757;
+  font-size: 12px;
   font-weight: 600;
   outline: none;
 }
 
-.profile-input-right{
-  border:1px solid #afafaf;
+.profile-input-right {
+  border: 1px solid #afafaf;
   border-radius: 7px;
-  padding-right:12px;
+  padding-right: 12px;
   padding-block: 8px;
-  color:#575757;
-  font-size: 12px; 
+  color: #575757;
+  font-size: 12px;
   font-weight: 600;
   outline: none;
 }
 
-.profile-input-left{
-  border:1px solid #afafaf;
+.profile-input-left {
+  border: 1px solid #afafaf;
   border-radius: 7px;
-  padding-left:12px;
+  padding-left: 12px;
   padding-block: 8px;
-  color:#575757;
-  font-size: 12px; 
+  color: #575757;
+  font-size: 12px;
   font-weight: 600;
   outline: none;
 }
 
-
-
-.profile-input-digit{
-  border:1px solid #afafaf;
+.profile-input-digit {
+  border: 1px solid #afafaf;
   border-bottom-left-radius: 7px;
   border-top-left-radius: 7px;
-  padding-inline:12px;
+  padding-inline: 12px;
   padding-block: 8px;
-  color:#575757;
-  font-size: 12px; 
+  color: #575757;
+  font-size: 12px;
   font-weight: 600;
   outline: none;
 }
 
-.label-text{
+.label-text {
   font-size: 18px;
   font-weight: 600;
   color: #262626;
-
 }
 
-.cta-btn{
+.cta-btn {
   background-color: white;
-  color:black; 
+  color: black;
   border: 1px solid black;
   text-align: center;
-  font-weight:600;
-  border-radius:6px;
+  font-weight: 600;
+  border-radius: 6px;
 }
 
-.cta-btn:hover{
+.cta-btn:hover {
   background-color: #e3764b;
   border-color: #e3764b;
-  color:white;
+  color: white;
   transition: all 0.3s;
-
 }
 
-.skip-btn{
+.skip-btn {
   background-color: white;
-  color:#e3764b; 
+  color: #e3764b;
   text-align: center;
-  font-size:20px;
-  font-weight:600;
-  border-radius:6px;
-
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 6px;
 }
 
-.skip-btn:hover{
-
+.skip-btn:hover {
   background-color: #e3764b;
-  color:white; 
+  color: white;
   transition: all 0.5s;
 }
 
-.modal-shadow{
-  box-shadow:
-  -4px 4px 30px 2px #484848,
-   4px -4px 30px 2px #484848;
+.modal-shadow {
+  box-shadow: -4px 4px 30px 2px #484848, 4px -4px 30px 2px #484848;
 }
 
-.create-post-bg{
-  background-image: url('../src/assets/create-post.png');
+.create-post-bg {
+  background-image: url("../src/assets/create-post.png");
   background-repeat: no-repeat;
   background-position: center;
 }
 
-.banner-gradient{
-  background: linear-gradient(
-    to bottom,
-    #CE9417 0%,
-    #CFA447 50%,
-    #F6CD93 100%
-  );
+.banner-gradient {
+  background: linear-gradient(to bottom, #ce9417 0%, #cfa447 50%, #f6cd93 100%);
 }
 
-.container-shadow{
+.container-shadow {
   box-shadow: -4px 4px 30px 2 rgba(0, 0, 0, 0.6);
 }
-.card-shadow{
+.card-shadow {
   box-shadow: 2px 2px 12px 0 rgba(0, 0, 0, 0.2);
 }
-
-
 
 .mini-spinner {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: radial-gradient(farthest-side,#e3764b 94%,#0000) top/6.4px 6.4px no-repeat,
-         conic-gradient(#0000 30%,#e3764b);
-  -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 6.4px),#000 0);
+  background: radial-gradient(farthest-side, #e3764b 94%, #0000) top/6.4px 6.4px
+      no-repeat,
+    conic-gradient(#0000 30%, #e3764b);
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    #0000 calc(100% - 6.4px),
+    #000 0
+  );
   animation: spinner-c7wet2 1s infinite linear;
 }
 @keyframes spinner-c7wet2 {
   100% {
-     transform: rotate(1turn);
+    transform: rotate(1turn);
   }
 }
-
 
 .loader {
   width: 48px;
   height: 48px;
   border-radius: 50%;
   position: relative;
-  animation: rotate 1s linear infinite
+  animation: rotate 1s linear infinite;
 }
-.loader::before , .loader::after {
+.loader::before,
+.loader::after {
   content: "";
   box-sizing: border-box;
   position: absolute;
   inset: 0px;
   border-radius: 50%;
   border: 5px solid #e3764b;
-  animation: prixClipFix 2s linear infinite ;
+  animation: prixClipFix 2s linear infinite;
 }
-.loader::after{
-  border-color: #F24D06;
-  animation: prixClipFix 2s linear infinite , rotate 0.5s linear infinite reverse;
+.loader::after {
+  border-color: #f24d06;
+  animation: prixClipFix 2s linear infinite, rotate 0.5s linear infinite reverse;
   inset: 6px;
 }
 
+.banner-gradient-orange {
+  background: linear-gradient(
+    153.85deg,
+    #f17426 60.84%,
+    rgba(255, 134, 58, 0.54) 97.55%
+  );
+}
+
+.banner-gradient-vine {
+  background: linear-gradient(147.25deg, #321a1d 34.91%, #984f58 98.2%);
+}
+
 @keyframes rotate {
-  0%   {transform: rotate(0deg)}
-  100%   {transform: rotate(360deg)}
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes prixClipFix {
-    0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
-    25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
-    50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
-    75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
-    100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+  0% {
+    clip-path: polygon(50% 50%, 0 0, 0 0, 0 0, 0 0, 0 0);
+  }
+  25% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 0, 100% 0, 100% 0);
+  }
+  50% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%);
+  }
+  75% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
 }
-
-
 
 /* -------- jd style add below -------- */
 
 .textarea-style {
-  @apply w-full min-h-[100px] text-xs border border-gray-300 rounded-[.4375rem] px-3 py-2 ;
+  @apply w-full min-h-[100px] text-xs border border-gray-300 rounded-[.4375rem] px-3 py-2;
 }
 
 .input-style {
-  @apply w-full h-[44px] text-xs border border-white-400 rounded-[.4375rem] px-3 py-2 ;
+  @apply w-full h-[44px] text-xs border border-white-400 rounded-[.4375rem] px-3 py-2;
 }
-
-
 
 /* .search-bar {
   border-radius:20px;

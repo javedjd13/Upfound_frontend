@@ -67,28 +67,11 @@ const Sidebar = () => {
 
   const sidebarData =
     userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
-
   return (
-    <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">
+    // <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">
+    <div className="hidden md:flex fixed top-18 h-[calc(100vh-72px)] z-[1300] shadow-lg flex-col bg-white-100">
+
       {/* -------- sidebar overflow for menu ------ */}
-      {/* <motion.div
-        initial={{ x: -200 }}
-        animate={{ x: isOpen ? 0 : -200 }} // sidebar width is 240px
-        transition={{ duration: 0.3, type: "tween" }}
-        className=" h-full  w-[265px]  shadow-lg flex flex-col b  bg-transparent fixed top-20 z-[1200] "
-      >
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="relative -right-60 top-5 z-[1200] bg-white-200 rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center shadow-lightgray-100"
-        >
-          <img
-            src={menu}
-            alt="menu-icon"
-            className={`${isOpen ? " rotate-180" : "rotate-0"}`}
-          />
-        </button>
-      </motion.div> */}
-      {/* <div></div> */}
 
       {/* ---------- sidebar ------ */}
       <motion.div

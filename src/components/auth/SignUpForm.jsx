@@ -93,13 +93,13 @@ const SignUpForm = () => {
   if (isLoading) return <Loader />;
 
   return (
-    <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 px-14 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
+    <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 md:px-14 px-6 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
       {/* ----- Title & Subtitle ------ */}
       <div className="flex flex-col gap-y-3 items-center text-center">
-        <h1 className="text-[34px] font-bold leading-[42px]">
+        <h1 className="md:text-[34px] text-xl font-bold leading-[42px]">
           {path === "/signup" ? "Sign up to Upfound" : "Log in to Upfound"}
         </h1>
-        <h2 className="text-lg text-orange-200 font-semibold">
+        <h2 className="md:text-lg text-sm text-orange-200 font-semibold">
           Create an account or log in to get started
         </h2>
       </div>
@@ -108,9 +108,9 @@ const SignUpForm = () => {
       <div className="flex items-center justify-center">
         <button
           onClick={handleGoogleSignIn}
-          className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 px-6 rounded-[5px] hover:scale-105 transition-all duration-300">
+          className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 md:px-6 px-3 rounded-[5px] hover:scale-105 transition-all duration-300">
           <img src={google} alt="google icon" className="w-[28px] h-[28px]" />
-          <span className="text-xl font-semibold">
+          <span className="md:text-xl text-[.9375rem] font-semibold">
             {path === "/signup" ? "Sign up with Google" : "Log in with Google"}
           </span>
         </button>
@@ -143,12 +143,12 @@ const SignUpForm = () => {
           <div className="flex items-center w-full justify-center mt-2">
             <button
               type="submit"
-              className="cta-btn text-xl flex items-center justify-center px-12 py-2 w-full">
+              className="cta-btn md:text-xl text-lg flex items-center justify-center md:px-12 px-4 py-2 w-full">
               {path === "/signup" ? "Create Account" : "Log in to your account"}
             </button>
           </div>
 
-          <p className="text-center text-lg font-normal leading-[23px]">
+          <p className="text-center md:text-lg text-sm font-normal leading-[23px]">
             By clicking on Create Account you agree to our{" "}
             <span
               onClick={() => navigate("/terms-conditions")}

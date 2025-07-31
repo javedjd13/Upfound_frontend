@@ -201,7 +201,7 @@ const CreateProfile2Form = () => {
   if (isLoading) return <Loader />;
 
   return (
-    <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 px-14 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
+    <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 md:px-14 px-8 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
       <form
         className="flex flex-col gap-y-4 w-full"
         onSubmit={handleSubmit(handleNext)}>
@@ -521,14 +521,14 @@ const CreateProfile2Form = () => {
             type="button"
             disabled={recruiterLoading || jobseekerLoading}
             onClick={handleSkip}
-            className="cta-btn px-12 py-2">
+            className="cta-btn md:px-12 px-6 py-2">
             Skip
           </button>
 
           <button
             type="submit"
             disabled={recruiterLoading || jobseekerLoading}
-            className="cta-btn px-12 py-2">
+            className="cta-btn md:px-12 px-6 py-2">
             Next
           </button>
         </div>

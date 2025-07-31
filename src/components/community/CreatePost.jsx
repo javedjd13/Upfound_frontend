@@ -1,35 +1,50 @@
-import React from 'react'
+import { FaVideo } from "react-icons/fa";
+import { MdPhoto } from "react-icons/md";
+import { MdArticle } from "react-icons/md";
+import userIcon from "../../assets/userIcon.jpg";
 
 const CreatePost = () => {
   return (
-    <div
-      className="flex flex-col gap-y-6 create-post-bg rounded-[20px] py-4 px-4 relative z-100 h-[150px]
-    "
-    >
-      {/* ----- overlay -------- */}
+    <div className="bg-white border border-[#949392] shadow-[0px_4px_20px_0px_#0000001A] rounded-xl p-4 w-full">
+      {/* Top: Avatar + Input */}
+      <div className="flex items-center gap-3 mb-4">
+        <img
+          src={userIcon}
+          alt="User"
+          className="w-11 h-11 rounded-full object-cover border-[1.11px] border-[#949494]"
+        />
 
-      <div className="absolute top-0 right-0 left-0 bottom-0 z-[110] flex flex-col gap-y-6 bg-black-200/40  rounded-[20px] py-4 px-6">
-        <h1 className="font-bold text-4xl text-white-100">Hey There!</h1>
+        <input
+          type="text"
+          placeholder="Create a post"
+          className="flex-1 bg-[background: #FFFFFF;
+] border border-[#949494] rounded-[32px] px-4 py-2 text-sm sm:text-base text-gray-700 placeholder-gray-400 w-[1.25rem]"
+        />
+      </div>
 
-        {/* ----- input of create post ------ */}
-
-        <div
-          onClick={() =>
-            console.log(
-              "Here we have to open other component for creating a post"
-            )
-          }
-          className="px-10"
-        >
-          <input
-            type="text"
-            placeholder="Create a Post"
-            className="bg-white border border-lightgray-icon w-full text-black-300 py-2 px-4 text-base rounded-[8px] outline-none"
-          />
-        </div>
+      {/* Bottom: Actions */}
+      <div className="flex justify-around pt-3 text-sm sm:text-base">
+        <button className="flex items-center gap-2">
+          <FaVideo className="text-[#6E9B54] text-2xl" />
+          <span className="font-urbanist font-semibold text-[16px] leading-none text-[#949392]">
+            Video
+          </span>
+        </button>
+        <button className="flex items-center gap-2">
+          <MdPhoto className="text-[#158AB8] text-2xl" />
+          <span className="font-urbanist font-semibold text-[16px] leading-none text-[#949392]">
+            Photo
+          </span>
+        </button>
+        <button className="flex items-center gap-2">
+          <MdArticle className="text-[#F25A29] text-2xl" />
+          <span className="font-urbanist font-semibold text-[16px] leading-none text-[#949392]">
+            Write content
+          </span>
+        </button>
       </div>
     </div>
   );
-}
+};
 
-export default CreatePost
+export default CreatePost;
