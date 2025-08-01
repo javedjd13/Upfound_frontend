@@ -16,33 +16,22 @@ const ActionsCell = () => {
   }, []);
 
   return (
-    <div className="flex items-center gap-3 whitespace-nowrap relative">
+    <div className="flex items-center gap-2 sm:gap-3 whitespace-nowrap relative">
       <button
-        className="text-xs font-medium px-3 py-1 border rounded-md transition-all duration-150
-                   text-orange-500 group-hover:bg-[#F25A29] group-hover:text-white"
-        style={{
-          border: "1px solid #F25A29",
-          height: "24px",
-        }}
+        className="text-[6px] sm:text-xs font-medium px-2 sm:px-3 py-1 border rounded-md text-orange-500 transition-all duration-150 h-[9px] sm:h-[24px]"
+        style={{ border: "1px solid #F25A29" }}
       >
-        Reset password
+        Reset
       </button>
-
       <button
-        className="text-xs font-medium px-3 py-1 border rounded-md transition-all duration-150
-                   text-orange-500 group-hover:bg-[#F25A29] group-hover:text-white"
-        style={{
-          border: "1px solid #F25A29",
-          height: "24px",
-        }}
+        className="text-[6px] sm:text-xs font-medium px-2 sm:px-3 py-1 border rounded-md text-orange-500 transition-all duration-150 h-[9px] sm:h-[24px]"
+        style={{ border: "1px solid #F25A29" }}
       >
         Deactivate
       </button>
-
       <span
         onClick={() => setShowDropdown(!showDropdown)}
-        className="text-xl font-bold cursor-pointer hover:bg-gray-200 rounded px-2 transition"
-        title="More"
+        className="text-[8px] sm:text-xl font-bold cursor-pointer hover:bg-gray-200 rounded px-1.5 transition"
         style={{
           width: "24px",
           height: "24px",
@@ -57,17 +46,12 @@ const ActionsCell = () => {
       {showDropdown && (
         <div
           ref={dropdownRef}
-          className="absolute top-8 right-0 w-32 bg-white rounded-lg shadow-lg py-2 z-10"
-          style={{
-            borderRadius: "12px",
-            width: "140px",
-            boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-          }}
+          className="absolute right-0 mt-2 rounded-xl bg-white shadow-lg z-10 w-[140px] sm:w-[160px]"
         >
           {["View", "Edit", "Delete", "Flag"].map((item) => (
             <div
               key={item}
-              className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+              className="px-4 py-2 text-[10px] sm:text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
             >
               {item}
             </div>
@@ -79,93 +63,88 @@ const ActionsCell = () => {
 };
 
 const JobSeekersTable = () => {
-  return (
-    <div
-      className="px-6 pt-4 pb-2 "
-      style={{
-        width: "1076px",
-        height: "273px",
-        borderRadius: "16px",
-        background:
-          "linear-gradient(0deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.34)), linear-gradient(0deg, #FFFFFF, #FFFFFF)",
-        overflow: "hidden",
-      }}
-    >
-      {/* View more aligned top-right */}
+   const [showAll, setShowAll] = useState(false);
 
-      <table
-        className="w-full text-sm text-left"
+const [isMobile, setIsMobile] = useState(false);
+
+useEffect(() => {
+  const handleResize = () => setIsMobile(window.innerWidth <= 768);
+  handleResize(); // call once on load
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
+}, []);
+
+const visibleData = showAll
+  ? data
+  : isMobile
+    ? data.slice(0, 6)
+    : data.slice(0, 3);
+
+  return (
+    <div className="w-auto">
+      <div
+        className="min-w-[343px] sm:w-[997px] sm:h-[273px] rounded-[6px] sm:rounded-[16px] bg-white shadow-md p-2 sm:p-4"
         style={{
           background:
             "linear-gradient(0deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.34)), linear-gradient(0deg, #FFFFFF, #FFFFFF)",
         }}
       >
-        <thead>
-          <tr className="border-b text-[#000000] text-[20px] font-medium leading-none font-[Urbanist]">
-            <th className="py-2 px-3">Name</th>
-            <th className="py-2 px-3">Email</th>
-            <th className="py-2 px-3">City</th>
-            <th className="py-2 px-3">Phone</th>
-            <th className="py-2 px-3">AI Fit Score</th>
-            <th className="py-2 px-3">Profile Status</th>
-            <th className="py-2 px-3">Resume</th>
-            <th className="py-2 px-3">
-              <button
-                className="font-urbanist font-medium"
-                style={{
-                  width: "67px",
-                  height: "17px",
-                  fontSize: "14px",
-                  lineHeight: "1",
-                  color: "#F25A29",
-                  backgroundColor: "transparent",
-                  border: "none",
-                  padding: 0,
-                  cursor: "pointer",
-                }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.textDecoration = "underline")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.textDecoration = "none")
-                }
-              >
-                View more
-              </button>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.slice(0, 3).map((seeker, idx) => (
-            <tr
-              key={idx}
-              className="group border-b hover:bg-[#F25A2908] transition-all duration-200"
-              style={{ height: "67px" }}
-            >
-              <td className="px-3 font-medium align-middle">{seeker.name}</td>
-              <td className="px-3 align-middle">{seeker.email}</td>
-              <td className="px-3 align-middle">{seeker.city}</td>
-              <td className="px-3 align-middle">{seeker.phone}</td>
-              <td
-                className={`px-3 font-semibold align-middle ${
-                  seeker.score >= 80
-                    ? "text-green-600"
-                    : seeker.score >= 50
-                    ? "text-yellow-600"
-                    : "text-red-600"
-                }`}
-              >
-                {seeker.score}%
-              </td>
-              <td className="px-3 align-middle">{seeker.status}</td>
-              <td className="px-3 align-middle text-[#444648]">📄 PDF</td>
-              <td className="px-3 align-middle">
-                <ActionsCell />
-              </td>
+        <table className="w-full text-left text-[6px] sm:text-sm font-[Urbanist]">
+          <thead>
+            <tr className="border-b text-[#000000] font-medium leading-none text-[6px] sm:text-[20px]">
+              <th className="py-1 sm:py-2 px-1 sm:px-3">Name</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">Email</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">City</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">Phone</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">AI Fit Score</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">Profile Status</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">Resume</th>
+              <th className="py-1 sm:py-2 px-1 sm:px-3">
+                <button
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="text-[#F25A29] font-medium text-[6px] sm:text-[14px] hover:underline"
+                  style={{ background: "transparent" }}
+                >
+                  {showAll ? "Show Less" : "View more"}
+                </button>
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {visibleData.map((seeker, idx) => (
+              <tr
+                key={idx}
+                className="group border-b hover:bg-[#F25A2908] transition-all duration-200 h-[24px] sm:h-[67px]"
+              >
+                <td className="px-1 sm:px-3 font-medium align-middle">
+                  {seeker.name}
+                </td>
+                <td className="px-1 sm:px-3 align-middle">{seeker.email}</td>
+                <td className="px-1 sm:px-3 align-middle">{seeker.city}</td>
+                <td className="px-1 sm:px-3 align-middle">{seeker.phone}</td>
+                <td
+                  className={`px-1 sm:px-3 font-semibold align-middle ${
+                    seeker.score >= 80
+                      ? "text-green-600"
+                      : seeker.score >= 50
+                      ? "text-yellow-600"
+                      : "text-red-600"
+                  }`}
+                >
+                  {seeker.score}%
+                </td>
+                <td className="px-1 sm:px-3 align-middle">{seeker.status}</td>
+                <td className="px-1 sm:px-3 align-middle text-[#444648]">
+                  📄 {seeker.resume}
+                </td>
+                <td className="px-1 sm:px-3 align-middle">
+                  <ActionsCell />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

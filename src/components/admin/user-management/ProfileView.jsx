@@ -6,18 +6,17 @@ import userData from "../../../data/admin-data/user-profile.json";
 
 const ProfileView = () => {
   const [tab, setTab] = useState("posts");
-  console.log(userData)
 
   return (
-    <div className="mx-auto p-4 space-y-6">
+    <div className="w-full max-w-[997px] mx-auto px-2 sm:px-4 py-4 space-y-4 sm:space-y-6">
       {/* Profile Card */}
       <UserProfileCard user={userData} />
 
       {/* Tabs */}
-      <div className="w-[737px] border-b flex gap-6 font-urbanist font-semibold text-sm mt-2">
+      <div className="w-full border-b flex gap-4 sm:gap-6 font-urbanist font-semibold text-[12px] sm:text-sm mt-2 overflow-x-auto">
         <button
           onClick={() => setTab("posts")}
-          className={`pb-2 transition-all ${
+          className={`pb-1 sm:pb-2 transition-all whitespace-nowrap ${
             tab === "posts"
               ? "text-[#F25A29] border-b-2 border-[#F25A29]"
               : "text-[#949494]"
@@ -27,7 +26,7 @@ const ProfileView = () => {
         </button>
         <button
           onClick={() => setTab("comments")}
-          className={`pb-2 transition-all ${
+          className={`pb-1 sm:pb-2 transition-all whitespace-nowrap ${
             tab === "comments"
               ? "text-[#F25A29] border-b-2 border-[#F25A29]"
               : "text-[#949494]"

@@ -1,40 +1,46 @@
 import React from 'react';
+import { Ruler } from 'lucide-react'; // Optional: use any icon here
 
 const StatCard = ({ label, value, isPrimary }) => {
   return (
     <div
-      className={`w-[172px] h-[169px] rounded-xl p-4 flex flex-col justify-end relative ${
-        isPrimary
+      className={`flex flex-col justify-end relative
+        w-[65px] h-[68px] 
+        sm:w-[120px] sm:h-[110px] 
+        md:w-[140px] md:h-[150px] 
+        lg:w-[172px] lg:h-[169px] 
+        p-2 sm:p-3 md:p-4 rounded-[4.88px] sm:rounded-xl 
+        ${isPrimary
           ? 'bg-gradient-to-br from-[#F25A29] to-[#F25A298A] text-white'
           : 'bg-white text-black shadow-md'
-      }`}
+        }`}
     >
       {/* Top-right arrow if not primary */}
       {!isPrimary && (
-        <div className="absolute top-3 right-3">
-          <span className="text-black text-lg font-bold leading-none">↑</span>
+        <div className="absolute top-1 right-1 sm:top-2 sm:right-2">
+          <span className="text-[10px] sm:text-sm font-bold leading-none text-black">↑</span>
         </div>
       )}
 
-      {/* Text container to avoid overlap */}
-      <div className="flex flex-col gap-2">
+      {/* Icon top-left */}
+      
+      {/* Text content */}
+      <div className="flex flex-col gap-[2px] sm:gap-2 mt-auto">
         <p
-          className={`font-semibold`}
+          className="font-semibold text-[8px] lg:text-[16px]"
           style={{
             fontFamily: 'Urbanist, sans-serif',
-            fontSize: '16px',
             lineHeight: '100%',
-            color: isPrimary ? '#FFFFFF' : '#000000', // gray-500
+            color: isPrimary ? '#FFFFFF' : '#000000',
           }}
         >
           {label}
         </p>
 
         <p
-          className="font-semibold"
+          className="font-semibold text-[14px] lg:text-[48px]"
           style={{
             fontFamily: 'Urbanist, sans-serif',
-            fontSize: '48px',
             lineHeight: '100%',
             color: isPrimary ? '#FFFFFF' : '#000000',
           }}

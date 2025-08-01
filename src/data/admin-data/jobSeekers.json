@@ -25,5 +25,86 @@
     "score": 98,
     "status": "Fresher",
     "resume": "PDF"
+  },
+  {
+    "name": "Sneha Reddy",
+    "email": "sneha.reddy@gmail.com",
+    "city": "Hyderabad",
+    "phone": "9198877665",
+    "score": 76,
+    "status": "Experienced",
+    "resume": "PDF"
+  },
+  {
+    "name": "Aman Sharma",
+    "email": "aman.sharma22@gmail.com",
+    "city": "Noida",
+    "phone": "9176554433",
+    "score": 88,
+    "status": "Fresher",
+    "resume": "PDF"
+  },
+  {
+    "name": "Meera Iyer",
+    "email": "meera.iyer@gmail.com",
+    "city": "Chennai",
+    "phone": "9199443322",
+    "score": 64,
+    "status": "Experienced",
+    "resume": "PDF"
+  },
+  {
+    "name": "Raj Patel",
+    "email": "raj.patel01@gmail.com",
+    "city": "Ahmedabad",
+    "phone": "9188112233",
+    "score": 53,
+    "status": "Fresher",
+    "resume": "PDF"
+  },
+  {
+    "name": "Fatima Khan",
+    "email": "fatima.khan@gmail.com",
+    "city": "Lucknow",
+    "phone": "9177332299",
+    "score": 85,
+    "status": "Experienced",
+    "resume": "PDF"
+  },
+  {
+    "name": "Karthik Rao",
+    "email": "karthik.rao@gmail.com",
+    "city": "Mysore",
+    "phone": "9188221100",
+    "score": 92,
+    "status": "Fresher",
+    "resume": "PDF"
+  },
+  {
+    "name": "Anjali Mehta",
+    "email": "anjali.mehta@gmail.com",
+    "city": "Pune",
+    "phone": "9199223311",
+    "score": 47,
+    "status": "Experienced",
+    "resume": "PDF"
+  },
+  {
+    "name": "Sahil Verma",
+    "email": "sahil.verma@gmail.com",
+    "city": "Jaipur",
+    "phone": "9188776655",
+    "score": 69,
+    "status": "Fresher",
+    "resume": "PDF"
+  },
+  {
+    "name": "Priya Desai",
+    "email": "priya.desai@gmail.com",
+    "city": "Surat",
+    "phone": "9199338822",
+    "score": 82,
+    "status": "Experienced",
+    "resume": "PDF"
   }
 ]
