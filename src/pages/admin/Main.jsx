@@ -13,6 +13,7 @@ import ProfileView from "../../components/admin/user-management/ProfileView";
 import JobCard from "../../components/admin/JobCard";
 import AppliedCandidates from "../../components/admin/JobAppliedCandidates"; 
 import CommunityList from "../../components/admin/CommunityList"
+import CommmunityFeed from "../../components/admin/CommunityFeed";
 import Loader from "../../components/common/Loader"; // Ensure you have this component
 
 const Dashboard = () => {
@@ -86,6 +87,7 @@ const Dashboard = () => {
               <Route path="job-management" element={<JobCard/>} />
               <Route path="job-management/applied-candidates" element={<AppliedCandidates/>} />
               <Route path="community-moderation" element={<CommunityList/>} />
+              <Route path="community-moderation/company-profile" element={<CommmunityFeed/>} />
               {/* Add more admin routes here */}
             </Routes>
           </div>

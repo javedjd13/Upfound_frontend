@@ -1,4 +1,5 @@
 import React,{useState} from "react";
+import { NavLink } from "react-router";
 import { FaUsers, FaPen, FaImages, FaTrash } from "react-icons/fa";
 import { RiDeleteBinFill } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
@@ -19,7 +20,7 @@ const CommunityList = () => {
             <input
               type="text"
               placeholder="Search..."
-              className="w-full h-full pl-11 pr-4 text-[16px] text-[#9C9C9C] bg-white border border-[#EDEDED] rounded-[16px] focus:outline-none"
+              className="w-full h-full pl-11 pr-4 text-[16px] text-[#9C9C9C] bg-white border-[1px] border-[#EDEDED] rounded-[16px] focus:outline-none"
             />
           </div>
           <button className="bg-[#F25A29] text-white h-[50px] text-[16px] leading-[100%] font-urbanist font-semibold px-5 py-[14px] rounded-[16px]"
@@ -44,9 +45,13 @@ const CommunityList = () => {
                   alt={community.name}
                   className="w-[72px] h-[72px] rounded-full  object-cover"
                 />
+                <NavLink
+                to={"company-profile"}>
+
                 <h2 className="text-[32px] font-semibold font-urbanist leading-none">
                   {community.name}
                 </h2>
+                </NavLink>
               </div>
               <div className="space-y-3 text-base font-medium">
                 <p className="flex items-center gap-2">

@@ -14,7 +14,7 @@ const ProfileView = () => {
       <UserProfileCard user={userData} />
 
       {/* Tabs */}
-      <div className="border-b flex gap-6 font-urbanist font-semibold text-sm mt-2">
+      <div className="w-[737px] border-b flex gap-6 font-urbanist font-semibold text-sm mt-2">
         <button
           onClick={() => setTab("posts")}
           className={`pb-2 transition-all ${

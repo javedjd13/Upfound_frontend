@@ -6,7 +6,7 @@ import { MdOutlineIosShare } from "react-icons/md";
 import profileImage from "../../../assets/user.jpg"; // fallback
 
 const UserPosts = ({ posts, name, role, avatar, isVerified }) => {
-  const [showOptions, setShowOptions] = useState(false);
+  const [activeDropdownId, setActiveDropdownId] = useState(null);
 
   return (
     <>
@@ -20,7 +20,7 @@ const UserPosts = ({ posts, name, role, avatar, isVerified }) => {
           <div className="flex justify-between items-start">
             <div className="flex items-center gap-4">
               <img
-                src={ profileImage}
+                src={profileImage}
                 alt={name}
                 className="rounded-full object-cover"
                 style={{
@@ -55,12 +55,16 @@ const UserPosts = ({ posts, name, role, avatar, isVerified }) => {
               <div
                 className="text-gray-400 cursor-pointer"
                 style={{ width: "24px", height: "24px" }}
-                onClick={() => setShowOptions((prev) => !prev)}
+                onClick={() =>
+                  setActiveDropdownId(
+                    activeDropdownId === post.id ? null : post.id
+                  )
+                }
               >
                 <BsThreeDots className="text-xl" />
               </div>
 
-              {showOptions && (
+              {activeDropdownId === post.id && (
                 <div className="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg p-3 z-10">
                   <button className="block w-full text-left text-sm text-[#111115] hover:bg-gray-100 rounded px-2 py-1">
                     Delete
@@ -100,7 +104,8 @@ const UserPosts = ({ posts, name, role, avatar, isVerified }) => {
               <FaRegComment style={{ width: "24px", height: "24px" }} /> Comment
             </button>
             <button className="flex items-center gap-1 text-[16px] font-urbanist font-semibold text-[#111115] leading-[100%]">
-              <MdOutlineIosShare style={{ width: "24px", height: "24px" }} />Share
+              <MdOutlineIosShare style={{ width: "24px", height: "24px" }} />
+              Share
             </button>
           </div>
         </div>

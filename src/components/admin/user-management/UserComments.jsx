@@ -7,7 +7,7 @@ import { MdOutlineIosShare } from "react-icons/md";
 import profileImage from "../../../assets/user.jpg"; // fallback avatar
 
 const UserComments = ({ comments, name, role, avatar, isVerified }) => {
-  const [showOptions, setShowOptions] = useState(false);
+  const [activeDropdownId, setActiveDropdownId] = useState(null);
   return (
     <>
       {comments.map((comment) => (
@@ -59,12 +59,16 @@ const UserComments = ({ comments, name, role, avatar, isVerified }) => {
               <div
                 className="text-gray-400 cursor-pointer"
                 style={{ width: "24px", height: "24px" }}
-                onClick={() => setShowOptions((prev) => !prev)}
+                onClick={() =>
+                  setActiveDropdownId(
+                    activeDropdownId === comment.id ? null : comment.id
+                  )
+                }
               >
                 <BsThreeDots className="text-xl" />
               </div>
 
-              {showOptions && (
+              {activeDropdownId === comment.id && (
                 <div className="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg p-3 z-10">
                   <button className="block w-full text-left text-sm text-[#111115] hover:bg-gray-100 rounded px-2 py-1">
                     Delete
