@@ -1,13 +1,13 @@
 import React from "react";
-import companyData from "../../../data/admin-data/user-management-company.json";
-import profileImage from "../../../assets/user.jpg";
+import companyData from "../../../../data/admin-data/user-management-company.json";
+import profileImage from "../../../../assets/user.jpg";
 import { RiDeleteBinFill } from "react-icons/ri";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 
 // Icons
-import X from "../../../assets/icons/x.svg";
-import facebook from "../../../assets/icons/facebook.svg";
-import linkedin from "../../../assets/icons/linkedin.svg";
+import X from "../../../../assets/icons/x.svg";
+import facebook from "../../../../assets/icons/facebook.svg";
+import linkedin from "../../../../assets/icons/linkedin.svg";
 
 const CompanyCard = () => {
   return (

@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import data from "../../data/admin-data/communityFeed.json";
+import data from "../../../../data/admin-data/communityFeed.json";
 import { FaUsers } from "react-icons/fa";
 import { IoIosAddCircleOutline } from "react-icons/io";
-import companyLogo from "../../assets/company-logo.jpg";
+import companyLogo from "../../../../assets/company-logo.jpg";
 import CommunityPostCard from "./CommunityPostCard";
-import WeeklyUpdates from "./WeeklyUpdates";
+import WeeklyUpdates from "../WeeklyUpdates";
 
 const CommunityFeed = () => {
   const { company, posts } = data;
@@ -34,16 +34,18 @@ const CommunityFeed = () => {
             {/* Divider */}
             <hr className="mt-4 border border-t-[0.5px] sm:border-t-[1px] border-[#787878] border-opacity-50" />
 
-
             {/* Company Stats */}
             <div className="flex  sm:flex-row justify-center gap-2 sm:gap-8 mt-6 text-[12px] sm:text-[16px] text-[#949392] font-urbanist font-semibold text-center">
               <span className="flex items-center gap-1 justify-center">
                 <FaUsers className="text-[#949494]" />
                 Members - {company.members}
-              </span> |
+              </span>{" "}
+              |
               <span className="flex items-center gap-1 justify-center">
-                <span className="text-[#2FCB00]">●</span> Active - {company.active}
-              </span> |
+                <span className="text-[#2FCB00]">●</span> Active -{" "}
+                {company.active}
+              </span>{" "}
+              |
               <span className="flex items-center gap-1 justify-center">
                 <IoIosAddCircleOutline className="text-[#949494]" />
                 Posts - {company.posts}
@@ -92,10 +94,9 @@ const CommunityFeed = () => {
       </div>
 
       {/* Right Sidebar */}
-<div className="hidden lg:block w-full lg:w-[300px] pt-4 lg:pt-[10px]">
-  <WeeklyUpdates />
-</div>
-
+      <div className="hidden lg:block w-full lg:w-[300px] pt-4 lg:pt-[10px]">
+        <WeeklyUpdates />
+      </div>
     </div>
   );
 };

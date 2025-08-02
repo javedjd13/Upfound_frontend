@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import jobData from "../../data/admin-data/jobData.json";
+import jobData from "../../../data/admin-data/jobData.json";
 import { TbShieldCheckFilled } from "react-icons/tb";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 import { FaChevronCircleDown } from "react-icons/fa";
-import companyLogo from "../../assets/company-logo.jpg";
+import companyLogo from "../../../assets/company-logo.jpg";
 
 const JobCard = () => {
   const [dropdownOpen, setDropdownOpen] = useState(null);
@@ -65,22 +65,21 @@ const JobCard = () => {
               </button>
 
               {dropdownOpen === index && (
-  <div className="absolute right-0 mt-2 w-24 sm:w-32 bg-white shadow-lg rounded-md text-xs sm:text-sm z-10">
-    {statuses.map((s, i) => (
-      <div
-        key={i}
-        className="px-2 sm:px-3 py-1 hover:bg-gray-100 cursor-pointer whitespace-nowrap"
-        onClick={() => {
-          job.status = s;
-          setDropdownOpen(null);
-        }}
-      >
-        {s}
-      </div>
-    ))}
-  </div>
-)}
-
+                <div className="absolute right-0 mt-2 w-24 sm:w-32 bg-white shadow-lg rounded-md text-xs sm:text-sm z-10">
+                  {statuses.map((s, i) => (
+                    <div
+                      key={i}
+                      className="px-2 sm:px-3 py-1 hover:bg-gray-100 cursor-pointer whitespace-nowrap"
+                      onClick={() => {
+                        job.status = s;
+                        setDropdownOpen(null);
+                      }}
+                    >
+                      {s}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

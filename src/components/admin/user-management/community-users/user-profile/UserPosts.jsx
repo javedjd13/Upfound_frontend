@@ -3,7 +3,7 @@ import { BsThreeDots } from "react-icons/bs";
 import { FaRegHeart, FaRegComment } from "react-icons/fa";
 import { IoCheckmarkCircleSharp } from "react-icons/io5";
 import { MdOutlineIosShare } from "react-icons/md";
-import profileImage from "../../../assets/user.jpg"; // fallback
+import profileImage from "../../../../../assets/user.jpg"; // fallback
 
 const UserPosts = ({ posts, name, role, avatar, isVerified }) => {
   const [activeDropdownId, setActiveDropdownId] = useState(null);

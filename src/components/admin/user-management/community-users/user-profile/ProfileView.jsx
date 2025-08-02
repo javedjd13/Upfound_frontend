@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import UserProfileCard from "./UserProfileCard";
+import UserProfileCard from "../../UserProfileCard";
 import UserPosts from "./UserPosts";
 import UserComments from "./UserComments";
-import userData from "../../../data/admin-data/user-profile.json";
+import userData from "../../../../../data/admin-data/user-profile.json";
 
 const ProfileView = () => {
   const [tab, setTab] = useState("posts");

@@ -1,6 +1,6 @@
 import React from "react";
-import jobSeekers from "../../../data/admin-data/user-management-jobSeekers.json";
-import profileImage from "../../../assets/user.jpg";
+import jobSeekers from "../../../../data/admin-data/user-management-jobSeekers.json";
+import profileImage from "../../../../assets/user.jpg";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 
 const InfoSection = ({ label, value }) => (

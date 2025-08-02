@@ -6,15 +6,15 @@ import { motion } from "framer-motion";
 import Sidebar from "../../components/common/Sidebar";
 import MobileBottomNav from "../../components/common/MobileBottomNav";
 import Navbar from "../../components/common/Navbar";
-import AdminDashboard from "../../components/admin/Dashboard";
-import JobSeekerCard from "../../components/admin/user-management/JobSeekersCard";
-import CompanyCard from "../../components/admin/user-management/CompanyCard";
-import CommunityUsersTable from "../../components/admin/user-management/CommunityUsersTable";
-import ProfileView from "../../components/admin/user-management/ProfileView";
-import JobCard from "../../components/admin/JobCard";
-import AppliedCandidates from "../../components/admin/JobAppliedCandidates";
-import CommunityList from "../../components/admin/CommunityList";
-import CommmunityFeed from "../../components/admin/CommunityFeed";
+import AdminDashboard from "../../components/admin//home/Dashboard";
+import JobSeekerCard from "../../components/admin/user-management/jobseekers/JobSeekersCard";
+import CompanyCard from "../../components/admin/user-management/recruiters/CompanyCard";
+import CommunityUsersTable from "../../components/admin/user-management/community-users/CommunityUsersTable";
+import ProfileView from "../../components/admin/user-management/community-users/user-profile/ProfileView";
+import JobCard from "../../components/admin/job-management/JobCard";
+import AppliedCandidates from "../../components/admin/job-management/JobAppliedCandidates";
+import CommunityList from "../../components/admin/communities/CommunityList";
+import CommmunityFeed from "../../components/admin/communities/community-feed/CommunityFeed";
 import Loader from "../../components/common/Loader";
 
 const Dashboard = () => {
@@ -57,7 +57,7 @@ const Dashboard = () => {
 
         {/* Layout container */}
         <div
-          className={`flex mt-14 pt-4 gap-x-${
+          className={`flex mt-25 sm:mt-14 pt-4 gap-x-${
             isCommunityPage
               ? "2"
               : isJobPage || isStartupPage || isRecruiterHeaderPage
@@ -89,14 +89,32 @@ const Dashboard = () => {
           >
             <Routes>
               <Route path="/dashboard" element={<AdminDashboard />} />
-              <Route path="user-management/job-seekers" element={<JobSeekerCard />} />
-              <Route path="user-management/founders-recruiters" element={<CompanyCard />} />
-              <Route path="user-management/community-users" element={<CommunityUsersTable />} />
-              <Route path="user-management/community-users/user-profile" element={<ProfileView />} />
+              <Route
+                path="user-management/job-seekers"
+                element={<JobSeekerCard />}
+              />
+              <Route
+                path="user-management/founders-recruiters"
+                element={<CompanyCard />}
+              />
+              <Route
+                path="user-management/community-users"
+                element={<CommunityUsersTable />}
+              />
+              <Route
+                path="user-management/community-users/user-profile"
+                element={<ProfileView />}
+              />
               <Route path="job-management" element={<JobCard />} />
-              <Route path="job-management/applied-candidates" element={<AppliedCandidates />} />
+              <Route
+                path="job-management/applied-candidates"
+                element={<AppliedCandidates />}
+              />
               <Route path="community-moderation" element={<CommunityList />} />
-              <Route path="community-moderation/company-profile" element={<CommmunityFeed />} />
+              <Route
+                path="community-moderation/company-profile"
+                element={<CommmunityFeed />}
+              />
             </Routes>
           </div>
         </div>

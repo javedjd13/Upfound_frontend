@@ -3,8 +3,8 @@ import { NavLink } from "react-router";
 import { FaUsers, FaPen, FaImages } from "react-icons/fa";
 import { RiDeleteBinFill } from "react-icons/ri";
 import { CiSearch } from "react-icons/ci";
-import communities from "../../data/admin-data/communities.json";
-import companyLogo from "../../assets/company-logo.jpg";
+import communities from "../../../data/admin-data/communities.json";
+import companyLogo from "../../../assets/company-logo.jpg";
 import AddCommunityModal from "./AddCommunityModal";
 
 const CommunityList = () => {

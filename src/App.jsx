@@ -9,7 +9,7 @@ import Home from "./pages/Home";
 import OpenRoute from "./components/auth/OpenRoute";
 import PrivateRoute from "./components/auth/PrivateRoute";
 import ProfileRoute from "./components/auth/ProfileRoute";
-import AdminMain from "./pages/admin/Main";
+import AdminMain from "./pages/admin/Admin";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));

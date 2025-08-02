@@ -2,7 +2,7 @@ import React from "react";
 import StatCard from "./StatCard";
 import JobSeekersTable from "./JobSeekersTable";
 import PostedJobsTable from "./PostedJobsTable";
-import stats from "../../data/admin-data/dashboardStats.json";
+import stats from "../../../data/admin-data/dashboardStats.json";
 
 const Dashboard = () => {
   return (

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FaRegHeart, FaRegComment } from "react-icons/fa";
 import { IoCheckmarkCircleSharp } from "react-icons/io5";
 import { MdOutlineIosShare } from "react-icons/md";
-import profileImage from "../../assets/user.jpg";
+import profileImage from "../../../../assets/user.jpg";
 
 const CommunityPostCard = ({ post }) => {
   const [showComments, setShowComments] = useState(false);

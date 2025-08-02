@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { NavLink } from "react-router-dom";
 import { IoEyeSharp } from "react-icons/io5";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
-import users from "../../../data/admin-data/user-management-communityUsers.json";
+import users from "../../../../data/admin-data/user-management-communityUsers.json";
 
 const ActionButtons = memo(({ userId }) => (
   <div className="flex flex-nowrap items-center gap-1 sm:gap-2 font-urbanist overflow-x-auto no-scrollbar">
