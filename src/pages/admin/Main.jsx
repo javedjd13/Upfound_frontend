@@ -4,17 +4,18 @@ import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
 
 import Sidebar from "../../components/common/Sidebar";
+import MobileBottomNav from "../../components/common/MobileBottomNav";
 import Navbar from "../../components/common/Navbar";
 import AdminDashboard from "../../components/admin/Dashboard";
 import JobSeekerCard from "../../components/admin/user-management/JobSeekersCard";
-import CompanyCard from "../../components/admin/user-management/CompanyCard"; 
+import CompanyCard from "../../components/admin/user-management/CompanyCard";
 import CommunityUsersTable from "../../components/admin/user-management/CommunityUsersTable";
 import ProfileView from "../../components/admin/user-management/ProfileView";
 import JobCard from "../../components/admin/JobCard";
-import AppliedCandidates from "../../components/admin/JobAppliedCandidates"; 
-import CommunityList from "../../components/admin/CommunityList"
+import AppliedCandidates from "../../components/admin/JobAppliedCandidates";
+import CommunityList from "../../components/admin/CommunityList";
 import CommmunityFeed from "../../components/admin/CommunityFeed";
-import Loader from "../../components/common/Loader"; // Ensure you have this component
+import Loader from "../../components/common/Loader";
 
 const Dashboard = () => {
   const location = useLocation();
@@ -29,11 +30,10 @@ const Dashboard = () => {
   const isRecruiterHeaderPage =
     path.includes("/your-startup") || path.includes("/dashboard");
 
-  // Sidebar width logic
   const sidebarWidth = useMemo(() => {
     if (sidebarOpen) return isJobPage ? 310 : 300;
     if (isCommunityPage || isProfilePage) return 140;
-    if (path.includes("/admin")) return 50;
+    if (path.includes("/admin")) return 0;
     return 240;
   }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, path]);
 
@@ -42,17 +42,27 @@ const Dashboard = () => {
   return (
     <Suspense fallback={<Loader />}>
       <div className="w-full">
-        {/* Top navbar and sidebar */}
+        {/* Navbar */}
         <Navbar />
-        <Sidebar />
 
+        {/* Desktop Sidebar */}
+        <div className="hidden md:block">
+          <Sidebar />
+        </div>
+
+        {/* Mobile Bottom Navigation */}
+        <div className="md:hidden">
+          <MobileBottomNav />
+        </div>
+
+        {/* Layout container */}
         <div
           className={`flex mt-14 pt-4 gap-x-${
             isCommunityPage
               ? "2"
               : isJobPage || isStartupPage || isRecruiterHeaderPage
               ? "0"
-              : "10"
+              : "0"
           } bg-offwhite-bg`}
         >
           {/* Sidebar space */}
@@ -60,9 +70,10 @@ const Dashboard = () => {
             initial={false}
             animate={{ width: sidebarWidth }}
             transition={{ duration: 0.4, type: "tween" }}
-            className={`min-h-screen ${isCommunityPage ? "" : "bg-offwhite-bg"}`}
+            className={`min-h-screen ${
+              isCommunityPage ? "" : "bg-offwhite-bg"
+            }`}
           >
-            {/* Optional top bar */}
             {(isJobPage ||
               (isStartupPage && !path.includes("/admin")) ||
               isRecruiterHeaderPage) && (
@@ -73,22 +84,19 @@ const Dashboard = () => {
           {/* Main content */}
           <div
             className={`overflow-x-hidden w-full bg-offwhite-bg pr-${
-              isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "8"
+              isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "0"
             } ${outletWidthClass}`}
           >
             <Routes>
-              <Route path="/dashboard"  element={<AdminDashboard/>} />
-              {/* <Route index element={<JobSeekerCard />} />
-              <Route index element={<AdminDashboard/>} /> */}
+              <Route path="/dashboard" element={<AdminDashboard />} />
               <Route path="user-management/job-seekers" element={<JobSeekerCard />} />
-              <Route path="user-management/founders-recruiters" element={<CompanyCard/>} />
-              <Route path="user-management/community-users" element={<CommunityUsersTable/>} />
-              <Route path="user-management/community-users/user-profile" element={<ProfileView/>} />
-              <Route path="job-management" element={<JobCard/>} />
-              <Route path="job-management/applied-candidates" element={<AppliedCandidates/>} />
-              <Route path="community-moderation" element={<CommunityList/>} />
-              <Route path="community-moderation/company-profile" element={<CommmunityFeed/>} />
-              {/* Add more admin routes here */}
+              <Route path="user-management/founders-recruiters" element={<CompanyCard />} />
+              <Route path="user-management/community-users" element={<CommunityUsersTable />} />
+              <Route path="user-management/community-users/user-profile" element={<ProfileView />} />
+              <Route path="job-management" element={<JobCard />} />
+              <Route path="job-management/applied-candidates" element={<AppliedCandidates />} />
+              <Route path="community-moderation" element={<CommunityList />} />
+              <Route path="community-moderation/company-profile" element={<CommmunityFeed />} />
             </Routes>
           </div>
         </div>
