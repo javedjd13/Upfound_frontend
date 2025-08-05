@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Health-Tech",
+    "image": "/images/health.png",
+    "members": 200,
+    "activeMembers": 47,
+    "totalPosts": 97
+  },
+  {
+    "id": 2,
+    "name": "Design -Tech",
+    "image": "/images/design.png",
+    "members": 347,
+    "activeMembers": 95,
+    "totalPosts": 109
+  },
+  {
+    "id": 3,
+    "name": "IT-Tech",
+    "image": "/images/it.png",
+    "members": 158,
+    "activeMembers": 67,
+    "totalPosts": 68
+  },
+  {
+    "id": 4,
+    "name": "Aviation-Tech",
+    "image": "/images/aviation.png",
+    "members": 200,
+    "activeMembers": 47,
+    "totalPosts": 97
+  },
+  {
+    "id": 5,
+    "name": "Business-Tech",
+    "image": "/images/business.png",
+    "members": 200,
+    "activeMembers": 47,
+    "totalPosts": 97
+  },
+  {
+    "id": 6,
+    "name": "Edu -Tech",
+    "image": "/images/edu.png",
+    "members": 200,
+    "activeMembers": 47,
+    "totalPosts": 97
+  }
+]

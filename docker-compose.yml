@@ -7,5 +7,5 @@ services:
       - "5000:80"
     environment:
       - NODE_ENV=production
-      - VITE_BACKEND_API_BASEURL="http://3.82.113.3:5030"
+      - VITE_BACKEND_API_BASEURL="https://upfound.click/api/v1"
     restart: unless-stopped
