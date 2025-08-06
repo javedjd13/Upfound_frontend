@@ -14,6 +14,7 @@ import {
   useGetRecruiterProfileQuery,
   useGetJobseekerProfileQuery,
 } from "../../redux/apis/profileApi";
+import { motion } from "motion/react";
 
 const Navbar = ({ setShowSignoutModal }) => {
   const userType = useSelector((state) => state.auth.userType);
