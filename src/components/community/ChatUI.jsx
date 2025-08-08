@@ -25,10 +25,10 @@ const ChatUi = () => {
   }, [messages]);
 
   return (
-    <div className="bg-[#f7f7f7] min-h-screen flex justify-center items-start p-4 sm:p-6 font-urbanist max-xs:mt-12.5">
+    <div className="bg-[#f7f7f7] min-h-screen flex justify-center items-start py-4 sm:py-6 font-urbanist max-xs:mt-12.5">
       <div className="flex flex-col lg:flex-row max-w-6xl w-full gap-4 lg:gap-6">
         {/* Left Chat Box */}
-        <div className="bg-white border border-[#949494] shadow-[0px_4px_20px_0px_#0000001A] rounded-xl p-4 sm:p-6 flex flex-col w-full lg:w-[737px] h-[31rem]">
+        <div className="bg-white border border-[#949494] shadow-[0px_4px_20px_0px_#0000001A] rounded-xl p-4 sm:p-6 flex flex-col w-full lg:w-[737px] h-[31rem] max-lg:mt-11 max-sm:mt-0">
           {/* Header */}
           <div className="flex items-center gap-4 mb-6">
             <img
