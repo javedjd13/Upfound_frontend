@@ -27,7 +27,7 @@ const Layout = () => {
 
   // 👉 Calculate sidebar width based on page and sidebar state
   const sidebarWidth = useMemo(() => {
-    if (sidebarOpen) return isJobPage ? 310 : 200;
+    if (sidebarOpen) return isJobPage ? 310 : 300;
     if (isCommunityPage || isProfilePage) return 140;
     if (startupId) return 170;
     return 240;
@@ -60,14 +60,15 @@ const Layout = () => {
         </motion.div>
 
         {/* Main Content */}
-       <div
-  className={`w-full overflow-x-hidden bg-offwhite-bg px-4 sm:px-6 md:px-8 ${
-    isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
-  } sm:ml-[${sidebarWidth}px]`}
->
-  <Outlet />
-</div>
-
+        <div
+          className={`w-full max-w-full overflow-x-hidden bg-offwhite-bg px-4 sm:px-6 md:px-8 ${
+            isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
+          } sm:ml-[${sidebarWidth}px]`}
+        >
+          <div className="w-full overflow-x-auto">
+            <Outlet />
+          </div>
+        </div>
       </div>
 
       {showSignoutModal && (

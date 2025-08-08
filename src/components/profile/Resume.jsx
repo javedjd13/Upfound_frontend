@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FiUpload } from "react-icons/fi";
+import { GoShare } from "react-icons/go";
 import { useAddJobseekerResumeMutation } from "../../redux/apis/profileApi";
 import { toast } from "react-hot-toast";
 
@@ -59,7 +60,7 @@ const Resume = ({ profileData, setActiveTab }) => {
   };
 
   return (
-    <div className="flex flex-col gap-y-6">
+    <div className="w-auto h-full bg-white border border-[#E7E7F1] rounded-[10px] p-6 overflow-y-auto">
       <div className="flex gap-x-4">
         <div className="flex flex-col gap-y-2 w-[25%] ">
           <p className="text-sm font-semibold text-black-300">
@@ -85,13 +86,13 @@ const Resume = ({ profileData, setActiveTab }) => {
             </p>
             <a
               href={existingResume}
-              className="text-blue-600 text-sm font-medium">
+              className="text-[#143FCD] text-sm font-medium">
               {/* View Resume */}
             </a>
             <div className="flex gap-8 mt-1">
               <label
                 htmlFor="file-upload"
-                className="text-blue-600 cursor-pointer text-sm font-medium">
+                className="text-[#143FCD] cursor-pointer text-sm font-medium">
                 {file ? "Upload New Resume" : "Replace Resume"}
               </label>
               {/* <button
@@ -130,13 +131,13 @@ const Resume = ({ profileData, setActiveTab }) => {
                   <FiUpload />
                 </span>
 
-                <span className="text-base text-blue-800 font-medium">
+                <span className="text-base text-[#143FCD] font-medium">
                   Upload new file
                 </span>
               </div>
             )}
             {message && <p className="text-sm text-red-600">{message}</p>}
-            {isLoading && <p className="text-sm text-blue-800">Uploading...</p>}
+            {isLoading && <p className="text-sm text-[#143FCD]">Uploading...</p>}
             {isSuccess && (
               <p className="text-sm text-green-600">Upload successful!</p>
             )}

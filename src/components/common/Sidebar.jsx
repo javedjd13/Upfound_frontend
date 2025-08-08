@@ -50,7 +50,7 @@ const Sidebar = () => {
         initial={{ width: 65 }}
         animate={{ width: isOpen ? 265 : 65 }}
         transition={{ duration: 0.5, type: "tween" }}
-        className="h-full shadow-lg border-1 border-lightgray-icon fixed top-18 z-[1100] bg-white-100 text-lg">
+        className="h-full shadow-lg border-1 border-lightgray-icon fixed top-14 z-[1100] bg-white-100 text-lg">
         <div className="flex flex-col gap-y-3 pt-20 px-2 relative w-full h-full">
           {sidebarData.map((item, idx) => {
             const IconComponent = item.icon;
