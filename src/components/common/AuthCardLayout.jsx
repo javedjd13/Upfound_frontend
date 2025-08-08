@@ -79,37 +79,7 @@ const AuthCardLayout = ({ children }) => {
       </div>
 
       {/* Recruiter or Jobseeker Toggle Text */}
-      {(location.pathname === "/signup" || location.pathname === "/login") && (
-        <div className="absolute bottom-6 left-4 sm:left-10 text-sm font-semibold text-center sm:text-left">
-          {userType === "JOBSEEKER" ? (
-            <p>
-              Are you a Recruiter?{" "}
-              <span
-                onClick={() => {
-                  navigate("/signup");
-                  dispatch(setUserType("RECRUITER"));
-                }}
-                className="text-orange-200 underline cursor-pointer">
-                {" "}
-                Sign up.
-              </span>
-            </p>
-          ) : (
-            <p>
-              Are you a Jobseeker?{" "}
-              <span
-                onClick={() => {
-                  navigate("/signup");
-                  dispatch(setUserType("JOBSEEKER"));
-                }}
-                className="text-orange-200 underline cursor-pointer">
-                {" "}
-                Sign up.
-              </span>
-            </p>
-          )}
-        </div>
-      )}
+      
     </div>
   );
 };
