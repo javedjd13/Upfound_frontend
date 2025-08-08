@@ -14,8 +14,11 @@ import {
 } from "../../redux/apis/profileApi";
 import { toast } from "react-hot-toast";
 import Loader from "../../components/common/Loader";
+import { useNavigate } from "react-router";
 
 const JobseekerProfile = () => {
+  const navigate = useNavigate();
+
   const tabs = ["Overview", "Profile", "Resume", "Preferences", "Culture"];
 
   // Fetching jobseeker Project Links
@@ -295,7 +298,10 @@ const JobseekerProfile = () => {
               </li>
 
               <li className="flex flex-col justify-center items-center w-full px-2">
-                <button className=" text-[12px] py-2 px-4 w-full bg-orange-100 rounded-[7px] text-white">
+                <button
+                  className=" text-[12px] py-2 px-4 w-full bg-orange-100 rounded-[7px] text-white"
+                  onClick={() => navigate("/community-profile-view")}
+                >
                   Community Profile
                 </button>
               </li>

@@ -34,8 +34,38 @@ const Sidebar = () => {
     if (!isOpen) setOpenDropdown(null);
   }, [isOpen]);
 
+  const handleSidebarOpen = () => {
+    if (isOpen) {
+      setIsOpen(false);
+      dispatch(setSidebarOpen(false));
+    } else {
+      setIsOpen(true);
+      dispatch(setSidebarOpen(true));
+    }
+  };
+
+  // const sidebarData =
+  //   userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
+
   const sidebarData =
-    userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
+    userType === "JOBSEEKER"
+      ? [...jobseekerSidebarData] // copy kar liya
+      : recruiterSidebarData;
+
+  if (userType === "JOBSEEKER") {
+    const communityItem = sidebarData.find(
+      (item) => item.title.toLowerCase() === "community"
+    );
+
+    if (communityItem) {
+      communityItem.dropdown.push(
+        { title: "Join Communities", path: "/community/join" },
+        { title: "My Communities", path: "/community/mine" },
+        { title: "Explore", path: "/community/explore" }
+      );
+    }
+  }
+
   return (
     // <div className="fixed top-18 h-[calc(100vh-72px)] z-[1300]  shadow-lg flex flex-col  bg-white-100 ">
     <div className="hidden md:flex fixed top-18 h-[calc(100vh-72px)] z-[1300] shadow-lg flex-col bg-white-100">
@@ -129,12 +159,16 @@ const Sidebar = () => {
                         {item.dropdown.map((sub, idx) => (
                           <NavLink
                             key={idx}
-                            to={sub.path}
-                            className={({ isActive }) =>
-                              `block py-1 px-2 my-1 text-base rounded-[7px] transition hover:underline ${
-                                isActive ? "text-[#F25A29]" : "text-[#000000]"
-                              }`
-                            }>
+                            initial={{ opacity: 0 }}
+                            animate={{
+                              opacity: 1,
+                              transition: { delay: idx * 0.1 },
+                            }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.1 }}
+                            className="py-1 px-2  my-1 text-base rounded-[7px] bg-white-100  cursor-pointer "
+                            // onClick={() => console.log(`Clicked ${sub.path}`)}
+                          >
                             {sub.title}
                           </NavLink>
                         ))}

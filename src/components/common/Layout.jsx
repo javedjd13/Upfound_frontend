@@ -60,99 +60,19 @@ const Layout = () => {
         </motion.div>
 
         {/* Main Content */}
-       <div
-  className={`w-full overflow-x-hidden bg-offwhite-bg px-4 sm:px-6 md:px-8 ${
-    isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
-  } sm:ml-[${sidebarWidth}px]`}
->
-  <Outlet />
-</div>
-
+        <div
+          className={`w-full overflow-x-hidden bg-offwhite-bg px-4 sm:px-6 md:px-8 ${
+            isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
+          } sm:ml-[${sidebarWidth}px]`}
+        >
+          <Outlet />
+        </div>
       </div>
 
       {showSignoutModal && (
         <SignoutModal setShowSignoutModal={setShowSignoutModal} />
       )}
     </div>
-
-    // <div className="w-full">
-    //   {/*  Top Navbar and Sidebar */}
-    //   <Navbar setShowSignoutModal={setShowSignoutModal} />
-    //   <Sidebar />
-
-    //   {/*  Main layout container */}
-    //   <div className="flex flex-row mt-14 bg-offwhite-bg gap-x-2 sm:gap-x-4">
-    //     {/* <div
-    //     className={`flex mt-14 pt-4  gap-x-${
-    //       isCommunityPage
-    //         ? "2"
-    //         : isJobPage || isStartupPage || isRecruiterHeaderPage
-    //         ? "0"
-    //         : "10"
-    //     } bg-offwhite-bg`}
-    //   > */}
-    //     {/* Animated left sidebar space */}
-    //     {/* <motion.div
-    //       initial={false}
-    //       animate={{ width: sidebarWidth }}
-    //       transition={{ duration: 0.4, type: "tween" }}
-    //       className={`min-h-screen  ${
-    //         isCommunityPage ? "" : "bg-offwhite-bg "
-    //       }hidden sm:block`}
-    //       style={{ width: sidebarWidth }} // ✅ Dynamic width directly
-    //     > */}
-    //     {/*  Optional top bar on specific pages */}
-    //     {/* {(isJobPage ||
-    //         (isStartupPage && !startupId) ||
-    //         isRecruiterHeaderPage) && (
-    //         <div className="h-[57px] bg-white-100 border-b border-lightgray-200" />
-    //       )}
-    //     </motion.div> */}
-    //     <motion.div
-    //       initial={false}
-    //       animate={{ width: sidebarWidth }}
-    //       transition={{ duration: 0.4, type: "tween" }}
-    //       className={`min-h-screen ${
-    //         isCommunityPage ? "" : "bg-offwhite-bg"
-    //       } hidden sm:block fixed sm:relative z-40`}
-    //       style={{ width: sidebarWidth }}
-    //     >
-    //       {/* Optional top bar */}
-    //       {(isJobPage ||
-    //         (isStartupPage && !startupId) ||
-    //         isRecruiterHeaderPage) && (
-    //         <div className="h-[57px] bg-white-100 border-b border-lightgray-200" />
-    //       )}
-    //     </motion.div>
-
-    //     {/*  Main outlet content */}
-    //     {/* <div
-    //       className={`overflow-x-hidden w-full bg-offwhite-bg  pr-${
-    //         isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "8"
-    //       } ${outletWidthClass}`}
-    //     >
-    //       <Outlet />
-    //     </div> */}
-    //     <div
-    //       className={`w-full overflow-x-hidden bg-offwhite-bg px-4 sm:px-6 md:px-8 ${
-    //         isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
-    //       }`}
-    //       style={{
-    //         maxWidth:
-    //           window.innerWidth >= 640
-    //             ? `calc(100vw - ${sidebarWidth}px)`
-    //             : "100vw",
-    //       }}
-    //     >
-    //       <Outlet />
-    //     </div>
-    //   </div>
-
-    //   {/*  Signout Modal  */}
-    //   {showSignoutModal && (
-    //     <SignoutModal setShowSignoutModal={setShowSignoutModal} />
-    //   )}
-    // </div>
   );
 };
 

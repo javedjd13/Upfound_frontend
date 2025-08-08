@@ -117,6 +117,55 @@ export const jobseekerSidebarData = [
       //   title: "community2",
       //   path: "/community",
       // },
+      {
+        title: "Fintech",
+        path: "/community/fintech",
+      },
+      {
+        title: "Healthtech",
+        path: "/community/healthtech",
+      },
+      {
+        title: "AgriTech",
+        path: "/community/agritech",
+      },
+      {
+        title: "D2C / E-commerce",
+        path: "/community/d2c-ecommerce",
+      },
+      {
+        title: "Edtech",
+        path: "/community/edtech",
+      },
+      {
+        title: "AI/ML & Deep Tech",
+        path: "/community/ai-ml-deeptech",
+      },
+      {
+        title: "HR Tech",
+        path: "/community/hrtech",
+      },
+      {
+        title: "Creator Economy",
+        path: "/community/creator-economy",
+      },
+      {
+        title: "Climate Tech",
+        path: "/community/climate-tech",
+      },
+      {
+        title: "SaaS",
+        path: "/community/saas",
+      },
+      {
+        title: "Web3 & Blockchain",
+        path: "/community/web3-blockchain",
+      },
+      {
+        title: "Other Domains",
+        path: "/community/other-domains",
+      }
+
     ],
   },
   {
