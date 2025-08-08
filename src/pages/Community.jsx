@@ -174,7 +174,7 @@ const Community = () => {
   }, [id]);
 
   return (
-    <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6 px-4 max-sm:mt-12.5 ">
+    <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6 md:px-4 max-lg:mt-12.5 ">
       {/* ------ main community part ----- */}
       {/* profile view part */}
       {selectedUser && <ProfileView user={selectedUser} />}
@@ -264,7 +264,7 @@ const Community = () => {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto max-sm:mt-24"
+              className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto "
               style={{
                 backgroundColor: "#FFFFFF",
                 border: "0.5px solid #949392",
