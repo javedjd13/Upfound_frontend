@@ -20,10 +20,10 @@ const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
 
-  const handleSidebarOpen = () => {
-    setIsOpen(!isOpen);
-    dispatch(setSidebarOpen(!isOpen));
-  };
+  // const handleSidebarOpen = () => {
+  //   setIsOpen(!isOpen);
+  //   dispatch(setSidebarOpen(!isOpen));
+  // };
 
   const toggleDropDown = (title) => {
     setOpenDropdown((prev) => (prev === title ? null : title));
