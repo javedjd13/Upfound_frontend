@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import upfoundLogo from "../../assets/upfound-logo.svg";
 import { CiSearch } from "react-icons/ci";
 import messageIcon from "../../assets/icons/message.svg";
+import messageIconMob from "../../assets/MassageMob.svg";
+import notificationMob from "../../assets/bellMob.svg";
 import notification from "../../assets/icons/notification.svg";
-// import profileImage from "../../assets/user.png";
 import profile from "../../assets/profile.png";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { useRef } from "react";
@@ -17,7 +18,6 @@ import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 
 const Navbar = ({ setShowSignoutModal }) => {
   //Profile image will come from api
-  //Also name of user
 
   const userType = useSelector((state) => state.auth.userType);
 
@@ -50,7 +50,7 @@ const Navbar = ({ setShowSignoutModal }) => {
   return (
     <div className="bg-black-100 text-white-100 fixed top-0 right-0 left-0 z-[1500] w-full">
       {/* -------- Desktop Navbar (hidden on mobile) -------- */}
-      <nav className="hidden md:flex justify-between items-center smd:w-11/12 w-[94%] mx-auto py-2">
+      <nav className="hidden smd:flex justify-between items-center smd:w-11/12 w-[94%] mx-auto py-2">
         {/* Left - Logo */}
         <Link to="/" className="w-[55px]">
           <img
@@ -71,17 +71,6 @@ const Navbar = ({ setShowSignoutModal }) => {
             className="outline-none rounded-3xl text-[12px] text-lightgray-text bg-white-200 w-full py-3 pl-14 pr-4"
           />
         </div>
-
-        {/* <div className="relative xlg:w-[580px] xmd:w-[400px] w-[350px] flex items-center">
-          <span className="absolute text-lightgray-text text-lg left-[20px] top-[18px]">
-            <CiSearch />
-          </span>
-          <input
-            type="text"
-            placeholder="Search jobs, discover your community, find companies"
-            className="outline-none rounded-3xl text-[12px] text-lightgray-text bg-white-200 w-full py-3 pl-14 pr-4"
-          />
-        </div> */}
 
         {/* Right Icons */}
         <div className="flex gap-x-5 items-center">
@@ -137,12 +126,14 @@ const Navbar = ({ setShowSignoutModal }) => {
       </nav>
 
       {/* -------- Mobile Navbar (only visible on small screens) -------- */}
-      <div className="flex md:hidden flex-col gap-y-2 px-4 py-2">
+      {/* <div className="flex smd:hidden  flex-col gap-y-2 px-4 py-2"> */}
+      {/* -------- Mobile Navbar (only visible on small screens) -------- */}
+      <div className="flex smd:hidden flex-col gap-y-2 px-4 py-2 max-sm:bg-white max-sm:text-black">
         {/* Top Row: Logo + Title + Profile */}
         <div className="flex justify-between items-center w-full">
           <div className="flex items-center gap-x-2">
             <img src={upfoundLogo} alt="upfound-logo" className="w-8 h-8" />
-            <span className="text-white-100 text-xl font-semibold">
+            <span className="md:text-white-100 text-[#1B1B1B] text-2xl font-semibold">
               Community
             </span>
           </div>
@@ -171,8 +162,10 @@ const Navbar = ({ setShowSignoutModal }) => {
           </div>
 
           <div className="flex items-center gap-x-3 ml-2">
-            <img src={notification} alt="notification" className="w-5 h-5" />
-            <img src={messageIcon} alt="message" className="w-5 h-5" />
+            <img src={notification} alt="notification" className="w-5 h-5 max-sm:hidden " />
+            <img src={messageIcon} alt="message" className="w-5 h-5 max-sm:hidden"  />
+            <img src={notificationMob} alt="notification" className="w-5 h-5 md:hidden " />
+            <img src={messageIconMob} alt="message" className="w-5 h-5 md:hidden"  />
           </div>
         </div>
       </div>

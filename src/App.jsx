@@ -9,6 +9,8 @@ import Home from "./pages/Home";
 import OpenRoute from "./components/auth/OpenRoute";
 import PrivateRoute from "./components/auth/PrivateRoute";
 import ProfileRoute from "./components/auth/ProfileRoute";
+import ChatUI from "./components/community/ChatUI.jsx";
+import CommunityProfileView from "./pages/profile/CommunityProfileView.jsx";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -17,7 +19,9 @@ const CreateProfile1 = React.lazy(() => import("./pages/auth/CreateProfile1"));
 const CreateProfile2 = React.lazy(() => import("./pages/auth/CreateProfile2"));
 
 const Community = React.lazy(() => import("./pages/Community"));
-const SharePostPopup = React.lazy(() => import("./components/community/PopUp.jsx"));
+const SharePostPopup = React.lazy(() =>
+  import("./components/community/PopUp.jsx")
+);
 // sharePostPopup;
 const JobseekerProfile = React.lazy(() =>
   import("./pages/profile/JobseekerProfile")
@@ -81,7 +85,6 @@ const CandidateDatabase = React.lazy(() =>
 const JobApplicantsRecruiter = React.lazy(() =>
   import("./pages/dashboard/JobApplicantsRecruiter")
 );
-import Loader from "./components/common/Loader";
 
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
@@ -152,11 +155,15 @@ const App = () => {
             <Route path="/community" element={<Community />} />
             {/* add popup here */}
             <Route path="/sharePostPopup" element={<SharePostPopup />} />
+            <Route path="/community/view-profile/:id" element={<Community />} />
+            <Route path="/chatui" element={<ChatUI />} />
 
             {/* ----------- JobSeeker routes ---------------- */}
             {userType === "JOBSEEKER" && (
               <>
                 <Route path="/profile" element={<JobseekerProfile />} />
+                <Route path="/community-profile-view" element={<CommunityProfileView />} />
+                
 
                 <Route element={<JobContainer />}>
                   <Route path="/jobs/popular" element={<PopularJobs />} />

@@ -1,71 +1,18 @@
-// import React from "react";
-// import { BsThreeDotsVertical } from "react-icons/bs";
-
-// const SinglePost = ({ data }) => {
-
-//   return (
-//     <div className="flex flex-col gap-y-4 border-[0.5px] border-lightgray-icon rounded-[20px] py-3 px-4">
-//       {/* ------ upper post details ---- */}
-
-//       <div className="flex flex-col gap-y-3">
-//         {/* ----- profile photo and name and menu------ */}
-
-//         <div className="flex justify-between items-center">
-//           {/* ---- profile pic side ---- */}
-
-//           <div className="flex gap-x-2">
-//             <div className="w-[46px] h-[46px] rouded-full">
-//               <img src={data.user} alt={data.name} className="w-full h-full object-cover" />
-//             </div>
-
-//             <div className="flex flex-col text-lightgray-text ">
-
-//                 <span className="text-base font-bold">{data.name}</span>
-//                 <span className="text-[12px] font-normal">{data.designation}</span>
-
-//             </div>
-//           </div>
-
-//           {/* ----- menu icon ----- */}
-
-//           <span onClick={() => console.log("menu opens")}>
-//             <BsThreeDotsVertical />
-//           </span>
-//         </div>
-
-//         {/* ----- description side --- */}
-//         <p className="text-[12px] font-normal leading-[20px] text-lightgray-text">
-//             {data.desc}
-//         </p>
-
-//         {/* ------ post img ----- */}
-//         <div className="rounde-[6px] h-[150px] ">
-
-//             <img src={data.post_img} alt={data.title} className="w-full h-full object-cover"/>
-
-//         </div>
-//       </div>
-
-//       {/* ------ likes , comments and share ----- */}
-
-//       <div className="">
-
-//         {/* Here I have to add community like comment share  */}
-
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default SinglePost;
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { FaHeart } from "react-icons/fa";
-import { BiComment } from "react-icons/bi";
-import { LuShare2 } from "react-icons/lu";
 import commentIcon from "../../assets/frameComment.svg";
 import shareIcon from "../../assets/share.svg";
+import { useState } from "react";
+import { BiRightArrowAlt } from "react-icons/bi";
+import photoIcon from "../../assets/bw photo.svg";
+import emojiIcon from "../../assets/emoji.svg";
+import { useNavigate } from "react-router";
 
-const SinglePost = ({ data }) => {
+const SinglePost = ({ data, onProfileClick }) => {
+  const [showCommentBox, setShowCommentBox] = useState(false);
+  const [commentText, setCommentText] = useState("");
+  const [comments, setComments] = useState([]);
+
   return (
     <div className="flex flex-col gap-4 rounded-2xl p-4 w-full bg-white border-[0.5px] border-[#949392] shadow-[0_4px_20px_0px_rgba(0,0,0,0.1)]">
       {/* Top Section */}
@@ -74,17 +21,18 @@ const SinglePost = ({ data }) => {
           <img
             src={data.user}
             alt={data.name}
-            className="w-12 h-12 rounded-full object-cover"
+            className="md:w-12 md:h-12 h-6 w-6 rounded-full object-cover cursor-pointer"
+            onClick={onProfileClick}
           />
           <div>
-            <h2 className="font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] mb-1">
+            <h2 className="font-urbanist font-semibold md:text-[16px] text-[.75rem] leading-[100%] tracking-[0px] text-[#111115] mb-1">
               {data.name}
             </h2>
 
-            <p className="font-urbanist font-medium text-[12px] leading-[100%] tracking-[0px] text-[#949494]">
+            <p className="font-urbanist font-medium md:text-[12px] text-[8px] leading-[100%] tracking-[0px] text-[#949494]">
               {data.designation}
             </p>
-            <p className="font-urbanist font-semibold text-[10px] leading-[100%] tracking-[0px] text-[#949494] mt-1">
+            <p className="font-urbanist font-semibold md:text-[10px] text-[8px] leading-[100%] tracking-[0px] text-[#949494] mt-1">
               8hr ago
             </p>
           </div>
@@ -93,31 +41,123 @@ const SinglePost = ({ data }) => {
       </div>
 
       {/* Description */}
-      <div className="font-urbanist font-medium text-base leading-[100%] tracking-[0px] text-[#949494] whitespace-pre-line">
+      <div className="font-urbanist font-medium md:text-base text-[.625rem] leading-[100%] tracking-[0px] text-[#949494] whitespace-pre-line">
         {data.desc}
         <br />
-        <span className="text-[#3A3ADB] font-urbanist font-medium text-base leading-[100%] tracking-[0px]whitespace-pre-line mt-1">
+        <span className="text-[#3A3ADB] font-urbanist font-medium md:text-base text-[10px] leading-[100%] tracking-[0px]whitespace-pre-line mt-1">
           {data.tag}
         </span>
       </div>
 
       {/* Footer actions */}
-      <div className="flex items-center justify-around border-t pt-3 text-sm text-[#949494]">
-        <button className="flex items-center gap-1 font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] transition">
-          <FaHeart className="text-lg text-[#FA003F]" />
+      <div className="flex items-center justify-around border-t border-[#949494] pt-3 text-sm text-[#949494]">
+        <button className="flex items-center gap-1 font-urbanist font-semibold md:text-[16px] text-[8px] leading-[100%] tracking-[0px] text-[#111115] transition">
+          <FaHeart className="md:text-lg text-[11px] text-[#FA003F]" />
           Like
         </button>
-
-        <button className="flex items-center gap-1 font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] transition">
-          <img src={commentIcon} alt="commentIcon" />
+        <button
+          onClick={() => setShowCommentBox(true)}
+          className="flex items-center gap-1 font-urbanist font-semibold md:text-[16px] text-[8px] leading-[100%] tracking-[0px] text-[#111115] transition"
+        >
+          <img
+            src={commentIcon}
+            alt="comment"
+            className="md:h-6  md:w-6 h-2.5 w-2.5"
+          />
           Comment
         </button>
 
-        <button className="flex items-center gap-1 font-urbanist font-semibold text-[16px] leading-[100%] tracking-[0px] text-[#111115] transition">
-          <img src={shareIcon} alt="shareIcon" />
+        <button className="flex items-center gap-1 font-urbanist font-semibold md:text-[16px] text-[8px] leading-[100%] tracking-[0px] text-[#111115] transition">
+          <img
+            src={shareIcon}
+            alt="shareIcon"
+            className="md:h-6  md:w-6 h-2.5 w-2.5 "
+          />
           Share
         </button>
       </div>
+      {showCommentBox && (
+        <div className="mt-4 flex items-start gap-3 w-full">
+          {/* User Profile Image */}
+          <img
+            src={data.user}
+            alt="user"
+            className="w-10 h-10 rounded-full object-cover"
+          />
+
+          {/* Input with Icons and Post Button */}
+          <div className="flex-1 bg-[#F9F9F9] border border-[#949494] rounded-full md:px-4 px-2 md:py-2 py-1 flex items-center">
+            {/* Input Field */}
+            <input
+              type="text"
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              placeholder="Drop your comment"
+              className="flex-1 bg-transparent outline-none font-urbanist md:text-sm text-[10px]"
+            />
+
+            {/* Image Icon */}
+
+            <button
+              type="button"
+              onClick={() => {
+                if (commentText.trim() !== "") {
+                  setComments((prev) => [...prev, commentText.trim()]);
+                  setCommentText("");
+                }
+              }}
+              className="flex items-center bg-[#F25A29] text-white px-1 mr-1 py-1 rounded-full border-[0.2px] border-[#949494]  text-[14px] font-semibold leading-[100%] tracking-normal font-urbanist"
+            >
+              Post <BiRightArrowAlt className="ml-1 text-sm" />
+            </button>
+            {/* Emoji Icon */}
+            <button
+              type="button"
+              className="text-xl text-gray-500 hover:text-black px-1"
+            >
+              <img src={emojiIcon} alt="emoji" />
+            </button>
+            {/* photo icons */}
+            <button
+              type="button"
+              className="text-xl text-gray-500 hover:text-black px-1"
+            >
+              <img src={photoIcon} alt="photo" />
+            </button>
+          </div>
+        </div>
+      )}
+      {comments.length > 0 && (
+        <div className="mt-4 space-y-4">
+          {comments.map((comment, index) => (
+            <div
+              key={index}
+              className="flex gap-3 border border-[#949494] rounded-xl p-4 bg-white shadow-sm"
+            >
+              <img
+                src={data.user}
+                alt="user"
+                className="w-10 h-10 rounded-full object-cover"
+              />
+              <div className="flex flex-col">
+                <p className="text-sm font-semibold font-urbanist text-[#111115]">
+                  {data.name}
+                </p>
+                <p className="text-xs text-[#949494] font-urbanist">
+                  {data.designation}
+                </p>
+                <p className="text-sm mt-1 font-urbanist text-[#111115]">
+                  {comment}
+                </p>
+                <div className="flex gap-4 mt-2 text-sm text-[#FA003F] font-urbanist">
+                  <button>Like</button>
+                  <button className="text-[#949494]">Reply</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
