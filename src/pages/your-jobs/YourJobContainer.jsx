@@ -1,48 +1,16 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
-import { useLocation } from "react-router";
 import { Outlet } from "react-router";
 
 const YourJobContainer = () => {
   const { sidebarOpen } = useSelector((state) => state.handle);
-  const location = useLocation();
-
-  const quickLinks = [
-    // {
-    //   id: 1,
-    //   title: "Saved Jobs",
-    //   value: "saved-jobs",
-    //   link: "/your-jobs/saved-jobs",
-    // },
-    {
-      id: 2,
-      title: "My Applications",
-      value: "my-applications",
-      link: "/your-jobs/my-applications",
-    },
-    // {
-    //   id: 3,
-    //   title: "My Interviews",
-    //   value: "my-interviews",
-    //   link: "/your-jobs/my-interviews",
-    // },
-    // {
-    //   id: 4,
-    //   title: "Job Alerts Settings",
-    //   value: "job-alerts-settings",
-    //   link: "/your-jobs/job-alerts-settings",
-    // },
-  ];
-
-  const path = location.pathname.split("/")[2];
 
   return (
     <div
       className={` mt-6 bg-offwhite-bg py-12 
     ${sidebarOpen ? "w-full" : "w-[88%]"}
-    `}
-    >
+    `}>
       <div className=" relative flex gap-x-4 justify-center">
         {/* ------ Quick Links ------    */}
         {/* <div className="w-[310px] border border-lightgray-200 rounded-[20px] flex flex-col bg-white-100 fixed">
@@ -78,11 +46,11 @@ const YourJobContainer = () => {
           className={`  flex flex-col gap-y-8 
           ${sidebarOpen ? "w-[850px] " : "w-[800px] "}
 
-          `}
-        >
-
+          `}>
           <div>
-            <p className="text-[15px] font-medium border-b-3 border-orange-100 w-max">My Appliaction</p>
+            <p className="text-[15px] font-medium border-b-3 border-orange-100 w-max">
+              My Application
+            </p>
           </div>
           <div className="bg-white-100 rounded-[20px] py-6 px-4 container-shadow">
             <Outlet />

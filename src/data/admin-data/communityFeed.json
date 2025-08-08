@@ -1,0 +1,61 @@
+{
+  "company": {
+    "name": "Healthtech",
+    "members": 100,
+    "active": 23,
+    "posts": 22
+  },
+  "posts": [
+    {
+      "id": 1,
+      "user": {
+        "name": "Vyshnav M",
+        "role": "HR | Hiring Specialist | Tech",
+        "avatar": "/avatar1.png",
+        "time": "8hr ago"
+      },
+      "content": "Thrilled to share our team’s cutting-edge health tech project to improve patient outcomes! By analyzing large datasets, we’re providing valuable insights to inform their decision-making. Proud to be pushing the boundaries of what’s possible in healthcare! #healthtech",
+      "hashtags": ["#healthtech"],
+      "comments": [
+        {
+    "id": 1,
+    "name": "Meera Patel",
+    "role": "Talent Acquisition | FinTech",
+    "avatar": "/meera.png",
+    "text": "Awesome initiative!"
+  },
+  {
+    "id": 2,
+    "name": "Ravi",
+    "role": "Software Engineer | Backend",
+    "avatar": "/ravi.png",
+    "text": "Great work Vyshnav!"
+  },
+  {
+    "id": 3,
+    "name": "Vyshnav M",
+    "role": "HR | Hiring Specialist | Tech",
+    "avatar": "/avatar1.png",
+    "text": "Thanks everyone for the support!"
+  }
+      ]
+    },
+    {
+      "id": 2,
+      "user": {
+        "name": "Anonymous User",
+        "role": "Active now",
+        "avatar": null
+      },
+      "content": "Exciting breakthroughs in health tech! Our team is harnessing the power of AI to revolutionize patient care. From predictive analytics to personalized medicine, we’re exploring the vast potential of data-driven insights to improve diagnosis, treatment, and patient outcomes. The future of healthcare is looking brighter than ever.",
+      "hashtags": ["#healthtech", "#AI", "#futureofhealthcare", "#healthcareinnovation"],
+      "comments": [
+        {
+          "id": 1,
+          "name": "HealthPro",
+          "text": "Looking forward to more innovations!"
+        }
+      ]
+    }
+  ]
+}

@@ -49,6 +49,7 @@ const SignUpForm = () => {
 
   //  Google Sign Up
   const handleGoogleSignIn = async () => {
+    console.log("userType : ", userType);
     const data = await loginWithGoogle(userType);
     // console.log("data.existSuer: ", data);
     if (data?.alreadyExistuser) {
@@ -62,17 +63,16 @@ const SignUpForm = () => {
           userProfile = await getJobseekerProfile().unwrap();
         }
 
-
         if (userProfile?.data) {
           navigate("/community");
         } else {
           navigate("/create-profile1");
         }
       } catch (err) {
-
         // console.log("No profile found, redirecting to create profile...");
         dispatch(setNewUser(true));
-        navigate("/create-profile1");
+        localStorage.clear();
+        navigate("/");
       }
     } else {
       // console.log("comes in login else part , not exist user")
@@ -108,8 +108,7 @@ const SignUpForm = () => {
       <div className="flex items-center justify-center">
         <button
           onClick={handleGoogleSignIn}
-          className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 md:px-6 px-3 rounded-[5px] hover:scale-105 transition-all duration-300"
-        >
+          className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 md:px-6 px-3 rounded-[5px] hover:scale-105 transition-all duration-300">
           <img src={google} alt="google icon" className="w-[28px] h-[28px]" />
           <span className="md:text-xl text-[.9375rem] font-semibold">
             {path === "/signup" ? "Sign up with Google" : "Log in with Google"}
@@ -144,8 +143,7 @@ const SignUpForm = () => {
           <div className="flex items-center w-full justify-center mt-2">
             <button
               type="submit"
-              className="cta-btn md:text-xl text-lg flex items-center justify-center md:px-12 px-4 py-2 w-full"
-            >
+              className="cta-btn md:text-xl text-lg flex items-center justify-center md:px-12 px-4 py-2 w-full">
               {path === "/signup" ? "Create Account" : "Log in to your account"}
             </button>
           </div>
@@ -154,8 +152,7 @@ const SignUpForm = () => {
             By clicking on Create Account you agree to our{" "}
             <span
               onClick={() => navigate("/terms-conditions")}
-              className="text-orange-100 font-semibold cursor-pointer"
-            >
+              className="text-orange-100 font-semibold cursor-pointer">
               Terms and Conditions
             </span>
           </p>
@@ -169,8 +166,7 @@ const SignUpForm = () => {
           : "Don't have an account? "}
         <span
           onClick={() => navigate(path === "/signup" ? "/login" : "/signup")}
-          className="underline cursor-pointer"
-        >
+          className="underline cursor-pointer">
           {path === "/signup" ? "Log in" : "Sign up"}
         </span>
       </p>

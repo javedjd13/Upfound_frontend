@@ -57,7 +57,9 @@ const CandidateDatabase = () => {
         });
 
         const response = await axios.post(
-          `http://localhost:5030/api/v1/job/company/candidatedata?${queryParams.toString()}`,
+          `${
+            import.meta.env.VITE_BASE_URL
+          }job/company/candidatedata?${queryParams.toString()}`,
           {
             jobId,
           },

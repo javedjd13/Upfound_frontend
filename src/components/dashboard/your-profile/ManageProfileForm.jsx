@@ -29,10 +29,10 @@ const validationSchema = Yup.object().shape({
       title: Yup.string().required("Title is required"),
       employmentType: Yup.string().required("Employment type is required"),
       company: Yup.string().required("Company is required"),
-      startMonth: Yup.string().required("Start month is required"),
-      startYear: Yup.string().required("Start year is required"),
-      endMonth: Yup.string().required("End month is required"),
-      endYear: Yup.string().required("End year is required"),
+      startMonth: Yup.mixed().required("Start month is required"),
+      startYear: Yup.mixed().required("Start year is required"),
+      endMonth: Yup.mixed().required("End month is required"),
+      endYear: Yup.mixed().required("End year is required"),
     })
   ),
   // experiences: Yup.array().of(
@@ -136,15 +136,28 @@ const ManageProfileForm = () => {
     "Dec",
   ];
 
-  const YEAR = Array.from({ length: 20 }, (_, i) => 2025 - i);
+  const currentYear = new Date().getFullYear();
+  const YEAR = Array.from({ length: 20 }, (_, i) => currentYear - i);
 
   useEffect(() => {
     if (profileData?.data) {
-      console.log("profile : ", profileData?.data);
-      reset(profileData.data);
-      setImage(profileData.data.profilePicture || ProfileLogo);
+      const raw = profileData.data;
 
-      setIsCreate(!profileData.data.tagline);
+      const transformedWorkExperiences = raw.workExperiences?.map((exp) => ({
+        ...exp,
+        startMonth: exp.startMonth,
+        endMonth: exp.startMonth,
+      }));
+
+      const transformedData = {
+        ...raw,
+        workExperiences: transformedWorkExperiences,
+      };
+
+      console.log("Transform data :", transformedData);
+      reset(transformedData);
+      setImage(raw.profilePicture || ProfileLogo);
+      setIsCreate(!raw.tagline);
     }
   }, [profileData]);
 
@@ -180,15 +193,22 @@ const ManageProfileForm = () => {
       [fieldName]: "",
     }));
   };
-
   const onSubmit = async (data) => {
+    // Ensure all month/year fields are numbers
+
+    console.log("Wrorkexp : ", data);
+    const workExperiences = data.workExperiences.map((exp) => ({
+      ...exp,
+      startMonth: parseInt(exp.startMonth),
+      startYear: parseInt(exp.startYear),
+      endMonth: exp.endMonth !== "" ? parseInt(exp.endMonth) : "",
+      endYear: exp.endYear !== "" ? parseInt(exp.endYear) : "",
+    }));
+
     const payload = {
       ...data,
-      // updatedProfileImage: imageFile,
+      workExperiences,
     };
-    // setSubmittedData(fullData);
-
-    console.log("data : ",data )
 
     try {
       const formData = new FormData();
@@ -205,23 +225,25 @@ const ManageProfileForm = () => {
         formData.append("updatedProfileImage", imageFile);
       }
 
-      if(formData){
-        console.log("formData ", formData);
+      if (formData) {
+        console.log("formdata : ", formData);
       }
+
+      console.log("payload:", payload);
 
       const response = await updateProfile(formData).unwrap();
       toast.success("Profile updated successfully!");
-      setIsEditing(false);
     } catch (err) {
       console.error("Error submitting:", err);
       toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsEditing(false); // ✅ only once, always runs
     }
-
-    setIsEditing(false);
   };
 
   const handleEdit = () => {
     setIsEditing(true);
+    toast.success("Now, you can edit your info");
     // setIsCreate(false);
     console.log("Edit button clicked");
     // setShowEditMsg({});
@@ -256,8 +278,7 @@ const ManageProfileForm = () => {
                 <button
                   type="button"
                   onClick={triggerFileInput}
-                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist"
-                >
+                  className="flex items-center gap-1 text-[12px] font-medium font-urbanist">
                   Edit <FiEdit2 className="w-3 h-3" />
                 </button>
                 {/* <button
@@ -408,8 +429,7 @@ const ManageProfileForm = () => {
                       endMonth: "",
                       endYear: "",
                     })
-                  }
-                >
+                  }>
                   add more
                 </button>
               </div>
@@ -417,8 +437,7 @@ const ManageProfileForm = () => {
               {fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="border border-lightgray-100 p-4 rounded-lg mb-4"
-                >
+                  className="border border-lightgray-100 p-4 rounded-lg mb-4">
                   <div className="flex gap-x-4">
                     <Field
                       label="Title"
@@ -469,6 +488,7 @@ const ManageProfileForm = () => {
                           name={`workExperiences.${index}.startMonth`}
                           options={MONTH}
                           register={register}
+                          isMonth={true}
                           errors={errors}
                           isEditing={isEditing}
                           isCreate={isCreate}
@@ -482,6 +502,7 @@ const ManageProfileForm = () => {
                           name={`workExperiences.${index}.startYear`}
                           options={YEAR}
                           register={register}
+                          isMonth={false}
                           errors={errors}
                           isEditing={isEditing}
                           isCreate={isCreate}
@@ -502,6 +523,7 @@ const ManageProfileForm = () => {
                           name={`workExperiences.${index}.endMonth`}
                           options={MONTH}
                           register={register}
+                          isMonth={true}
                           errors={errors}
                           isEditing={isEditing}
                           isCreate={isCreate}
@@ -516,6 +538,7 @@ const ManageProfileForm = () => {
                           options={YEAR}
                           register={register}
                           errors={errors}
+                          isMonth={false}
                           isEditing={isEditing}
                           isCreate={isCreate}
                           handleFocus={handleFocus}
@@ -530,8 +553,7 @@ const ManageProfileForm = () => {
                     <button
                       type="button"
                       onClick={() => remove(index)}
-                      className="text-red-500 mt-2"
-                    >
+                      className="text-red-500 mt-2">
                       Remove
                     </button>
                   )}
@@ -649,16 +671,14 @@ const ManageProfileForm = () => {
           {/* {isEditing || isCreate ? ( */}
           <button
             type="submit"
-            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
-          >
+            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
             Save
           </button>
           {/* ) : ( */}
           <button
             type="button"
             onClick={handleEdit}
-            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist"
-          >
+            className="px-6 py-2 bg-black-600 text-red-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
             Edit
           </button>
           {/* )} */}
@@ -799,6 +819,8 @@ const FieldDropdownExp = ({
   errors,
   isEditing,
   isCreate,
+
+  isMonth,
   handleFocus,
   handleBlur,
   showEditMsg,
@@ -811,7 +833,9 @@ const FieldDropdownExp = ({
       </label>
 
       <select
-        {...register(name)}
+        {...register(name, {
+          setValueAs: (v) => (isMonth ? Number(v) || undefined : v),
+        })}
         // defaultValue={value}
         onFocus={() => handleFocus(name)}
         onBlur={() => handleBlur(name)}
@@ -821,7 +845,7 @@ const FieldDropdownExp = ({
         }`}>
         <option value="">Select...</option>
         {options.map((opt, idx) => (
-          <option key={idx} value={opt}>
+          <option key={idx} value={isMonth ? idx + 1 : opt}>
             {opt}
           </option>
         ))}

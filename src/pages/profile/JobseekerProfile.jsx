@@ -24,6 +24,8 @@ const JobseekerProfile = () => {
   // Fetching jobseeker Project Links
   const [activeTab, setActiveTab] = useState("Overview");
   const [readonlyFields, setReadonlyFields] = useState([]);
+  const [projectLinks, setProjectLinks] = useState([""]);
+  const [hasInitializedLinks, setHasInitializedLinks] = useState(false);
 
   const [addJobseekerProjectLinks, { isLoading: isSubmittingLinks }] =
     useAddJobseekerProjectLinksMutation();
@@ -69,8 +71,6 @@ const JobseekerProfile = () => {
     activelyLooking: apiData.activelyLooking || false,
   };
 
-  // inside JobseekerProfile component (near the top)
-  const [projectLinks, setProjectLinks] = useState([""]);
   const maxLinks = 3;
 
   const handleAddLink = () => {
@@ -128,10 +128,10 @@ const JobseekerProfile = () => {
   };
 
   useEffect(() => {
-    if (Array.isArray(apiData?.links)) {
+    if (apiData && Array.isArray(apiData.links)) {
       setProjectLinks(apiData.links.length > 0 ? apiData.links : [""]);
     }
-  }, [apiData?.links]);
+  }, [apiData]);
 
   const handleRemoveLink = (indexToRemove) => {
     const updatedLinks = projectLinks.filter(
@@ -186,20 +186,6 @@ const JobseekerProfile = () => {
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>
-
-              {/* <div className="flex justify-center gap-x-4 items-center text-lightgray-text text-base">
-                <button
-                  className="flex items-center gap-x-1"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageChange}
-                >
-                  Edit{" "}
-                  <span>
-                    <MdEdit />
-                  </span>
-                </button>
-              </div> */}
               <div className="flex justify-center gap-x-4 items-center text-lightgray-text text-base">
                 <label className="flex items-center gap-x-1 cursor-pointer">
                   Edit <MdEdit />
@@ -325,65 +311,72 @@ const JobseekerProfile = () => {
 
             <div className="flex flex-col gap-y-2 text-[12px] py-4">
               <li className="flex flex-col gap-y-1 w-full px-2 font-extralight">
-                {projectLinks.length > 0 && (
+                {projectLinks === null ? (
+                  <p className="text-sm text-lightgray-text">
+                    Loading project links...
+                  </p>
+                ) : (
                   <>
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-normal text-lightgray-text">
-                        Project Links:
-                      </span>
+                    {projectLinks.length > 0 && (
+                      <>
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="font-normal text-lightgray-text">
+                            Project Links:
+                          </span>
 
-                      {projectLinks.length < maxLinks && (
-                        <button
-                          onClick={handleAddLink}
-                          className="text-[12px] text-orange-100 font-medium"
-                        >
-                          + Add More
-                        </button>
-                      )}
-                    </div>
+                          {projectLinks.length < maxLinks && (
+                            <button
+                              onClick={handleAddLink}
+                              className="text-[12px] text-orange-100 font-medium"
+                            >
+                              + Add More
+                            </button>
+                          )}
+                        </div>
 
-                    {projectLinks.map((link, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center gap-x-2 mb-2"
-                      >
-                        <input
-                          type="url"
-                          placeholder={`Enter project link ${index + 1}`}
-                          value={link}
-                          onChange={(e) =>
-                            handleLinkChange(index, e.target.value)
-                          }
-                          readOnly={readonlyFields.includes(index)}
-                          className={`w-full border border-lightgray-200 rounded-md px-3 py-2 text-sm text-darkgray-text 
+                        {projectLinks.map((link, index) => (
+                          <div
+                            key={index}
+                            className="flex items-center gap-x-2 mb-2"
+                          >
+                            <input
+                              type="url"
+                              placeholder={`Enter project link ${index + 1}`}
+                              value={link}
+                              onChange={(e) =>
+                                handleLinkChange(index, e.target.value)
+                              }
+                              readOnly={readonlyFields.includes(index)}
+                              className={`w-full border border-lightgray-200 rounded-md px-3 py-2 text-sm text-darkgray-text 
     // ${
       readonlyFields.includes(index) ? "bg-gray-100 cursor-not-allowed" : ""
     }`}
-                        />
+                            />
 
-                        {projectLinks.length > 1 && (
+                            {projectLinks.length > 1 && (
+                              <button
+                                onClick={() => handleRemoveLink(index)}
+                                className="text-orange-100 text-xs font-medium hover:underline"
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+                        ))}
+
+                        <div className="flex justify-end mt-2">
                           <button
-                            onClick={() => handleRemoveLink(index)}
-                            className="text-orange-100 text-xs font-medium hover:underline"
+                            onClick={handleSubmitLinks}
+                            className="text-[12px] py-1 px-3 bg-orange-100 text-white rounded-md"
                           >
-                            Remove
+                            Save
                           </button>
-                        )}
-                      </div>
-                    ))}
-
-                    <div className="flex justify-end mt-2">
-                      <button
-                        onClick={handleSubmitLinks}
-                        className="text-[12px] py-1 px-3 bg-orange-100 text-white rounded-md"
-                      >
-                        Save
-                      </button>
-                    </div>
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
-
-                {projectLinks.length === 0 && (
+                {Array.isArray(projectLinks) && projectLinks.length === 0 && (
                   <button
                     onClick={handleAddLink}
                     className="text-[12px] text-orange-100 font-medium"

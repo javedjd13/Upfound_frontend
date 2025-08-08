@@ -11,14 +11,13 @@
 //   const navigate = useNavigate();
 //   const dispatch = useDispatch();
 //   const location = useLocation();
-
 //   return (
 //     <div className="w-full  min-h-screen  flex items-center justify-center relative py-12">
 //       {/* --------- main box ----- */}
 
 //       <div className=" w-[464px]  bg-white-100  flex flex-col items-center   ">
 //         {children}
-//       </div>
+//       </div>-----
 
 //       {/* ------ recruiter or jobseeker text ------ */}
 //       {(location.pathname === "/signup" || location.pathname === "/login") && (
@@ -90,8 +89,8 @@ const AuthCardLayout = ({ children }) => {
                   navigate("/signup");
                   dispatch(setUserType("RECRUITER"));
                 }}
-                className="text-orange-200 underline cursor-pointer"
-              >
+                className="text-orange-200 underline cursor-pointer">
+                {" "}
                 Sign up.
               </span>
             </p>
@@ -103,8 +102,8 @@ const AuthCardLayout = ({ children }) => {
                   navigate("/signup");
                   dispatch(setUserType("JOBSEEKER"));
                 }}
-                className="text-orange-200 underline cursor-pointer"
-              >
+                className="text-orange-200 underline cursor-pointer">
+                {" "}
                 Sign up.
               </span>
             </p>

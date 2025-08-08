@@ -7,7 +7,7 @@ export const jobData = [
     location: "Remote",
     experience: "2-4yr",
     salary: "1 - 3 LPA",
-    qualifications: ["Bachelors degree", "Masters degree", "Portfolio"],
+    qualifications: ["Bachelor degree", "Masters degree", "Portfolio"],
     summary:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
     isRemote: true,

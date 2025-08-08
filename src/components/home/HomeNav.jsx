@@ -157,16 +157,14 @@ const HomeNav = ({ setShowLoginModal }) => {
           {/* ------- log in btn ----- */}
           <button
             onClick={handleClick}
-            className="w-full sm:w-auto px-5 py-2 text-sm sm:text-base border rounded-[.625rem] border-gray-300 bg-white"
-          >
+            className="w-full sm:w-auto px-5 py-2 text-sm sm:text-base border rounded-[.625rem] border-gray-300 bg-white">
             Looking for your next role?
           </button>
 
           {/* ------- hire talent btn ----- */}
           <button
             onClick={handleClick}
-            className="w-full sm:w-auto px-5 py-2 text-sm sm:text-base border rounded-lg border-black bg-black text-white"
-          >
+            className="w-full sm:w-auto px-5 py-2 text-sm sm:text-base border rounded-lg border-black bg-black text-white">
             Looking to hire talent?
           </button>
         </div>

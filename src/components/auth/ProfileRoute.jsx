@@ -22,8 +22,6 @@ function ProfileRoute({ children }) {
   const profileData =
     userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
 
-
-
   const isLoading = isLoadingRecruiter || isLoadingJobseeker;
 
   if (isLoading) {

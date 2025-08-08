@@ -1,0 +1,72 @@
+[
+  {
+    "company": "Corementors",
+    "role": "Marketing Manager",
+    "location": "Bangalore",
+    "status": "Active",
+    "applications": 92
+  },
+  {
+    "company": "Hirers",
+    "role": "Business Manager",
+    "location": "Delhi",
+    "status": "Active",
+    "applications": 80
+  },
+  {
+    "company": "DesignBoat",
+    "role": "UI/UX Designer",
+    "location": "Kochi",
+    "status": "Active",
+    "applications": 30
+  },
+  {
+    "company": "CodeBrew Labs",
+    "role": "Frontend Developer",
+    "location": "Chandigarh",
+    "status": "Inactive",
+    "applications": 45
+  },
+  {
+    "company": "Zypher Solutions",
+    "role": "DevOps Engineer",
+    "location": "Pune",
+    "status": "Active",
+    "applications": 51
+  },
+  {
+    "company": "GreenByte Tech",
+    "role": "Product Manager",
+    "location": "Hyderabad",
+    "status": "Active",
+    "applications": 67
+  },
+  {
+    "company": "GrowwEdge",
+    "role": "Data Analyst",
+    "location": "Ahmedabad",
+    "status": "Inactive",
+    "applications": 29
+  },
+  {
+    "company": "Finrise",
+    "role": "Financial Advisor",
+    "location": "Mumbai",
+    "status": "Active",
+    "applications": 74
+  },
+  {
+    "company": "ThinkApp",
+    "role": "Backend Developer",
+    "location": "Chennai",
+    "status": "Active",
+    "applications": 88
+  },
+  {
+    "company": "EduSpark",
+    "role": "Content Strategist",
+    "location": "Jaipur",
+    "status": "Inactive",
+    "applications": 34
+  }
+]

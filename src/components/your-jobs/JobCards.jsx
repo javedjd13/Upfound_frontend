@@ -9,8 +9,6 @@ import { IoCheckmark } from "react-icons/io5";
 import { IoIosClose } from "react-icons/io";
 
 const JobCards = ({ data, savedJob }) => {
-
-
   // const [saveStartup, setSaveStartup] = useState(false);
 
   // const handleSave = () => {
@@ -71,8 +69,7 @@ const JobCards = ({ data, savedJob }) => {
                     : "bg-red-600 "
                 }
 
-                `}
-            >
+                `}>
               <span>{data?.jobStatus}</span>
               <span className=" text-lg ">
                 {data?.jobStatus?.toLowerCase() === "applied" ? (
