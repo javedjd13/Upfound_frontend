@@ -80,7 +80,8 @@ const Sidebar = () => {
         initial={{ width: 65 }}
         animate={{ width: isOpen ? 265 : 65 }}
         transition={{ duration: 0.5, type: "tween" }}
-        className="h-full shadow-lg border-1 border-lightgray-icon fixed top-18 z-[1100] bg-white-100 text-lg">
+        className="h-full shadow-lg border-1 border-lightgray-icon fixed top-18 z-[1100] bg-white-100 text-lg"
+      >
         <div className="flex flex-col gap-y-3 pt-20 px-2 relative w-full h-full">
           {sidebarData.map((item, idx) => {
             const IconComponent = item.icon;
@@ -100,7 +101,8 @@ const Sidebar = () => {
                     item.dropdown.length !== 0 &&
                     isOpen &&
                     toggleDropDown(item.title.toLowerCase())
-                  }>
+                  }
+                >
                   <NavLink
                     to={item.path}
                     onClick={() => {
@@ -115,14 +117,16 @@ const Sidebar = () => {
                           ? "text-[#F25A29]"
                           : "text-[#000000]"
                       }`
-                    }>
+                    }
+                  >
                     <IconComponent className="text-[26px]" />
                     {isOpen && (
                       <motion.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1, transition: { delay: 0.2 } }}
                         exit={{ opacity: 0 }}
-                        className="text-lg">
+                        className="text-lg"
+                      >
                         {item.title}
                       </motion.span>
                     )}
@@ -138,7 +142,8 @@ const Sidebar = () => {
                         openDropdown === item.title.toLowerCase()
                           ? "rotate-180"
                           : "rotate-0"
-                      }`}>
+                      }`}
+                    >
                       <RiArrowDropDownLine />
                     </motion.span>
                   )}
@@ -155,7 +160,8 @@ const Sidebar = () => {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="pl-10 pr-2 flex flex-col gap-y-1 bg-white-100">
+                        className="pl-10 pr-2 flex flex-col gap-y-1 bg-white-100"
+                      >
                         {item.dropdown.map((sub, idx) => (
                           <NavLink
                             key={idx}
@@ -182,7 +188,8 @@ const Sidebar = () => {
           {/* Sidebar toggle button */}
           <button
             onClick={handleSidebarOpen}
-            className="absolute -right-5 top-5 z-[1200] rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center bg-white-100">
+            className="absolute -right-5 top-5 z-[1200] rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center bg-white-100"
+          >
             <img
               src={menu}
               alt="menu-icon"

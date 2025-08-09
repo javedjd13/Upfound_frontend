@@ -17,6 +17,7 @@ import SharePostPopup from "../components/community/PopUp";
 import CommunityBar from "../components/community/CommunityBar";
 import { useNavigate, useParams } from "react-router";
 import ProfileView from "../components/community/ProfileView";
+import MobileBottomNav from "../components/common/MobileBottomNav";
 const postsData = {
   Popular: [
     {
@@ -221,7 +222,8 @@ const Community = () => {
         ? "border-orange-100 text-[#F25A29]"
         : "border-transparent text-[#949494]"
     }
-  `}>
+  `}
+                >
                   {tab}
                 </button>
               ))}
@@ -260,7 +262,8 @@ const Community = () => {
           <div
             className="fixed inset-0 bg-transparent border-[.0313rem] border-[#949392] bg-opacity-50 z-50 flex justify-center items-center"
             style={{ boxShadow: "-60px 100px 100px 0px #00000080" }}
-            onClick={() => setShowPostPopup(false)}>
+            onClick={() => setShowPostPopup(false)}
+          >
             <div
               onClick={(e) => e.stopPropagation()}
               className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto "
@@ -268,7 +271,8 @@ const Community = () => {
                 backgroundColor: "#FFFFFF",
                 border: "0.5px solid #949392",
                 boxShadow: "-60px 100px 100px 0px #00000080",
-              }}>
+              }}
+            >
               <SharePostPopup
                 onClose={() => setShowPostPopup(false)}
                 onPost={(community) => setSelectedCommunityBanner(community)}
@@ -277,6 +281,10 @@ const Community = () => {
           </div>
         )}
       </AnimatePresence>
+      {/* Mobile Bottom Navbar */}
+      <div className="md:hidden">
+        <MobileBottomNav />
+      </div>
     </div>
   );
 };

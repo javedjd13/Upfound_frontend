@@ -33,7 +33,11 @@ const ReplyCommentBox = ({
     <div className="space-y-4">
       {/* Comment Input */}
       <div className="flex items-start gap-3 w-full">
-        <img src={userImage} alt="user" className="w-10 h-10 rounded-full object-cover" />
+        <img
+          src={userImage}
+          alt="user"
+          className="w-10 h-10 rounded-full object-cover"
+        />
         <div className="flex-1 bg-[#F9F9F9] border border-[#949494] rounded-full px-4 py-2 flex items-center">
           <input
             type="text"
@@ -57,7 +61,11 @@ const ReplyCommentBox = ({
           key={index}
           className="flex gap-3 border border-[#949494] rounded-xl p-4 bg-white shadow-sm"
         >
-          <img src={userImage} alt="user" className="w-10 h-10 rounded-full object-cover" />
+          <img
+            src={userImage}
+            alt="user"
+            className="w-10 h-10 rounded-full object-cover"
+          />
           <div className="flex flex-col">
             <p className="text-sm font-semibold">{userName}</p>
             <p className="text-xs text-[#949494]">{userDesignation}</p>
@@ -85,7 +93,9 @@ const ReplyCommentBox = ({
                     type="text"
                     placeholder="Write a reply..."
                     value={replyText[index] || ""}
-                    onChange={(e) => setReplyText({ ...replyText, [index]: e.target.value })}
+                    onChange={(e) =>
+                      setReplyText({ ...replyText, [index]: e.target.value })
+                    }
                     className="flex-1 bg-transparent outline-none text-sm"
                   />
                   <button

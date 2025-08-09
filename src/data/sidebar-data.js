@@ -276,7 +276,7 @@ export const recruiterSidebarData = [
       "/dashboard/team-details",
       "/dashboard/manage-posted-jobs",
       "/dashboard/post-jobs",
-      "/dashboard/candidate-database",
+      "/dashboard/candidate-database"
     ],
     icon: MdSpaceDashboard,
     dropdown: [

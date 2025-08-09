@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 // import DeleteModal from "../modals/DeleteModal";
 import SignoutModal from "../modals/SignoutModal";
 import Loader from "./Loader";
+import MobileBottomNav from "./MobileBottomNav";
 
 const Layout = () => {
   const location = useLocation();
@@ -32,9 +33,14 @@ const Layout = () => {
     if (startupId) return 170;
     return 240;
   }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, startupId]);
-
   // 👉 Calculate content width based on sidebar
   const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
+
+const hideNavbarRoutes = ["/login", "/register"];
+const shouldHideNavbar = hideNavbarRoutes.some(route =>
+  location.pathname.startsWith(route)
+);
+
 
   return (
     <div className="w-full">
@@ -66,6 +72,8 @@ const Layout = () => {
           } sm:ml-[${sidebarWidth}px]`}
         >
           <Outlet />
+          {!shouldHideNavbar && <MobileBottomNav />}
+
         </div>
       </div>
 
