@@ -75,7 +75,7 @@ const CommunityProfileView = () => {
       </div>
 
       {/* Right Banner */}
-      <div className="w-full max-w-sm hidden md:block">
+      <div className="w-full max-w-sm">
         <ProfileCommunityBanner />
       </div>
     </div>

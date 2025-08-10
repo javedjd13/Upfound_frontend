@@ -36,11 +36,10 @@ const Layout = () => {
   // 👉 Calculate content width based on sidebar
   const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
 
-const hideNavbarRoutes = ["/login", "/register"];
-const shouldHideNavbar = hideNavbarRoutes.some(route =>
-  location.pathname.startsWith(route)
-);
-
+  const hideNavbarRoutes = ["/login", "/register"];
+  const shouldHideNavbar = hideNavbarRoutes.some((route) =>
+    location.pathname.startsWith(route)
+  );
 
   return (
     <div className="w-full">
@@ -73,7 +72,6 @@ const shouldHideNavbar = hideNavbarRoutes.some(route =>
         >
           <Outlet />
           {!shouldHideNavbar && <MobileBottomNav />}
-
         </div>
       </div>
 
