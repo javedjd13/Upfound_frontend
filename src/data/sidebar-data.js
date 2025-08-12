@@ -1,17 +1,14 @@
-// import Home from '../assets/icons/home.svg';
-// import Community from "../assets/icons/community.svg";
-// import Company from "../assets/icons/company.svg";
-// import Jobs from "../assets/icons/jobs.svg";
-// import Notification from "../assets/icons/notification-black.svg";
-// import Message from "../assets/icons/message-black.svg";
-
-
 import { HiMiniBuildingOffice2 } from "react-icons/hi2";
-import { IoPeopleSharp, IoBookmark, IoNotifications, IoShieldCheckmarkSharp, IoSettingsSharp } from "react-icons/io5";
+import {
+  IoPeopleSharp,
+  IoBookmark,
+  IoNotifications,
+  IoShieldCheckmarkSharp,
+  IoSettingsSharp,
+} from "react-icons/io5";
 import { MdOutlineWork, MdSpaceDashboard } from "react-icons/md";
 import { BiSolidHomeCircle } from "react-icons/bi";
 import { FaUserCircle } from "react-icons/fa";
-
 
 export const adminSidebarData = [
   {
@@ -19,7 +16,7 @@ export const adminSidebarData = [
     path: "/admin/dashboard",
     valueMatch: ["/admin/dashboard"],
     icon: BiSolidHomeCircle,
-    dropdown: []
+    dropdown: [],
   },
   {
     title: "User Management",
@@ -28,66 +25,66 @@ export const adminSidebarData = [
       "/admin/user-management",
       "/admin/user-management/job-seekers",
       "/admin/user-management/founders-recruiters",
-      "/admin/user-management/community-users"
+      "/admin/user-management/community-users",
     ],
     icon: IoPeopleSharp,
     dropdown: [
       {
         title: "Job Seekers",
-        path: "/admin/user-management/job-seekers"
+        path: "/admin/user-management/job-seekers",
       },
       {
         title: "Founders/Recruiters",
-        path: "/admin/user-management/founders-recruiters"
+        path: "/admin/user-management/founders-recruiters",
       },
       {
         title: "Community Users",
-        path: "/admin/user-management/community-users"
-      }
-    ]
+        path: "/admin/user-management/community-users",
+      },
+    ],
   },
   {
     title: "Job Management",
     path: "/admin/job-management",
     valueMatch: ["/admin/job-management"],
     icon: MdOutlineWork,
-    dropdown: []
+    dropdown: [],
   },
   {
     title: "Community Moderation",
     path: "/admin/community-moderation",
     valueMatch: ["/admin/community-moderation"],
     icon: MdSpaceDashboard,
-    dropdown: []
+    dropdown: [],
   },
   {
     title: "Notifications",
     path: "/admin/notifications",
     valueMatch: ["/admin/notifications"],
     icon: IoNotifications,
-    dropdown: []
+    dropdown: [],
   },
   {
     title: "Security and abuse",
     path: "/admin/security",
     valueMatch: ["/admin/security"],
     icon: IoShieldCheckmarkSharp,
-    dropdown: []
+    dropdown: [],
   },
   {
     title: "Settings",
     path: "/admin/settings",
     valueMatch: ["/admin/settings"],
     icon: IoSettingsSharp,
-    dropdown: []
+    dropdown: [],
   },
   {
     title: "Profile",
     path: "/admin/profile",
     valueMatch: ["/admin/profile"],
     icon: FaUserCircle,
-    dropdown: []
-  }
+    dropdown: [],
+  },
 ];
 
 export const jobseekerSidebarData = [
@@ -164,8 +161,7 @@ export const jobseekerSidebarData = [
       {
         title: "Other Domains",
         path: "/community/other-domains",
-      }
-
+      },
     ],
   },
   {
@@ -187,11 +183,7 @@ export const jobseekerSidebarData = [
   {
     title: "Jobs",
     path: "/jobs/popular",
-    valueMatch: [
-      "/jobs/popular",
-      "/jobs/new",
-      "/jobs/based_profile",
-    ],
+    valueMatch: ["/jobs/popular", "/jobs/new", "/jobs/based_profile"],
     icon: MdOutlineWork,
     dropdown: [
       // {
@@ -368,5 +360,3 @@ export const recruiterSidebarData = [
   //   ],
   // },
 ];
-
-
