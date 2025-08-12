@@ -61,11 +61,11 @@ const HomeNav = ({ setShowLoginModal, showModal, setShowModal }) => {
           {navlinks.map((link) => (
             <div
               onClick={() => {
-                if (link.noPath) {
-                  setShowModal(!showModal);
-                } else {
-                  navigate(link.path);
-                }
+                // if (link.noPath) {
+                //   setShowModal(!showModal);
+                // } else {
+                navigate(link.path);
+                // }
               }}
               key={link.id}>
               <span

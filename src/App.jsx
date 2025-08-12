@@ -13,6 +13,8 @@ import ChatUI from "./components/community/ChatUI.jsx";
 import CommunityProfileView from "./pages/profile/CommunityProfileView.jsx";
 import AdminMain from "./pages/admin/Admin";
 import Loader from "./components/common/Loader.jsx";
+import ContactUs from "./components/home/ContactUs";
+
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
 const VerifyPhone = React.lazy(() => import("./pages/auth/VerifyPhone"));
@@ -113,6 +115,8 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home />} />
 
+          <Route path="/contact-us" element={<ContactUs />} />
+
           {/* ------------------ Open Routes ------------------ */}
           <Route
             path="/signup"
@@ -130,6 +134,7 @@ const App = () => {
               </OpenRoute>
             }
           />
+
           <Route
             path="/verify-phone"
             element={
