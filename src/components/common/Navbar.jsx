@@ -2,6 +2,8 @@ import React, { useState, useRef } from "react";
 import upfoundLogo from "../../assets/upfound-logo.svg";
 import { CiSearch } from "react-icons/ci";
 import messageIcon from "../../assets/icons/message.svg";
+import messageIconMob from "../../assets/MassageMob.svg";
+import notificationMob from "../../assets/bellMob.svg";
 import notification from "../../assets/icons/notification.svg";
 import profile from "../../assets/profile.png";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -17,6 +19,7 @@ import {
 import { motion } from "motion/react";
 
 const Navbar = ({ setShowSignoutModal }) => {
+
   const userType = useSelector((state) => state.auth.userType);
   const navigate = useNavigate();
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -37,7 +40,7 @@ const Navbar = ({ setShowSignoutModal }) => {
   return (
     <div className="fixed top-0 right-0 left-0 z-[1500] w-full  md:bg-black-100 bg-white text-black md:text-white">
       {/* -------- Desktop Navbar (hidden on mobile) -------- */}
-      <nav className="hidden md:flex justify-between items-center smd:w-11/12 w-[94%] mx-auto py-2">
+      <nav className="hidden smd:flex justify-between items-center smd:w-11/12 w-[94%] mx-auto py-2">
         {/* Left - Logo */}
         <Link to="/" className="w-[55px]">
           <img
@@ -110,13 +113,18 @@ const Navbar = ({ setShowSignoutModal }) => {
         </div>
       </nav>
 
-      {/* -------- Mobile Navbar -------- */}
-      <div className="flex md:hidden flex-col gap-y-2 px-4 py-2">
-        {/* Top Row */}
+      {/* -------- Mobile Navbar (only visible on small screens) -------- */}
+      {/* <div className="flex smd:hidden  flex-col gap-y-2 px-4 py-2"> */}
+      {/* -------- Mobile Navbar (only visible on small screens) -------- */}
+      <div className="flex smd:hidden flex-col gap-y-2 px-4 py-2 max-sm:bg-white max-sm:text-black">
+        {/* Top Row: Logo + Title + Profile */}
         <div className="flex justify-between items-center w-full">
           <div className="flex items-center gap-x-2">
             <img src={upfoundLogo} alt="upfound-logo" className="w-8 h-8" />
-            <span className="text-black text-xl font-semibold">Community</span>
+            <span className="md:text-white-100 text-[#1B1B1B] text-2xl font-semibold">
+              Community
+            </span>
+
           </div>
           <img
             onClick={() =>
@@ -144,16 +152,10 @@ const Navbar = ({ setShowSignoutModal }) => {
           </div>
 
           <div className="flex items-center gap-x-3 ml-2">
-            <img
-              src={notification}
-              alt="notification"
-              className="w-5  h-5 filter invert-0"
-            />
-            <img
-              src={messageIcon}
-              alt="message"
-              className="w-5 h-5 filter invert-0"
-            />
+            <img src={notification} alt="notification" className="w-5 h-5 max-sm:hidden " />
+            <img src={messageIcon} alt="message" className="w-5 h-5 max-sm:hidden"  />
+            <img src={notificationMob} alt="notification" className="w-5 h-5 md:hidden " />
+            <img src={messageIconMob} alt="message" className="w-5 h-5 md:hidden"  />
           </div>
         </div>
       </div>
