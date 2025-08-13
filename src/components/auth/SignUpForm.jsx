@@ -1,21 +1,21 @@
 import React, { useState } from "react";
 import google from "../../assets/icons/google-icon.svg";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
-import { useLocation } from "react-router";
 import { useGoogleLogin } from "../../hooks/useGoogleLogin";
 import {
   useLazyGetRecruiterProfileQuery,
   useLazyGetJobseekerProfileQuery,
 } from "../../redux/apis/profileApi";
-import { setNewUser } from "../../redux/slices/authSlice";
-
+import { setNewUser, setUserType } from "../../redux/slices/authSlice"; // ✅ Added setUserType import
 import Loader from "../common/Loader";
 
 const SignUpForm = () => {
   const userType = useSelector((state) => state.auth.userType);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+  const path = location.pathname;
 
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
@@ -27,12 +27,9 @@ const SignUpForm = () => {
   const [getJobseekerProfile, { isLoading: jobseekerLoading }] =
     useLazyGetJobseekerProfileQuery();
 
-  const location = useLocation();
-  const path = location.pathname;
-
   const isLoading = recruiterLoading || jobseekerLoading;
 
-  // ✅ Phone Number Validation
+  // ✅ Phone validation
   const validate = () => {
     if (!phone) {
       setError("Phone number is required.");
@@ -47,13 +44,11 @@ const SignUpForm = () => {
     return true;
   };
 
-  //  Google Sign Up
+  // ✅ Google Sign In
   const handleGoogleSignIn = async () => {
-    console.log("userType : ", userType);
     const data = await loginWithGoogle(userType);
-    // console.log("data.existSuer: ", data);
+
     if (data?.alreadyExistuser) {
-      console.log("data.existSuer: ", data?.alreadyExistuser);
       dispatch(setNewUser(false));
       try {
         let userProfile;
@@ -68,108 +63,147 @@ const SignUpForm = () => {
         } else {
           navigate("/create-profile1");
         }
-      } catch (err) {
-        // console.log("No profile found, redirecting to create profile...");
+      } catch {
         dispatch(setNewUser(true));
         localStorage.clear();
         navigate("/");
       }
     } else {
-      // console.log("comes in login else part , not exist user")
       dispatch(setNewUser(true));
       navigate("/create-profile1");
     }
   };
 
-  //  Handle Phone Submit
+  // ✅ Phone submit
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
-    console.log("Phone number:", phone);
     navigate("/verify-phone", { state: phone });
   };
 
-  //  Show Loader
   if (isLoading) return <Loader />;
 
   return (
-    <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 md:px-14 px-6 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">
-      {/* ----- Title & Subtitle ------ */}
-      <div className="flex flex-col gap-y-3 items-center text-center">
-        <h1 className="md:text-[34px] text-xl font-bold leading-[42px]">
+    <div className="bg-white w-[464px] rounded-[18px] border border-[#F6F4F3] shadow-[-4px_4px_30px_2px_rgba(155,155,155,0.5)] flex flex-col items-center justify-center px-6 py-8 relative">
+      <div className="flex flex-col items-center justify-center w-full">
+        {/* Title */}
+        <h2 className="text-[34px] font-bold leading-[30px] tracking-[0.01em] text-[#262626] text-center font-urbanist">
           {path === "/signup" ? "Sign up to Upfound" : "Log in to Upfound"}
-        </h1>
-        <h2 className="md:text-lg text-sm text-orange-200 font-semibold">
-          Create an account or log in to get started
         </h2>
-      </div>
 
-      {/* ------ Sign up with Google ---- */}
-      <div className="flex items-center justify-center">
-        <button
-          onClick={handleGoogleSignIn}
-          className="flex gap-x-3 items-center bg-white-300 border border-white-400 py-2 md:px-6 px-3 rounded-[5px] hover:scale-105 transition-all duration-300">
-          <img src={google} alt="google icon" className="w-[28px] h-[28px]" />
-          <span className="md:text-xl text-[.9375rem] font-semibold">
-            {path === "/signup" ? "Sign up with Google" : "Log in with Google"}
-          </span>
-        </button>
-      </div>
+        {/* Subtitle */}
+        <p className="text-[#F24D06] font-semibold text-[20px] text-center mt-2 mb-6 font-avenir">
+          Create an account or log in to get started
+        </p>
 
-      {/* ----- OR divider ---------- */}
-      <div className="flex gap-x-4 items-center justify-center w-full">
-        <div className="w-[38%] bg-lightgray-100 h-[1px]" />
-        <span className="text-sm text-lightgray-100 font-normal">OR</span>
-        <div className="w-[38%] bg-lightgray-100 h-[1px]" />
-      </div>
+        {/* Google Auth */}
+        <div className="flex flex-col gap-4 mb-6">
+          <button
+            onClick={handleGoogleSignIn}
+            className="w-[324px] h-[60px] border border-[#AFAFAF] rounded-[5px] flex items-center justify-center gap-2 hover:scale-105 transition-transform duration-200"
+          >
+            <img src={google} alt="Google" className="w-[28px] h-[28px]" />
+            <span className="text-[20px] font-semibold text-[#444]">
+              {path === "/signup"
+                ? "Sign up with Google"
+                : "Log in with Google"}
+            </span>
+          </button>
+        </div>
 
-      {/* --------- Phone Form ------- */}
-      <form onSubmit={handleSubmit} className="flex flex-col gap-y-6 w-full">
-        <label htmlFor="phone-number">
-          <p className="label-text">Phone Number</p>
-          <input
-            type="text"
-            id="phone-number"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="form-input w-full border rounded py-2 px-3"
-            required
-          />
-          {error && <p className="text-red-500">{error}</p>}
-        </label>
+        {/* Divider */}
+        <div className="flex items-center gap-3 text-gray-400 text-sm w-full max-w-[324px] my-4">
+          <hr className="flex-grow border-gray-300" />
+          OR
+          <hr className="flex-grow border-gray-300" />
+        </div>
 
-        {/* ---- Submit Button ----- */}
-        <div className="flex flex-col gap-y-3 w-full">
-          <div className="flex items-center w-full justify-center mt-2">
-            <button
-              type="submit"
-              className="cta-btn md:text-xl text-lg flex items-center justify-center md:px-12 px-4 py-2 w-full">
-              {path === "/signup" ? "Create Account" : "Log in to your account"}
-            </button>
-          </div>
+        {/* Phone Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col items-center w-full max-w-[324px]"
+        >
+          <label htmlFor="phone-number" className="w-full space-y-1 mb-4">
+            <p className="text-[18px] font-medium text-[#262626]">
+              Phone Number
+            </p>
+            <input
+              type="text"
+              id="phone-number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full h-[60px] border border-[#AFAFAF] rounded-[7px] px-4 text-[15px] font-medium text-[#454545] leading-[100%] tracking-[0.01em] focus:outline-none"
+              required
+            />
+            {error && <p className="text-red-500">{error}</p>}
+          </label>
 
-          <p className="text-center md:text-lg text-sm font-normal leading-[23px]">
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="w-[330px] h-[50px] bg-[#E3764B] text-white font-semibold text-[20px] leading-[100%] tracking-[0.01em] rounded-[6px] flex items-center justify-center hover:scale-105 transition-transform duration-200"
+          >
+            {path === "/signup" ? "Create Account" : "Log in to your account"}
+          </button>
+
+          {/* Terms */}
+          <p className="text-center mt-4 text-[18px] font-medium leading-[23px] tracking-[0.02em] text-[#333333]">
             By clicking on Create Account you agree to our{" "}
             <span
               onClick={() => navigate("/terms-conditions")}
-              className="text-orange-100 font-semibold cursor-pointer">
+              className="text-[#E3764B] underline cursor-pointer"
+            >
               Terms and Conditions
             </span>
           </p>
-        </div>
-      </form>
+        </form>
 
-      {/* ------ Alternate auth nav ---- */}
-      <p className="text-center text-base font-semibold leading-[23px]">
-        {path === "/signup"
-          ? "Already have an account? "
-          : "Don't have an account? "}
-        <span
-          onClick={() => navigate(path === "/signup" ? "/login" : "/signup")}
-          className="underline cursor-pointer">
-          {path === "/signup" ? "Log in" : "Sign up"}
-        </span>
-      </p>
+        {/* Bottom Links */}
+        <div className="text-center mt-6 text-[16px] font-semibold leading-[100%] tracking-[0.01em] text-[#262626] font-urbanist">
+          {path === "/signup"
+            ? "Already have an account? "
+            : "Don't have an account? "}
+          <span
+            onClick={() => navigate(path === "/signup" ? "/login" : "/signup")}
+            className="underline cursor-pointer"
+          >
+            {path === "/signup" ? "Log in" : "Sign up"}
+          </span>
+        </div>
+
+        {/* Switch User Type */}
+        {(path === "/signup" || path === "/login") && (
+          <div className="text-center mt-3 text-[14px] font-semibold leading-[100%] tracking-[0.01em] text-[#262626] font-urbanist">
+            {userType === "JOBSEEKER" ? (
+              <p>
+                Are you a Recruiter?{" "}
+                <span
+                  onClick={() => {
+                    navigate("/signup");
+                    dispatch(setUserType("RECRUITER"));
+                  }}
+                  className="text-[#E3764B] underline cursor-pointer"
+                >
+                  Sign up.
+                </span>
+              </p>
+            ) : (
+              <p>
+                Are you a Jobseeker?{" "}
+                <span
+                  onClick={() => {
+                    navigate("/signup");
+                    dispatch(setUserType("JOBSEEKER"));
+                  }}
+                  className="text-[#E3764B] underline cursor-pointer"
+                >
+                  Sign up.
+                </span>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

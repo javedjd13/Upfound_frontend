@@ -16,11 +16,13 @@ import AppliedCandidates from "../../components/admin/job-management/JobAppliedC
 import CommunityList from "../../components/admin/communities/CommunityList";
 import CommmunityFeed from "../../components/admin/communities/community-feed/CommunityFeed";
 import Loader from "../../components/common/Loader";
-
+import { setUserType } from "../../redux/slices/authSlice";
+import { useDispatch } from "react-redux";
 const Dashboard = () => {
   const location = useLocation();
+  const dispatch = useDispatch();
   const { sidebarOpen } = useSelector((state) => state.handle);
-
+  dispatch(setUserType(null));
   const path = location.pathname;
 
   const isJobPage = path.includes("/jobs") && !path.includes("/startups");
@@ -63,8 +65,7 @@ const Dashboard = () => {
               : isJobPage || isStartupPage || isRecruiterHeaderPage
               ? "0"
               : "0"
-          } bg-offwhite-bg`}
-        >
+          } bg-offwhite-bg`}>
           {/* Sidebar space */}
           <motion.div
             initial={false}
@@ -72,8 +73,7 @@ const Dashboard = () => {
             transition={{ duration: 0.4, type: "tween" }}
             className={`min-h-screen ${
               isCommunityPage ? "" : "bg-offwhite-bg"
-            }`}
-          >
+            }`}>
             {(isJobPage ||
               (isStartupPage && !path.includes("/admin")) ||
               isRecruiterHeaderPage) && (
@@ -85,8 +85,7 @@ const Dashboard = () => {
           <div
             className={`overflow-x-hidden w-full bg-offwhite-bg pr-${
               isJobPage || isStartupPage || isRecruiterHeaderPage ? "0" : "0"
-            } ${outletWidthClass}`}
-          >
+            } ${outletWidthClass}`}>
             <Routes>
               <Route path="/dashboard" element={<AdminDashboard />} />
               <Route

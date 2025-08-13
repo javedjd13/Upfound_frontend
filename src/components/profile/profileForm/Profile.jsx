@@ -321,28 +321,33 @@ const Profile = ({ setActiveTab }) => {
   const ageOptions = Array.from({ length: 43 }, (_, i) => 18 + i); // [18 to 60]
 
   return (
-    <form className="flex flex-col gap-y-4" onSubmit={handleSubmit(onSubmit)}>
+    <form className="w-auto h-full bg-white border border-[#E7E7F1] rounded-[10px] p-6 overflow-y-auto" onSubmit={handleSubmit(onSubmit)}>
       <div className="flex gap-x-7">
         {/* Left Column (Bio + Tagline) */}
-        <div className="flex flex-col gap-y-3">
-          <TextareaInput
-            disabled={!isEditMode}
-            id="bio"
-            label="Your Bio"
-            register={register}
-            errors={errors}
-            required
-            height="h-[260px]"
-          />
-          <TextareaInput
-            id="tagline"
-            disabled={!isEditMode}
-            label="Your Tagline"
-            register={register}
-            errors={errors}
-            height="h-[127px]"
-          />
-        </div>
+        <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%]">
+  <TextareaInput
+    disabled={!isEditMode}
+    id="bio"
+    label="Your Bio"
+    register={register}
+    errors={errors}
+    required
+    height="h-[260px]"
+    labelClassName="text-[16px] text-black"
+    inputClassName="text-[14px] tracking-[2%] text-[#6C6C6C]"
+  />
+  <TextareaInput
+    id="tagline"
+    disabled={!isEditMode}
+    label="Your Tagline"
+    register={register}
+    errors={errors}
+    height="h-[127px]"
+    labelClassName="text-[16px] text-black"
+    inputClassName="text-[14px] tracking-[2%] text-[#6C6C6C]"
+  />
+</div>
+
 
         {/* Right Column Inputs */}
         <div className="flex flex-col gap-y-3 w-full ">

@@ -83,7 +83,7 @@ const TagsInput = ({
         {tags.map((tag, index) => (
           <div
             key={index}
-            className="flex items-center gap-1 text-sm text-[#575757] border-[.0313rem] border-[#FFC099] px-2 py-[2px] rounded-[.3125rem] mr-2 mb-1 text-[.75rem]"
+            className="flex items-center gap-1 text-sm text-[#575757] border-[.0313rem] bg-[#FFF5F2] border-[#FFC099] px-2 py-[2px] rounded-[.3125rem] mr-2 mb-1 text-[.75rem]"
           >
             <span>{tag}</span>
             {!disabled && (
