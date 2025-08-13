@@ -111,7 +111,7 @@ const Culture = ({profileData , setActiveTab}) => {
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-y-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="w-auto h-full bg-white border border-[#E7E7F1] rounded-[10px] p-6 overflow-y-auto">
         <div className="flex flex-col gap-y-4">
           {cultureQuestions.map((question, idx) => (
             <div key={idx} className="flex flex-col gap-y-1">

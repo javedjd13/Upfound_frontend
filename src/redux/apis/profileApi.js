@@ -39,7 +39,6 @@ export const profileApi = Apiservices.injectEndpoints({
       invalidatesTags: [TAGS.USER],
     }),
 
-
     addJobseekerResume: builder.mutation({
       query: (formData) => ({
         url: "/user/resume",
@@ -48,7 +47,6 @@ export const profileApi = Apiservices.injectEndpoints({
       }),
       invalidatesTags: [TAGS.USER],
     }),
-
 
     addJobseekerPreferences: builder.mutation({
       query: (preferenceData) => ({
@@ -74,6 +72,11 @@ export const profileApi = Apiservices.injectEndpoints({
       providesTags: [TAGS.USER],
     }),
 
+    getAdminProfile: builder.query({
+      query: () => "/admin/profile",
+      providesTags: [TAGS.USER],
+    }),
+
     // post jobseeker profile data
     userProfileOverview: builder.mutation({
       query: (profileData) => ({
@@ -94,7 +97,7 @@ export const profileApi = Apiservices.injectEndpoints({
       invalidatesTags: [TAGS.USER],
     }),
 
-    // upload jobseeker profile picture 
+    // upload jobseeker profile picture
     uploadJobseekerProfilePicture: builder.mutation({
       query: (formData) => ({
         url: "/user/profile-picture",
@@ -105,7 +108,6 @@ export const profileApi = Apiservices.injectEndpoints({
     }),
   }),
 });
-
 
 export const {
   useCreateRecruiterProfileMutation,
@@ -118,10 +120,8 @@ export const {
   useAddJobseekerPreferencesMutation,
   useAddJobseekerCultureMutation,
   useGetJobseekerProfileQuery,
+  useGetAdminProfileQuery,
   useAddJobseekerProjectLinksMutation,
   useUserProfileOverviewMutation,
   useUploadJobseekerProfilePictureMutation,
-
-
-
 } = profileApi;

@@ -28,7 +28,7 @@ const Layout = () => {
 
   // 👉 Calculate sidebar width based on page and sidebar state
   const sidebarWidth = useMemo(() => {
-    if (sidebarOpen) return isJobPage ? 310 : 200;
+    if (sidebarOpen) return isJobPage ? 310 : 300;
     if (isCommunityPage || isProfilePage) return 140;
     if (startupId) return 170;
     return 240;
@@ -55,8 +55,7 @@ const Layout = () => {
           className={`min-h-screen ${
             isCommunityPage ? "" : "bg-offwhite-bg"
           } hidden sm:block`}
-          style={{ width: sidebarWidth }}
-        >
+          style={{ width: sidebarWidth }}>
           {(isJobPage ||
             (isStartupPage && !startupId) ||
             isRecruiterHeaderPage) && (
@@ -68,8 +67,7 @@ const Layout = () => {
         <div
           className={`w-full overflow-x-hidden bg-offwhite-bg px-4 max-xs:mb-16.5 sm:px-6 md:px-8 ${
             isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
-          } sm:ml-[${sidebarWidth}px]`}
-        >
+          } sm:ml-[${sidebarWidth}px]`}>
           <Outlet />
           {!shouldHideNavbar && <MobileBottomNav />}
         </div>

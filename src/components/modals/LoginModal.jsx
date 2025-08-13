@@ -1,17 +1,14 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { useDispatch } from "react-redux";
-import { setUserType } from "../../redux/slices/authSlice"; // Adjust the import path
+import { setUserType } from "../../redux/slices/authSlice";
 import { useNavigate } from "react-router";
-
+import { motion } from "motion/react";
 const LoginModal = ({ setShowLoginModal }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleUserType = (userType) => {
     dispatch(setUserType(userType));
-    // localStorage.setItem("userType", JSON.stringify(userType));
-    console.log("selected usertype : ", userType);
     setShowLoginModal(false);
     navigate("/signup");
   };
@@ -22,8 +19,7 @@ const LoginModal = ({ setShowLoginModal }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={() => setShowLoginModal(false)}
-      className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal"
-    >
+      className="fixed inset-0 z-[1600] flex items-center justify-center  bg-black/60  modal">
       <motion.div
         initial={{ scale: 0.8, opacity: 0, y: -30 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -32,8 +28,7 @@ const LoginModal = ({ setShowLoginModal }) => {
         onClick={(e) => e.stopPropagation()}
         //   className="flex flex-col gap-y-6 items-center bg-white rounded-[48px] px-6 py-8 text-center w-[464px] max-[426px]:w-[390px] modal-shadow"
         // >
-        className="flex flex-col gap-y-6 items-center bg-white rounded-[48px] px-6 py-8 text-center w-full max-w-[464px] modal-shadow"
-      >
+        className="flex flex-col gap-y-6 items-center bg-white rounded-[48px] px-6 py-8 text-center w-full max-w-[464px] modal-shadow">
         <h2 className="text-[34px] font-bold text-center">
           Login/Signup as a Jobseeker or Recruiter
         </h2>
@@ -41,15 +36,13 @@ const LoginModal = ({ setShowLoginModal }) => {
         <div className="flex flex-col gap-y-8  w-[80%]">
           <button
             onClick={() => handleUserType("JOBSEEKER")}
-            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold"
-          >
+            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold">
             Jobseeker
           </button>
 
           <button
             onClick={() => handleUserType("RECRUITER")}
-            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold"
-          >
+            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold">
             Recruiter
           </button>
         </div>

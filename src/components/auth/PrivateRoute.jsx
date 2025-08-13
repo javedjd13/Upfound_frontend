@@ -3,6 +3,7 @@ import { Navigate, Outlet } from "react-router-dom";
 // import {toast} from "react-hot-toast"
 import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
 import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
+import { useGetAdminProfileQuery } from "../../redux/apis/profileApi";
 import Loader from "../common/Loader";
 
 const PrivateRoute = () => {
@@ -18,14 +19,22 @@ const PrivateRoute = () => {
     useGetJobseekerProfileQuery(undefined, {
       skip: userType !== "JOBSEEKER",
     });
-  
+
+  const { data: AdminProfile, isLoading: adminLoading } =
+    useGetAdminProfileQuery(undefined, {
+      skip: userType !== "ADMIN",
+    });
 
   const profileData =
-    userType === "RECRUITER" ? recruiterProfile?.data : jobseekerProfile?.data;
+    userType === "RECRUITER"
+      ? recruiterProfile
+      : userType === "JOBSEEKER"
+      ? jobseekerProfile
+      : userType === "ADMIN"
+      ? AdminProfile
+      : null;
 
-  
-  const isLoading = recruiterLoading || jobseekerLoading
-
+  const isLoading = recruiterLoading || jobseekerLoading || adminLoading;
 
   if (isLoading) {
     return <Loader />;
@@ -36,7 +45,7 @@ const PrivateRoute = () => {
     return <Outlet />;
   } else if (token && !profileData?.location) {
     // If token is present but profile is incomplete, redirect to profile creation
-  //  console.log("token hai")
+    //  console.log("token hai")
     return <Navigate to="/create-profile1" />;
   }
 

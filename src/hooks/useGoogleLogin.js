@@ -20,7 +20,7 @@ export const useGoogleLogin = () => {
       const allowedRoles = ["JOBSEEKER", "RECRUITER", "ADMIN"];
       const typeToSend = allowedRoles.includes(userType?.toUpperCase())
         ? userType.toUpperCase()
-        : "JOBSEEKER";
+        : null;
 
       console.log("Typetosend in google: ", typeToSend);
       // call backend API
