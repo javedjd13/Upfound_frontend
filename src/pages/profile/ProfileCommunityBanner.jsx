@@ -4,7 +4,7 @@ const ProfileCommunityBanner = () => {
   return (
     <div className="w-full px-4">
       {/* Mobile: row | Tablet & Laptop: column */}
-      <div className="flex flex-row lg:flex-col items-stretch gap-3 max-xs:mb-16.5">
+      <div className="flex flex-row lg:flex-col items-stretch gap-3 ">
         {/* Joined Communities Card */}
         <div className="flex-1 rounded-[1.25rem] px-4 py-4 bg-gradient-to-br from-[#F25A29] to-[#F25A29A3] shadow-md">
           <h3

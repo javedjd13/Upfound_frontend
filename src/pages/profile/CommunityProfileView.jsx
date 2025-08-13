@@ -43,6 +43,11 @@ const CommunityProfileView = () => {
       <div className="w-full lg:max-w-3xl flex flex-col gap-6">
         <CommunityProfileCard />
 
+        {/* Mobile screen Banner */}
+        <div className="block sm:hidden w-full max-w-sm">
+          <ProfileCommunityBanner />
+        </div>
+
         {/* Tabs */}
         <div className="flex gap-6 border-b border-gray-300 text-sm font-semibold pb-5">
           {Object.keys(postsData).map((tab) => (
@@ -75,7 +80,7 @@ const CommunityProfileView = () => {
       </div>
 
       {/* Right Banner */}
-      <div className="w-full max-w-sm">
+      <div className="hidden sm:block w-full max-w-sm">
         <ProfileCommunityBanner />
       </div>
     </div>

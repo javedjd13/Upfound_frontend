@@ -53,7 +53,7 @@ const CommentCard = ({ data }) => {
           <img
             src={commentIcon}
             alt="comment"
-            className="md:w-4 md:h-4 w-[.6875rem] h-[.6875rem]"
+            className="md:w-6 md:h-6 w-[.6875rem] h-[.6875rem]"
           />
           Comment
         </button>
@@ -61,7 +61,7 @@ const CommentCard = ({ data }) => {
           <img
             src={shareIcon}
             alt="share"
-            className="md:w-4 md:h-4 w-[.6875rem] h-[.6875rem]"
+            className="md:w-6 md:h-6 w-[.6875rem] h-[.6875rem]"
           />
           Share
         </button>
