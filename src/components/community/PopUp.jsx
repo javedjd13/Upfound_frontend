@@ -38,6 +38,12 @@ const SharePostPopup = ({ onClose, onPost }) => {
   const handlePost = async () => {
     if (!selectedCommunity) return alert("Please select a community");
 
+    // Select communitie
+onPost(selectedCommunity);
+
+    // Reset form fields
+  onClose();
+
     // const formData = new FormData();
     // if (media.photo) {
     //   formData.append("file", media.photo);
@@ -162,7 +168,7 @@ const SharePostPopup = ({ onClose, onPost }) => {
           {/* Post Button */}
           <button
             onClick={handlePost}
-            disabled={isLoading}
+            // disabled={isLoading}
             className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]">
             Post <BiRightArrowAlt className="ml-2 text-2xl" />
           </button>
