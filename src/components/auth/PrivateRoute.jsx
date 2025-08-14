@@ -27,11 +27,11 @@ const PrivateRoute = () => {
 
   const profileData =
     userType === "RECRUITER"
-      ? recruiterProfile
+      ? recruiterProfile?.data
       : userType === "JOBSEEKER"
-      ? jobseekerProfile
+      ? jobseekerProfile?.data
       : userType === "ADMIN"
-      ? AdminProfile
+      ? AdminProfile?.data
       : null;
 
   const isLoading = recruiterLoading || jobseekerLoading || adminLoading;
