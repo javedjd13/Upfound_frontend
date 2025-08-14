@@ -5,7 +5,7 @@ import videoIcon from "../../assets/video.svg";
 import emojiIcon from "../../assets/emoji.svg";
 import pollIcon from "../../assets/poll.svg";
 import { BiRightArrowAlt } from "react-icons/bi";
-import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
+// import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
 
 const communities = [
   "Fintech",
@@ -23,8 +23,8 @@ const communities = [
 ];
 
 const SharePostPopup = ({ onClose, onPost }) => {
-  const [createPost, { isLoading, isSuccess, error }] =
-    useCreateCommunityPostMutation();
+  // const [createPost, { isLoading, isSuccess, error }] =
+  //   useCreateCommunityPostMutation();
 
   const [selectedCommunity, setSelectedCommunity] = useState("");
   const [text, setText] = useState("");
