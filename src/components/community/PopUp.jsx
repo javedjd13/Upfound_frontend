@@ -5,7 +5,7 @@ import videoIcon from "../../assets/video.svg";
 import emojiIcon from "../../assets/emoji.svg";
 import pollIcon from "../../assets/poll.svg";
 import { BiRightArrowAlt } from "react-icons/bi";
-import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
+// import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
 
 const communities = [
   "Fintech",
@@ -23,7 +23,7 @@ const communities = [
 ];
 
 const SharePostPopup = ({ onClose, onPost }) => {
-  const [createPost, { isLoading, isSuccess, error }] = useCreateCommunityPostMutation();
+  // const [createPost, { isLoading, isSuccess, error }] = useCreateCommunityPostMutation();
 
   const [selectedCommunity, setSelectedCommunity] = useState("");
   const [text, setText] = useState("");
@@ -38,27 +38,27 @@ const SharePostPopup = ({ onClose, onPost }) => {
   const handlePost = async () => {
     if (!selectedCommunity) return alert("Please select a community");
 
-    const formData = new FormData();
-    if (media.photo) {
-      formData.append("file", media.photo);
-      formData.append("mediaType", "IMAGE");
-    } else if (media.video) {
-      formData.append("file", media.video);
-      formData.append("mediaType", "VIDEO");
-    }
-    formData.append("content", text);
-    formData.append("communityName", selectedCommunity);
+    // const formData = new FormData();
+    // if (media.photo) {
+    //   formData.append("file", media.photo);
+    //   formData.append("mediaType", "IMAGE");
+    // } else if (media.video) {
+    //   formData.append("file", media.video);
+    //   formData.append("mediaType", "VIDEO");
+    // }
+    // formData.append("content", text);
+    // formData.append("communityName", selectedCommunity);
 
-    try {
-      const res = await createPost(formData).unwrap();
-      console.log("Post created:", res);
-      onPost(res);
-      onClose();
-    } catch (err) {
-      console.error("Failed to post:", err);
-    }
-  };
-
+    //   try {
+    //     const res = await createPost(formData).unwrap();
+    //     console.log("Post created:", res);
+    //     onPost(res);
+    //     onClose();
+    //   } catch (err) {
+    //     console.error("Failed to post:", err);
+    //   }
+    // }
+  }; // <-- Added closing brace here to properly close handlePost function
 
   return (
     <div className="w-[90vw] max-w-xl mx-auto overflow-y-auto rounded-2xl bg-white py-4 sm:p-6 md:p-8">
