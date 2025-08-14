@@ -23,7 +23,8 @@ const communities = [
 ];
 
 const SharePostPopup = ({ onClose, onPost }) => {
-  const [createPost, { isLoading, isSuccess, error }] = useCreateCommunityPostMutation();
+  const [createPost, { isLoading, isSuccess, error }] =
+    useCreateCommunityPostMutation();
 
   const [selectedCommunity, setSelectedCommunity] = useState("");
   const [text, setText] = useState("");
@@ -59,7 +60,6 @@ const SharePostPopup = ({ onClose, onPost }) => {
     }
   };
 
-
   return (
     <div className="w-[90vw] max-w-xl mx-auto overflow-y-auto rounded-2xl bg-white py-4 sm:p-6 md:p-8">
       {/* Heading */}
@@ -86,8 +86,7 @@ const SharePostPopup = ({ onClose, onPost }) => {
         <select
           value={selectedCommunity}
           onChange={(e) => setSelectedCommunity(e.target.value)}
-          className="w-fit bg-transparent focus:outline-none text-[#000000] md:text-base text-[.75rem] font-medium font-urbanist cursor-pointer"
-        >
+          className="w-fit bg-transparent focus:outline-none text-[#000000] md:text-base text-[.75rem] font-medium font-urbanist cursor-pointer">
           <option value="">Select community</option>
           {communities.map((c) => (
             <option key={c} value={c}>
@@ -142,8 +141,7 @@ const SharePostPopup = ({ onClose, onPost }) => {
             <button
               type="button"
               onClick={() => setPoll({ question: "", options: [] })}
-              className="flex items-center gap-1"
-            >
+              className="flex items-center gap-1">
               <img src={pollIcon} alt="poll icon" className="w-6 h-6" />
               <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
                 Poll
@@ -153,8 +151,7 @@ const SharePostPopup = ({ onClose, onPost }) => {
             <button
               type="button"
               onClick={() => setEmoji("😊")}
-              className="flex items-center gap-1"
-            >
+              className="flex items-center gap-1">
               <img src={emojiIcon} alt="emoji icon" className="w-6 h-6" />
               <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
                 Emoji
@@ -166,8 +163,7 @@ const SharePostPopup = ({ onClose, onPost }) => {
           <button
             onClick={handlePost}
             disabled={isLoading}
-            className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]"
-          >
+            className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]">
             Post <BiRightArrowAlt className="ml-2 text-2xl" />
           </button>
         </div>
