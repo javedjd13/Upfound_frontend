@@ -23,8 +23,7 @@ const DynamicFieldSection = ({
         <>
           <div
             key={item.id}
-            className="flex gap-x-2 justify-between items-center"
-          >
+            className="flex gap-x-2 justify-between items-center">
             {inputFields
               .filter(
                 ({ name }) =>
@@ -71,8 +70,7 @@ const DynamicFieldSection = ({
               <button
                 type="button"
                 onClick={() => remove(index)}
-                className="text-red-600 text-sm"
-              >
+                className="text-red-600 text-sm">
                 Remove
               </button>
             )}
@@ -100,8 +98,7 @@ const DynamicFieldSection = ({
                   )
                 )
               }
-              className="text-orange-600 text-sm font-semibold self-end"
-            >
+              className="text-orange-600 text-sm font-semibold self-end">
               + Add more
             </button>
           )}

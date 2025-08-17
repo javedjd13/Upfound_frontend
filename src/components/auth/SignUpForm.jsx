@@ -7,7 +7,7 @@ import {
   useLazyGetRecruiterProfileQuery,
   useLazyGetJobseekerProfileQuery,
 } from "../../redux/apis/profileApi";
-import { setNewUser, setUserType } from "../../redux/slices/authSlice"; // ✅ Added setUserType import
+import { setNewUser, setUserType } from "../../redux/slices/authSlice";
 import Loader from "../common/Loader";
 
 const SignUpForm = () => {
@@ -57,11 +57,11 @@ const SignUpForm = () => {
         } else if (userType === "JOBSEEKER") {
           userProfile = await getJobseekerProfile().unwrap();
         }
-
+        console.log("User Profile:", userProfile);
         if (userProfile?.data) {
           navigate("/community");
         } else {
-          navigate("/create-profile1");
+          navigate("/");
         }
       } catch {
         dispatch(setNewUser(true));
@@ -100,8 +100,7 @@ const SignUpForm = () => {
         <div className="flex flex-col gap-4 mb-6">
           <button
             onClick={handleGoogleSignIn}
-            className="w-[324px] h-[60px] border border-[#AFAFAF] rounded-[5px] flex items-center justify-center gap-2 hover:scale-105 transition-transform duration-200"
-          >
+            className="w-[324px] h-[60px] border border-[#AFAFAF] rounded-[5px] flex items-center justify-center gap-2 hover:scale-105 transition-transform duration-200">
             <img src={google} alt="Google" className="w-[28px] h-[28px]" />
             <span className="text-[20px] font-semibold text-[#444]">
               {path === "/signup"
@@ -121,8 +120,7 @@ const SignUpForm = () => {
         {/* Phone Form */}
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col items-center w-full max-w-[324px]"
-        >
+          className="flex flex-col items-center w-full max-w-[324px]">
           <label htmlFor="phone-number" className="w-full space-y-1 mb-4">
             <p className="text-[18px] font-medium text-[#262626]">
               Phone Number
@@ -141,8 +139,7 @@ const SignUpForm = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-[330px] h-[50px] bg-[#E3764B] text-white font-semibold text-[20px] leading-[100%] tracking-[0.01em] rounded-[6px] flex items-center justify-center hover:scale-105 transition-transform duration-200"
-          >
+            className="w-[330px] h-[50px] bg-[#E3764B] text-white font-semibold text-[20px] leading-[100%] tracking-[0.01em] rounded-[6px] flex items-center justify-center hover:scale-105 transition-transform duration-200">
             {path === "/signup" ? "Create Account" : "Log in to your account"}
           </button>
 
@@ -151,8 +148,7 @@ const SignUpForm = () => {
             By clicking on Create Account you agree to our{" "}
             <span
               onClick={() => navigate("/terms-conditions")}
-              className="text-[#E3764B] underline cursor-pointer"
-            >
+              className="text-[#E3764B] underline cursor-pointer">
               Terms and Conditions
             </span>
           </p>
@@ -165,8 +161,7 @@ const SignUpForm = () => {
             : "Don't have an account? "}
           <span
             onClick={() => navigate(path === "/signup" ? "/login" : "/signup")}
-            className="underline cursor-pointer"
-          >
+            className="underline cursor-pointer">
             {path === "/signup" ? "Log in" : "Sign up"}
           </span>
         </div>
@@ -182,8 +177,7 @@ const SignUpForm = () => {
                     navigate("/signup");
                     dispatch(setUserType("RECRUITER"));
                   }}
-                  className="text-[#E3764B] underline cursor-pointer"
-                >
+                  className="text-[#E3764B] underline cursor-pointer">
                   Sign up.
                 </span>
               </p>
@@ -195,8 +189,7 @@ const SignUpForm = () => {
                     navigate("/signup");
                     dispatch(setUserType("JOBSEEKER"));
                   }}
-                  className="text-[#E3764B] underline cursor-pointer"
-                >
+                  className="text-[#E3764B] underline cursor-pointer">
                   Sign up.
                 </span>
               </p>

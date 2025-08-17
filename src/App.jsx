@@ -92,7 +92,7 @@ const JobApplicantsRecruiter = React.lazy(() =>
 const App = () => {
   const userType = useSelector((state) => state.auth.userType);
   const token = useSelector((state) => state.auth.token);
-  console.log("User type or token is null, resetting state", userType, token);
+  console.log("User type and Token Value", userType, token);
 
   // if (!userType || token === null) {`
   //   dispatch(setUserType(null));

@@ -171,13 +171,14 @@ const StartupPage = () => {
     const formData = new FormData();
     formData.append("socialLink", JSON.stringify(socialLinks));
 
-        if (imageFile) {
-          formData.append("companyPic", imageFile);
-        }else{
-          // setImageErr("Please upload a company logo");
-          toast.error("Please upload a company logo");
-          return;
-        }
+    if (imageFile) {
+      formData.append("companyPic", imageFile);
+    }
+    // else{
+    //   // setImageErr("Please upload a company logo");
+    //   toast.error("Please upload a company logo");
+    //   return;
+    // }
 
     // add other fields as needed
     for (let key in data) {
@@ -233,8 +234,7 @@ const StartupPage = () => {
     <div className=" py-10 px-4 ">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="max-w-5xl mx-auto bg-white rounded-xl container-shadow p-6 space-y-6 "
-      >
+        className="max-w-5xl mx-auto bg-white rounded-xl container-shadow p-6 space-y-6 ">
         {/* Header */}
         <div className="flex flex-col sm:flex-row gap-6">
           <div className="flex flex-col items-center">
@@ -242,8 +242,7 @@ const StartupPage = () => {
             <div
               className={`w-26 h-26  rounded-full flex items-center justify-center overflow-hidden border border-gray-200 shadow
                         ${image ? "bg-white-100" : "bg-white-400"}
-                        `}
-            >
+                        `}>
               <img
                 src={image || ProfileLogo}
                 alt="Company"
@@ -256,8 +255,7 @@ const StartupPage = () => {
               <button
                 type="button"
                 onClick={triggerFileInput}
-                className="flex items-center gap-1 text-[12px] font-medium leading-[100%] tracking-[0em] align-middle font-urbanist"
-              >
+                className="flex items-center gap-1 text-[12px] font-medium leading-[100%] tracking-[0em] align-middle font-urbanist">
                 Edit <FiEdit2 className="w-3 h-3" />
               </button>
 
@@ -340,8 +338,7 @@ const StartupPage = () => {
                           <button
                             type="button"
                             onClick={() => remove(index)}
-                            className="text-[10px] text-red-500 absolute top-1 right-1"
-                          >
+                            className="text-[10px] text-red-500 absolute top-1 right-1">
                             X
                           </button>
                         )}
@@ -356,8 +353,7 @@ const StartupPage = () => {
                     <button
                       type="button"
                       onClick={() => append({ value: "" })}
-                      className="text-[12px] font-semibold text-orange-200 hover:underline"
-                    >
+                      className="text-[12px] font-semibold text-orange-200 hover:underline">
                       + Add more
                     </button>
                   )}
@@ -406,8 +402,7 @@ const StartupPage = () => {
             <select
               {...register("companyStage")}
               disabled={!isEditing}
-              className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
-            >
+              className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600">
               <option value="">Select...</option>
               {COMPANY_STAGES.map((s) => (
                 <option key={s}>{s}</option>
@@ -424,8 +419,7 @@ const StartupPage = () => {
             <select
               {...register("companySize")}
               disabled={!isEditing}
-              className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600 font-semibold"
-            >
+              className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600 font-semibold">
               <option value="">Select...</option>
               {COMPANY_SIZES.map((s) => (
                 <option key={s}>{s}</option>
@@ -466,8 +460,7 @@ const StartupPage = () => {
                   onChange={(e) => {
                     setCompanyTypeLive(e.target.value);
                   }}
-                  className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600"
-                >
+                  className="w-full border border-white-400 rounded-[7px] px-3 py-2 text-[12px] drop text-gray-600">
                   {" "}
                   <option value="">Select...</option>
                   {COMPANY_TYPES.map((t, idx) => (
@@ -548,8 +541,7 @@ const StartupPage = () => {
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="px-4 py-2 cta-btn"
-              >
+                className="px-4 py-2 cta-btn">
                 Edit
               </button>
             )}
@@ -559,15 +551,13 @@ const StartupPage = () => {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="px-4 py-2 cta-btn"
-                >
+                  className="px-4 py-2 cta-btn">
                   Save & Next to Hire
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate("/your-startup/preview")}
-                  className="px-4 py-2 cta-btn"
-                >
+                  className="px-4 py-2 cta-btn">
                   Preview Company
                 </button>
               </>

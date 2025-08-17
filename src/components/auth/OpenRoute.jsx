@@ -1,25 +1,61 @@
-// This will prevent authenticated users from accessing this route
-
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { Navigate } from "react-router";
-// import { toast } from "react-hot-toast";
-
+import {
+  useGetJobseekerProfileQuery,
+  useGetRecruiterProfileQuery,
+} from "../../redux/apis/profileApi";
+import Loader from "../common/Loader";
+import { setToken } from "../../redux/slices/authSlice";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
 
 function OpenRoute({ children }) {
-  const { token } = useSelector((state) => state.auth);
-  const userType = useSelector((state) => state.auth.userType);
+  const dispatch = useDispatch();
+  const { token, userType } = useSelector((state) => state.auth);
 
-  
+  // fetch profile if logged in
+  const {
+    data: recruiterProfile,
+    isLoading: isLoadingRecruiter,
+    isError: isErrorRecruiter,
+  } = useGetRecruiterProfileQuery(undefined, {
+    skip: userType !== "RECRUITER" || !token,
+  });
 
-    if (!userType) {
-      return <Navigate to={"/"} />;
+  const {
+    data: jobseekerProfile,
+    isLoading: isLoadingJobseeker,
+    isError: isErrorJobseeker,
+  } = useGetJobseekerProfileQuery(undefined, {
+    skip: userType !== "JOBSEEKER" || !token,
+  });
+
+  const profileData =
+    userType === "RECRUITER"
+      ? recruiterProfile?.data
+      : jobseekerProfile?.data || {};
+
+  // handle errors like in ProfileRoute
+  useEffect(() => {
+    if (isErrorRecruiter || isErrorJobseeker) {
+      toast.error("Unable to connect. Please login again.", {
+        id: "open-route-error",
+      });
+      localStorage.clear();
+      dispatch(setToken(null));
     }
+  }, [isErrorRecruiter, isErrorJobseeker, dispatch]);
 
-  if (!token) {
-    return children;
-  } else {
+  if (isLoadingRecruiter || isLoadingJobseeker) {
+    return <Loader />;
+  }
+
+  // ✅ Now check properly
+  if (token && profileData) {
     return <Navigate to={"/community"} />;
   }
+
+  return children;
 }
 
 export default OpenRoute;

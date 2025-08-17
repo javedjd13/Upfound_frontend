@@ -21,7 +21,6 @@ const StartupPreviewForm = () => {
   const token = authData.token;
   useEffect(() => {
     const fetchCompany = async () => {
-      console.log("companyData", companyData);
       try {
         const res = await axios.get(
           `${import.meta.env.VITE_BASE_URL}recruiter/company`,
@@ -33,8 +32,6 @@ const StartupPreviewForm = () => {
         );
 
         setCompanyData(res.data.data);
-        // toast.success("Company profile updated successfully");
-        console.log("companyData-----------", companyData);
       } catch (err) {
         console.error("Error fetching company profile:", err);
         toast.error("Failed to fetch company profile");
@@ -99,7 +96,7 @@ const StartupPreviewForm = () => {
       <div className="flex items-start gap-4 mb-8 border-white-700">
         <div className="border-white-700 w-26 h-26 container-shadow rounded-[15px]">
           <img
-            src={companyData.companyPic}
+            src={companyData.companyPic ?? companyLogo}
             alt="Logo"
             className="w-full h-full object-cover"
           />

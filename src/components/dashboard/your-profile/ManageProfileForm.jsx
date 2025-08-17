@@ -225,19 +225,13 @@ const ManageProfileForm = () => {
         formData.append("updatedProfileImage", imageFile);
       }
 
-      if (formData) {
-        console.log("formdata : ", formData);
-      }
-
-      console.log("payload:", payload);
-
-      const response = await updateProfile(formData).unwrap();
+      await updateProfile(formData).unwrap();
       toast.success("Profile updated successfully!");
     } catch (err) {
       console.error("Error submitting:", err);
       toast.error("Something went wrong. Please try again.");
     } finally {
-      setIsEditing(false); // ✅ only once, always runs
+      setIsEditing(false);
     }
   };
 
@@ -290,7 +284,7 @@ const ManageProfileForm = () => {
               </div>
               <input
                 type="file"
-                accept="image/png, image/jpeg, image/webp"
+                // accept="image/png, image/jpeg, image/webp"
                 ref={fileInputRef}
                 onChange={handleImageUpload}
                 className="hidden"
@@ -299,7 +293,7 @@ const ManageProfileForm = () => {
 
             <div className="flex flex-col gap-4 ">
               <FieldTextarea
-                label="About Yourself"
+                label="About Yourself...."
                 name="aboutCompany"
                 register={register}
                 errors={errors}
@@ -671,7 +665,13 @@ const ManageProfileForm = () => {
           {/* {isEditing || isCreate ? ( */}
           <button
             type="submit"
-            className="px-6 py-2 bg-black-600 text-black-500 text-[18px] font-semibold tracking-[0.01em] border border-black-500 rounded-[6px] font-urbanist">
+            disabled={!isEditing}
+            className={`px-6 py-2 text-[18px] font-semibold tracking-[0.01em] border rounded-[6px] font-urbanist
+      ${
+        isEditing
+          ? "bg-white text-black border-black-500 hover:bg-black-700 cursor-pointer"
+          : "bg-white-300 text-gray-400 border-gray-400 cursor-not-allowed"
+      }`}>
             Save
           </button>
           {/* ) : ( */}
