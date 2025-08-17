@@ -6,7 +6,11 @@ const CommunityBar = ({ selectedCommunityBanner }) => {
   return (
     <div className="bg-white md:py-4 py-2 rounded-lg border border-[#949392] shadow-[0px_1px_20px_0px_#0000001A] md:min-h-38">
       <div className="flex justify-between px-6 mb-4">
-        <img src={heartIcon} alt="heartIcon" className="md:h-6 md:w-6 h-3.5 w-3.5"  />
+        <img
+          src={heartIcon}
+          alt="heartIcon"
+          className="md:h-6 md:w-6 h-3.5 w-3.5"
+        />
         <h2 className="text-center font-semibold md:text-[1.75rem] text-[.8125rem] leading-[100%] tracking-[0] text-[#202022] font-urbanist">
           {selectedCommunityBanner}
         </h2>
@@ -16,14 +20,22 @@ const CommunityBar = ({ selectedCommunityBanner }) => {
       <div className="flex items-center justify-center md:pt-10 pt-2 border-t border-[#787878] md:px-0 px-2">
         <div className="flex items-center md:gap-3 gap-1 text-[#949494] text-sm">
           <span className="flex items-center gap-1">
-            <img src={memberIcon} alt="member icons" className="md:h-7 md:w-7 h-3.5 w-3.5" />
+            <img
+              src={memberIcon}
+              alt="member icons"
+              className="md:h-7 md:w-7 h-3.5 w-3.5"
+            />
             <span className="font-semibold md:text-base text-[.625rem] leading-[100%] tracking-[0] text-[#949392] font-urbanist">
               Members - 100
             </span>
           </span>
           <span className="md:mx-2">|</span>
           <span className="flex items-center gap-1">
-            <img src={dotIcon} alt="dot icon" className="md:h-2.5 md:w-2.5 h-1.5 w-1.5" />
+            <img
+              src={dotIcon}
+              alt="dot icon"
+              className="md:h-2.5 md:w-2.5 h-1.5 w-1.5"
+            />
 
             <span className="font-semibold md:text-base text-[.625rem] leading-[100%] tracking-[0] text-[#949392] font-urbanist">
               Active - 23
@@ -31,7 +43,11 @@ const CommunityBar = ({ selectedCommunityBanner }) => {
           </span>
           <span className="md:mx-2">|</span>
           <span className="flex items-center gap-1">
-            <img src={plusIcon} alt="plus icon" className="md:h-6 md:w-6 h-3 w-3" />
+            <img
+              src={plusIcon}
+              alt="plus icon"
+              className="md:h-6 md:w-6 h-3 w-3"
+            />
             <span className="font-semibold md:text-base text-[.625rem] leading-[100%] tracking-[0] text-[#949392] font-urbanist">
               Posts - 22
             </span>
