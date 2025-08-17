@@ -20,7 +20,7 @@ export const Comment = ({
     if (variant === "single") {
       return "flex gap-3 border border-[#949494] rounded-xl p-4 bg-white shadow-sm flex-col items-start justify-start"; // Single variant styles
     }
-    return "flex items-start gap-3 p-3 border border-gray-200 rounded-xl";
+    return "flex items-start gap-3 p-3 border border-gray-200 rounded-xl flex-col";
   };
 
   const getCommentTextClasses = () => {

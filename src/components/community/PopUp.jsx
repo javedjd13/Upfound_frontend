@@ -5,6 +5,8 @@ import videoIcon from "../../assets/video.svg";
 import emojiIcon from "../../assets/emoji.svg";
 import pollIcon from "../../assets/poll.svg";
 import { BiRightArrowAlt } from "react-icons/bi";
+import toast from "react-hot-toast";
+import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
 // import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
 
 const communities = [
@@ -23,7 +25,8 @@ const communities = [
 ];
 
 const SharePostPopup = ({ onClose, onPost }) => {
-  // const [createPost, { isLoading, isSuccess, error }] = useCreateCommunityPostMutation();
+  const [createPost, { isLoading, isSuccess, error }] =
+    useCreateCommunityPostMutation();
 
   const [selectedCommunity, setSelectedCommunity] = useState("");
   const [text, setText] = useState("");
@@ -31,40 +34,40 @@ const SharePostPopup = ({ onClose, onPost }) => {
   const [poll, setPoll] = useState(null);
   const [emoji, setEmoji] = useState(null);
 
+  const [mediaFile, setMediaFile] = useState(null);
+
   const handleFileChange = (type, file) => {
+    setMediaFile(file);
     setMedia((prev) => ({ ...prev, [type]: file }));
   };
 
   const handlePost = async () => {
-    if (!selectedCommunity) return alert("Please select a community");
+    if (!selectedCommunity) {
+      toast.error("Please select a community");
+      return;
+    }
+    if (!mediaFile && !text.trim()) {
+      toast.error("Please add some content");
+      return;
+    }
 
-    // Select communitie
-onPost(selectedCommunity);
+    const formData = new FormData();
+    if (mediaFile) formData.append("file", mediaFile);
+    formData.append(
+      "mediaType",
+      mediaFile?.type?.startsWith("video") ? "VIDEO" : "IMAGE"
+    );
+    formData.append("content", text);
+    formData.append("communityName", selectedCommunity);
 
-    // Reset form fields
-  onClose();
-
-    // const formData = new FormData();
-    // if (media.photo) {
-    //   formData.append("file", media.photo);
-    //   formData.append("mediaType", "IMAGE");
-    // } else if (media.video) {
-    //   formData.append("file", media.video);
-    //   formData.append("mediaType", "VIDEO");
-    // }
-    // formData.append("content", text);
-    // formData.append("communityName", selectedCommunity);
-
-    //   try {
-    //     const res = await createPost(formData).unwrap();
-    //     console.log("Post created:", res);
-    //     onPost(res);
-    //     onClose();
-    //   } catch (err) {
-    //     console.error("Failed to post:", err);
-    //   }
-    // }
-  }; // <-- Added closing brace here to properly close handlePost function
+    try {
+      const res = await createPost(formData).unwrap();
+      toast.success("Post created successfully");
+      onClose();
+    } catch (err) {
+      toast.error(err?.data?.message || "Failed to create post");
+    }
+  };
 
   return (
     <div className="w-[90vw] max-w-xl mx-auto overflow-y-auto rounded-2xl bg-white py-4 sm:p-6 md:p-8">
@@ -92,7 +95,8 @@ onPost(selectedCommunity);
         <select
           value={selectedCommunity}
           onChange={(e) => setSelectedCommunity(e.target.value)}
-          className="w-fit bg-transparent focus:outline-none text-[#000000] md:text-base text-[.75rem] font-medium font-urbanist cursor-pointer">
+          className="w-fit bg-transparent focus:outline-none text-[#000000] md:text-base text-[.75rem] font-medium font-urbanist cursor-pointer"
+        >
           <option value="">Select community</option>
           {communities.map((c) => (
             <option key={c} value={c}>
@@ -147,7 +151,8 @@ onPost(selectedCommunity);
             <button
               type="button"
               onClick={() => setPoll({ question: "", options: [] })}
-              className="flex items-center gap-1">
+              className="flex items-center gap-1"
+            >
               <img src={pollIcon} alt="poll icon" className="w-6 h-6" />
               <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
                 Poll
@@ -157,7 +162,8 @@ onPost(selectedCommunity);
             <button
               type="button"
               onClick={() => setEmoji("😊")}
-              className="flex items-center gap-1">
+              className="flex items-center gap-1"
+            >
               <img src={emojiIcon} alt="emoji icon" className="w-6 h-6" />
               <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
                 Emoji
@@ -168,9 +174,11 @@ onPost(selectedCommunity);
           {/* Post Button */}
           <button
             onClick={handlePost}
-            // disabled={isLoading}
-            className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]">
-            Post <BiRightArrowAlt className="ml-2 text-2xl" />
+            disabled={isLoading}
+            className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]"
+          >
+            {isLoading ? "Posting..." : "Post"}
+            <BiRightArrowAlt className="ml-2 text-2xl" />
           </button>
         </div>
       </div>
