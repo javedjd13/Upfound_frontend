@@ -48,9 +48,11 @@ const Sidebar = () => {
   //   userType === "JOBSEEKER" ? jobseekerSidebarData : recruiterSidebarData;
 
   const sidebarData =
-    userType === "JOBSEEKER"
-      ? [...jobseekerSidebarData] // copy kar liya
-      : recruiterSidebarData;
+  userType === "JOBSEEKER"
+    ? [...jobseekerSidebarData]   // ✅ Jobseeker data
+    : userType === "RECRUITER"
+    ? [...recruiterSidebarData]   // ✅ Recruiter data
+    : [...adminSidebarData];      // ✅ Admin data
 
   if (userType === "JOBSEEKER") {
     const communityItem = sidebarData.find(
@@ -159,6 +161,7 @@ const Sidebar = () => {
                         {item.dropdown.map((sub, idx) => (
                           <NavLink
                             key={idx}
+                            to = {sub.path}
                             initial={{ opacity: 0 }}
                             animate={{
                               opacity: 1,

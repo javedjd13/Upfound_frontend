@@ -1,6 +1,5 @@
 import { useSelector } from "react-redux";
 import { Navigate, Outlet } from "react-router-dom";
-// import {toast} from "react-hot-toast"
 import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
 import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 import { useGetAdminProfileQuery } from "../../redux/apis/profileApi";
@@ -20,7 +19,7 @@ const PrivateRoute = () => {
       skip: userType !== "JOBSEEKER",
     });
 
-  const { data: AdminProfile, isLoading: adminLoading } =
+  const { data: adminProfile, isLoading: adminLoading } =
     useGetAdminProfileQuery(undefined, {
       skip: userType !== "ADMIN",
     });
@@ -31,7 +30,7 @@ const PrivateRoute = () => {
       : userType === "JOBSEEKER"
       ? jobseekerProfile?.data
       : userType === "ADMIN"
-      ? AdminProfile?.data
+      ? adminProfile?.data
       : null;
 
   const isLoading = recruiterLoading || jobseekerLoading || adminLoading;
@@ -40,16 +39,21 @@ const PrivateRoute = () => {
     return <Loader />;
   }
 
-  // If token is present, allow access
+  console.log(token, profileData);
+
+  // ✅ Case 1: Admin → no profile check required
+  if (token && userType === "ADMIN") {
+    return <Outlet />;
+  }
+
+  // ✅ Case 2: Recruiter / Jobseeker → must complete profile
   if (token && profileData?.location) {
     return <Outlet />;
   } else if (token && !profileData?.location) {
-    // If token is present but profile is incomplete, redirect to profile creation
-    //  console.log("token hai")
     return <Navigate to="/create-profile1" />;
   }
 
-  // If not authenticated, redirect to signup
+  // ✅ Case 3: No token → redirect to signup
   return <Navigate to="/" />;
 };
 
