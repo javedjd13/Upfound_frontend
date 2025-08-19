@@ -164,13 +164,12 @@ const JobseekerProfile = () => {
   };
 
   return (
-    <div className=" w-[1300px] h-full bg-offwhite-bg  overflow-x-hidden py-8 flex flex-col gap-y-4">
-      <div className="w-full   flex flex-col gap-y-8 ">
+    <div className="w-full max-w-[1300px] h-full bg-offwhite-bg overflow-x-hidden py-8 flex flex-col gap-y-4 mx-auto">
+      <div className="w-full flex flex-col gap-y-8">
         {/* ------ top part ----- */}
-
-        <div className=" flex gap-x-6 justify-between">
+        <div className="flex flex-col lg:flex-row gap-6 justify-between">
           {/* ----- left side ------ */}
-          <div className=" rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex gap-x-6 items-center  px-12 py-4 w-[65%]  border border-lightgray-200">
+          <div className="rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex flex-col sm:flex-row gap-6 items-center px-6 py-4 w-full lg:w-2/3 border border-lightgray-200">
             {/* ---- profile pic ---- */}
             <div className="flex flex-col gap-y-2">
               <div className="relative w-[175px] h-[175px] rounded-full overflow-hidden group">
@@ -194,12 +193,12 @@ const JobseekerProfile = () => {
             </div>
 
             {/* ----- basic details ------ */}
-            <div className="flex flex-col  w-full ">
-              <h1 className="text-4xl font-bold pb-2 ">{userData.name}</h1>
+            <div className="flex flex-col w-full">
+              <h1 className="text-4xl font-bold pb-2">{userData.name}</h1>
 
-              <div className="flex py-2 border-t border-lightgray-200 ">
+              <div className="flex flex-col sm:flex-row py-2 border-t border-lightgray-200 gap-4">
                 {/* -- left detail -- */}
-                <div className="flex flex-col gap-y-3 border-r pr-3 border-lightgray-200">
+                <div className="flex flex-col gap-y-3 sm:border-r sm:pr-3 border-lightgray-200">
                   {userData.location && (
                     <li className="flex items-center gap-x-2">
                       <FaSquareFull className="text-lightgray-200 text-sm" />
@@ -229,7 +228,7 @@ const JobseekerProfile = () => {
                 </div>
 
                 {/* ---- right detail ---- */}
-                <div className="flex flex-col gap-y-3 pl-3 w-[40%]">
+                <div className="flex flex-col gap-y-3 sm:pl-3 w-full sm:w-[40%]">
                   {userData.phoneNumber && (
                     <li className="flex items-center gap-x-2">
                       <FaSquareFull className="text-lightgray-200 text-sm" />
@@ -260,8 +259,8 @@ const JobseekerProfile = () => {
           </div>
 
           {/* ---- right side ---- */}
-          <div className="w-[340px]  rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex flex-col px-4 border border-lightgray-200">
-            <div className="flex  py-2 w-full text-lg border-b border-lightgray-200  ">
+          <div className="w-full lg:w-[340px] rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex flex-col px-4 border border-lightgray-200 mt-4 lg:mt-0">
+            <div className="flex py-2 w-full text-lg border-b border-lightgray-200">
               <li className="flex flex-col items-center w-full px-2 border-r border-lightgray-200">
                 <span className="font-semibold">{userData.profileViews}</span>
                 <span className="font-normal text-lightgray-text">
@@ -270,8 +269,9 @@ const JobseekerProfile = () => {
               </li>
               <li className="flex flex-col justify-center items-center w-full px-2">
                 <button
-                  className=" text-[12px] py-2 px-4 w-full bg-orange-100 rounded-[7px] text-white"
-                  onClick={() => navigate("/community-profile-view")}>
+                  className="text-[12px] py-2 px-4 w-full bg-orange-100 rounded-[7px] text-white"
+                  onClick={() => navigate("/community-profile-view")}
+                >
                   Community Profile
                 </button>
               </li>
@@ -288,7 +288,8 @@ const JobseekerProfile = () => {
                   {projectLinks.length < maxLinks && (
                     <button
                       onClick={handleAddLink}
-                      className="text-[12px] text-orange-100 font-medium">
+                      className="text-[12px] text-orange-100 font-medium"
+                    >
                       + Add More
                     </button>
                   )}
@@ -309,7 +310,7 @@ const JobseekerProfile = () => {
                       }`}
                     />
 
-                    {/* Edit button (only when field is read-only) */}
+                    {/* Edit button */}
                     {readonlyFields.includes(index) && (
                       <button
                         onClick={() =>
@@ -317,16 +318,18 @@ const JobseekerProfile = () => {
                             prev.filter((i) => i !== index)
                           )
                         }
-                        className="text-blue-500 text-xs font-medium hover:underline">
+                        className="text-blue-500 text-xs font-medium hover:underline"
+                      >
                         Edit
                       </button>
                     )}
 
-                    {/* Remove button (only if more than 1 link exists) */}
+                    {/* Remove button */}
                     {projectLinks.length > 1 && (
                       <button
                         onClick={() => handleRemoveLink(index)}
-                        className="text-orange-100 text-xs font-medium hover:underline">
+                        className="text-orange-100 text-xs font-medium hover:underline"
+                      >
                         Remove
                       </button>
                     )}
@@ -336,7 +339,8 @@ const JobseekerProfile = () => {
                 <div className="flex justify-end mt-2">
                   <button
                     onClick={handleSubmitLinks}
-                    className="text-[12px] py-1 px-3 bg-orange-100 text-white rounded-md">
+                    className="text-[12px] py-1 px-3 bg-orange-100 text-white rounded-md"
+                  >
                     Save
                   </button>
                 </div>
@@ -346,21 +350,22 @@ const JobseekerProfile = () => {
         </div>
 
         {/* ----- bottom tabs ----- */}
-        <div className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-6 flex flex-col gap-y-4 border border-lightgray-200">
-          <div className="flex gap-x-10  border-b border-lightgray-200 ">
+        <div className="w-full rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 py-4 px-4 sm:px-6 flex flex-col gap-y-4 border border-lightgray-200">
+          <div className="flex gap-x-6 sm:gap-x-10 overflow-x-auto border-b border-lightgray-200">
             {tabs.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`border-b-2  pb-1 text-[15px] font-semibold ${
+                className={`border-b-2 pb-1 text-[15px] font-semibold whitespace-nowrap ${
                   activeTab === tab ? "border-orange-100" : "border-white-100"
-                }`}>
+                }`}
+              >
                 {tab}
               </button>
             ))}
           </div>
 
-          <div className="rounded-[20px] pt-6 pb-10 px-6">
+          <div className="rounded-[20px] pt-6 pb-10 px-4 sm:px-6">
             {activeTab === "Overview" && (
               <Overview data={userData} setActiveTab={setActiveTab} />
             )}
