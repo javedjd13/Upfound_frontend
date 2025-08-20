@@ -57,9 +57,7 @@ const Sidebar = () => {
   };
 
   const sidebarData =
-    userType === "JOBSEEKER"
-      ? [...jobseekerSidebarData]
-      : recruiterSidebarData;
+    userType === "JOBSEEKER" ? [...jobseekerSidebarData] : recruiterSidebarData;
 
   if (userType === "JOBSEEKER") {
     const communityItem = sidebarData.find(
@@ -87,9 +85,12 @@ const Sidebar = () => {
         <div className="flex flex-col gap-y-3 pt-20 px-2 w-full h-full overflow-y-auto">
           {sidebarData.map((item, idx) => {
             const IconComponent = item.icon;
-            const isActiveGroup = item.valueMatch.some((match) =>
-              path.startsWith(match)
-            );
+            const isActiveGroup = item.valueMatch.some((match) => {
+              if (match === "/") {
+                return path === "/"; // only exact match for home
+              }
+              return path.startsWith(match);
+            });
 
             return (
               <div key={idx} className="flex flex-col">
