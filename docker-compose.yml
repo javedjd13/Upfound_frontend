@@ -1,11 +1,11 @@
-services:
-  frontend:
-    build:
-      context: .
-    container_name: front-test1
-    ports:
-      - "5000:80"
-    environment:
-      - NODE_ENV=production
-      - VITE_BASE_URL="https://upfound.in/api/v1"
-    restart: unless-stopped
+# services:
+#   frontend:
+#     build:
+#       context: .
+#     container_name: front-test1
+#     ports:
+#       - "5000:80"
+#     environment:
+#       - NODE_ENV=production
+#       # - VITE_BACKEND_API_BASEURL="http://localhost:5030/api/v1"
+#     restart: unless-stopped

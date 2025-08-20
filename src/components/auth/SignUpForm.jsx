@@ -12,6 +12,8 @@ import Loader from "../common/Loader";
 
 const SignUpForm = () => {
   const userType = useSelector((state) => state.auth.userType);
+  console.log("User Type in SignUpForm:", userType);
+  
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();

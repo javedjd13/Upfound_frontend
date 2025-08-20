@@ -13,6 +13,8 @@ export const useGoogleLogin = () => {
   const loginWithGoogle = async (userType, onSuccess) => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
+      console.log("Google login result:", result);
+      
       const user = result.user;
 
       // console.log("user in google login: " , user);
@@ -25,10 +27,10 @@ export const useGoogleLogin = () => {
       console.log("Typetosend in google: ", typeToSend);
       // call backend API
       const response = await loginWithGoogleApi({
-        code: user.accessToken,
         token: user.accessToken,
         role: typeToSend,
       }).unwrap();
+      console.log("Response from loginWithGoogleApi: ", response);
 
       dispatch(setToken(response.data.accessToken));
       dispatch(setUserType(response.data.role));

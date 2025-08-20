@@ -91,7 +91,7 @@ export const Comment = ({
                 {replies.map((reply, rIdx) => (
                   <div
                     key={reply.id || rIdx}
-                    className="flex items-start gap-2"
+                    className="flex items-start gap-2  flex-col"
                   >
                     <UserInfo
                       user={reply.user}
@@ -160,7 +160,7 @@ export const Comment = ({
                 {replies.map((reply, rIdx) => (
                   <div
                     key={reply.id || rIdx}
-                    className="flex items-start gap-2"
+                    className="flex items-start gap-2  flex-col"
                   >
                     <UserInfo
                       user={reply.user}

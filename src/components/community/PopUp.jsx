@@ -6,7 +6,10 @@ import emojiIcon from "../../assets/emoji.svg";
 import pollIcon from "../../assets/poll.svg";
 import { BiRightArrowAlt } from "react-icons/bi";
 import toast from "react-hot-toast";
-import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
+import {
+  useCreateCommunityPostMutation,
+  useUpdateCommunityPostMutation,
+} from "../../redux/apis/communityApi";
 // import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
 
 const communities = [
@@ -24,13 +27,20 @@ const communities = [
   "Other Domains",
 ];
 
-const SharePostPopup = ({ onClose, onPost }) => {
+const SharePostPopup = ({ onClose, onPost, postToEdit, onUpdate }) => {
   const [createPost, { isLoading, isSuccess, error }] =
     useCreateCommunityPostMutation();
+  const [updatePost, { isLoading: updating }] =
+    useUpdateCommunityPostMutation();
 
-  const [selectedCommunity, setSelectedCommunity] = useState("");
-  const [text, setText] = useState("");
+  // const [selectedCommunity, setSelectedCommunity] = useState("");
+  // const [text, setText] = useState("");
   const [media, setMedia] = useState({ photo: null, video: null });
+  const [selectedCommunity, setSelectedCommunity] = useState(
+    postToEdit?.communityName || ""
+  );
+  const [text, setText] = useState(postToEdit?.content || "");
+
   const [poll, setPoll] = useState(null);
   const [emoji, setEmoji] = useState(null);
 
@@ -69,11 +79,60 @@ const SharePostPopup = ({ onClose, onPost }) => {
     }
   };
 
+  const handleSubmit = async () => {
+    if (!selectedCommunity) {
+      toast.error("Please select a community");
+      return;
+    }
+    if (!mediaFile && !text.trim()) {
+      toast.error("Please add some content");
+      return;
+    }
+
+    const formData = new FormData();
+    if (mediaFile) formData.append("file", mediaFile);
+    formData.append(
+      "mediaType",
+      mediaFile?.type?.startsWith("video") ? "VIDEO" : "IMAGE"
+    );
+    formData.append("content", text);
+    formData.append("communityName", selectedCommunity);
+
+    // try {
+    //   if (postToEdit) {
+    //     // EDIT MODE
+    //     await updatePost({ id: postToEdit.id, formData }).unwrap();
+    //     toast.success("Post updated successfully");
+    //     onUpdate?.();
+    //   } else {
+    //     // CREATE MODE
+    //     await createPost(formData).unwrap();
+    //     toast.success("Post created successfully");
+    //     onPost?.();
+    //   }
+    //   onClose();
+    // } catch (err) {
+    //   toast.error(err?.data?.message || "Something went wrong");
+    // }
+    if (postToEdit) {
+      // EDIT MODE
+      await updatePost({ id: postToEdit.id, formData }).unwrap();
+      toast.success("Post updated successfully");
+      onUpdate?.();
+    } else {
+      // CREATE MODE
+      await createPost(formData).unwrap();
+      toast.success("Post created successfully");
+      onPost?.();
+    }
+    onClose();
+  };
+
   return (
     <div className="w-[90vw] max-w-xl mx-auto overflow-y-auto rounded-2xl bg-white py-4 sm:p-6 md:p-8">
       {/* Heading */}
       <p className="font-urbanist text-center font-semibold md:text-[28px] text-[1rem] text-black">
-        Share your thoughts
+        {postToEdit ? "Update your post" : "Share your thoughts"}
       </p>
 
       <div className="flex flex-col gap-4">
@@ -173,11 +232,21 @@ const SharePostPopup = ({ onClose, onPost }) => {
 
           {/* Post Button */}
           <button
-            onClick={handlePost}
-            disabled={isLoading}
+            // onClick={handlePost}
+            // disabled={isLoading}
+            onClick={handleSubmit}
+            disabled={isLoading || updating}
             className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]"
           >
-            {isLoading ? "Posting..." : "Post"}
+            {/* {isLoading ? "Posting..." : "Post"}
+            <BiRightArrowAlt className="ml-2 text-2xl" /> */}
+            {postToEdit
+              ? updating
+                ? "Updating..."
+                : "Update"
+              : isLoading
+              ? "Posting..."
+              : "Post"}
             <BiRightArrowAlt className="ml-2 text-2xl" />
           </button>
         </div>

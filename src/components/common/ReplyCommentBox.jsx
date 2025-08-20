@@ -82,7 +82,7 @@ const ReplyCommentBox = ({
 
             {/* Reply Box */}
             {activeReplyBox === index && (
-              <div className="mt-2 flex items-start gap-2">
+              <div className="mt-2 flex items-start gap-2  flex-col">
                 <img
                   src={userImage}
                   className="w-8 h-8 rounded-full object-cover"
@@ -112,7 +112,7 @@ const ReplyCommentBox = ({
             {replies[index]?.length > 0 && (
               <div className="mt-3 ml-8 space-y-2">
                 {replies[index].map((reply, rIdx) => (
-                  <div key={rIdx} className="flex items-start gap-2">
+                  <div key={rIdx} className="flex items-start gap-2  flex-col">
                     <img
                       src={userImage}
                       className="w-8 h-8 rounded-full object-cover"

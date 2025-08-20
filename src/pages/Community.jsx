@@ -3,7 +3,6 @@ import CreatePost from "../components/community/CreatePost";
 import Banner from "../components/community/Banner";
 import user from "../assets/userIcon2.jpg";
 import userLogo from "../assets/user_logo.jpg";
-
 import postImg from "../assets/post-img.png";
 import { useState } from "react";
 import SinglePost from "../components/community/SinglePost";
@@ -18,6 +17,8 @@ import CommunityBar from "../components/community/CommunityBar";
 import { useNavigate, useParams } from "react-router";
 import ProfileView from "../components/community/ProfileView";
 import MobileBottomNav from "../components/common/MobileBottomNav";
+import toast from "react-hot-toast";
+
 const postsData = {
   Popular: [
     {
@@ -138,6 +139,9 @@ const postsData = {
 
 const Community = () => {
   // const navigate = useNavigate();
+  const [posts, setPosts] = useState(postsData);
+  // const [editingPost, setEditingPost] = useState(null); // null = no popup open
+  const [popupData, setPopupData] = useState(null);
   const [selectedCommunityBanner, setSelectedCommunityBanner] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
 
@@ -146,7 +150,7 @@ const Community = () => {
 
   const [activeTab, setActiveTab] = useState("Popular");
   const [showModal, setShowModal] = useState(false);
-  const [showPostPopup, setShowPostPopup] = useState(false);
+  // const [showPostPopup, setShowPostPopup] = useState(false);
   const dispatch = useDispatch();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -174,8 +178,31 @@ const Community = () => {
     }
   }, [id]);
 
+  const handleProfileClick = (post) => {
+    setSelectedUser(post);
+    navigate(`/community/view-profile/${post.id}`);
+  };
+
+  // Create naya post open karne ke liye
+  const handleCreate = () => {
+    setPopupData({ mode: "create" });
+  };
+
+  // Edit karne ke liye
+  const handleEdit = (post) => {
+    setPopupData({ mode: "edit", post });
+  };
+
+  // Delete same rahega
+  const handleDelete = (postId, tab) => {
+    setPosts((prev) => ({
+      ...prev,
+      [tab]: prev[tab].filter((post) => post.id !== postId),
+    }));
+    toast.success("Post deleted successfully!");
+  };
+
   return (
-    // <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6 md:px-4 max-lg:mt-12.5 ">
     <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6  max-lg:mt-12.5 items-start">
       {/* ------ main community part ----- */}
       {/* profile view part */}
@@ -203,7 +230,10 @@ const Community = () => {
                 </div>
               </>
             ) : (
-              <CreatePost onOpenPopup={() => setShowPostPopup(true)} />
+              <CreatePost
+                onOpenPopup={handleCreate}
+                // onOpenPopup={() => setShowPostPopup(true)}
+              />
             )}
           </div>
 
@@ -231,13 +261,18 @@ const Community = () => {
 
             {/* ---- all posts ---- */}
             <div className="flex flex-col gap-y-6">
-              {postsData[activeTab].map((post) => (
+              {posts[activeTab].map((post) => (
                 <SinglePost
                   data={post}
                   key={post.id}
-                  onProfileClick={() =>
-                    navigate(`/community/view-profile/${post.id}`)
+                  onProfileClick={
+                    () =>
+                      // navigate(`/community/view-profile/${post.id}`)
+                      handleProfileClick(post) // ✅ view profile
                   }
+                  onDelete={() => handleDelete(post.id, activeTab)} // ✅ delete
+                  // onEdit={() => handleEdit(post, activeTab)} // ✅ edit
+                  onEdit={() => handleEdit(post)}
                 />
               ))}
             </div>
@@ -258,28 +293,60 @@ const Community = () => {
         {showModal && userType === "RECRUITER" && (
           <RecruiterModal isOpen={showModal} setShowModal={setShowModal} />
         )}
-        {showPostPopup && (
-          <div
-            className="fixed inset-0 bg-transparent border-[.0313rem] border-[#949392] bg-opacity-50 z-50 flex justify-center items-center"
-            style={{ boxShadow: "-60px 100px 100px 0px #00000080" }}
-            onClick={() => setShowPostPopup(false)}
-          >
+        <AnimatePresence>
+          {popupData && (
             <div
-              onClick={(e) => e.stopPropagation()}
-              className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto "
-              style={{
-                backgroundColor: "#FFFFFF",
-                border: "0.5px solid #949392",
-                boxShadow: "-60px 100px 100px 0px #00000080",
-              }}
+              className="fixed inset-0 bg-transparent border-[.0313rem] border-[#949392] bg-opacity-50 z-50 flex justify-center items-center"
+              style={{ boxShadow: "-60px 100px 100px 0px #00000080" }}
+              onClick={() => setPopupData(null)}
             >
-              <SharePostPopup
-                onClose={() => setShowPostPopup(false)}
-                onPost={(community) => setSelectedCommunityBanner(community)}
-              />
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto"
+                style={{
+                  backgroundColor: "#FFFFFF",
+                  border: "0.5px solid #949392",
+                  boxShadow: "-60px 100px 100px 0px #00000080",
+                }}
+              >
+                <SharePostPopup
+                  mode={popupData.mode}
+                  defaultData={popupData.post}
+                  onClose={() => setPopupData(null)}
+                  onSubmit={(desc) => {
+                    if (popupData.mode === "create") {
+                      const newPost = {
+                        id: Date.now(),
+                        name: "New User",
+                        desc,
+                        likes: 0,
+                        comments: 0,
+                        share: 0,
+                        tag: "#new",
+                        user: user,
+                        post_img: postImg,
+                      };
+                      setPosts((prev) => ({
+                        ...prev,
+                        [activeTab]: [newPost, ...prev[activeTab]],
+                      }));
+                      toast.success("Post created successfully!");
+                    } else if (popupData.mode === "edit") {
+                      setPosts((prev) => ({
+                        ...prev,
+                        [activeTab]: prev[activeTab].map((p) =>
+                          p.id === popupData.post.id ? { ...p, desc } : p
+                        ),
+                      }));
+                      toast.success("Post updated successfully!");
+                    }
+                    setPopupData(null);
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </AnimatePresence>
       </AnimatePresence>
       {/* Mobile Bottom Navbar */}
       <div className="md:hidden">

@@ -47,7 +47,7 @@ const CommentCard = ({ data }) => {
               <button className="block w-full text-left px-4 py-2 text-sm text-[#949494] hover:bg-gray-100">
                 Edit
               </button>
-              <button className="block w-full text-left px-4 py-2 text-sm text-[#F25A29] hover:bg-gray-100">
+              <button className="block w-full text-left px-4 py-2 text-sm text-[#FA003F] hover:bg-gray-100">
                 Delete
               </button>
             </div>
