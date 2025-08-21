@@ -32,7 +32,7 @@ export const authApi = Apiservices.injectEndpoints({
 });
 
 export const {
-  // useLoginUserMutation,
+  useLoginUserMutation,
   useLoginWithGoogleMutation,
   useSignoutUserMutation,
 } = authApi;

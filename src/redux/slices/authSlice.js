@@ -4,6 +4,7 @@ const initialState = {
   token: null,
   userType: null,
   newUser: false,
+
 };
 
 const authSlice = createSlice({
@@ -28,5 +29,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setToken, signout, setUserType , setNewUser } = authSlice.actions;
+export const { setToken, signout, setUserType, setNewUser } = authSlice.actions;
 export default authSlice.reducer;
