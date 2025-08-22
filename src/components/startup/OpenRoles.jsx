@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-// import { IoBookmark } from "react-icons/io5";
-// import { IoBookmarkOutline } from "react-icons/io5";
-// import { BsThreeDotsVertical } from "react-icons/bs";
+import { IoBookmark } from "react-icons/io5";
+import { IoBookmarkOutline } from "react-icons/io5";
+import { BsThreeDotsVertical } from "react-icons/bs";
 import { useNavigate, useParams } from "react-router";
 import { formatExperience } from "../../utils/formatExperience";
 // import { nav } from "framer-motion/client";
@@ -17,7 +17,8 @@ const OpenRoles = ({
  const navigate = useNavigate();
   const [isSaved, setIsSaved] = useState(false);
   const {startupId} = useParams();
-
+   const [saveStartup, setSaveStartup] = useState(false);
+ 
   // console.log("data: ", data)
 
   return (
@@ -46,11 +47,18 @@ const OpenRoles = ({
         </div>
       </div>
 
-      {/* <div className="flex gap-x-6">
-        <span className="cursor-pointer text-lg">
-          <BsThreeDotsVertical />
-        </span>
-      </div> */}
+       <div className="flex gap-x-4 cursor-pointer">
+                <span
+                  onClick={() => setSaveStartup(!saveStartup)}
+                  className="text-lg sm:text-xl md:text-2xl text-[#565252]"
+                >
+                  {saveStartup ? <IoBookmark /> : <IoBookmarkOutline />}
+                </span>
+      
+                <span className="text-base sm:text-lg md:text-xl text-[#565252]">
+                  <BsThreeDotsVertical />
+                </span>
+              </div>
     </div>
   );
 };
