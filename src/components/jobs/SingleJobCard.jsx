@@ -23,17 +23,30 @@ const SingleJobCard = ({ data }) => {
           <div className="flex justify-between w-full flex-wrap gap-y-4">
             <div className="flex gap-x-4 items-center">
               {/* ----- company logo ---- */}
-              <div className="w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] md:w-[80px] md:h-[80px] bg-lightgray-200 rounded-[6px]">
-                <img
-                  src={
-                    companyDetails?.companyPic
-                      ? companyDetails?.companyPic
-                      : companyLogo
-                  }
-                  alt={companyDetails?.companyName}
-                  className="w-full h-full aspect-square object-cover rounded-[6px]"
-                />
-              </div>
+              <div className="relative w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] md:w-[80px] md:h-[80px] rounded-[6px] overflow-hidden flex items-center justify-center">
+  {/* Blurred background */}
+  <img
+    src={
+      companyDetails?.companyPic
+        ? companyDetails?.companyPic
+        : companyLogo
+    }
+    alt={companyDetails?.companyName}
+    className="absolute inset-0 w-full h-full object-cover blur-sm scale-110"
+  />
+
+  {/* Foreground image (centered) */}
+  <img
+    src={
+      companyDetails?.companyPic
+        ? companyDetails?.companyPic
+        : companyLogo
+    }
+    alt={companyDetails?.companyName}
+    className="relative z-10 max-w-full max-h-full object-contain"
+  />
+</div>
+
 
               {/* ----- company name and job name --- */}
               <div className="flex flex-col text-black capitalize">
