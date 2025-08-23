@@ -23,7 +23,7 @@ const ManagePostJob = () => {
         }
 
         const res = await axios.get(
-          `${import.meta.env.VITE_BASE_URL}job/company?${params.toString()}`,
+          `${import.meta.env.VITE_BASE_URL}/job/company?${params.toString()}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
