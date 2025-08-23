@@ -17,7 +17,7 @@ const JobApplicantsRecruiter = () => {
     const fetchApplicants = async () => {
       try {
         const response = await axios.post(
-          `${import.meta.env.VITE_BASE_URL}job/company/jobapplicants`,
+          `${import.meta.env.VITE_BASE_URL}/job/company/jobapplicants`,
           { ids: applicantIds },
           {
             headers: {
