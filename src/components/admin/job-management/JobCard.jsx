@@ -10,7 +10,7 @@ const JobCard = () => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(null);
-  const statuses = ["Active", "Pause", "Delete", "Reject"];
+  const statuses = ["ACTIVE", "PAUSED", "DELETED", "REJECTED", "REVIEW"];
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -28,6 +28,44 @@ const JobCard = () => {
 
     fetchJobs();
   }, []);
+
+  // 🔹 Map status to color
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "ACTIVE":
+        return "bg-green-600";
+      case "PAUSED":
+        return "bg-yellow-500";
+      case "DELETED":
+        return "bg-red-600";
+      case "REJECTED":
+        return "bg-gray-500";
+      case "REVIEW":
+        return "bg-blue-500";
+      default:
+        return "bg-gray-400";
+    }
+  };
+
+  // 🔹 Update job status API
+  const handleStatusChange = async (id, newStatus, index) => {
+    try {
+      await axios.put(`http://localhost:5030/api/v1/admin/posts/${id}/status`, {
+        status: newStatus,
+      });
+
+      // Update UI locally after success
+      setJobs((prevJobs) =>
+        prevJobs.map((job, i) =>
+          i === index ? { ...job, status: newStatus } : job
+        )
+      );
+    } catch (error) {
+      console.error("Error updating status:", error);
+    } finally {
+      setDropdownOpen(null);
+    }
+  };
 
   if (loading) {
     return (
@@ -84,9 +122,11 @@ const JobCard = () => {
                 onClick={() =>
                   setDropdownOpen(dropdownOpen === index ? null : index)
                 }
-                className="bg-[#009F3E] text-white text-[12px] sm:text-sm px-3 py-1 rounded-md flex items-center gap-1">
+                className={`${getStatusColor(
+                  job.status
+                )} text-white text-[12px] sm:text-sm px-3 py-1 rounded-md flex items-center gap-1`}>
                 {job.status}
-                <FaChevronCircleDown className="w-4 h-4 text-[#31A961]" />
+                <FaChevronCircleDown className="w-4 h-4 text-white" />
               </button>
 
               {dropdownOpen === index && (
@@ -95,10 +135,9 @@ const JobCard = () => {
                     <div
                       key={i}
                       className="px-2 sm:px-3 py-1 hover:bg-gray-100 cursor-pointer whitespace-nowrap"
-                      onClick={() => {
-                        job.status = s; // ⚠️ local change only
-                        setDropdownOpen(null);
-                      }}>
+                      onClick={() =>
+                        handleStatusChange(job.id, s.toUpperCase(), index)
+                      }>
                       {s}
                     </div>
                   ))}
