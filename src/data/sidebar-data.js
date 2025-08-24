@@ -90,7 +90,7 @@ export const adminSidebarData = [
 export const jobseekerSidebarData = [
   {
     title: "Home",
-    path: "/",
+    path: "/home",
     valueMatch: ["/"],
     icon: BiSolidHomeCircle,
     dropdown: [

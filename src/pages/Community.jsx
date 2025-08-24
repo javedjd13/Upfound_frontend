@@ -3,6 +3,7 @@ import CreatePost from "../components/community/CreatePost";
 import Banner from "../components/community/Banner";
 import user from "../assets/userIcon2.jpg";
 import userLogo from "../assets/user_logo.jpg";
+import { useLocation } from "react-router-dom";
 
 import postImg from "../assets/post-img.png";
 import { useState } from "react";
@@ -139,9 +140,14 @@ const postsData = {
 const Community = () => {
   console.log("Community rendered");
   // const navigate = useNavigate();
+  const location = useLocation();
+  const pathname = location.pathname;
+
+  // condition for home or community root
+  const isHomeOrCommunity = pathname === "/home" || pathname === "/community";
   const [selectedCommunityBanner, setSelectedCommunityBanner] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
-
+  console.log(selectedCommunityBanner);
   const userType = useSelector((state) => state.auth.userType);
   const newUser = useSelector((state) => state.auth.newUser);
 
@@ -187,7 +193,9 @@ const Community = () => {
           {/* ----- CreatePost + Tabs + Posts ----- */}
 
           <div>
-            {selectedCommunityBanner ? (
+            {isHomeOrCommunity ? (
+              <CreatePost onOpenPopup={() => setShowPostPopup(true)} />
+            ) : (
               <>
                 <CommunityBar
                   selectedCommunityBanner={selectedCommunityBanner}
@@ -197,14 +205,12 @@ const Community = () => {
                   <input
                     type="text"
                     placeholder="Share your thoughts"
-                    className="w-4/5 bg-white  min-h-12 border-[0.5px] border-[#949494] rounded-[32px] px-4 py-2 text-sm outline-none font-urbanist"
-                    onClick={() => setShowPostPopup(true)} // add this line
+                    className="w-4/5 bg-white min-h-12 border-[0.5px] border-[#949494] rounded-[32px] px-4 py-2 text-sm outline-none font-urbanist"
+                    onClick={() => setShowPostPopup(true)}
                     readOnly
                   />
                 </div>
               </>
-            ) : (
-              <CreatePost onOpenPopup={() => setShowPostPopup(true)} />
             )}
           </div>
 
@@ -223,7 +229,8 @@ const Community = () => {
         ? "border-orange-100 text-[#F25A29]"
         : "border-transparent text-[#949494]"
     }
-  `}>
+  `}
+                >
                   {tab}
                 </button>
               ))}
@@ -262,7 +269,8 @@ const Community = () => {
           <div
             className="fixed inset-0 bg-transparent border-[.0313rem] border-[#949392] bg-opacity-50 z-50 flex justify-center items-center"
             style={{ boxShadow: "-60px 100px 100px 0px #00000080" }}
-            onClick={() => setShowPostPopup(false)}>
+            onClick={() => setShowPostPopup(false)}
+          >
             <div
               onClick={(e) => e.stopPropagation()}
               className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto "
@@ -270,7 +278,8 @@ const Community = () => {
                 backgroundColor: "#FFFFFF",
                 border: "0.5px solid #949392",
                 boxShadow: "-60px 100px 100px 0px #00000080",
-              }}>
+              }}
+            >
               <SharePostPopup
                 onClose={() => setShowPostPopup(false)}
                 onPost={(community) => setSelectedCommunityBanner(community)}

@@ -61,7 +61,7 @@ const SignUpForm = () => {
         console.log("User Profile:", userProfile);
         if (userProfile?.data) {
           console.log("Profile exists, navigating to community");
-          navigate("/community");
+          navigate("/home");
         } else {
           navigate("/");
         }

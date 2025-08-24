@@ -24,6 +24,8 @@ import JobCard from "./components/admin/job-management/JobCard";
 import AppliedCandidates from "./components/admin/job-management/JobAppliedCandidates";
 import CommunityList from "./components/admin/communities/CommunityList";
 import CommmunityFeed from "./components/admin/communities/community-feed/CommunityFeed";
+import CommunityBar from "./components/community/CommunityBar.jsx";
+// import Community from "./pages/Community";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -182,7 +184,9 @@ const App = () => {
           <Route element={<PrivateRoute />}>
             <Route element={<Layout />}>
               {/* Common protected route */}
+              <Route path="/home" element={<Community />} />
               <Route path="/community" element={<Community />} />
+              <Route path="/community/*" element={<CommmunityFeed />} />
 
               {/* add popup here */}
               <Route path="/sharePostPopup" element={<SharePostPopup />} />
