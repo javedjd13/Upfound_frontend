@@ -6,6 +6,7 @@ import { signout } from "../../redux/slices/authSlice";
 import { setCreateFormData } from "../../redux/slices/handleSlice";
 
 const CreateProfile1Form = () => {
+  console.log("CreateProfile1Form rendered");
   const userType = useSelector((state) => state.auth.userType);
 
   // const newUser = useSelector((state) => state.auth.newUser);
@@ -47,8 +48,7 @@ const CreateProfile1Form = () => {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-y-2 w-full"
-      >
+        className="flex flex-col gap-y-2 w-full">
         {/* Name */}
         <label htmlFor="name">
           <p className="label-text">Name*</p>
@@ -155,8 +155,7 @@ const CreateProfile1Form = () => {
         <div className="flex items-center w-full justify-center mt-8">
           <button
             type="submit"
-            className="cta-btn text-xl flex items-center justify-center px-12 py-2 w-full"
-          >
+            className="cta-btn text-xl flex items-center justify-center px-12 py-2 w-full">
             Next
           </button>
         </div>

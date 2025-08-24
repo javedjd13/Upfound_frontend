@@ -137,6 +137,7 @@ const postsData = {
 };
 
 const Community = () => {
+  console.log("Community rendered");
   // const navigate = useNavigate();
   const [selectedCommunityBanner, setSelectedCommunityBanner] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
@@ -222,8 +223,7 @@ const Community = () => {
         ? "border-orange-100 text-[#F25A29]"
         : "border-transparent text-[#949494]"
     }
-  `}
-                >
+  `}>
                   {tab}
                 </button>
               ))}
@@ -262,8 +262,7 @@ const Community = () => {
           <div
             className="fixed inset-0 bg-transparent border-[.0313rem] border-[#949392] bg-opacity-50 z-50 flex justify-center items-center"
             style={{ boxShadow: "-60px 100px 100px 0px #00000080" }}
-            onClick={() => setShowPostPopup(false)}
-          >
+            onClick={() => setShowPostPopup(false)}>
             <div
               onClick={(e) => e.stopPropagation()}
               className="bg-[#FFFFFF] rounded-2xl shadow-lg  md:max-w-2xl w-[95%] mx-auto "
@@ -271,8 +270,7 @@ const Community = () => {
                 backgroundColor: "#FFFFFF",
                 border: "0.5px solid #949392",
                 boxShadow: "-60px 100px 100px 0px #00000080",
-              }}
-            >
+              }}>
               <SharePostPopup
                 onClose={() => setShowPostPopup(false)}
                 onPost={(community) => setSelectedCommunityBanner(community)}

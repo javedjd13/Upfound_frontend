@@ -1,14 +1,41 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-import jobData from "../../../data/admin-data/jobData.json";
-import { TbShieldCheckFilled } from "react-icons/tb";
+import React, { useEffect, useState } from "react";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 import { FaChevronCircleDown } from "react-icons/fa";
+import { TbShieldCheckFilled } from "react-icons/tb";
+import { NavLink } from "react-router-dom";
+import axios from "axios";
 import companyLogo from "../../../assets/company-logo.jpg";
 
 const JobCard = () => {
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(null);
   const statuses = ["Active", "Pause", "Delete", "Reject"];
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const res = await axios.get(
+          "http://localhost:5030/api/v1/admin/job-management"
+        );
+        setJobs(res.data.data || []);
+      } catch (error) {
+        console.error("Error fetching jobs:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="max-w-full sm:max-w-[997px] mx-auto p-4 text-center">
+        <p className="text-gray-500">Loading jobs...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-full sm:max-w-[997px] mx-auto p-2 sm:p-4 space-y-6">
@@ -23,17 +50,16 @@ const JobCard = () => {
         </button>
       </div>
 
-      {jobData.map((job, index) => (
+      {jobs.map((job, index) => (
         <div
           key={index}
-          className="bg-white rounded-[8px] sm:rounded-[10px] shadow-md p-3 sm:p-6 space-y-4 sm:space-y-6"
-        >
+          className="bg-white rounded-[8px] sm:rounded-[10px] shadow-md p-3 sm:p-6 space-y-4 sm:space-y-6">
           {/* Header Info */}
-          <div className="flex  sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="flex sm:flex-row justify-between items-start sm:items-center gap-4">
             {/* Company Info */}
             <div className="flex items-start sm:items-center gap-3 sm:gap-4">
               <img
-                src={companyLogo}
+                src={job.logo || companyLogo}
                 alt={job.companyName}
                 className="w-12 h-12 sm:w-[69px] sm:h-[69px] rounded-full object-cover"
               />
@@ -58,8 +84,7 @@ const JobCard = () => {
                 onClick={() =>
                   setDropdownOpen(dropdownOpen === index ? null : index)
                 }
-                className="bg-[#009F3E] text-white text-[12px] sm:text-sm px-3 py-1 rounded-md flex items-center gap-1"
-              >
+                className="bg-[#009F3E] text-white text-[12px] sm:text-sm px-3 py-1 rounded-md flex items-center gap-1">
                 {job.status}
                 <FaChevronCircleDown className="w-4 h-4 text-[#31A961]" />
               </button>
@@ -71,10 +96,9 @@ const JobCard = () => {
                       key={i}
                       className="px-2 sm:px-3 py-1 hover:bg-gray-100 cursor-pointer whitespace-nowrap"
                       onClick={() => {
-                        job.status = s;
+                        job.status = s; // ⚠️ local change only
                         setDropdownOpen(null);
-                      }}
-                    >
+                      }}>
                       {s}
                     </div>
                   ))}
@@ -89,7 +113,7 @@ const JobCard = () => {
               Job Description
             </h3>
             <p className="text-[12px] sm:text-[14px] font-medium text-[#727272] leading-[18px] font-urbanist">
-              {job.jobDescription || job.content /* adapt as needed */}
+              {job.jobDescription || "No description provided"}
             </p>
 
             {/* Info List */}
@@ -113,7 +137,7 @@ const JobCard = () => {
                 <strong>Salary:</strong> {job.salary}
               </p>
               <p>
-                <strong>Skills:</strong> {job.skills.join(", ")}
+                <strong>Skills:</strong> {job.skills?.join(", ")}
               </p>
               <p>
                 <strong>Website:</strong>{" "}
@@ -121,8 +145,7 @@ const JobCard = () => {
                   href={`https://${job.website}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0900FF] hover:underline"
-                >
+                  className="text-[#0900FF] hover:underline">
                   {job.website}
                 </a>
               </p>
@@ -130,15 +153,14 @@ const JobCard = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex  sm:flex-row sm:justify-end justify-end gap-2 mt-4">
+          <div className="flex sm:flex-row sm:justify-end justify-end gap-2 mt-4">
             <button className="bg-[#F25A29] flex justify-center text-white w-[23px] h-[11px] sm:w-[120px] sm:h-[36px] rounded-md text-[6px] sm:text-sm font-medium font-urbanist">
               Edit
             </button>
 
             <NavLink
               to="applied-candidates"
-              className="bg-[#F25A29]  text-white w-[55px] h-[11px] sm:w-[120px] sm:h-[36px] rounded-md text-[6px] sm:text-sm font-medium font-urbanist flex items-center justify-center"
-            >
+              className="bg-[#F25A29] text-white w-[55px] h-[11px] sm:w-[120px] sm:h-[36px] rounded-md text-[6px] sm:text-sm font-medium font-urbanist flex items-center justify-center">
               Check Responses
             </NavLink>
           </div>

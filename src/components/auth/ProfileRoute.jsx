@@ -11,6 +11,7 @@ import { setToken } from "../../redux/slices/authSlice";
 import { useEffect } from "react";
 
 function ProfileRoute({ children }) {
+  console.log("i am in ProfileRoute");
   const dispatch = useDispatch();
   const { token, userType } = useSelector((state) => state.auth);
 

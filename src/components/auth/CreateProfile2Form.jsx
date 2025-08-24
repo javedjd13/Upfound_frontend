@@ -25,6 +25,7 @@ const primaryInterestOptions = [
 ];
 
 const CreateProfile2Form = () => {
+  console.log("CreateProfile2Form rendered");
   const navigate = useNavigate();
 
   const userType = useSelector((state) => state.auth.userType);

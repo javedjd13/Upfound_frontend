@@ -11,6 +11,7 @@ import { setNewUser, setUserType } from "../../redux/slices/authSlice";
 import Loader from "../common/Loader";
 
 const SignUpForm = () => {
+  console.log("SignUpForm rendered");
   const userType = useSelector((state) => state.auth.userType);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -59,6 +60,7 @@ const SignUpForm = () => {
         }
         console.log("User Profile:", userProfile);
         if (userProfile?.data) {
+          console.log("Profile exists, navigating to community");
           navigate("/community");
         } else {
           navigate("/");
