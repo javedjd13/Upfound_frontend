@@ -35,7 +35,7 @@ function OpenRoute({ children }) {
       ? recruiterProfile?.data
       : jobseekerProfile?.data || {};
 
-  // handle errors like in ProfileRoute
+  // handle errors
   useEffect(() => {
     if (isErrorRecruiter || isErrorJobseeker) {
       toast.error("Unable to connect. Please login again.", {
@@ -50,9 +50,13 @@ function OpenRoute({ children }) {
     return <Loader />;
   }
 
-  // ✅ Now check properly
+  // ✅ Redirect based on userType
   if (token && profileData) {
-    return <Navigate to={"/community"} />;
+    if (userType === "ADMIN") {
+      return <Navigate to="/admin/dashboard" replace />;
+    } else if (userType === "JOBSEEKER" || userType === "RECRUITER") {
+      return <Navigate to="/home" replace />;
+    }
   }
 
   return children;
