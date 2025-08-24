@@ -289,6 +289,10 @@ const App = () => {
                   element={<CompanyCard />}
                 />
                 <Route
+                  path="/admin/user-management/founders-recruiters/jobs"
+                  element={<JobCard />}
+                />
+                <Route
                   path="/admin/user-management/community-users"
                   element={<CommunityUsersTable />}
                 />

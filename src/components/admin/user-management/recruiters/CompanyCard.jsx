@@ -3,6 +3,7 @@ import companyData from "../../../../data/admin-data/user-management-company.jso
 import profileImage from "../../../../assets/user.jpg";
 import { RiDeleteBinFill } from "react-icons/ri";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
+import { useNavigate } from "react-router-dom";
 
 // Icons
 import X from "../../../../assets/icons/x.svg";
@@ -10,6 +11,7 @@ import facebook from "../../../../assets/icons/facebook.svg";
 import linkedin from "../../../../assets/icons/linkedin.svg";
 
 const CompanyCard = () => {
+  const navigate = useNavigate();
   return (
     <div className="max-w-full sm:max-w-[997px] mx-auto p-2 sm:p-4 space-y-4 sm:space-y-6">
       <div className="flex justify-between items-center flex-wrap gap-2 sm:gap-3">
@@ -125,15 +127,21 @@ const CompanyCard = () => {
 
             {/* Action Buttons */}
             <div className="flex justify-end gap-2 sm:gap-3 mt-2 sm:mt-6">
-              {company.actions.map((label, idx) => (
-                <button
-                  key={idx}
-                  className="flex items-center justify-center text-[6px] sm:text-xs font-medium w-[57px] sm:min-w-[100px] h-[14px] sm:h-[30px] rounded-[7px] sm:rounded-md px-1 sm:px-3 py-1 border bg-[#F25A29] text-white font-urbanist"
-                  style={{ border: "1px solid #F25A29" }}
-                >
-                  {label}
-                </button>
-              ))}
+               {company.actions.map((label, idx) => (
+        <button
+          key={idx}
+          className="flex items-center justify-center text-[6px] sm:text-xs font-medium w-[57px] sm:min-w-[100px] h-[14px] sm:h-[30px] rounded-[7px] sm:rounded-md px-1 sm:px-3 py-1 border bg-[#F25A29] text-white font-urbanist"
+          style={{ border: "1px solid #F25A29" }}
+          onClick={() => {
+            if (label === "Jobs") {
+              navigate("/admin/user-management/founders-recruiters/jobs");
+            }
+            // 👉 if you want to handle other labels, add more conditions here
+          }}
+        >
+          {label}
+        </button>
+      ))}
               <span
                 title="Delete"
                 className="cursor-pointer text-[#727272] hover:text-[#444648]"

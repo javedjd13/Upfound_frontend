@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 import { FaChevronCircleDown } from "react-icons/fa";
 import { TbShieldCheckFilled } from "react-icons/tb";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import axios from "axios";
 import companyLogo from "../../../assets/company-logo.jpg";
 
@@ -11,6 +11,9 @@ const JobCard = () => {
   const [loading, setLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(null);
   const statuses = ["Active", "Pause", "Delete", "Reject"];
+
+  const location = useLocation();
+  const { pathname } = location;
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -39,21 +42,29 @@ const JobCard = () => {
 
   return (
     <div className="max-w-full sm:max-w-[997px] mx-auto p-2 sm:p-4 space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-3">
+      {/* ✅ Dynamic Header */}
+      {pathname === "/admin/user-management/founders-recruiters/jobs" ? (
         <h1 className="text-[20px] sm:text-[28px] lg:text-[32px] font-semibold font-urbanist">
-          Job Management
+          Jobs Posted by Founder
         </h1>
-        <button className="text-[14px] sm:text-[18px] lg:text-[20px] font-semibold text-[#444648] flex items-center gap-1 font-urbanist">
-          Filter
-          <HiAdjustmentsHorizontal className="text-lg sm:text-xl" />
-        </button>
-      </div>
+      ) : pathname === "/admin/job-management" ? (
+        <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-3">
+          <h1 className="text-[20px] sm:text-[28px] lg:text-[32px] font-semibold font-urbanist">
+            Job Management
+          </h1>
+          <button className="text-[14px] sm:text-[18px] lg:text-[20px] font-semibold text-[#444648] flex items-center gap-1 font-urbanist">
+            Filter
+            <HiAdjustmentsHorizontal className="text-lg sm:text-xl" />
+          </button>
+        </div>
+      ) : null}
 
+      {/* Job List */}
       {jobs.map((job, index) => (
         <div
           key={index}
-          className="bg-white rounded-[8px] sm:rounded-[10px] shadow-md p-3 sm:p-6 space-y-4 sm:space-y-6">
+          className="bg-white rounded-[8px] sm:rounded-[10px] shadow-md p-3 sm:p-6 space-y-4 sm:space-y-6"
+        >
           {/* Header Info */}
           <div className="flex sm:flex-row justify-between items-start sm:items-center gap-4">
             {/* Company Info */}
@@ -84,7 +95,8 @@ const JobCard = () => {
                 onClick={() =>
                   setDropdownOpen(dropdownOpen === index ? null : index)
                 }
-                className="bg-[#009F3E] text-white text-[12px] sm:text-sm px-3 py-1 rounded-md flex items-center gap-1">
+                className="bg-[#009F3E] text-white text-[12px] sm:text-sm px-3 py-1 rounded-md flex items-center gap-1"
+              >
                 {job.status}
                 <FaChevronCircleDown className="w-4 h-4 text-[#31A961]" />
               </button>
@@ -96,9 +108,10 @@ const JobCard = () => {
                       key={i}
                       className="px-2 sm:px-3 py-1 hover:bg-gray-100 cursor-pointer whitespace-nowrap"
                       onClick={() => {
-                        job.status = s; // ⚠️ local change only
+                        job.status = s; // local change only
                         setDropdownOpen(null);
-                      }}>
+                      }}
+                    >
                       {s}
                     </div>
                   ))}
@@ -145,7 +158,8 @@ const JobCard = () => {
                   href={`https://${job.website}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0900FF] hover:underline">
+                  className="text-[#0900FF] hover:underline"
+                >
                   {job.website}
                 </a>
               </p>
@@ -160,7 +174,8 @@ const JobCard = () => {
 
             <NavLink
               to="applied-candidates"
-              className="bg-[#F25A29] text-white w-[55px] h-[11px] sm:w-[120px] sm:h-[36px] rounded-md text-[6px] sm:text-sm font-medium font-urbanist flex items-center justify-center">
+              className="bg-[#F25A29] text-white w-[55px] h-[11px] sm:w-[120px] sm:h-[36px] rounded-md text-[6px] sm:text-sm font-medium font-urbanist flex items-center justify-center"
+            >
               Check Responses
             </NavLink>
           </div>
