@@ -21,9 +21,15 @@ const CreateProfile1Form = () => {
   } = useForm();
 
   const onSubmit = (data) => {
-    dispatch(setCreateFormData(data));
+  dispatch(setCreateFormData(data));
+
+  if (userType === "ADMIN") {
+    navigate("/admin/dashboard");
+  } else {
     navigate("/create-profile2");
-  };
+  }
+};
+
 
   return (
     <div className="w-full flex flex-col items-center gap-y-8  border-[0.5px] border-white-200 md:px-14 px-8 py-14 shadow-xl shadow-shadow-shade-100 rounded-[18px]">

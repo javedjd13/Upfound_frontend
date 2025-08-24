@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  token: null,
-  userType: null,
+  token: null,        // 🔑 normal auth token (can also be used for admin)
+  userType: null,     // "JOBSEEKER" | "RECRUITER" | "ADMIN"
   newUser: false,
 };
 
@@ -14,7 +14,7 @@ const authSlice = createSlice({
       state.token = action.payload;
     },
     setUserType(state, action) {
-      state.userType = action.payload;
+      state.userType = action.payload; // ✅ now can be ADMIN too
     },
     setNewUser(state, action) {
       state.newUser = action.payload;
@@ -23,10 +23,9 @@ const authSlice = createSlice({
       state.token = null;
       state.userType = null;
       state.newUser = false;
-      //   state.user = null;
     },
   },
 });
 
-export const { setToken, signout, setUserType , setNewUser } = authSlice.actions;
+export const { setToken, signout, setUserType, setNewUser } = authSlice.actions;
 export default authSlice.reducer;

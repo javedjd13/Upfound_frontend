@@ -14,9 +14,20 @@ import CommunityProfileView from "./pages/profile/CommunityProfileView.jsx";
 import AdminMain from "./pages/admin/Admin";
 import Loader from "./components/common/Loader.jsx";
 import ContactUs from "./components/home/ContactUs";
+import AdminSignupForm from "./components/auth/AdminSignupForm.jsx";
+import AdminDashboard from "./components/admin/home/Dashboard.jsx";
+import JobSeekerCard from "./components/admin/user-management/jobseekers/JobSeekersCard";
+import CompanyCard from "./components/admin/user-management/recruiters/CompanyCard";
+import CommunityUsersTable from "./components/admin/user-management/community-users/CommunityUsersTable";
+import ProfileView from "./components/admin/user-management/community-users/user-profile/ProfileView";
+import JobCard from "./components/admin/job-management/JobCard";
+import AppliedCandidates from "./components/admin/job-management/JobAppliedCandidates";
+import CommunityList from "./components/admin/communities/CommunityList";
+import CommmunityFeed from "./components/admin/communities/community-feed/CommunityFeed";
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
+// const AdminSignUpForm = React.lazy(() => import("./pages/auth/AdminSignUpForm"));
 const VerifyPhone = React.lazy(() => import("./pages/auth/VerifyPhone"));
 const CreateProfile1 = React.lazy(() => import("./pages/auth/CreateProfile1"));
 const CreateProfile2 = React.lazy(() => import("./pages/auth/CreateProfile2"));
@@ -139,6 +150,14 @@ const App = () => {
               </OpenRoute>
             }
           />
+          <Route
+            path="/admin-signup"
+            element={
+              <OpenRoute>
+                <AdminSignupForm />
+              </OpenRoute>
+            }
+          />
 
           <Route
             path="/verify-phone"
@@ -156,23 +175,15 @@ const App = () => {
               </ProfileRoute>
             }
           />
-          <Route
-            path="/admin/*"
-            element={
-              // <Suspense fallback={<Loader />}>
-              <AdminMain />
-              // </Suspense>
-            }
-          />
 
           <Route path="/create-profile2" element={<CreateProfile2 />} />
 
           {/* ------------------ Protected Routes ------------------ */}
-
           <Route element={<PrivateRoute />}>
             <Route element={<Layout />}>
               {/* Common protected route */}
               <Route path="/community" element={<Community />} />
+
               {/* add popup here */}
               <Route path="/sharePostPopup" element={<SharePostPopup />} />
               <Route
@@ -262,6 +273,38 @@ const App = () => {
                     element={<CandidateDatabase />}
                   />
                 </Route>
+              </>
+              <>
+                <Route path="admin/dashboard" element={<AdminDashboard />} />
+                <Route
+                  path="/admin/user-management/job-seekers"
+                  element={<JobSeekerCard />}
+                />
+                <Route
+                  path="/admin/user-management/founders-recruiters"
+                  element={<CompanyCard />}
+                />
+                <Route
+                  path="/admin/user-management/community-users"
+                  element={<CommunityUsersTable />}
+                />
+                <Route
+                  path="/admin/user-management/community-users/user-profile"
+                  element={<ProfileView />}
+                />
+                <Route path="/admin/job-management" element={<JobCard />} />
+                <Route
+                  path="/admin/job-management/applied-candidates"
+                  element={<AppliedCandidates />}
+                />
+                <Route
+                  path="/admin/community-moderation"
+                  element={<CommunityList />}
+                />
+                <Route
+                  path="/admin/community-moderation/company-profile"
+                  element={<CommmunityFeed />}
+                />
               </>
               {/* )} */}
             </Route>

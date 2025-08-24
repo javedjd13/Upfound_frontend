@@ -57,7 +57,11 @@ const Sidebar = () => {
   };
 
   const sidebarData =
-    userType === "JOBSEEKER" ? [...jobseekerSidebarData] : recruiterSidebarData;
+    userType === "JOBSEEKER"
+      ? [...jobseekerSidebarData] // ✅ Jobseeker data
+      : userType === "RECRUITER"
+      ? [...recruiterSidebarData] // ✅ Recruiter data
+      : [...adminSidebarData]; // ✅ Admin data
 
   if (userType === "JOBSEEKER") {
     const communityItem = sidebarData.find(
@@ -79,8 +83,7 @@ const Sidebar = () => {
         initial={{ width: 65 }}
         animate={{ width: isOpen ? 265 : 65 }}
         transition={{ duration: 0.5, type: "tween" }}
-        className="h-full shadow-lg border-1 border-lightgray-icon   z-[1100] bg-white-100 text-lg relative"
-      >
+        className="h-full shadow-lg border-1 border-lightgray-icon   z-[1100] bg-white-100 text-lg relative">
         {/* Sidebar content area with scroll */}
         <div className="flex flex-col gap-y-3 pt-20 px-2 w-full h-full overflow-y-auto">
           {sidebarData.map((item, idx) => {
@@ -104,8 +107,7 @@ const Sidebar = () => {
                     item.dropdown.length !== 0 &&
                     isOpen &&
                     toggleDropDown(item.title.toLowerCase())
-                  }
-                >
+                  }>
                   <NavLink
                     to={item.path}
                     onClick={() => {
@@ -120,16 +122,14 @@ const Sidebar = () => {
                           ? "text-[#F25A29]"
                           : "text-[#000000]"
                       }`
-                    }
-                  >
+                    }>
                     <IconComponent className="text-[26px]" />
                     {isOpen && (
                       <motion.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1, transition: { delay: 0.2 } }}
                         exit={{ opacity: 0 }}
-                        className="text-lg"
-                      >
+                        className="text-lg">
                         {item.title}
                       </motion.span>
                     )}
@@ -145,8 +145,7 @@ const Sidebar = () => {
                         openDropdown === item.title.toLowerCase()
                           ? "rotate-180"
                           : "rotate-0"
-                      }`}
-                    >
+                      }`}>
                       <RiArrowDropDownLine />
                     </motion.span>
                   )}
@@ -166,13 +165,20 @@ const Sidebar = () => {
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="pl-10 pr-2 flex flex-col gap-y-1 bg-white-100"
-                      >
+                        className="pl-10 pr-2 flex flex-col gap-y-1 bg-white-100">
                         {item.dropdown.map((sub, idx) => (
                           <NavLink
                             key={idx}
                             to={sub.path}
-                            className="py-1 px-2 my-1 text-base rounded-[7px] bg-white-100 cursor-pointer"
+                            initial={{ opacity: 0 }}
+                            animate={{
+                              opacity: 1,
+                              transition: { delay: idx * 0.1 },
+                            }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.1 }}
+                            className="py-1 px-2  my-1 text-base rounded-[7px] bg-white-100  cursor-pointer "
+                            // onClick={() => console.log(`Clicked ${sub.path}`)}
                           >
                             {sub.title}
                           </NavLink>
@@ -188,8 +194,7 @@ const Sidebar = () => {
         {/* Sidebar toggle button → now always visible */}
         <button
           onClick={handleSidebarOpen}
-          className="absolute top-5 -right-5 z-[1200] rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center bg-white-100"
-        >
+          className="absolute top-5 -right-5 z-[1200] rounded-full shadow-md border border-lightgray-100 p-2 w-10 h-10 flex justify-center items-center bg-white-100">
           <img
             src={menu}
             alt="menu-icon"

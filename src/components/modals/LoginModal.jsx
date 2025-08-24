@@ -7,11 +7,19 @@ const LoginModal = ({ setShowLoginModal }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleUserType = (userType) => {
-    dispatch(setUserType(userType));
-    setShowLoginModal(false);
+ const handleUserType = (userType) => {
+  dispatch(setUserType(userType));
+  setShowLoginModal(false);
+
+  if (userType === "ADMIN") {
+    // 👉 For admin, send to /admin-login (or /admin) instead of signup
+    navigate("/admin-signup");
+  } else {
+    // 👉 Jobseeker / Recruiter go to signup page
     navigate("/signup");
-  };
+  }
+};
+
 
   return (
     <motion.div
@@ -44,6 +52,11 @@ const LoginModal = ({ setShowLoginModal }) => {
             onClick={() => handleUserType("RECRUITER")}
             className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold">
             Recruiter
+          </button>
+          <button
+            onClick={() => handleUserType("ADMIN")}
+            className="cta-btn py-3 px-8 flex justify-center items-center text-xl font-semibold">
+            Admin
           </button>
         </div>
       </motion.div>

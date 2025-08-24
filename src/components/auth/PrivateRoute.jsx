@@ -1,6 +1,5 @@
 import { useSelector } from "react-redux";
 import { Navigate, Outlet } from "react-router-dom";
-// import {toast} from "react-hot-toast"
 import { useGetRecruiterProfileQuery } from "../../redux/apis/profileApi";
 import { useGetJobseekerProfileQuery } from "../../redux/apis/profileApi";
 import { useGetAdminProfileQuery } from "../../redux/apis/profileApi";
@@ -21,7 +20,7 @@ const PrivateRoute = () => {
       skip: userType !== "JOBSEEKER",
     });
 
-  const { data: AdminProfile, isLoading: adminLoading } =
+  const { data: adminProfile, isLoading: adminLoading } =
     useGetAdminProfileQuery(undefined, {
       skip: userType !== "ADMIN",
     });
@@ -32,7 +31,7 @@ const PrivateRoute = () => {
       : userType === "JOBSEEKER"
       ? jobseekerProfile?.data
       : userType === "ADMIN"
-      ? AdminProfile?.data
+      ? adminProfile?.data
       : null;
 
   const isLoading = recruiterLoading || jobseekerLoading || adminLoading;
@@ -40,7 +39,9 @@ const PrivateRoute = () => {
   if (isLoading) {
     return <Loader />;
   }
-  console.log("Profile Data in PrivateRoute:", profileData);
+  if (token && userType === "ADMIN") {
+    return <Outlet />;
+  }
   // If token is present, allow access
   if (token && profileData?.email) {
     return <Outlet />;
@@ -50,7 +51,7 @@ const PrivateRoute = () => {
     return <Navigate to="/create-profile1" />;
   }
 
-  // If not authenticated, redirect to signup
+  // ✅ Case 3: No token → redirect to signup
   return <Navigate to="/" />;
 };
 

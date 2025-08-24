@@ -31,7 +31,7 @@ const Layout = () => {
     if (sidebarOpen) return isJobPage ? 310 : 300;
     if (isCommunityPage || isProfilePage) return 140;
     if (startupId) return 170;
-    return 240;
+    return 100;
   }, [sidebarOpen, isJobPage, isCommunityPage, isProfilePage, startupId]);
   // 👉 Calculate content width based on sidebar
   const outletWidthClass = `max-w-[calc(100vw-${sidebarWidth}px)]`;
@@ -46,7 +46,7 @@ const Layout = () => {
       <Navbar setShowSignoutModal={setShowSignoutModal} />
       <Sidebar />
 
-      <div className="flex flex-row mt-14 bg-offwhite-bg ">
+      <div className="flex flex-row mt-25 sm:mt-14 bg-offwhite-bg gap-x-2 sm:gap-x-4">
         {/* Sidebar only visible on sm+ screens */}
         <motion.div
           initial={false}
