@@ -33,7 +33,7 @@ const CompanyOverview = () => {
       {/* ------ company details ----- */}
 
       <div className="w-[60%] flex flex-col gap-y-6 ">
-        <p className="text-sm leading-[22px] text-justify font-normal text-lightgray-text">
+        <p className="text-sm leading-[22px] text-justify font-normal text-[#4C4C4C]">
           {companySummary}
         </p>
 
@@ -42,7 +42,7 @@ const CompanyOverview = () => {
         {/* ------- open roles ----- */}
 
         <div className="flex flex-col gap-y-3 w-full">
-          <h2 className="text-base font-medium">Open Roles</h2>
+          <h2 className="text-[16px] font-medium">Open Roles</h2>
 
           {/* ---- all listing roles ---- */}
           {jobIds?.length > 0 ? (
@@ -92,7 +92,7 @@ const CompanyOverview = () => {
           <div className="flex gap-x-1 items-center">
             <span className="font-semibold ">Funding Details:</span>
             <span className="text-[12px] text-lightgray-text-3">
-              {fundingDetails ? fundingDetails : " -"}
+              {fundingDetails ? fundingDetails : " NA"}
             </span>
           </div>
         </div>

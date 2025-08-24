@@ -46,7 +46,7 @@ const Layout = () => {
       <Navbar setShowSignoutModal={setShowSignoutModal} />
       <Sidebar />
 
-      <div className="flex flex-row mt-14 bg-offwhite-bg gap-x-2 sm:gap-x-4">
+      <div className="flex flex-row mt-14 bg-offwhite-bg ">
         {/* Sidebar only visible on sm+ screens */}
         <motion.div
           initial={false}
@@ -65,7 +65,7 @@ const Layout = () => {
 
         {/* Main Content */}
         <div
-          className={`w-full overflow-x-hidden bg-offwhite-bg px-4 max-xs:mb-16.5 sm:px-6 md:px-8 ${
+          className={`w-full overflow-x-hidden bg-offwhite-bg  ${
             isJobPage || isStartupPage || isRecruiterHeaderPage ? "pr-0" : ""
           } sm:ml-[${sidebarWidth}px]`}>
           <Outlet />
