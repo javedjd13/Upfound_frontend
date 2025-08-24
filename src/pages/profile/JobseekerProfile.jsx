@@ -24,6 +24,7 @@ const JobseekerProfile = () => {
   const [activeTab, setActiveTab] = useState("Overview");
   const [readonlyFields, setReadonlyFields] = useState([]);
   const [projectLinks, setProjectLinks] = useState([""]);
+  const [imgError, setImgError] = useState(false);
 
   const [addJobseekerProjectLinks, { isLoading: isSubmittingLinks }] =
     useAddJobseekerProjectLinksMutation();
@@ -145,6 +146,7 @@ const JobseekerProfile = () => {
   const [uploadJobseekerProfilePicture] =
     useUploadJobseekerProfilePictureMutation();
   const [previewUrl, setPreviewUrl] = useState(userData.profileImage);
+  console.log(previewUrl);
 
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
@@ -174,16 +176,17 @@ const JobseekerProfile = () => {
             {/* ---- profile pic ---- */}
             <div className="flex flex-col gap-y-2">
               <div className="relative w-[175px] h-[175px] rounded-full overflow-hidden group flex items-center justify-center bg-gray-100">
-  {previewUrl ? (
-    <img
-      src={previewUrl}
-      alt={userData?.name || "User Avatar"}
-      className="w-full h-full object-cover rounded-full"
-    />
-  ) : (
-    <FaUserCircle className="text-gray-400 w-full h-full" /> // ✅ fallback icon
-  )}
-</div>
+                {previewUrl && !imgError ? (
+                  <img
+                    src={previewUrl}
+                    alt={userData?.name || "User Avatar"}
+                    className="w-full h-full object-cover rounded-full"
+                    onError={() => setImgError(true)} // 👈 fallback if image fails
+                  />
+                ) : (
+                  <FaUserCircle className="text-gray-400 w-full h-full" />
+                )}
+              </div>
               <div className="flex justify-center gap-x-4 items-center text-lightgray-text text-base">
                 <label className="flex items-center gap-x-1 cursor-pointer">
                   Edit <MdEdit />
