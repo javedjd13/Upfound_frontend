@@ -11,6 +11,7 @@ const CommunityPostCard = ({ post }) => {
 
   const toggleComments = () => setShowComments((prev) => !prev);
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  console.log(post)
 
   return (
     <div className="bg-white border border-[#DCDCDC] rounded-[10px] px-4 sm:px-6 py-4 sm:py-5 mb-6 w-full max-w-[737px] shadow-sm">
