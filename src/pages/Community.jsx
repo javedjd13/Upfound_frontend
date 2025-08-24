@@ -183,7 +183,7 @@ const Community = () => {
 
   return (
     // <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6 md:px-4 max-lg:mt-12.5 ">
-    <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6  max-lg:mt-12.5 items-start">
+    <div className="w-full flex flex-col lg:flex-row lg:gap-x-12 gap-y-6 overflow-x-hidden py-6  max-lg:mt-12.5 items-start justify-center">
       {/* ------ main community part ----- */}
       {/* profile view part */}
       {selectedUser && <ProfileView user={selectedUser} />}
