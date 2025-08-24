@@ -152,40 +152,41 @@ const Sidebar = () => {
                 </div>
 
                 {/* Dropdown links */}
-                <AnimatePresence mode="wait" initial={false}>
-                  {item.dropdown.length !== 0 &&
-                    isOpen &&
-                    openDropdown === item.title.toLowerCase() && (
-                      <motion.div
-                        key={item.title}
-                        ref={(el) =>
-                          (dropdownRefs.current[item.title.toLowerCase()] = el)
-                        }
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="pl-10 pr-2 flex flex-col gap-y-1 bg-white-100">
-                        {item.dropdown.map((sub, idx) => (
-                          <NavLink
-                            key={idx}
-                            to={sub.path}
-                            initial={{ opacity: 0 }}
-                            animate={{
-                              opacity: 1,
-                              transition: { delay: idx * 0.1 },
-                            }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.1 }}
-                            className="py-1 px-2  my-1 text-base rounded-[7px] bg-white-100  cursor-pointer "
-                            // onClick={() => console.log(`Clicked ${sub.path}`)}
-                          >
-                            {sub.title}
-                          </NavLink>
-                        ))}
-                      </motion.div>
-                    )}
-                </AnimatePresence>
+                {/* Dropdown links */}
+<AnimatePresence mode="wait" initial={false}>
+  {item.dropdown.length !== 0 &&
+    isOpen &&
+    openDropdown === item.title.toLowerCase() && (
+      <motion.div
+        key={item.title}
+        ref={(el) =>
+          (dropdownRefs.current[item.title.toLowerCase()] = el)
+        }
+        initial={{ height: 0, opacity: 0 }}
+        animate={{ height: "auto", opacity: 1 }}
+        exit={{ height: 0, opacity: 0 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="pl-10 pr-2 flex flex-col gap-y-1 bg-white-100"
+      >
+        {item.dropdown.map((sub, idx) => (
+          <NavLink
+            key={idx}
+            to={sub.path}
+            className={({ isActive }) =>
+              `py-1 px-2 my-1 text-base rounded-[7px] cursor-pointer transition-all duration-200 ${
+                isActive
+                  ? "bg-hover-pink-100 text-[#F25A29] font-medium"
+                  : "text-[#000000] hover:bg-hover-pink-100"
+              }`
+            }
+          >
+            {sub.title}
+          </NavLink>
+        ))}
+      </motion.div>
+    )}
+</AnimatePresence>
+
               </div>
             );
           })}
