@@ -4,13 +4,14 @@ import Frame25 from "../src/assets/icons/Frame25.svg"; // Ensure you have an app
 
 const NotFound = () => {
   return (
-    <div className="flex items-center justify-center h-screen bg-gray-100">
+    <div className="flex items-center justify-center h-screen bg-gradient-to-b from-gray-300 to-gray-50">
       <div className="text-center">
         {/* Your custom SVG */}
         <img
           src={Frame25}
           alt="404 Illustration"
-          className="mx-auto h-64 w-auto"
+          className="mx-auto h-64 w-64 object-contain select-none"
+          draggable="false"
         />
 
         <h1 className="mt-6 text-4xl font-bold text-gray-800">404</h1>
