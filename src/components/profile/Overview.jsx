@@ -35,7 +35,7 @@ const Overview = ({ setActiveTab }) => {
     jobType,
     userEducation,
   } = data || {};
-  console.log("status :", status);
+  console.log("status :", data);
 
   const education = userEducation?.[0]?.education?.[0] || {};
   const {
