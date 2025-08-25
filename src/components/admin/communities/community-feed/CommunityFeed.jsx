@@ -3,12 +3,93 @@ import data from "../../../../data/admin-data/communityFeed.json";
 import { FaUsers } from "react-icons/fa";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import companyLogo from "../../../../assets/company-logo.jpg";
-import CommunityPostCard from "./CommunityPostCard";
+import SinglePost from "../../../community/SinglePost";
 import WeeklyUpdates from "../WeeklyUpdates";
+import { useNavigate } from "react-router";
+
+// mock posts data
+import user from "../../../../assets/userIcon2.jpg";
+import userLogo from "../../../../assets/user_logo.jpg";
+import logoFall from "../../../../assets/profile.png";
+import postImg from "../../../../assets/post-img.png";
+
+const postsData = {
+  Popular: [
+    {
+      id: 1,
+      title: "Popular Post 1",
+      name: "Dhruva M",
+      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
+      desc: `"Exciting Opportunity for a Frontend Developer!
+
+       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!"`,
+      likes: 240,
+      comments: 150,
+      tag: `#jobopening #frontenddeveloper"`,
+      user: user,
+      post_img: postImg,
+      share: 6,
+    },
+    {
+      id: 2,
+      title: "Popular Post 2",
+      name: "Anonymous User",
+      desc: `"Exciting Opportunity for a Frontend Developer!..."`,
+      likes: 180,
+      comments: 90,
+      tag: `#jobopening #frontenddeveloper"`,
+      user: logoFall,
+      post_img: postImg,
+      share: 6,
+    },
+    {
+      id: 3,
+      title: "Popular Post 3",
+      name: "Joseph",
+      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
+      desc: `"Exciting Opportunity for a Frontend Developer!..."`,
+      likes: 180,
+      comments: 90,
+      tag: `#jobopening #frontenddeveloper"`,
+      user: userLogo,
+      post_img: postImg,
+      share: 6,
+    },
+  ],
+  New: [
+    {
+      id: 6,
+      title: "New Post 1",
+      name: "John Doe",
+      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
+      desc: `"Exciting Opportunity for a Frontend Developer!..."`,
+      likes: 120,
+      comments: 60,
+      tag: `#jobopening #frontenddeveloper"`,
+      user: user,
+      post_img: postImg,
+      share: 6,
+    },
+    {
+      id: 7,
+      title: "New Post 2",
+      name: "Joseph",
+      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
+      desc: `"Exciting Opportunity for a Frontend Developer!..."`,
+      likes: 90,
+      comments: 40,
+      tag: `#jobopening #frontenddeveloper"`,
+      user: userLogo,
+      post_img: postImg,
+      share: 6,
+    },
+  ],
+};
 
 const CommunityFeed = () => {
-  const { company, posts } = data;
+  const { company } = data;
   const [tab, setTab] = useState("popular");
+  const navigate = useNavigate();
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6 lg:gap-8">
@@ -35,15 +116,14 @@ const CommunityFeed = () => {
             <hr className="mt-4 border border-t-[0.5px] sm:border-t-[1px] border-[#787878] border-opacity-50" />
 
             {/* Company Stats */}
-            <div className="flex  sm:flex-row justify-center gap-2 sm:gap-8 mt-6 text-[12px] sm:text-[16px] text-[#949392] font-urbanist font-semibold text-center">
+            <div className="flex sm:flex-row justify-center gap-2 sm:gap-8 mt-6 text-[12px] sm:text-[16px] text-[#949392] font-urbanist font-semibold text-center">
               <span className="flex items-center gap-1 justify-center">
                 <FaUsers className="text-[#949494]" />
                 Members - {company.members}
               </span>{" "}
               |
               <span className="flex items-center gap-1 justify-center">
-                <span className="text-[#2FCB00]">●</span> Active -{" "}
-                {company.active}
+                <span className="text-[#2FCB00]">●</span> Active - {company.active}
               </span>{" "}
               |
               <span className="flex items-center gap-1 justify-center">
@@ -86,8 +166,14 @@ const CommunityFeed = () => {
 
           {/* Posts Feed */}
           <div className="w-full space-y-4">
-            {posts.map((post) => (
-              <CommunityPostCard key={post.id} post={post} />
+            {(tab === "popular" ? postsData.Popular : postsData.New).map((post) => (
+              <SinglePost
+                data={post}
+                key={post.id}
+                onProfileClick={() =>
+                  navigate(`/community/view-profile/${post.id}`)
+                }
+              />
             ))}
           </div>
         </div>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { HiAdjustmentsHorizontal } from "react-icons/hi2";
 import { FaChevronCircleDown } from "react-icons/fa";
 import { TbShieldCheckFilled } from "react-icons/tb";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import axios from "axios";
 import companyLogo from "../../../assets/company-logo.jpg";
 
@@ -11,6 +11,9 @@ const JobCard = () => {
   const [loading, setLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(null);
   const statuses = ["ACTIVE", "PAUSED", "DELETED", "REJECTED", "REVIEW"];
+
+  const location = useLocation();
+  const { pathname } = location;
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -77,17 +80,24 @@ const JobCard = () => {
 
   return (
     <div className="max-w-full sm:max-w-[997px] mx-auto p-2 sm:p-4 space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-3">
+      {/* ✅ Dynamic Header */}
+      {pathname === "/admin/user-management/founders-recruiters/jobs" ? (
         <h1 className="text-[20px] sm:text-[28px] lg:text-[32px] font-semibold font-urbanist">
-          Job Management
+          Jobs Posted by Founder
         </h1>
-        <button className="text-[14px] sm:text-[18px] lg:text-[20px] font-semibold text-[#444648] flex items-center gap-1 font-urbanist">
-          Filter
-          <HiAdjustmentsHorizontal className="text-lg sm:text-xl" />
-        </button>
-      </div>
+      ) : pathname === "/admin/job-management" ? (
+        <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-3">
+          <h1 className="text-[20px] sm:text-[28px] lg:text-[32px] font-semibold font-urbanist">
+            Job Management
+          </h1>
+          <button className="text-[14px] sm:text-[18px] lg:text-[20px] font-semibold text-[#444648] flex items-center gap-1 font-urbanist">
+            Filter
+            <HiAdjustmentsHorizontal className="text-lg sm:text-xl" />
+          </button>
+        </div>
+      ) : null}
 
+      {/* Job List */}
       {jobs.map((job, index) => (
         <div
           key={index}

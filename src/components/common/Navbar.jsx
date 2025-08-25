@@ -7,6 +7,7 @@ import notificationMob from "../../assets/bellMob.svg";
 import notification from "../../assets/icons/notification.svg";
 import profile from "../../assets/profile.png";
 import { RiArrowDropDownLine } from "react-icons/ri";
+import { FaUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router";
 import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 import { AnimatePresence } from "framer-motion";
@@ -19,6 +20,7 @@ import {
 import { motion } from "motion/react";
 
 const Navbar = ({ setShowSignoutModal }) => {
+  const [imgError, setImgError] = useState(false);
 
   const userType = useSelector((state) => state.auth.userType);
   const navigate = useNavigate();
@@ -67,19 +69,32 @@ const Navbar = ({ setShowSignoutModal }) => {
           <img src={messageIcon} alt="message-icon" />
           <img src={notification} alt="notification-icon" />
           <div ref={myRef} className="relative flex items-center gap-x-2">
-            <img
-              onClick={() =>
-                userType === "RECRUITER"
-                  ? navigate("/dashboard/your-profile")
-                  : navigate("/profile")
-              }
-              src={profileData?.profilePicture || profile}
-              className="w-8 h-8 rounded-full bg-white-100 object-cover border cursor-pointer"
-              alt="profile"
-            />
+            {!imgError && profileData?.profilePicture ? (
+              <img
+                onClick={() =>
+                  userType === "RECRUITER"
+                    ? navigate("/dashboard/your-profile")
+                    : navigate("/profile")
+                }
+                src={profileData?.profilePicture || profile}
+                className="w-8 h-8 rounded-full bg-white-100 object-cover border cursor-pointer"
+                alt="profile"
+                onError={() => setImgError(true)} // 👈 fallback if image fails
+              />
+            ) : (
+              <FaUserCircle
+                onClick={() =>
+                  userType === "RECRUITER"
+                    ? navigate("/dashboard/your-profile")
+                    : navigate("/profile")
+                }
+                className="w-8 h-8 text-gray-400 cursor-pointer"
+              />
+            )}
             <span
               onClick={() => setOpenDropdown((prev) => !prev)}
-              className="text-3xl cursor-pointer">
+              className="text-3xl cursor-pointer"
+            >
               <RiArrowDropDownLine />
             </span>
 
@@ -91,19 +106,22 @@ const Navbar = ({ setShowSignoutModal }) => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25 }}
-                  className="absolute top-[60px] right-0 bg-white text-black rounded-md shadow-lg z-50 w-[180px] py-2">
+                  className="absolute top-[60px] right-0 bg-white text-black rounded-md shadow-lg z-50 w-[180px] py-2"
+                >
                   <Link
                     to={
                       userType === "JOBSEEKER"
                         ? "/profile"
                         : "/dashboard/your-profile"
                     }
-                    className="block px-4 py-2 hover:bg-gray-100">
+                    className="block px-4 py-2 hover:bg-gray-100"
+                  >
                     My Profile
                   </Link>
                   <span
                     onClick={() => setShowSignoutModal(true)}
-                    className="block px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                    className="block px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  >
                     Sign Out
                   </span>
                 </motion.div>
@@ -124,7 +142,6 @@ const Navbar = ({ setShowSignoutModal }) => {
             <span className="md:text-white-100 text-[#1B1B1B] text-2xl font-semibold">
               Community
             </span>
-
           </div>
           <img
             onClick={() =>
@@ -152,10 +169,26 @@ const Navbar = ({ setShowSignoutModal }) => {
           </div>
 
           <div className="flex items-center gap-x-3 ml-2">
-            <img src={notification} alt="notification" className="w-5 h-5 max-sm:hidden " />
-            <img src={messageIcon} alt="message" className="w-5 h-5 max-sm:hidden"  />
-            <img src={notificationMob} alt="notification" className="w-5 h-5 md:hidden " />
-            <img src={messageIconMob} alt="message" className="w-5 h-5 md:hidden"  />
+            <img
+              src={notification}
+              alt="notification"
+              className="w-5 h-5 max-sm:hidden "
+            />
+            <img
+              src={messageIcon}
+              alt="message"
+              className="w-5 h-5 max-sm:hidden"
+            />
+            <img
+              src={notificationMob}
+              alt="notification"
+              className="w-5 h-5 md:hidden "
+            />
+            <img
+              src={messageIconMob}
+              alt="message"
+              className="w-5 h-5 md:hidden"
+            />
           </div>
         </div>
       </div>

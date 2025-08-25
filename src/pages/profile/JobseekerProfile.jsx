@@ -15,6 +15,7 @@ import {
 import { toast } from "react-hot-toast";
 import Loader from "../../components/common/Loader";
 import { useNavigate } from "react-router";
+import { FaUserCircle } from "react-icons/fa";
 
 const JobseekerProfile = () => {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ const JobseekerProfile = () => {
   const [activeTab, setActiveTab] = useState("Overview");
   const [readonlyFields, setReadonlyFields] = useState([]);
   const [projectLinks, setProjectLinks] = useState([""]);
+  const [imgError, setImgError] = useState(false);
 
   const [addJobseekerProjectLinks, { isLoading: isSubmittingLinks }] =
     useAddJobseekerProjectLinksMutation();
@@ -144,6 +146,7 @@ const JobseekerProfile = () => {
   const [uploadJobseekerProfilePicture] =
     useUploadJobseekerProfilePictureMutation();
   const [previewUrl, setPreviewUrl] = useState(userData.profileImage);
+  console.log(previewUrl);
 
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
@@ -172,12 +175,17 @@ const JobseekerProfile = () => {
           <div className="rounded-[20px] bg-white-100 shadow-lg shadow-lightgray-200 flex flex-col sm:flex-row gap-6 items-center px-6 py-4 w-full lg:w-2/3 border border-lightgray-200">
             {/* ---- profile pic ---- */}
             <div className="flex flex-col gap-y-2">
-              <div className="relative w-[175px] h-[175px] rounded-full overflow-hidden group">
-                <img
-                  src={previewUrl}
-                  alt={userData.name}
-                  className="w-full h-full object-cover rounded-full"
-                />
+              <div className="relative w-[175px] h-[175px] rounded-full overflow-hidden group flex items-center justify-center bg-gray-100">
+                {previewUrl && !imgError ? (
+                  <img
+                    src={previewUrl}
+                    alt={userData?.name || "User Avatar"}
+                    className="w-full h-full object-cover rounded-full"
+                    onError={() => setImgError(true)} // 👈 fallback if image fails
+                  />
+                ) : (
+                  <FaUserCircle className="text-gray-400 w-full h-full" />
+                )}
               </div>
               <div className="flex justify-center gap-x-4 items-center text-lightgray-text text-base">
                 <label className="flex items-center gap-x-1 cursor-pointer">
