@@ -26,6 +26,7 @@ import CommunityList from "./components/admin/communities/CommunityList";
 import CommmunityFeed from "./components/admin/communities/community-feed/CommunityFeed";
 import CommunityBar from "./components/community/CommunityBar.jsx";
 // import Community from "./pages/Community";
+import NotFound from "./NotFound.jsx"; // 👈 your custom 404 component
 
 // ✅ Lazy load everything else
 const SignUp = React.lazy(() => import("./pages/auth/SignUp"));
@@ -317,6 +318,7 @@ const App = () => {
               {/* )} */}
             </Route>
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </div>
