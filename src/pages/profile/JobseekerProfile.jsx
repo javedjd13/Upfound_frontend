@@ -146,7 +146,7 @@ const JobseekerProfile = () => {
   const [uploadJobseekerProfilePicture] =
     useUploadJobseekerProfilePictureMutation();
   const [previewUrl, setPreviewUrl] = useState(userData.profileImage);
-  console.log(previewUrl);
+  console.log(userData);
 
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
