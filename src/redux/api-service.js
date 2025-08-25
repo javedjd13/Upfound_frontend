@@ -6,6 +6,13 @@ const baseQuery = fetchBaseQuery({
   credentials: "include",
   prepareHeaders: (headers, { getState }) => {
     const token = getState().auth.token;
+    const userType = getState().auth.userType;
+    console.log(
+      "userType from api-service:",
+      userType,
+      token,
+      localStorage.getItem("persist:root")
+    );
 
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
