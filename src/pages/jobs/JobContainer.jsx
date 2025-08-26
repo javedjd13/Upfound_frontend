@@ -309,22 +309,19 @@ const JobContainer = () => {
                 startupStageOptions
               )}
 
-              <MultiSelectDropdown
-                label="Location"
-                options={cityResponse}
-                value={cityResponse.filter((opt) =>
-                  filters.location.includes(opt.value)
-                )}
-                onChange={(selected) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    location: selected.map((opt) => opt.value),
-                  }))
-                }
-                onApply={(selected) =>
-                  console.log("Selected Locations:", selected)
-                }
-              />
+<MultiSelectDropdown
+  label="Location"
+  options={cityResponse} // [{label:"Mumbai", value:"Mumbai"}, ...]
+  value={filters.location} // ["Mumbai", "Delhi"]
+  onChange={(selected) =>
+    setFilters((prev) => ({
+      ...prev,
+      location: selected, // ✅ already array of strings
+    }))
+  }
+/>
+
+
             </>
           )}
         </div>
