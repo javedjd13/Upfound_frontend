@@ -1,13 +1,10 @@
-import { useMessages } from ".../hooks/useMessages";
+import { useQuery } from "convex/react";
+import { api } from "../../convex/_generated/api";
 
-const { messages } = useMessages("chat_id_here");
-
-return (
-    <div>
-        {messages?.map((msg) => (
-            <p key={msg._id}>
-                <b>{msg.senderId}:</b> {msg.text}
-            </p>
-        ))}
-    </div>
-);
+export const useMessages = (chatId) => {
+  const messages = useQuery(
+    api.messages.getMessages,
+    chatId ? { chatId } : "skip"
+  );
+  return { messages };
+};

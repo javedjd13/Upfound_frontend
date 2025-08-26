@@ -5,20 +5,19 @@ import { toast } from "react-hot-toast";
 import { useLoginWithGoogleMutation } from "../redux/apis/authApi";
 import { useDispatch } from "react-redux";
 import { setToken, setUserType } from "../redux/slices/authSlice";
+import { api } from "../../convex/_generated/api";
+import { useMutation } from "convex/react";
 
 export const useGoogleLogin = () => {
   const [loginWithGoogleApi] = useLoginWithGoogleMutation();
   const dispatch = useDispatch();
+  const syncUser = useMutation(api.chats.createUser);
 
   const loginWithGoogle = async (userType, onSuccess) => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       console.log("Google login result:", result);
-
       const user = result.user;
-
-      // console.log("user in google login: " , user);
-
       const allowedRoles = ["JOBSEEKER", "RECRUITER", "ADMIN"];
       const typeToSend = allowedRoles.includes(userType?.toUpperCase())
         ? userType.toUpperCase()
@@ -30,11 +29,19 @@ export const useGoogleLogin = () => {
         token: user.accessToken,
         role: typeToSend,
       }).unwrap();
+
+      await syncUser({
+        userId: response.data.syncUser.userId,
+        name: response.data.syncUser.name,
+        email: response.data.syncUser.email,
+        avatar: response.data.syncUser.avatar,
+        isVerified: response.data.syncUser.isVerified,
+      });
+
       console.log("Response from loginWithGoogleApi: ", response);
 
       dispatch(setToken(response.data.accessToken));
       dispatch(setUserType(response.data.role));
-
 
       toast.success("Logged in successfully!");
       if (onSuccess) {

@@ -1,12 +1,17 @@
-import { useSendMessage } from ".../hooks/useSendMessage";
+import { useMutation } from "convex/react";
+import { api } from "../../convex/_generated/api";
 
-const { sendMessage } = useSendMessage();
+export const useSendMessage = () => {
+  const sendMessageMutation = useMutation(api.messages.sendMessage);
 
-const handleSend = async () => {
-    await sendMessage({
-        chatId: "chat_id_here",
-        senderId: "user_id_here",
-        text: "Hello world! 🚀",
-        mediaUrl: null, // optional
-    });
+  const sendMessage = async ({ chatId, senderId, text, mediaUrl }) => {
+    try {
+      return await sendMessageMutation({ chatId, senderId, text, mediaUrl });
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      throw error;
+    }
+  };
+
+  return { sendMessage };
 };
