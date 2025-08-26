@@ -35,16 +35,14 @@ const Field = ({
           {...register(name)}
           className="profile-input font-sans w-full"
           defaultValue=""
-          disabled={disabled}
-        >
+          disabled={disabled}>
           <option value="" disabled>
             {label.includes("Month") ? "Month" : "Select"}
           </option>
           {options.map((opt, idx) => (
             <option
               key={isMonth || isYear ? opt.value ?? opt : opt}
-              value={isMonth || isYear ? opt.value ?? opt : opt}
-            >
+              value={isMonth || isYear ? opt.value ?? opt : opt}>
               {opt.label ?? opt}
             </option>
           ))}
@@ -68,6 +66,13 @@ const ExperienceFields = ({
   append,
   disabled = false,
 }) => {
+  console.log("ExperienceFields props:--------------------------------->", {
+    fields,
+    register,
+    remove,
+    append,
+    disabled,
+  });
   return (
     <div className="flex flex-col gap-y-4">
       {/* Add More Button - Only for last row */}
@@ -76,8 +81,7 @@ const ExperienceFields = ({
       {fields.map((item, index) => (
         <div
           key={item.id}
-          className="flex flex-wrap justify-between items-end w-full"
-        >
+          className="flex flex-wrap justify-between items-end w-full">
           <Field
             label="Title"
             name={`experience.${index}.title`}
@@ -143,8 +147,7 @@ const ExperienceFields = ({
             <button
               type="button"
               onClick={() => remove(index)}
-              className="text-red-600 text-sm self-center"
-            >
+              className="text-red-600 text-sm self-center">
               Remove
             </button>
           )}
@@ -166,8 +169,7 @@ const ExperienceFields = ({
                 endYear: "",
               })
             }
-            className="text-orange-600 text-sm font-semibold"
-          >
+            className="text-orange-600 text-sm font-semibold">
             + Add more
           </button>
         </div>
