@@ -157,11 +157,7 @@ export const jobseekerSidebarData = [
       {
         title: "Web3 & Blockchain",
         path: "/community/web3-blockchain",
-      },
-      {
-        title: "Other Domains",
-        path: "/community/other-domains",
-      },
+      }
     ],
   },
   {
