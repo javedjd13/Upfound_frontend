@@ -1,12 +1,56 @@
-# React + Vite
+# 📘 Chat API & Hooks Documentation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# This document explains how to create chats, send messages, and read messages using the Convex API + React hooks.
 
-Currently, two official plugins are availabl
+1. Create a Chat
+   File: hooks/useCreateChat.js
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+````
+import { useCreateChat } from ".../hooks/useCreateChat";
 
-## Expanding the ESLint configuratio
+const { createChat } = useCreateChat();
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+const handleNewChat = async () => {
+  const chatId = await createChat(["user_1_id", "user_2_id"]);
+  console.log("Chat created:", chatId);
+}; ```
+````
+
+2. Send Message
+
+File: hooks/useSendMessage.js
+
+```
+import { useSendMessage } from ".../hooks/useSendMessage";
+
+const { sendMessage } = useSendMessage();
+
+const handleSend = async () => {
+  await sendMessage({
+    chatId: "chat_id_here",
+    senderId: "user_id_here",
+    text: "Hello world! 🚀",
+    mediaUrl: null, // optional
+  });
+};
+```
+
+3. Get Messages
+
+File: hooks/useMessages.js
+
+```
+import { useMessages } from ".../hooks/useMessages";
+
+const { messages } = useMessages("chat_id_here");
+
+return (
+  <div>
+    {messages?.map((msg) => (
+      <p key={msg._id}>
+        <b>{msg.senderId}:</b> {msg.text}
+      </p>
+    ))}
+  </div>
+);
+```
