@@ -78,7 +78,7 @@ const Sidebar = () => {
   }
 
   return (
-    <div className="hidden md:flex fixed top-14 h-[calc(100vh-72px)] z-[1300] shadow-lg flex-col bg-white-100">
+    <div className="hidden md:flex fixed top-14 h-[calc(100vh-55px)] z-[1300] shadow-lg flex-col bg-white-100">
       <motion.div
         initial={{ width: 65 }}
         animate={{ width: isOpen ? 265 : 65 }}

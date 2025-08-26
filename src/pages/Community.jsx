@@ -237,17 +237,17 @@ const Community = () => {
             </div>
 
             {/* ---- all posts ---- */}
-            <div className="flex flex-col gap-y-6">
-              {postsData[activeTab].map((post) => (
-                <SinglePost
-                  data={post}
-                  key={post.id}
-                  onProfileClick={() =>
-                    navigate(`/community/view-profile/${post.id}`)
-                  }
-                />
-              ))}
-            </div>
+ <div className="flex flex-col gap-y-6 max-h-[500px] overflow-y-auto pr-2">
+        {postsData[activeTab].map((post) => (
+          <SinglePost
+            data={post}
+            key={post.id}
+            onProfileClick={() =>
+              navigate(`/community/view-profile/${post.id}`)
+            }
+          />
+        ))}
+      </div>
           </div>
         </div>
       )}

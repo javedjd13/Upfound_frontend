@@ -327,7 +327,7 @@ const Profile = ({ setActiveTab }) => {
 >
   <div className="flex flex-wrap lg:flex-nowrap gap-7">
     {/* Left Column (Bio + Tagline) */}
-    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[200px] max-w-[300px]">
+    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[100px] max-w-[200px]">
   <TextareaInput
     disabled={!isEditMode}
     id="bio"
@@ -415,7 +415,7 @@ const Profile = ({ setActiveTab }) => {
       {/* Email + Phone + Gender + Interest + Status */}
       <div className="flex gap-2 items-start">
   {/* Email */}
-  <div className="flex flex-col gap-y-1 w-[220px] relative">
+  <div className="flex flex-col gap-y-1 w-[250px] relative">
     <label className="profile-label">Add E-mail*</label>
     <input
       readOnly={!isEditMode}
@@ -441,7 +441,7 @@ const Profile = ({ setActiveTab }) => {
   </div>
 
   {/* Phone */}
-  <div className="flex flex-col gap-y-1 w-[180px]">
+  <div className="flex flex-col gap-y-1 w-[140px]">
     <label className="profile-label">Phone Number*</label>
     <div className="relative">
       <span className="profile-input-digit absolute left-0">+91</span>
