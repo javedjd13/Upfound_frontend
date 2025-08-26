@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import CreatePost from "../components/community/CreatePost";
 import Banner from "../components/community/Banner";
 import user from "../assets/userIcon2.jpg";
-import userLogo from "../assets/user_logo.jpg";
 import postImg from "../assets/post-img.png";
 import { useState } from "react";
 import SinglePost from "../components/community/SinglePost";
@@ -11,136 +10,71 @@ import { useSelector } from "react-redux";
 import JobseekerModal from "../components/modals/JobseekerModal";
 import RecruiterModal from "../components/modals/RecruiterModal";
 import { useDispatch } from "react-redux";
-import logoFall from "../assets/profile.png";
 import SharePostPopup from "../components/community/PopUp";
 import CommunityBar from "../components/community/CommunityBar";
 import { useNavigate, useParams } from "react-router";
 import ProfileView from "../components/community/ProfileView";
 import MobileBottomNav from "../components/common/MobileBottomNav";
 import toast from "react-hot-toast";
-
-const postsData = {
-  Popular: [
-    {
-      id: 1,
-      title: "Popular Post 1",
-      name: "Dhruva M",
-      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      likes: 240,
-      comments: 150,
-      tag: `#jobopening #frontenddeveloper"`,
-
-      user: user,
-      post_img: postImg,
-      share: 6,
-    },
-    {
-      id: 2,
-      title: "Popular Post 2",
-      name: "Anonymous User",
-
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      likes: 180,
-      tag: `#jobopening #frontenddeveloper"`,
-
-      comments: 90,
-      user: logoFall,
-      post_img: postImg,
-      share: 6,
-    },
-    {
-      id: 3,
-      title: "Popular Post 2",
-      name: "Joseph",
-      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      tag: `#jobopening #frontenddeveloper"`,
-      likes: 180,
-      comments: 90,
-      user: userLogo,
-      post_img: postImg,
-      share: 6,
-    },
-    {
-      id: 4,
-      title: "Popular Post 2",
-      name: "Joseph",
-      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      likes: 180,
-      comments: 90,
-      tag: `#jobopening #frontenddeveloper"`,
-
-      user: user,
-      post_img: postImg,
-      share: 6,
-    },
-    {
-      id: 5,
-      title: "Popular Post 2",
-      name: "Joseph",
-      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      likes: 180,
-      comments: 90,
-      tag: `#jobopening #frontenddeveloper"`,
-
-      user: userLogo,
-      post_img: postImg,
-      share: 6,
-    },
-  ],
-  New: [
-    {
-      id: 6,
-      title: "New Post 1",
-      name: "John Doe",
-      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      likes: 120,
-      tag: `#jobopening #frontenddeveloper"`,
-
-      comments: 60,
-      user: user,
-      post_img: postImg,
-      share: 6,
-    },
-    {
-      id: 7,
-      title: "New Post 2",
-      name: "Joseph",
-      designation: "Hiring specialist | Marketing | Hiring Manager | Tech",
-      desc: `"Exciting Opportunity for a Frontend Developer!
-
-       We're looking for a talented Frontend Developer to join our team! As a Frontend Developer, you'll be responsible for building responsive, user-friendly, and visually appealing web applications.Interested candidates send your cv!`,
-      likes: 90,
-      tag: `#jobopening #frontenddeveloper"`,
-
-      comments: 40,
-      user: userLogo,
-      post_img: postImg,
-      share: 6,
-    },
-  ],
-};
-
+import { postsData } from "../data/community-data/communityData";
+import { useGetAllCommunityPostsQuery } from "../redux/apis/communityApi";
+import Loader from "../components/common/Loader";
 const Community = () => {
-  // const navigate = useNavigate();
-  const [posts, setPosts] = useState(postsData);
-  // const [editingPost, setEditingPost] = useState(null); // null = no popup open
+  const {
+    data: apiResponse,
+    isLoading,
+    error,
+    refetch,
+  } = useGetAllCommunityPostsQuery();
+
+  isLoading && <Loader/>
+  error && console.log("Error fetching posts:", error);
+
+  const formatTime = (dateString) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInHours = Math.floor((now - date) / (1000 * 60 * 60));
+    return `${diffInHours}hr ago`;
+  };
+  const isNewPost = (dateString) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+    return diffInDays <= 7;
+  };
+
+  const [posts, setPosts] = useState({ Popular: [], New: [] });
+  const [activeTab, setActiveTab] = useState("Popular");
+  useEffect(() => {
+    if (apiResponse?.status === "success" && apiResponse?.data) {
+      // API dataformat
+      const formattedPosts = apiResponse.data.map((post) => ({
+        id: post.id,
+        name: post.user.profile.name, // user name field
+        desc: post.content,
+        likes: post.likeCount,
+        comments: post.commentCount,
+        share: 0, // share count
+        tag: `#${post.community}`,
+        user: post.user.profile.avatar || "default-user-image.jpg", // default user image
+        post_img: post.media?.[0]?.url || null, // media URL
+        time: formatTime(post.createdAt), // time format
+        designation:
+          post.user.profile.designation ||
+          "Hiring specialist | Marketing | Hiring Manager | Tech", // default designation
+        mediaType: post.media?.[0]?.mediaType || null,
+        // for ProfileView  additional fields added
+        createdAt: post.createdAt,
+        about: post.user.profile.about || "No description available",
+      }));
+
+      setPosts({
+        Popular: formattedPosts,
+        New: formattedPosts.filter((post) => isNewPost(post.createdAt)), // recent posts
+      });
+    }
+  }, [apiResponse]);
+
   const [popupData, setPopupData] = useState(null);
   const [selectedCommunityBanner, setSelectedCommunityBanner] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
@@ -148,9 +82,7 @@ const Community = () => {
   const userType = useSelector((state) => state.auth.userType);
   const newUser = useSelector((state) => state.auth.newUser);
 
-  const [activeTab, setActiveTab] = useState("Popular");
   const [showModal, setShowModal] = useState(false);
-  // const [showPostPopup, setShowPostPopup] = useState(false);
   const dispatch = useDispatch();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -160,7 +92,6 @@ const Community = () => {
     if (newUser) {
       const timer = setTimeout(() => {
         setShowModal(true);
-        // dispatch(setNewUser(false));
       }, 3000);
       return () => clearTimeout(timer);
     }
@@ -168,7 +99,7 @@ const Community = () => {
 
   useEffect(() => {
     if (id) {
-      const allPosts = [...postsData.Popular, ...postsData.New];
+      const allPosts = [...posts.Popular, ...posts.New];
       const foundUser = allPosts.find(
         (post) => post.id.toString() === id.toString()
       );
@@ -176,24 +107,24 @@ const Community = () => {
     } else {
       setSelectedUser(null);
     }
-  }, [id]);
+  }, [id, posts]);
 
   const handleProfileClick = (post) => {
     setSelectedUser(post);
     navigate(`/community/view-profile/${post.id}`);
   };
 
-  // Create naya post open karne ke liye
+  // for Create post
   const handleCreate = () => {
     setPopupData({ mode: "create" });
   };
 
-  // Edit karne ke liye
+  // for Edit post
   const handleEdit = (post) => {
     setPopupData({ mode: "edit", post });
   };
 
-  // Delete same rahega
+  // for Delete post
   const handleDelete = (postId, tab) => {
     setPosts((prev) => ({
       ...prev,
@@ -230,10 +161,7 @@ const Community = () => {
                 </div>
               </>
             ) : (
-              <CreatePost
-                onOpenPopup={handleCreate}
-                // onOpenPopup={() => setShowPostPopup(true)}
-              />
+              <CreatePost onOpenPopup={handleCreate} />
             )}
           </div>
 
@@ -265,13 +193,8 @@ const Community = () => {
                 <SinglePost
                   data={post}
                   key={post.id}
-                  onProfileClick={
-                    () =>
-                      // navigate(`/community/view-profile/${post.id}`)
-                      handleProfileClick(post) // ✅ view profile
-                  }
-                  onDelete={() => handleDelete(post.id, activeTab)} // ✅ delete
-                  // onEdit={() => handleEdit(post, activeTab)} // ✅ edit
+                  onProfileClick={() => handleProfileClick(post)}
+                  onDelete={() => handleDelete(post.id, activeTab)}
                   onEdit={() => handleEdit(post)}
                 />
               ))}

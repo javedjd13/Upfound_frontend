@@ -1,132 +1,193 @@
-import { useState } from "react";
-import userIcon from "../../assets/userIcon.jpg";
-import photoIcon from "../../assets/photo.svg";
-import videoIcon from "../../assets/video.svg";
-import emojiIcon from "../../assets/emoji.svg";
-import pollIcon from "../../assets/poll.svg";
-import { BiRightArrowAlt } from "react-icons/bi";
+import React, { useState, useMemo, useCallback, Suspense, lazy } from "react";
 import toast from "react-hot-toast";
 import {
   useCreateCommunityPostMutation,
   useUpdateCommunityPostMutation,
 } from "../../redux/apis/communityApi";
-// import { useCreateCommunityPostMutation } from "../../redux/apis/communityApi";
 
-const communities = [
-  "Fintech",
-  "Healthtech",
-  "AgriTech",
-  "D2C / E-commerce",
-  "Edtech",
-  "AI/ML & Deep Tech",
-  "HR Tech",
-  "Creator Economy",
-  "Climate Tech",
-  "SaaS",
-  "Web3 & Blockchain",
-  "Other Domains",
-];
+// ESM-safe static asset imports (small; safe to keep static)
+
+import userIconUrl from "../../assets/userIcon.jpg";
+import photoIcon from "../../assets/photo.svg";
+import videoIcon from "../../assets/video.svg";
+import pollIcon from "../../assets/poll.svg";
+import emojiIcon from "../../assets/emoji.svg";
+import { communities } from "../../data/community-data/communityData";
+
+// Lazy-load big icon pack and optional feature UIs
+const BiRightArrowAlt = lazy(() =>
+  import("react-icons/bi").then((m) => ({ default: m.BiRightArrowAlt }))
+);
+
+// Memoized small presentational subcomponents
+const ToolButton = React.memo(function ToolButton({
+  iconSrc,
+  label,
+  children,
+  onClick,
+  asLabel,
+  inputProps,
+}) {
+  if (asLabel) {
+    return (
+      <label className="flex items-center gap-1 cursor-pointer">
+        <img
+          src={iconSrc}
+          alt={`${label} icon`}
+          className="w-5 h-5 sm:w-6 sm:h-6"
+        />
+        {children /* input */}
+        <span className="font-urbanist font-semibold text-[.7rem] sm:text-[.85rem] md:text-[16px]">
+          {label}
+        </span>
+      </label>
+    );
+  }
+  return (
+    <button type="button" onClick={onClick} className="flex items-center gap-1">
+      <img
+        src={iconSrc}
+        alt={`${label} icon`}
+        className="w-5 h-5 sm:w-6 sm:h-6"
+      />
+      <span className="font-urbanist font-semibold text-[.7rem] sm:text-[.85rem] md:text-[16px]">
+        {label}
+      </span>
+    </button>
+  );
+});
 
 const SharePostPopup = ({ onClose, onPost, postToEdit, onUpdate }) => {
-  const [createPost, { isLoading, isSuccess, error }] =
-    useCreateCommunityPostMutation();
+  const [createPost, { isLoading }] = useCreateCommunityPostMutation();
   const [updatePost, { isLoading: updating }] =
     useUpdateCommunityPostMutation();
 
-  // const [selectedCommunity, setSelectedCommunity] = useState("");
-  // const [text, setText] = useState("");
-  const [media, setMedia] = useState({ photo: null, video: null });
-  const [selectedCommunity, setSelectedCommunity] = useState(
-    postToEdit?.communityName || ""
-  );
+  // Local state
   const [text, setText] = useState(postToEdit?.content || "");
+  const [community, setCommunity] = useState(postToEdit?.communityName || "");
+  const [media, setMedia] = useState(null); // File
 
-  const [poll, setPoll] = useState(null);
-  const [emoji, setEmoji] = useState(null);
+  // Poll and Emoji
+  const [poll, setPoll] = useState(postToEdit?.poll || null);
+  const [showEmoji, setShowEmoji] = useState(false);
 
-  const [mediaFile, setMediaFile] = useState(null);
+  // Handlers (memoized)
+  const onChangeCommunity = useCallback(
+    (e) => setCommunity(e.target.value),
+    []
+  );
+  const onChangeText = useCallback((e) => setText(e.target.value), []);
 
-  const handleFileChange = (type, file) => {
-    setMediaFile(file);
-    setMedia((prev) => ({ ...prev, [type]: file }));
-  };
+  const setMediaFile = useCallback((file) => {
+    if (!file) return;
+    const isImage = file.type?.startsWith("image/");
+    const isVideo = file.type?.startsWith("video/");
+    if (!isImage && !isVideo) {
+      toast.error("Please select an image or video file");
+      return;
+    }
+    const MAX_MB = isVideo ? 100 : 20;
+    if (file.size > MAX_MB * 1024 * 1024) {
+      toast.error(`File too large (max ${MAX_MB}MB)`);
+      return;
+    }
+    setMedia(file);
+  }, []);
 
-  const handlePost = async () => {
-    if (!selectedCommunity) {
+  const togglePoll = useCallback(() => {
+    setPoll((p) => (p ? null : { question: "", options: ["", ""] }));
+  }, []);
+
+  const addEmoji = useCallback((emoji) => {
+    setText((prev) => (prev ? prev + " " + emoji : emoji));
+    setShowEmoji(false);
+  }, []);
+
+  // Derived values (memoized)
+  const isSubmitting = isLoading || updating;
+
+  const mediaType = useMemo(() => {
+    if (!media) return null;
+    return media.type?.startsWith("video/") ? "VIDEO" : "IMAGE";
+  }, [media]);
+
+  const isPollValid = useMemo(() => {
+    if (!poll) return true;
+    const q = poll.question?.trim();
+    const validOptions = (poll.options || [])
+      .map((o) => o.trim())
+      .filter(Boolean);
+    return Boolean(q) && validOptions.length >= 2;
+  }, [poll]);
+
+  const canSubmit = useMemo(() => {
+    const hasTextOrMediaOrPoll =
+      Boolean(text && text.trim()) || Boolean(media) || Boolean(poll);
+    return Boolean(community) && hasTextOrMediaOrPoll && isPollValid;
+  }, [community, text, media, poll, isPollValid]);
+
+  const buildFormData = useCallback(() => {
+    const fd = new FormData();
+    if (media) {
+      fd.append("file", media);
+      fd.append("mediaType", mediaType);
+    }
+    fd.append("content", text || "");
+    fd.append("communityName", community);
+
+    if (poll) {
+      fd.append("pollQuestion", poll.question || "");
+      (poll.options || []).forEach((opt, idx) => {
+        fd.append(`pollOptions[${idx}]`, opt || "");
+      });
+    }
+    return fd;
+  }, [media, mediaType, text, community, poll]);
+
+  const handleSubmit = useCallback(async () => {
+    if (!community) {
       toast.error("Please select a community");
       return;
     }
-    if (!mediaFile && !text.trim()) {
+    if (!(Boolean(text && text.trim()) || media || poll)) {
       toast.error("Please add some content");
       return;
     }
+    if (poll && !isPollValid) {
+      toast.error("Please complete the poll (question + at least 2 options)");
+      return;
+    }
 
-    const formData = new FormData();
-    if (mediaFile) formData.append("file", mediaFile);
-    formData.append(
-      "mediaType",
-      mediaFile?.type?.startsWith("video") ? "VIDEO" : "IMAGE"
-    );
-    formData.append("content", text);
-    formData.append("communityName", selectedCommunity);
-
+    const payload = buildFormData();
     try {
-      const res = await createPost(formData).unwrap();
-      toast.success("Post created successfully");
+      if (postToEdit) {
+        await updatePost({ id: postToEdit.id, formData: payload }).unwrap();
+        toast.success("Post updated successfully");
+        onUpdate?.();
+      } else {
+        await createPost(payload).unwrap();
+        toast.success("Post created successfully");
+        onPost?.();
+      }
       onClose();
-    } catch (err) {
-      toast.error(err?.data?.message || "Failed to create post");
+    } catch (e) {
+      const msg = e?.data?.message || e?.error || "Something went wrong";
+      toast.error(String(msg));
     }
-  };
-
-  const handleSubmit = async () => {
-    if (!selectedCommunity) {
-      toast.error("Please select a community");
-      return;
-    }
-    if (!mediaFile && !text.trim()) {
-      toast.error("Please add some content");
-      return;
-    }
-
-    const formData = new FormData();
-    if (mediaFile) formData.append("file", mediaFile);
-    formData.append(
-      "mediaType",
-      mediaFile?.type?.startsWith("video") ? "VIDEO" : "IMAGE"
-    );
-    formData.append("content", text);
-    formData.append("communityName", selectedCommunity);
-
-    // try {
-    //   if (postToEdit) {
-    //     // EDIT MODE
-    //     await updatePost({ id: postToEdit.id, formData }).unwrap();
-    //     toast.success("Post updated successfully");
-    //     onUpdate?.();
-    //   } else {
-    //     // CREATE MODE
-    //     await createPost(formData).unwrap();
-    //     toast.success("Post created successfully");
-    //     onPost?.();
-    //   }
-    //   onClose();
-    // } catch (err) {
-    //   toast.error(err?.data?.message || "Something went wrong");
-    // }
-    if (postToEdit) {
-      // EDIT MODE
-      await updatePost({ id: postToEdit.id, formData }).unwrap();
-      toast.success("Post updated successfully");
-      onUpdate?.();
-    } else {
-      // CREATE MODE
-      await createPost(formData).unwrap();
-      toast.success("Post created successfully");
-      onPost?.();
-    }
-    onClose();
-  };
+  }, [
+    community,
+    text,
+    media,
+    poll,
+    isPollValid,
+    buildFormData,
+    postToEdit,
+    updatePost,
+    createPost,
+    onUpdate,
+    onPost,
+    onClose,
+  ]);
 
   return (
     <div className="w-[90vw] max-w-xl mx-auto overflow-y-auto rounded-2xl bg-white py-4 sm:p-6 md:p-8">
@@ -136,110 +197,119 @@ const SharePostPopup = ({ onClose, onPost, postToEdit, onUpdate }) => {
       </p>
 
       <div className="flex flex-col gap-4">
-        {/* User Info */}
-        <div className="relative flex items-center justify-between px-4">
-          <div className="flex items-center gap-3 z-10">
-            <img
-              src={userIcon}
-              alt="User"
-              className="rounded-full w-12 h-12 object-cover"
-            />
-            <p className="font-urbanist text-[#111116] font-semibold text-base">
-              Tyler Durden
-            </p>
-          </div>
+        {/* User */}
+        <div className="flex items-center gap-3 px-4">
+          <img
+            src={userIconUrl}
+            alt="User"
+            className="rounded-full w-12 h-12 object-cover"
+            loading="lazy"
+          />
+          <p className="font-urbanist text-[#111116] font-semibold text-base">
+            Tyler Durden
+          </p>
         </div>
 
-        {/* Community Dropdown */}
+        {/* Community */}
         <select
-          value={selectedCommunity}
-          onChange={(e) => setSelectedCommunity(e.target.value)}
+          value={community}
+          onChange={onChangeCommunity}
           className="w-fit bg-transparent focus:outline-none text-[#000000] md:text-base text-[.75rem] font-medium font-urbanist cursor-pointer"
         >
           <option value="">Select community</option>
           {communities.map((c) => (
-            <option key={c} value={c}>
-              {c}
+            <option key={c.value} value={c.value}>
+              {c.label}
             </option>
           ))}
         </select>
 
-        {/* Post Text */}
+        {/* Text */}
         <div className="text-[#000000]">
           <p className="md:text-[30px] text-[1rem] font-semibold mb-1 font-urbanist">
             What you wanna share now?
           </p>
           <textarea
             placeholder="Describe more!"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
+            defaultValue={postToEdit?.content || ""}
+            onChange={onChangeText}
             className="w-full h-40 md:text-[25px] text-[.75rem] font-normal placeholder:text-[#949494] focus:outline-none font-urbanist"
           />
         </div>
 
+        {/* Poll (lazy-loaded) */}
+        {poll && (
+          <Suspense
+            fallback={
+              <div className="border rounded-lg p-3 text-sm text-gray-500">
+                Loading poll...
+              </div>
+            }
+          ></Suspense>
+        )}
+
         {/* Bottom Bar */}
         <div className="flex items-center justify-between pt-2 border-t border-[#949494]">
-          {/* Media & Tools */}
-          <div className="flex items-center md:gap-6 gap-2 text-[#949392]">
-            <label className="flex items-center gap-1 cursor-pointer">
-              <img src={photoIcon} alt="photo icon" className="w-6 h-6" />
+          {/* Tools area: mobile-responsive */}
+          <div className="flex items-center gap-3 sm:gap-5 text-[#949392]">
+            {/* Photo */}
+            <ToolButton iconSrc={photoIcon} label="Photo" asLabel>
               <input
                 type="file"
                 accept="image/*"
-                onChange={(e) => handleFileChange("photo", e.target.files[0])}
+                onChange={(e) => setMediaFile(e.target.files?.[0])}
                 className="hidden"
               />
-              <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
-                Photo
-              </p>
-            </label>
+            </ToolButton>
 
-            <label className="flex items-center gap-1 cursor-pointer">
-              <img src={videoIcon} alt="video icon" className="w-6 h-6" />
+            {/* Video */}
+            <ToolButton iconSrc={videoIcon} label="Video" asLabel>
               <input
                 type="file"
                 accept="video/*"
-                onChange={(e) => handleFileChange("video", e.target.files[0])}
+                onChange={(e) => setMediaFile(e.target.files?.[0])}
                 className="hidden"
               />
-              <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
-                Video
-              </p>
-            </label>
+            </ToolButton>
 
-            <button
-              type="button"
-              onClick={() => setPoll({ question: "", options: [] })}
-              className="flex items-center gap-1"
-            >
-              <img src={pollIcon} alt="poll icon" className="w-6 h-6" />
-              <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
-                Poll
-              </p>
-            </button>
+            {/* Poll toggle */}
+            <ToolButton
+              iconSrc={pollIcon}
+              label={"Poll"}
+              onClick={togglePoll}
+            />
 
-            <button
-              type="button"
-              onClick={() => setEmoji("😊")}
-              className="flex items-center gap-1"
-            >
-              <img src={emojiIcon} alt="emoji icon" className="w-6 h-6" />
-              <p className="md:text-[16px] text-[.75rem] font-semibold font-urbanist">
-                Emoji
-              </p>
-            </button>
+            {/* Emoji picker (lazy-loaded) */}
+            <div className="relative">
+              <ToolButton
+                iconSrc={emojiIcon}
+                label="Emoji"
+                onClick={() => setShowEmoji((s) => !s)}
+              />
+              {showEmoji && (
+                <Suspense
+                  fallback={
+                    <div className="absolute z-20 mt-2 bg-white border rounded shadow p-2 text-sm">
+                      Loading…
+                    </div>
+                  }
+                ></Suspense>
+              )}
+            </div>
           </div>
 
-          {/* Post Button */}
+          {/* Submit */}
           <button
-            // onClick={handlePost}
-            // disabled={isLoading}
             onClick={handleSubmit}
-            disabled={isLoading || updating}
-            className="flex items-center bg-[#F25A29] text-white px-5 py-2 rounded-full border-[0.2px] border-[#949494] md:text-[20px] text-[.75rem] font-semibold font-urbanist max-sm:h-[1.875rem] max-sm:w-[4rem]"
+            disabled={!canSubmit || isSubmitting}
+            className={`flex items-center px-4 sm:px-5 py-2 rounded-full border-[0.2px] border-[#949494] text-white font-urbanist font-semibold text-[.75rem] sm:text-[.9rem] md:text-[20px]
+              ${
+                !canSubmit || isSubmitting
+                  ? "bg-[#f25a29]/60 cursor-not-allowed"
+                  : "bg-[#F25A29]"
+              }`}
+            aria-disabled={!canSubmit || isSubmitting}
           >
-            {/* {isLoading ? "Posting..." : "Post"}
-            <BiRightArrowAlt className="ml-2 text-2xl" /> */}
             {postToEdit
               ? updating
                 ? "Updating..."
@@ -247,7 +317,11 @@ const SharePostPopup = ({ onClose, onPost, postToEdit, onUpdate }) => {
               : isLoading
               ? "Posting..."
               : "Post"}
-            <BiRightArrowAlt className="ml-2 text-2xl" />
+            <Suspense
+              fallback={<span className="ml-2 w-5 h-5 bg-white/50 rounded" />}
+            >
+              <BiRightArrowAlt className="ml-2 text-xl sm:text-2xl" />
+            </Suspense>
           </button>
         </div>
       </div>

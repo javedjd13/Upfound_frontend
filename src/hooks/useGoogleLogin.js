@@ -27,7 +27,6 @@ export const useGoogleLogin = () => {
       console.log("Typetosend in google: ", typeToSend);
       // call backend API
       const response = await loginWithGoogleApi({
-        code: user.accessToken,
         token: user.accessToken,
         role: typeToSend,
       }).unwrap();
@@ -35,7 +34,7 @@ export const useGoogleLogin = () => {
 
       dispatch(setToken(response.data.accessToken));
       dispatch(setUserType(response.data.role));
-      
+
 
       toast.success("Logged in successfully!");
       if (onSuccess) {

@@ -5,7 +5,8 @@ import useOutsideClick from "../hooks/useOutsideClick";
 const PostHeader = ({ data, onEdit, onDelete, onProfileClick }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
-  const user = data;
+  const { post_img, name, designation, time, user, desc, tag } = data;
+  // console.log(data, "data from postheader hai ye");
 
   const handleEdit = () => {
     if (onEdit) {
@@ -21,6 +22,7 @@ const PostHeader = ({ data, onEdit, onDelete, onProfileClick }) => {
   };
 
   useOutsideClick(menuRef, () => setMenuOpen(false));
+  // console.log(user, "userdata from postheader");
 
   return (
     <>
@@ -28,18 +30,16 @@ const PostHeader = ({ data, onEdit, onDelete, onProfileClick }) => {
         {/* Profile Info */}
         <div className="flex items-center gap-3">
           <img
-            src={user.user}
-            alt={user.name}
+            src={post_img}
+            alt={name}
             onClick={onProfileClick}
             className="md:w-12 md:h-12 w-6 h-6 rounded-full object-cover cursor-pointer"
           />
           <div>
-            <h2 className="font-semibold text-sm md:text-base">{user.name}</h2>
-            <p className="text-xs md:text-sm text-[#949494]">
-              {user.designation}
-            </p>
+            <h2 className="font-semibold text-sm md:text-base">{name}</h2>
+            <p className="text-[.5rem] md:text-xs text-[#949494]">{designation}</p>
             <p className="text-[10px] text-[#949494] mt-1">
-              {user.time || "8hr ago"}
+              {time || "8hr ago"}
             </p>
           </div>
         </div>
@@ -74,10 +74,10 @@ const PostHeader = ({ data, onEdit, onDelete, onProfileClick }) => {
       </div>
       {/* Description */}
       <div className="font-urbanist font-medium md:text-base text-[.625rem] text-[#949494] whitespace-pre-line">
-        {data.desc}
+        {desc}
         <br />
         <span className="text-[#3A3ADB] font-urbanist font-medium md:text-base text-[10px]">
-          {data.tag}
+          {tag}
         </span>
       </div>
     </>
@@ -85,3 +85,4 @@ const PostHeader = ({ data, onEdit, onDelete, onProfileClick }) => {
 };
 
 export default PostHeader;
+

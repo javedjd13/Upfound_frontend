@@ -168,7 +168,7 @@ const CreateProfile2Form = () => {
       // if (data.status === "Experienced") {
       //   payload.workExperiences = data.workExperiences; // array of objects
       // }
-      if (data.status === "Experienced") {
+      if (data.status === "EXPERIENCED") {
         payload.workExperiences = data.workExperiences.map((exp) => ({
           ...exp,
           startMonth: Number(exp.startMonth),
@@ -294,7 +294,7 @@ const CreateProfile2Form = () => {
         )}
 
         {/* Work Experience - Conditional & Dynamic */}
-        {statusValue === "Experienced" && (
+        {statusValue === "EXPERIENCED" && (
           <div className=" pt-4">
             <h3 className="font-semibold text-lg">Work Experience</h3>
 

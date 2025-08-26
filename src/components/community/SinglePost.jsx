@@ -32,8 +32,6 @@ const SinglePost = ({ data, onProfileClick, onEdit, onDelete }) => {
       {/* Top Section */}
       <PostHeader
         data={data}
-        // onDelete={onDelete}
-        // onEdit={onEdit}
         onDelete={() => onDelete(data.id)} // ✅ post.id passed to onDelete
         onEdit={() => onEdit(data)} // ✅ post data passed to onEdit
         onProfileClick={onProfileClick}
