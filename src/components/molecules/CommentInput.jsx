@@ -1,33 +1,33 @@
 // molecules/CommentInput.jsx - Enhanced Comment Input with Icons
-import React, { useState } from 'react';
-import { Avatar } from '../atoms/Avatar';
-import { PostButton } from '../atoms/PostButton';
-import { IconButton } from '../atoms/IconButton';
-import { Input } from '../atoms/Input';
-import emojiIcon from '../../assets/emoji.svg';
-import photoIcon from '../../assets/bw photo.svg';
+import React, { useState } from "react";
+import { Avatar } from "../atoms/Avatar";
+import { PostButton } from "../atoms/PostButton";
+import { IconButton } from "../atoms/IconButton";
+import { Input } from "../atoms/Input";
+import emojiIcon from "../../assets/emoji.svg";
+import photoIcon from "../../assets/bw photo.svg";
 
-export const CommentInput = ({ 
-  user, 
-  onSubmit, 
+export const CommentInput = ({
+  user,
+  onSubmit,
   placeholder = "Drop your comment",
   buttonText = "Post",
   isReply = false,
   variant = "jobseeker", // "jobseeker" or "single"
   showIcons = true,
-  className = "" 
+  className = "",
 }) => {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
 
   const handleSubmit = () => {
     if (inputValue.trim()) {
       onSubmit(inputValue);
-      setInputValue('');
+      setInputValue("");
     }
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleSubmit();
     }
   };
@@ -58,12 +58,12 @@ export const CommentInput = ({
 
   return (
     <div className={`${getContainerClasses()} ${className}`}>
-      <Avatar 
-        src={user.avatar || user.user} 
-        alt={user.name} 
-        size={getAvatarSize()} 
+      <Avatar
+        src={user.avatar || user.user}
+        alt={user.name}
+        size={getAvatarSize()}
       />
-      
+
       <div className={getInputContainerClasses()}>
         <Input
           value={inputValue}
@@ -88,13 +88,13 @@ export const CommentInput = ({
             <IconButton
               icon={emojiIcon}
               alt="emoji"
-              onClick={() => console.log('Emoji clicked')}
+              onClick={() => console.log("Emoji clicked")}
               className="md:text-xl text-[.625rem] text-[#5B5B5B]"
             />
             <IconButton
               icon={photoIcon}
               alt="photo"
-              onClick={() => console.log('Photo clicked')}
+              onClick={() => console.log("Photo clicked")}
               className="md:text-xl text-[.625rem] text-[#5B5B5B]"
             />
           </>

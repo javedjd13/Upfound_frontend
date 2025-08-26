@@ -1,21 +1,21 @@
 // atoms/PostButton.jsx - Post Button with Arrow
 import { BiRightArrowAlt } from "react-icons/bi";
 
-export const PostButton = ({ 
-  onClick, 
-  disabled = false, 
+export const PostButton = ({
+  onClick,
+  disabled = false,
   size = "comment",
   children = "Post",
-  className = "" 
+  className = "",
 }) => {
   const sizeClasses = {
     comment: "md:text-[.875rem] text-[.625rem]", // SinglePost style
-    reply: "md:text-xs text-[.5rem]" // JobseekerPost style
+    reply: "md:text-xs text-[.5rem]", // JobseekerPost style
   };
 
   const arrowSizes = {
     comment: "md:text-sm text-[.625rem]",
-    reply: "md:text-xs text-[.4rem]"
+    reply: "md:text-xs text-[.4rem]",
   };
 
   return (
@@ -30,7 +30,7 @@ export const PostButton = ({
         ${sizeClasses[size]} ${className}
       `}
     >
-      {children} 
+      {children}
       <BiRightArrowAlt className={`ml-1 ${arrowSizes[size]}`} />
     </button>
   );

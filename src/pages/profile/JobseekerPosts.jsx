@@ -64,6 +64,41 @@ const JobseekerPost = () => {
   // Close menu when clicking outside
   useOutsideClick(menuRef, () => setMenuOpen(false));
 
+  const currentUser = {
+    id: 1,
+    name: "John Doe",
+    avatar: "/path/to/avatar.jpg",
+  };
+
+  const initialComments = [
+    {
+      id: 1,
+      text: "This is a parent comment",
+      user: {
+        id: 2,
+        name: "Jane Smith",
+        avatar: "/path/to/jane-avatar.jpg",
+      },
+      timestamp: "2025-08-26T10:00:00Z",
+      likes: 5,
+      isLiked: false,
+      replies: [
+        {
+          id: 2,
+          text: "This is a reply",
+          user: {
+            id: 3,
+            name: "Bob Johnson",
+            avatar: "/path/to/bob-avatar.jpg",
+          },
+          timestamp: "2025-08-26T10:15:00Z",
+          likes: 2,
+          isLiked: true,
+          replies: [],
+        },
+      ],
+    },
+  ];
   return (
     <div className="w-full mx-auto bg-white border border-gray-200 shadow-md rounded-xl px-6 py-4 relative">
       {/* Post Header */}
@@ -169,10 +204,17 @@ const JobseekerPost = () => {
       {/* Desktop/Tablet Comment Section */}
       <div className="hidden sm:block">
         {showCommentSection && (
+          // <CommentSection
+          //   currentUser={user}
+          //   variant="jobseeker"
+          //   showInput={true}
+          // />
           <CommentSection
-            currentUser={user}
-            variant="jobseeker"
+            initialComments={initialComments}
+            currentUser={currentUser}
+            variant="single"
             showInput={true}
+            onProfileClick={(userId) => console.log("Profile clicked:", userId)}
           />
         )}
       </div>

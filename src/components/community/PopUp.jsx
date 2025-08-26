@@ -4,9 +4,6 @@ import {
   useCreateCommunityPostMutation,
   useUpdateCommunityPostMutation,
 } from "../../redux/apis/communityApi";
-
-// ESM-safe static asset imports (small; safe to keep static)
-
 import userIconUrl from "../../assets/userIcon.jpg";
 import photoIcon from "../../assets/photo.svg";
 import videoIcon from "../../assets/video.svg";
