@@ -133,8 +133,7 @@ const Overview = ({ setActiveTab }) => {
                 href={documentUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[14px] font-semibold text-[#6C6C6C] leading-[100%] tracking-[0.02em] font-urbanist"
-              >
+                className="text-[14px] font-semibold text-[#6C6C6C] leading-[100%] tracking-[0.02em] font-urbanist">
                 Download Resume
               </a>
             </div>
@@ -176,8 +175,7 @@ const Overview = ({ setActiveTab }) => {
         <div className="flex flex-col justify-center items-center h-full">
           <span
             onClick={() => setActiveTab("Profile")}
-            className="text-xl cursor-pointer py-3 px-6 bg-orange-200 text-white rounded-[15px]"
-          >
+            className="text-xl cursor-pointer py-3 px-6 bg-orange-200 text-white rounded-[15px]">
             Complete your profile to check overview
           </span>
         </div>

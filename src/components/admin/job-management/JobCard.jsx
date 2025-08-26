@@ -19,7 +19,7 @@ const JobCard = () => {
     const fetchJobs = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5030/api/v1/admin/job-management"
+          `${import.meta.env.VITE_BASE_URL}/admin/job-management`
         );
         setJobs(res.data.data || []);
       } catch (error) {
@@ -53,9 +53,12 @@ const JobCard = () => {
   // 🔹 Update job status API
   const handleStatusChange = async (id, newStatus, index) => {
     try {
-      await axios.put(`http://localhost:5030/api/v1/admin/posts/${id}/status`, {
-        status: newStatus,
-      });
+      await axios.put(
+        `${import.meta.env.VITE_BASE_URL}/admin/posts/${id}/status`,
+        {
+          status: newStatus,
+        }
+      );
 
       // Update UI locally after success
       setJobs((prevJobs) =>

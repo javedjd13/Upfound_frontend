@@ -17,7 +17,7 @@ const CompanyCard = () => {
     const fetchRecruiters = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5030/api/v1/admin/recruiters"
+          `${import.meta.env.VITE_BASE_URL}/admin/recruiters`
         );
         setRecruiters(res.data.data || []);
       } catch (error) {

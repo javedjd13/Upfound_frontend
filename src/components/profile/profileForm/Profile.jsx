@@ -75,18 +75,18 @@ const Profile = ({ setActiveTab }) => {
 
   const getMonthName = useMemo(
     () => ({
-      Jan: 1,
-      Feb: 2,
-      Mar: 3,
-      Apr: 4,
-      May: 5,
-      Jun: 6,
-      Jul: 7,
-      Aug: 8,
-      Sep: 9,
-      Oct: 10,
-      Nov: 11,
-      Dec: 12,
+      1: "Jan",
+      2: "Feb",
+      3: "Mar",
+      4: "Apr",
+      5: "May",
+      6: "Jun",
+      7: "Jul",
+      8: "Aug",
+      9: "Sep",
+      10: "Oct",
+      11: "Nov",
+      12: "Dec",
     }),
     []
   );
@@ -171,7 +171,7 @@ const Profile = ({ setActiveTab }) => {
           overviewData?.data?.userEducation?.length > 0
             ? overviewData.data.userEducation
                 .flatMap((eduEntry) => eduEntry.education) // take all array values
-                .filter(Boolean) // remove null/undefined
+                .filter(Boolean)
                 .map((edu) => ({
                   ...edu,
                   graduationYear: Number(edu.graduationYear) || 0,
@@ -187,7 +187,7 @@ const Profile = ({ setActiveTab }) => {
         experience:
           overviewData?.data?.workExperience?.length &&
           Array.isArray(overviewData?.data?.workExperience[0]?.workExperiences)
-            ? overviewData.data.workExperience[0].workExperiences.map(
+            ? overviewData.data.workExperience[0]?.workExperiences.map(
                 (exp) => ({
                   ...exp,
                   startMonth: getMonthName?.[exp.startMonth],
@@ -256,13 +256,8 @@ const Profile = ({ setActiveTab }) => {
       age: data.age,
       gender: data.gender,
 
-      ...(data.status === "Experienced" && {
-        workExperiences: [
-          {
-            workExperience:
-              data.status === "Experienced" ? formattedExperiences : [],
-          },
-        ],
+      ...(data.status === "EXPERIENCED" && {
+        workExperiences: formattedExperiences ?? [],
       }),
 
       education: data.education.map((edu) => ({
@@ -292,19 +287,25 @@ const Profile = ({ setActiveTab }) => {
     console.log("Form Data From Profile:", data);
   };
 
-  const PrimaryInterest = [
-    "Tech (Developer, Engineer)",
-    "Product Management",
-    "UI/UX Design",
-    "Marketing & Growth",
-    "Sales & BD",
-    "HR & Talent",
-    "Operations",
-    "Finance",
-    "Legal & Compliance",
-    "Content & Copywriting",
-    "Generalist",
-  ];
+  const PrimaryInterest = {
+    TECH_DEVELOPER_ENGINEER: "Tech (Developer, Engineer)",
+    PRODUCT_MANAGEMENT: "Product Management",
+    UI_UX_DESIGN: "UI/UX Design",
+    MARKETING_GROWTH: "Marketing & Growth",
+    SALES_BD: "Sales & BD",
+    HR_TALENT: "HR & Talent",
+    OPERATIONS: "Operations",
+    FINANCE: "Finance",
+    LEGAL_COMPLIANCE: "Legal & Compliance",
+    CONTENT_COPYWRITING: "Content & Copywriting",
+    GENERALIST: "Generalist",
+  };
+  const PrimaryInterestOptions = Object.entries(PrimaryInterest).map(
+    ([key, value]) => ({
+      label: value, // what user sees
+      value: key, // what backend gets
+    })
+  );
   const getGraduationYears = useMemo(() => {
     return Array.from(
       { length: endYear - startYear + 1 },
@@ -327,7 +328,7 @@ const Profile = ({ setActiveTab }) => {
 >
   <div className="flex flex-wrap lg:flex-nowrap gap-7">
     {/* Left Column (Bio + Tagline) */}
-    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[100px] max-w-[200px]">
+    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[200px] max-w-[300px]">
   <TextareaInput
     disabled={!isEditMode}
     id="bio"
@@ -352,70 +353,70 @@ const Profile = ({ setActiveTab }) => {
 </div>
 
 
-    {/* Right Column Inputs */}
-    <div className="flex flex-col gap-y-3 flex-1 min-w-[280px]">
-      {/* Name + Age + Location */}
-      <div className="flex flex-wrap gap-2">
-        <TextInput
-          id="firstName"
-          label="First Name"
-          disabled={!isEditMode}
-          register={register}
-          required
-          errors={errors}
-          className="flex-1 min-w-[140px]"
-        />
-        <TextInput
-          id="lastName"
-          label="Last Name"
-          disabled={!isEditMode}
-          register={register}
-          required
-          errors={errors}
-          className="flex-1 min-w-[140px]"
-        />
+        {/* Right Column Inputs */}
+        <div className="flex flex-col gap-y-3 flex-1 min-w-[280px]">
+          {/* Name + Age + Location */}
+          <div className="flex flex-wrap gap-2">
+            <TextInput
+              id="firstName"
+              label="First Name"
+              disabled={!isEditMode}
+              register={register}
+              required
+              errors={errors}
+              className="flex-1 min-w-[140px]"
+            />
+            <TextInput
+              id="lastName"
+              label="Last Name"
+              disabled={!isEditMode}
+              register={register}
+              required
+              errors={errors}
+              className="flex-1 min-w-[140px]"
+            />
 
-        {/* Age */}
-        <div className="flex flex-col gap-y-1 max-w-[80px] flex-shrink-0">
-          <SelectInput
-            id="age"
-            label="Age"
-            options={ageOptions.map((age) => ({ label: age, value: age }))}
-            register={register}
-            registerOptions={{
-              required: "Age is required",
-              setValueAs: (v) => Number(v),
-            }}
-            error={errors.age}
-          />
-        </div>
+            {/* Age */}
+            <div className="flex flex-col gap-y-1 max-w-[80px] flex-shrink-0">
+              <SelectInput
+                id="age"
+                label="Age"
+                options={ageOptions.map((age) => ({ label: age, value: age }))}
+                register={register}
+                registerOptions={{
+                  required: "Age is required",
+                  setValueAs: (v) => Number(v),
+                }}
+                error={errors.age}
+              />
+            </div>
 
-        {/* Location */}
-        <div className="flex flex-col gap-y-1 flex-1 min-w-[180px] relative">
-          <label htmlFor="location" className="profile-label">
-            Location
-          </label>
-          <input
-            readOnly={!isEditMode}
-            id="location"
-            {...register("location", { required: "Location is required" })}
-            className="profile-input-left font-sans pr-8 w-full"
-          />
-          <span className="absolute text-lightgray-text text-lg right-2 top-8">
-            <IoLocation />
-          </span>
-          {errors.location && (
-            <span className="text-red-500 text-[12px]">
-              {errors.location.message}
-            </span>
-          )}
-        </div>
-      </div>
+            {/* Location */}
+            <div className="flex flex-col gap-y-1 flex-1 min-w-[180px] relative">
+              <label htmlFor="location" className="profile-label">
+                Location
+              </label>
+              <input
+                readOnly={!isEditMode}
+                id="location"
+                {...register("location", { required: "Location is required" })}
+                className="profile-input-left font-sans pr-8 w-full"
+              />
+              <span className="absolute text-lightgray-text text-lg right-2 top-8">
+                <IoLocation />
+              </span>
+              {errors.location && (
+                <span className="text-red-500 text-[12px]">
+                  {errors.location.message}
+                </span>
+              )}
+            </div>
+          </div>
 
       {/* Email + Phone + Gender + Interest + Status */}
       <div className="flex gap-2 items-start">
   {/* Email */}
-  <div className="flex flex-col gap-y-1 w-[250px] relative">
+  <div className="flex flex-col gap-y-1 w-[220px] relative">
     <label className="profile-label">Add E-mail*</label>
     <input
       readOnly={!isEditMode}
@@ -441,7 +442,7 @@ const Profile = ({ setActiveTab }) => {
   </div>
 
   {/* Phone */}
-  <div className="flex flex-col gap-y-1 w-[140px]">
+  <div className="flex flex-col gap-y-1 w-[180px]">
     <label className="profile-label">Phone Number*</label>
     <div className="relative">
       <span className="profile-input-digit absolute left-0">+91</span>
@@ -462,151 +463,149 @@ const Profile = ({ setActiveTab }) => {
     )}
   </div>
 
-  {/* Gender */}
-  <div className="w-[150px]">
-    <RadioGroupInput
-      disabled={!isEditMode}
-      label="Gender"
-      name="gender"
-      options={["male", "female", "other"]}
-      register={register}
-      error={errors.gender}
-    />
-  </div>
+            {/* Gender */}
+            <div className="w-[150px]">
+              <RadioGroupInput
+                disabled={!isEditMode}
+                label="Gender"
+                name="gender"
+                options={["male", "female", "other"]}
+                register={register}
+                error={errors.gender}
+              />
+            </div>
 
-  {/* Primary Interest */}
-  <div className="w-[150px]">
-    <SelectInput
-      id="primaryInterest"
-      label="Primary Interest"
-      register={register}
-      requiredMsg="Primary Interest is required"
-      error={errors.primaryInterest}
-      options={PrimaryInterest.map((v) => ({ label: v, value: v }))}
-    />
-  </div>
+            {/* Primary Interest */}
+            <div className="w-[150px]">
+              <SelectInput
+                id="primaryInterest"
+                label="Primary Interest"
+                register={register}
+                requiredMsg="Primary Interest is required"
+                error={errors.primaryInterest}
+                options={PrimaryInterestOptions}
+              />
+            </div>
 
-  {/* Status */}
-  <div className="w-[120px]">
-    <SelectInput
-      id="status"
-      label="Status"
-      register={register}
-      requiredMsg="Status is required"
-      error={errors.status}
-      options={["Fresher", "Experienced"]}
-    />
-  </div>
-</div>
+            {/* Status */}
+            <div className="w-[120px]">
+              <SelectInput
+                id="status"
+                label="Status"
+                register={register}
+                requiredMsg="Status is required"
+                error={errors.status}
+                options={["FRESHER", "EXPERIENCED"]}
+              />
+            </div>
+          </div>
 
+          {/* Experience (only if Experienced) */}
+          {statusValue === "EXPERIENCED" && (
+            <ExperienceFields
+              fields={fields}
+              disabled={!isEditMode}
+              register={register}
+              remove={remove}
+              append={append}
+            />
+          )}
 
-      {/* Experience (only if Experienced) */}
-      {statusValue === "Experienced" && (
-        <ExperienceFields
-          fields={fields}
-          disabled={!isEditMode}
-          register={register}
-          remove={remove}
-          append={append}
-        />
-      )}
+          {/* Education Section */}
+          <DynamicFieldSection
+            fieldName="education"
+            fields={educationFields}
+            register={register}
+            errors={errors}
+            append={appendEducation}
+            remove={removeEducation}
+            disabled={!isEditMode}
+            yearOptions={graduationYears}
+            yearLabel="Graduation Year"
+            maxItems={2}
+            inputFields={[
+              { name: "degree", label: "Education" },
+              { name: "institution", label: "Institution" },
+              { name: "graduationYear", label: "Graduation Year" },
+            ]}
+          />
 
-      {/* Education Section */}
-      <DynamicFieldSection
-        fieldName="education"
-        fields={educationFields}
-        register={register}
-        errors={errors}
-        append={appendEducation}
-        remove={removeEducation}
-        disabled={!isEditMode}
-        yearOptions={graduationYears}
-        yearLabel="Graduation Year"
-        maxItems={2}
-        inputFields={[
-          { name: "degree", label: "Education" },
-          { name: "institution", label: "Institution" },
-          { name: "graduationYear", label: "Graduation Year" },
-        ]}
-      />
+          {/* Desired Roles */}
+          <>
+            <input
+              readOnly={!isEditMode}
+              type="hidden"
+              {...register("desiredRoles")}
+            />
+            <TagsInput
+              label="Select Your Desired Roles"
+              tags={desiredRole}
+              setTags={isEditMode ? setDesiredRole : () => {}}
+              onKeyDown={(e) => handleKeyDown(e, desiredRole, setDesiredRole)}
+              name="desiredRoles"
+              error={errors?.desiredRoles}
+              disabled={!isEditMode}
+            />
+          </>
 
-      {/* Desired Roles */}
-      <>
-        <input
-          readOnly={!isEditMode}
-          type="hidden"
-          {...register("desiredRoles")}
-        />
-        <TagsInput
-          label="Select Your Desired Roles"
-          tags={desiredRole}
-          setTags={isEditMode ? setDesiredRole : () => {}}
-          onKeyDown={(e) => handleKeyDown(e, desiredRole, setDesiredRole)}
-          name="desiredRoles"
-          error={errors?.desiredRoles}
-          disabled={!isEditMode}
-        />
-      </>
+          {/* Skills */}
+          <>
+            <input
+              readOnly={!isEditMode}
+              type="hidden"
+              {...register("skills")}
+            />
+            <TagsInput
+              label="Add Your Skills"
+              tags={skills}
+              setTags={isEditMode ? setSkills : () => {}}
+              onKeyDown={
+                isEditMode
+                  ? (e) => handleKeyDown(e, skills, setSkills)
+                  : undefined
+              }
+              name="skills"
+              error={errors?.skills}
+              disabled={!isEditMode}
+            />
+          </>
 
-      {/* Skills */}
-      <>
-        <input
-          readOnly={!isEditMode}
-          type="hidden"
-          {...register("skills")}
-        />
-        <TagsInput
-          label="Add Your Skills"
-          tags={skills}
-          setTags={isEditMode ? setSkills : () => {}}
-          onKeyDown={
-            isEditMode ? (e) => handleKeyDown(e, skills, setSkills) : undefined
-          }
-          name="skills"
-          error={errors?.skills}
-          disabled={!isEditMode}
-        />
-      </>
+          {/* Certifications Section */}
+          <DynamicFieldSection
+            fieldName="certifications"
+            fields={certificationFields}
+            register={register}
+            errors={errors}
+            append={appendCertification}
+            remove={removeCertification}
+            yearOptions={graduationYears}
+            yearLabel="Year"
+            maxItems={3}
+            inputFields={[
+              { name: "name", label: "Certification & Licenses" },
+              { name: "institution", label: "Institution" },
+              { name: "graduationYear", label: "Year" },
+            ]}
+          />
+        </div>
+      </div>
 
-      {/* Certifications Section */}
-      <DynamicFieldSection
-        fieldName="certifications"
-        fields={certificationFields}
-        register={register}
-        errors={errors}
-        append={appendCertification}
-        remove={removeCertification}
-        yearOptions={graduationYears}
-        yearLabel="Year"
-        maxItems={3}
-        inputFields={[
-          { name: "name", label: "Certification & Licenses" },
-          { name: "institution", label: "Institution" },
-          { name: "graduationYear", label: "Year" },
-        ]}
-      />
-    </div>
-  </div>
-
-  {/* Buttons */}
-  <div className="flex justify-end gap-x-4 mt-4 flex-wrap">
-    <button
-      className="cta-btn py-2 px-4"
-      type="submit"
-      disabled={isLoading || !isEditMode}
-    >
-      {isLoading ? "Saving..." : "Save"}
-    </button>
-    <button
-      type="button"
-      className="cta-btn py-2 px-4"
-      onClick={() => setIsEditMode((prev) => !prev)}
-    >
-      {isEditMode ? "Cancel" : "Edit"}
-    </button>
-  </div>
-</form>
-
+      {/* Buttons */}
+      <div className="flex justify-end gap-x-4 mt-4 flex-wrap">
+        <button
+          className="cta-btn py-2 px-4"
+          type="submit"
+          disabled={isLoading || !isEditMode}>
+          {isLoading ? "Saving..." : "Save"}
+        </button>
+        <button
+          type="button"
+          className="cta-btn py-2 px-4"
+          onClick={() => setIsEditMode((prev) => !prev)}>
+          {isEditMode ? "Cancel" : "Edit"}
+        </button>
+      </div>
+    </form>
   );
 };
 
