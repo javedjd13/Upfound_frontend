@@ -328,7 +328,7 @@ const Profile = ({ setActiveTab }) => {
 >
   <div className="flex flex-wrap lg:flex-nowrap gap-7">
     {/* Left Column (Bio + Tagline) */}
-    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[200px] max-w-[300px]">
+    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[100px] max-w-[200px]">
   <TextareaInput
     disabled={!isEditMode}
     id="bio"
