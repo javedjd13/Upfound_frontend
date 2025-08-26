@@ -77,7 +77,7 @@ const StartupJobCard = ({ data }) => {
 
         <div className="flex flex-col gap-y-1">
           <p className="font-semibold">Company Overview</p>
-          <p className="text-xs sm:text-sm md:text-base font-normal">
+          <p className="text-xs sm:text-sm md:text-base font-normal break-words">
             {data?.description?.length > 160
               ? data?.description.substring(0, 160)
               : data?.description}
