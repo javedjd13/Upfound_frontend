@@ -32,7 +32,7 @@ export const profileApi = Apiservices.injectEndpoints({
 
     // createJobseekerProfile: builder.mutation({
     //   query: (profileData) => ({
-    //     url: "/jobseeker/profile",
+    //     url: "/user/profile",
     //     method: "POST",
     //     body: profileData,
     //   }),
@@ -67,114 +67,113 @@ export const profileApi = Apiservices.injectEndpoints({
     // }),
 
     // get users data
-  //   getJobseekerProfile: builder.query({
-  //     query: () => "/user/profile",
-  //     providesTags: [TAGS.USER],
-  //   }),
+    //   getJobseekerProfile: builder.query({
+    //     query: () => "/user/profile",
+    //     providesTags: [TAGS.USER],
+    //   }),
 
     getAdminProfile: builder.query({
       query: () => "/admin/profile",
       providesTags: [TAGS.USER],
     }),
 
-  //   // post jobseeker profile data
-  //   userProfileOverview: builder.mutation({
-  //     query: (profileData) => ({
-  //               // url: "/user/profile-overview",
-  //       method: "POST",
-  //       body: profileData,
-  //     }),
-  //     invalidatesTags: [TAGS.USER],
-  //   }),
+    //   // post jobseeker profile data
+    //   userProfileOverview: builder.mutation({
+    //     query: (profileData) => ({
+    //               // url: "/user/profile-overview",
+    //       method: "POST",
+    //       body: profileData,
+    //     }),
+    //     invalidatesTags: [TAGS.USER],
+    //   }),
 
-  //   //  addJobseekerProjectLInk
-  //   addJobseekerProjectLinks: builder.mutation({
-  //     query: ({ links }) => ({
-  //       url: "/user/projectLink",
-  //       method: "POST",
-  //       body: { links },
-  //     }),
-  //     invalidatesTags: [TAGS.USER],
-  //   }),
+    //   //  addJobseekerProjectLInk
+    //   addJobseekerProjectLinks: builder.mutation({
+    //     query: ({ links }) => ({
+    //       url: "/user/projectLink",
+    //       method: "POST",
+    //       body: { links },
+    //     }),
+    //     invalidatesTags: [TAGS.USER],
+    //   }),
 
-  //   // upload jobseeker profile picture
-  //   uploadJobseekerProfilePicture: builder.mutation({
-  //     query: (formData) => ({
-  //       url: "/user/profile-picture",
-  //       method: "PUT",
-  //       body: formData, // ✅ FormData here
-  //     }),
-  //     invalidatesTags: ["User"],
-  //   }),
+    //   // upload jobseeker profile picture
+    //   uploadJobseekerProfilePicture: builder.mutation({
+    //     query: (formData) => ({
+    //       url: "/user/profile-picture",
+    //       method: "PUT",
+    //       body: formData, // ✅ FormData here
+    //     }),
+    //     invalidatesTags: ["User"],
+    //   }),
 
-  createJobseekerProfile: builder.mutation({
-  query: (profileData) => ({
-    url: "/jobseeker/profile",   // same as backend
-    method: "POST",
-    body: profileData,
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
+    createJobseekerProfile: builder.mutation({
+      query: (profileData) => ({
+        url: "/user/profile", // same as backend
+        method: "POST",
+        body: profileData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
 
-addJobseekerResume: builder.mutation({
-  query: (formData) => ({
-    url: "/jobseeker/resume", 
-    method: "POST",
-    body: formData,
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
+    addJobseekerResume: builder.mutation({
+      query: (formData) => ({
+        url: "/user/resume",
+        method: "POST",
+        body: formData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
 
-addJobseekerPreferences: builder.mutation({
-  query: (preferenceData) => ({
-    url: "/jobseeker/preferences", 
-    method: "POST",
-    body: preferenceData,
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
+    addJobseekerPreferences: builder.mutation({
+      query: (preferenceData) => ({
+        url: "/user/preferences",
+        method: "POST",
+        body: preferenceData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
 
-addJobseekerCulture: builder.mutation({
-  query: (cultureData) => ({
-    url: "/jobseeker/culture",   
-    method: "POST",
-    body: cultureData,
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
+    addJobseekerCulture: builder.mutation({
+      query: (cultureData) => ({
+        url: "/user/culture",
+        method: "POST",
+        body: cultureData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
 
-getJobseekerProfile: builder.query({
-  query: () => "/jobseeker/profile",  
-  providesTags: [TAGS.USER],
-}),
+    getJobseekerProfile: builder.query({
+      query: () => "/user/profile",
+      providesTags: [TAGS.USER],
+    }),
 
-userProfileOverview: builder.mutation({
-  query: (profileData) => ({
-    url: "/jobseeker/profile-overview",
-    method: "POST",
-    body: profileData,
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
+    userProfileOverview: builder.mutation({
+      query: (profileData) => ({
+        url: "/user/profile-overview",
+        method: "POST",
+        body: profileData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
 
-addJobseekerProjectLinks: builder.mutation({
-  query: ({ links }) => ({
-    url: "/jobseeker/projectLink",
-    method: "POST",
-    body: { links },
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
+    addJobseekerProjectLinks: builder.mutation({
+      query: ({ links }) => ({
+        url: "/user/projectLink",
+        method: "POST",
+        body: { links },
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
 
-uploadJobseekerProfilePicture: builder.mutation({
-  query: (formData) => ({
-    url: "/jobseeker/profile/picture",  
-    method: "PUT",
-    body: formData,
-  }),
-  invalidatesTags: [TAGS.USER],
-}),
-
+    uploadJobseekerProfilePicture: builder.mutation({
+      query: (formData) => ({
+        url: "/user/profile/picture",
+        method: "PUT",
+        body: formData,
+      }),
+      invalidatesTags: [TAGS.USER],
+    }),
   }),
 });
 

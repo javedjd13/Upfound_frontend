@@ -24,10 +24,10 @@ const PrivateRoute = () => {
     userType === "RECRUITER"
       ? recruiterProfile?.data
       : userType === "JOBSEEKER"
-      ? jobseekerProfile?.data
-      : userType === "ADMIN"
-      ? adminProfile?.data
-      : null;
+        ? jobseekerProfile?.data
+        : userType === "ADMIN"
+          ? adminProfile?.data
+          : null;
   console.log(profileData, "profile data in private route");
 
   const isLoading = recruiterLoading || jobseekerLoading || adminLoading;
@@ -42,13 +42,11 @@ const PrivateRoute = () => {
   //   // If token is present but profile is incomplete, redirect to profile creation
   //   //  console.log("token hai")
   //   return <Navigate to="/create-profile1" />;
-  if (token && profileData?.profile.data?.email) {
-    return <Outlet />;
-  } else if (token && !profileData?.email) {
-    // If token is present but profile is incomplete, redirect to profile creation
-    //  console.log("token hai")
-    return <Navigate to="/create-profile1" />;
-  }
+  // if (token && profileData?.profile.data?.email) {
+  //   return <Outlet />;
+  // } else if (token && !profileData?.email) {
+  //   return <Navigate to="/create-profile1" />;
+  // }
   // If token is present, allow access
   if (
     (token && profileData?.email && userType === "JOBSEEKER") ||
