@@ -3,7 +3,10 @@ import Founders from "../../components/startup/Founders";
 import OpenRoles from "../../components/startup/OpenRoles";
 import { useParams } from "react-router-dom";
 import SimilarJobsCard from "../../components/startup/SimilarJobsCard";
-import { useGetStartupDetailsByIdQuery, useGetSimilarJobsQuery } from "../../redux/apis/jobApi";
+import {
+  useGetStartupDetailsByIdQuery,
+  useGetSimilarJobsQuery,
+} from "../../redux/apis/jobApi";
 import Loader from "../../components/common/Loader";
 import WebsiteCard from "../../components/startup/WebsiteCard";
 
@@ -19,12 +22,8 @@ const JobDescription = ({ setActiveTab }) => {
 
   const startup = startupData?.data;
 
-  const {
-    companySummary,
-    jobIds,
-    websiteLink,
-    socialLink,
-  } = startup?.companyDetails || {};
+  const { companySummary, jobIds, websiteLink, socialLink } =
+    startup?.companyDetails || {};
 
   const founderData = startup?.recruiterProfile || {};
 
@@ -57,17 +56,17 @@ const JobDescription = ({ setActiveTab }) => {
             {/* ----- about the role section ---- */}
             <div className="flex flex-col gap-y-3">
               <h2 className="font-semibold text-lg">Job description</h2>
-              <p className="text-lightgray-text text-sm leading-[22px]">
+              <div className="text-lightgray-text text-sm leading-[22px] whitespace-pre-line">
                 {jobData?.jobDescription}
-              </p>
+              </div>
             </div>
 
             {/* ------ company overview ----- */}
             <div className="flex flex-col gap-y-3">
               <h2 className="font-semibold text-lg">Company Overview</h2>
-              <p className="text-lightgray-text text-sm leading-[22px]">
+              <div className="text-lightgray-text text-sm leading-[22px] whitespace-pre-line">
                 {companySummary}
-              </p>
+              </div>
             </div>
 
             {/* ---- founders --- */}

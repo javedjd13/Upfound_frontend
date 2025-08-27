@@ -62,23 +62,10 @@ const Sidebar = () => {
       : userType === "RECRUITER"
       ? [...recruiterSidebarData] // ✅ Recruiter data
       : [...adminSidebarData]; // ✅ Admin data
-
-  if (userType === "JOBSEEKER") {
-    const communityItem = sidebarData.find(
-      (item) => item.title.toLowerCase() === "community"
-    );
-
-    if (communityItem) {
-      communityItem.dropdown.push(
-        { title: "Join Communities", path: "/community/join" },
-        { title: "My Communities", path: "/community/mine" },
-        { title: "Explore", path: "/community/explore" }
-      );
-    }
-  }
+console.log(userType,sidebarData[1].dropdown.length)
 
   return (
-    <div className="hidden md:flex fixed top-14 h-[calc(100vh-72px)] z-[1300] shadow-lg flex-col bg-white-100">
+    <div className="hidden md:flex fixed top-14 h-[calc(100vh-55px)] z-[1300] shadow-lg flex-col bg-white-100">
       <motion.div
         initial={{ width: 65 }}
         animate={{ width: isOpen ? 265 : 65 }}

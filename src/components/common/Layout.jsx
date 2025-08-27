@@ -46,7 +46,7 @@ const Layout = () => {
       <Navbar setShowSignoutModal={setShowSignoutModal} />
       <Sidebar />
 
-      <div className="flex flex-row mt-25 sm:mt-14 bg-offwhite-bg gap-x-2 sm:gap-x-4">
+      <div className="flex flex-row mt-25 sm:mt-14 bg-offwhite-bg ">
         {/* Sidebar only visible on sm+ screens */}
         <motion.div
           initial={false}

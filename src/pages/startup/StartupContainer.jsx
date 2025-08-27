@@ -36,8 +36,6 @@ const StartupContainer = () => {
   const isLoading = startupLoading || applyLoading || profileLoading;
   const profileData = jobseekerProfile?.data;
 
-  // console.log("startup data : ", singleStartupData);
-
   const { companyName, companyPic } = singleStartupData?.companyDetails || {};
 
   const tabs = [
@@ -131,7 +129,7 @@ const StartupContainer = () => {
       setCompleteProfile(true);
     }
   };
-
+  console.log("startup data : ", jobData);
   if (isLoading) return <Loader />;
 
   return (
@@ -140,7 +138,8 @@ const StartupContainer = () => {
         className={`
       bg-white rounded-2xl  pt-8 pb-10  px-10 overflow-auto  relative border border-lightgray-200
       ${sidebarOpen ? "w-[88%] ml-20" : "w-[86%] ml-10"}
-        `}>
+        `}
+      >
         <div className=" mx-auto  flex flex-col gap-y-8 justify-between relative ">
           {/* ----- top part ------ */}
 
@@ -167,12 +166,21 @@ const StartupContainer = () => {
                       <span>
                         {`(${formatExperience(jobData?.workExperience)} | `}
                       </span>
+
+                      {/* salary */}
                       {jobData?.salaryFrom === 0 && jobData?.salaryTo === 0 ? (
-                        <span>No Salary | </span>
+                        <span>No Salary</span>
                       ) : (
-                        <span>{` ${jobData?.salaryFrom} - ${jobData?.salaryTo} /month | `}</span>
+                        <span>{`${jobData?.salaryFrom} - ${jobData?.salaryTo} /month`}</span>
                       )}
-                      <span>{jobData?.workMode} |</span>
+
+                      {/* equity (only if exists) */}
+                      {jobData?.equityFrom > 0 && jobData?.equityTo > 0 && (
+                        <span>{` + ${jobData?.equityFrom}% - ${jobData?.equityTo}% Equity`}</span>
+                      )}
+
+                      {/* other details */}
+                      <span>{` | ${jobData?.workMode} |`}</span>
                       <span>{`${jobData?.typeOfPosition})`}</span>
                     </p>
                   </div>
@@ -193,7 +201,8 @@ const StartupContainer = () => {
                         ? " opacity-70 cursor-not-allowed border rounded-[7px] bg-orange-200 text-white-100"
                         : "cta-btn"
                     }
-                    `}>
+                    `}
+                >
                   {alreadyApplied ? "Already Applied" : "Apply"}
                 </button>
               ) : (
@@ -206,7 +215,8 @@ const StartupContainer = () => {
                         ? "opacity-40  cursor-not-allowed"
                         : "cursor-pointer hover:bg-black-100 hover:text-white-100 transition-all duration-300"
                     }
-                    `}>
+                    `}
+                >
                   Share
                 </button>
               )}
@@ -237,7 +247,8 @@ const StartupContainer = () => {
                 onClick={() => {
                   setActiveTab(tab.value);
                   navigate(tab.path);
-                }}>
+                }}
+              >
                 {tab.label}
               </button>
             ))}

@@ -323,33 +323,35 @@ const Profile = ({ setActiveTab }) => {
 
   return (
     <form
-      className="w-full h-full bg-white border border-[#E7E7F1] rounded-[10px] p-6 overflow-y-auto overflow-x-hidden"
-      onSubmit={handleSubmit(onSubmit)}>
-      <div className="flex flex-wrap lg:flex-nowrap gap-7">
-        {/* Left Column (Bio + Tagline) */}
-        <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[200px] max-w-[300px]">
-          <TextareaInput
-            disabled={!isEditMode}
-            id="bio"
-            label="Your Bio"
-            register={register}
-            errors={errors}
-            required
-            height="h-[260px]"
-            labelClassName="text-[16px] text-black"
-            inputClassName="text-[14px] tracking-[2%] text-[#6C6C6C]"
-          />
-          <TextareaInput
-            id="tagline"
-            disabled={!isEditMode}
-            label="Your Tagline"
-            register={register}
-            errors={errors}
-            height="h-[127px]"
-            labelClassName="text-[16px] text-black"
-            inputClassName="text-[14px] tracking-[2%] text-[#6C6C6C]"
-          />
-        </div>
+  className="w-full h-full bg-white border border-[#E7E7F1] rounded-[10px] p-6 overflow-y-auto overflow-x-hidden"
+  onSubmit={handleSubmit(onSubmit)}
+>
+  <div className="flex flex-wrap lg:flex-nowrap gap-7">
+    {/* Left Column (Bio + Tagline) */}
+    <div className="flex flex-col gap-y-3 text-[#6C6C6C] font-urbanist font-semibold leading-[100%] flex-[0.4] min-w-[100px] max-w-[200px]">
+  <TextareaInput
+    disabled={!isEditMode}
+    id="bio"
+    label="Your Bio"
+    register={register}
+    errors={errors}
+    required
+    height="h-[260px]"
+    labelClassName="text-[16px] text-black"
+    inputClassName="text-[14px] tracking-[2%] text-[#6C6C6C]"
+  />
+  <TextareaInput
+    id="tagline"
+    disabled={!isEditMode}
+    label="Your Tagline"
+    register={register}
+    errors={errors}
+    height="h-[127px]"
+    labelClassName="text-[16px] text-black"
+    inputClassName="text-[14px] tracking-[2%] text-[#6C6C6C]"
+  />
+</div>
+
 
         {/* Right Column Inputs */}
         <div className="flex flex-col gap-y-3 flex-1 min-w-[280px]">
@@ -411,55 +413,55 @@ const Profile = ({ setActiveTab }) => {
             </div>
           </div>
 
-          {/* Email + Phone + Gender + Interest + Status */}
-          <div className="flex gap-2 items-start">
-            {/* Email */}
-            <div className="flex flex-col gap-y-1 w-[220px] relative">
-              <label className="profile-label">Add E-mail*</label>
-              <input
-                readOnly={!isEditMode}
-                type="text"
-                id="email"
-                {...register("email", {
-                  required: "Email is required",
-                  pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                    message: "Invalid email address",
-                  },
-                })}
-                className="profile-input-right font-sans pl-8 w-full"
-              />
-              <span className="absolute text-lightgray-text text-lg left-2 top-8">
-                <HiOutlineEnvelope />
-              </span>
-              {errors.email && (
-                <span className="text-red-500 text-[12px]">
-                  {errors.email.message}
-                </span>
-              )}
-            </div>
+      {/* Email + Phone + Gender + Interest + Status */}
+      <div className="flex gap-2 items-start">
+  {/* Email */}
+  <div className="flex flex-col gap-y-1 w-[220px] relative">
+    <label className="profile-label">Add E-mail*</label>
+    <input
+      readOnly={!isEditMode}
+      type="text"
+      id="email"
+      {...register("email", {
+        required: "Email is required",
+        pattern: {
+          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+          message: "Invalid email address",
+        },
+      })}
+      className="profile-input-right font-sans pl-8 w-full"
+    />
+    <span className="absolute text-lightgray-text text-lg left-2 top-8">
+      <HiOutlineEnvelope />
+    </span>
+    {errors.email && (
+      <span className="text-red-500 text-[12px]">
+        {errors.email.message}
+      </span>
+    )}
+  </div>
 
-            {/* Phone */}
-            <div className="flex flex-col gap-y-1 w-[180px]">
-              <label className="profile-label">Phone Number*</label>
-              <div className="relative">
-                <span className="profile-input-digit absolute left-0">+91</span>
-                <input
-                  readOnly={!isEditMode}
-                  type="text"
-                  id="phoneNumber"
-                  {...register("phoneNumber", {
-                    required: "Phone Number is required",
-                  })}
-                  className="profile-input-right font-sans pl-12 w-full"
-                />
-              </div>
-              {errors.phoneNumber && (
-                <span className="text-red-500 text-[12px]">
-                  {errors.phoneNumber.message}
-                </span>
-              )}
-            </div>
+  {/* Phone */}
+  <div className="flex flex-col gap-y-1 w-[180px]">
+    <label className="profile-label">Phone Number*</label>
+    <div className="relative">
+      <span className="profile-input-digit absolute left-0">+91</span>
+      <input
+        readOnly={!isEditMode}
+        type="text"
+        id="phoneNumber"
+        {...register("phoneNumber", {
+          required: "Phone Number is required",
+        })}
+        className="profile-input-right font-sans pl-12 w-full"
+      />
+    </div>
+    {errors.phoneNumber && (
+      <span className="text-red-500 text-[12px]">
+        {errors.phoneNumber.message}
+      </span>
+    )}
+  </div>
 
             {/* Gender */}
             <div className="w-[150px]">
