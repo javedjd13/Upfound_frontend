@@ -329,7 +329,7 @@ const JobContainer = () => {
 
       {/* ------- all filtered jobs ------ */}
 
-      <div className="w-full  min-h-[400px] relative ">
+      <div className=" flex justify-center w-full  min-h-[400px] relative ">
         {isLoading ? (
           <div className="absolute inset-0 flex justify-center items-center  bg-opacity-50 z-10">
             <span className="loader"></span>
