@@ -32,19 +32,10 @@ const SinglePost = ({ data, onProfileClick, onEdit, onDelete }) => {
       {/* Top Section */}
       <PostHeader
         data={data}
-        onDelete={onDelete}
-        onEdit={onEdit}
+        onDelete={() => onDelete(data.id)} // ✅ post.id passed to onDelete
+        onEdit={() => onEdit(data)} // ✅ post data passed to onEdit
         onProfileClick={onProfileClick}
       />
-
-      {/* Description */}
-      <div className="font-urbanist font-medium md:text-base text-[.625rem] text-[#949494] whitespace-pre-line">
-        {data.desc}
-        <br />
-        <span className="text-[#3A3ADB] font-urbanist font-medium md:text-base text-[10px]">
-          {data.tag}
-        </span>
-      </div>
 
       {/* Footer actions */}
       <div className="flex items-center justify-around border-t border-[#949494] pt-3 text-sm text-[#949494]">

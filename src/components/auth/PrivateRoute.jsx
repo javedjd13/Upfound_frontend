@@ -28,14 +28,26 @@ const PrivateRoute = () => {
       : userType === "ADMIN"
       ? adminProfile?.data
       : null;
+  console.log(profileData, "profile data in private route");
 
   const isLoading = recruiterLoading || jobseekerLoading || adminLoading;
 
   if (isLoading) {
     return <Loader />;
   }
-  if (token && userType === "ADMIN") {
+
+  //   if (token && profileData?.profile.data?.email) {
+  //   return <Outlet />;
+  // } else if (token && !profileData?.email) {
+  //   // If token is present but profile is incomplete, redirect to profile creation
+  //   //  console.log("token hai")
+  //   return <Navigate to="/create-profile1" />;
+  if (token && profileData?.profile.data?.email) {
     return <Outlet />;
+  } else if (token && !profileData?.email) {
+    // If token is present but profile is incomplete, redirect to profile creation
+    //  console.log("token hai")
+    return <Navigate to="/create-profile1" />;
   }
   // If token is present, allow access
   if (

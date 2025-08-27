@@ -1,18 +1,18 @@
-// / atoms/Input.jsx - Input Component  
-import React from 'react';
+// / atoms/Input.jsx - Input Component
+import React from "react";
 
-export const Input = ({ 
-  placeholder, 
-  value, 
-  onChange, 
+export const Input = ({
+  placeholder,
+  value,
+  onChange,
   onKeyPress,
   className = "",
   size = "comment",
-  ...props 
+  ...props
 }) => {
   const sizeClasses = {
     comment: "font-urbanist md:text-sm text-[10px]",
-    reply: "md:text-xs text-[8px]"
+    reply: "md:text-xs text-[8px]",
   };
 
   return (

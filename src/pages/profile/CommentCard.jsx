@@ -47,7 +47,7 @@ const CommentCard = ({ data }) => {
               <button className="block w-full text-left px-4 py-2 text-sm text-[#949494] hover:bg-gray-100">
                 Edit
               </button>
-              <button className="block w-full text-left px-4 py-2 text-sm text-[#F25A29] hover:bg-gray-100">
+              <button className="block w-full text-left px-4 py-2 text-sm text-[#FA003F] hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -56,7 +56,9 @@ const CommentCard = ({ data }) => {
       </div>
 
       {/* Description */}
-      <p className="mt-4 md:text-[1rem] text-[.625rem] text-[#555]">{data.desc}</p>
+      <p className="mt-4 md:text-[1rem] text-[.625rem] text-[#555]">
+        {data.desc}
+      </p>
 
       {/* Divider */}
       <hr className="my-4 border-[#949494]" />
@@ -64,15 +66,27 @@ const CommentCard = ({ data }) => {
       {/* Footer Buttons */}
       <div className="flex justify-around md:text-[1rem] text-[.5rem] font-semibold text-[#111115]">
         <button className="flex items-center gap-2">
-          <img src={heartIcon} alt="heartIcon" className="h-[.6875rem] w-[.6875rem]  md:w-6 md:h-6" />
+          <img
+            src={heartIcon}
+            alt="heartIcon"
+            className="h-[.6875rem] w-[.6875rem]  md:w-6 md:h-6"
+          />
           Like
         </button>
         <button className="flex items-center gap-2">
-          <img src={commentIcon} alt="comment" className="md:w-6 md:h-6 w-[.6875rem] h-[.6875rem]" />
+          <img
+            src={commentIcon}
+            alt="comment"
+            className="md:w-6 md:h-6 w-[.6875rem] h-[.6875rem]"
+          />
           Comment
         </button>
         <button className="flex items-center gap-2">
-          <img src={shareIcon} alt="share" className="md:w-6 md:h-6 w-[.6875rem] h-[.6875rem]" />
+          <img
+            src={shareIcon}
+            alt="share"
+            className="md:w-6 md:h-6 w-[.6875rem] h-[.6875rem]"
+          />
           Share
         </button>
       </div>

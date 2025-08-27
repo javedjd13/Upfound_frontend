@@ -94,7 +94,11 @@ const WhyUpfound = () => {
 
         <div className="flex flex-col gap-y-6 xmd:gap-y-10 ">
           <h2 className="text-2xl xs:text-3xl xmd:text-4xl xlg:text-5xl font-bold">
-            For <span className="text-gradient-orange-100"> Professionals & Job Seekers</span>
+            For{" "}
+            <span className="text-gradient-orange-100">
+              {" "}
+              Professionals & Job Seekers
+            </span>
           </h2>
 
           {/* ----- cards ---- */}

@@ -4,6 +4,7 @@ const initialState = {
   token: null,        // 🔑 normal auth token (can also be used for admin)
   userType: null,     // "JOBSEEKER" | "RECRUITER" | "ADMIN"
   newUser: false,
+
 };
 
 const authSlice = createSlice({

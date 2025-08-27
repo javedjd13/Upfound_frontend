@@ -7,6 +7,7 @@ import commentIcon from "../../assets/frameComment.svg";
 import shareIcon from "../../assets/share.svg";
 import profileLogo from "../../assets/profilelogoo.jpg";
 import useOutsideClick from "../../hooks/useOutsideClick";
+import toast from "react-hot-toast";
 
 const JobseekerPost = () => {
   const [showCommentSection, setShowCommentSection] = useState(false);
@@ -25,9 +26,7 @@ const JobseekerPost = () => {
     tags: ["#healthtech", "#AI", "#innovation"],
   };
 
-  // ---------------------------
-  // Handlers
-  // ---------------------------
+  // Handle Comment Click
   const handleCommentClick = () => {
     if (window.innerWidth < 640) {
       setShowMobileDrawer(true);
@@ -36,34 +35,70 @@ const JobseekerPost = () => {
     }
   };
 
+  // Handle Like Click
   const handleLikeClick = () => {
     setLiked((prev) => !prev);
     setLikeCount((prev) => (liked ? prev - 1 : prev + 1));
   };
 
+  // handle share click
   const handleShareClick = () => {
-    alert("Post link copied to clipboard (demo)");
+    toast.success("Post link copied to clipboard (demo)");
   };
 
+  // handle update click
   const handleUpdate = () => {
-    alert("Update feature coming soon 🚀");
+    toast.success("Post updated successfully!");
     setMenuOpen(false);
   };
 
+  // handle delete click
   const handleDelete = () => {
-    if (window.confirm("Are you sure you want to delete this post?")) {
-      alert("Post deleted ✅");
-    }
+    // Logic to delete the post goes here
+
+    toast.success("Post deleted successfully!");
+    // Close the menu after deletion
     setMenuOpen(false);
   };
 
   // Close menu when clicking outside
-  // hook call for closing menu on outside click
   useOutsideClick(menuRef, () => setMenuOpen(false));
 
-  // ---------------------------
-  // Render
-  // ---------------------------
+  const currentUser = {
+    id: 1,
+    name: "John Doe",
+    avatar: "/path/to/avatar.jpg",
+  };
+
+  const initialComments = [
+    {
+      id: 1,
+      text: "This is a parent comment",
+      user: {
+        id: 2,
+        name: "Jane Smith",
+        avatar: "/path/to/jane-avatar.jpg",
+      },
+      timestamp: "2025-08-26T10:00:00Z",
+      likes: 5,
+      isLiked: false,
+      replies: [
+        {
+          id: 2,
+          text: "This is a reply",
+          user: {
+            id: 3,
+            name: "Bob Johnson",
+            avatar: "/path/to/bob-avatar.jpg",
+          },
+          timestamp: "2025-08-26T10:15:00Z",
+          likes: 2,
+          isLiked: true,
+          replies: [],
+        },
+      ],
+    },
+  ];
   return (
     <div className="w-full mx-auto bg-white border border-gray-200 shadow-md rounded-xl px-6 py-4 relative">
       {/* Post Header */}
@@ -97,13 +132,13 @@ const JobseekerPost = () => {
             <div className="absolute right-0 mt-2 w-28 bg-white border border-gray-200 shadow-md rounded-lg z-10">
               <button
                 onClick={handleUpdate}
-                className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
+                className="block w-full text-left px-4 py-2 text-sm "
               >
                 Update
               </button>
               <button
                 onClick={handleDelete}
-                className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 text-red-500"
+                className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 text-[#FA003F]"
               >
                 Delete
               </button>
@@ -169,10 +204,17 @@ const JobseekerPost = () => {
       {/* Desktop/Tablet Comment Section */}
       <div className="hidden sm:block">
         {showCommentSection && (
+          // <CommentSection
+          //   currentUser={user}
+          //   variant="jobseeker"
+          //   showInput={true}
+          // />
           <CommentSection
-            currentUser={user}
-            variant="jobseeker"
+            initialComments={initialComments}
+            currentUser={currentUser}
+            variant="single"
             showInput={true}
+            onProfileClick={(userId) => console.log("Profile clicked:", userId)}
           />
         )}
       </div>

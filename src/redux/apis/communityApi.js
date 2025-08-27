@@ -9,8 +9,8 @@ export const communityApi = Apiservices.injectEndpoints({
         body: formData,
       }),
     }),
-    // Edit post
-    editCommunityPost: builder.mutation({
+    // Update post
+    updateCommunityPost: builder.mutation({
       query: ({ id, formData }) => ({
         url: `/community/post/${id}`,
         method: "PUT",
@@ -37,4 +37,10 @@ export const communityApi = Apiservices.injectEndpoints({
   }),
 });
 
-export const { useCreateCommunityPostMutation } = communityApi;
+export const { useCreateCommunityPostMutation,
+  useUpdateCommunityPostMutation,
+  useDeleteCommunityPostMutation,
+  useGetAllCommunityPostsQuery
+} = communityApi;
+
+//

@@ -9,20 +9,8 @@ import { useCreateJobseekerProfileMutation } from "../../redux/apis/profileApi";
 import Loader from "../common/Loader";
 
 import { toast } from "react-hot-toast";
+import { primaryInterestOptions } from "../../types/enums";
 
-const primaryInterestOptions = [
-  "Tech (Developer, Engineer)",
-  "Product Management",
-  "UI/UX Design",
-  "Marketing & Growth",
-  "Sales & BD",
-  "HR & Talent",
-  "Operations",
-  "Finance",
-  "Legal & Compliance",
-  "Content & Copywriting",
-  "Generalist",
-];
 
 const CreateProfile2Form = () => {
   const navigate = useNavigate();
@@ -137,7 +125,7 @@ const CreateProfile2Form = () => {
     const imageFile =
       optionalData?.profileImage?.[0] || watch("profileImage")?.[0];
     if (imageFile) {
-      formData.append("profileImage", imageFile);
+      formData.append("file", imageFile);
     }
 
     // console.log("Final payload  sent to backend:", payload);
@@ -180,7 +168,7 @@ const CreateProfile2Form = () => {
       // if (data.status === "Experienced") {
       //   payload.workExperiences = data.workExperiences; // array of objects
       // }
-      if (data.status === "Experienced") {
+      if (data.status === "EXPERIENCED") {
         payload.workExperiences = data.workExperiences.map((exp) => ({
           ...exp,
           startMonth: Number(exp.startMonth),
@@ -271,8 +259,8 @@ const CreateProfile2Form = () => {
                 Primary Interest
               </option>
               {primaryInterestOptions.map((option) => (
-                <option key={option} className="" value={option}>
-                  {option}
+                <option key={option.label} className="" value={option.value}>
+                  {option.label}
                 </option>
               ))}
             </select>
@@ -295,8 +283,9 @@ const CreateProfile2Form = () => {
               <option value="" disabled>
                 Status
               </option>
-              <option value="Fresher">Fresher</option>
-              <option value="Experienced">Experienced</option>
+              
+              <option value="FRESHER">Fresher</option>
+              <option value="EXPERIENCED">Experienced</option>
             </select>
             {errors.status && (
               <p className="text-red-500 text-sm">{errors.status.message}</p>
@@ -305,7 +294,7 @@ const CreateProfile2Form = () => {
         )}
 
         {/* Work Experience - Conditional & Dynamic */}
-        {statusValue === "Experienced" && (
+        {statusValue === "EXPERIENCED" && (
           <div className=" pt-4">
             <h3 className="font-semibold text-lg">Work Experience</h3>
 

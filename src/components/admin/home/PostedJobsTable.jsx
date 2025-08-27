@@ -40,6 +40,7 @@ const PostedJobsTable = () => {
                 <th className="py-1 sm:py-2 px-1 sm:px-3">Location</th>
                 <th className="py-1 sm:py-2 px-1 sm:px-3">Status</th>
                 <th className="py-1 sm:py-2 px-1 sm:px-3">Applications</th>
+                
                 <th className="py-1 sm:py-2 px-1 sm:px-3 text-right">
                   <button
                     onClick={() => setShowAll((prev) => !prev)}
@@ -103,3 +104,5 @@ const PostedJobsTable = () => {
 };
 
 export default PostedJobsTable;
+
+
