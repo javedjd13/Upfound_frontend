@@ -19,8 +19,8 @@ export const store = configureStore({
     getDefaultMiddleware({
       serializableCheck: false, // because of redux-persist
     })
-    .concat(Apiservices.middleware)
-    .concat(locationApi.middleware),
+      .concat(Apiservices.middleware)
+      .concat(locationApi.middleware),
 });
 
 export const persistor = persistStore(store);
