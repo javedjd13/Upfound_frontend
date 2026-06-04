@@ -1,0 +1,11 @@
+services:
+  frontend:
+    build:
+      context: .
+    image: upfound-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_BASE_URL="https://upfound.in/api/v1"
+    restart: unless-stopped

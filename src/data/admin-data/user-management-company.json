@@ -1,0 +1,69 @@
+[
+  {
+    "title": "Recruiters",
+    "personalInfo": {
+      "name": "Name",
+      "designation": "Designation",
+      "companyName": "Company Name",
+      "about": "I am an entrepreneur of this company called Carementors",
+      "tagline": "We are looking for an experienced UI/UX designer",
+      "gender": "Male",
+      "email": "carementors@gmail.com",
+      "contactNumber": "9876543210",
+      "location": "Bangalore",
+      "workExperience": "Fresher"
+    },
+    "companyOverview": {
+      "title": "Carementors Empowering Students, Enhancing Futures",
+      "description": "At Carementors, we're dedicated to guiding students and families through the complex process of choosing the right educational path. Our team of experienced education consultants provides personalized support and expert advice to help students achieve their academic and career goals.",
+      "table": [
+        { "label": "Company Type", "value": "Website" },
+        { "label": "Company Location", "value": "Bangalore" },
+        { "label": "Company Size", "value": "10-50 employees" },
+        { "label": "Company Stage", "value": "Growth" },
+        { "label": "Website", "value": "" }
+      ],
+      "FundingDetails": "Corementors Empowering Students, Enhancing Futures At Corementors, we're dedicated to guiding students and families through the complex process of choosing the right educational path. Our team of experienced education consultants provides personalized support and expert advice to help students achieve their academic and career goals."
+      
+    },
+    "actions": [
+      "Reset password",
+      "Jobs",
+      "Verify"
+    ]
+  },
+  {
+    "title": "Recruiters",
+    "personalInfo": {
+      "name": "Anjali Sharma",
+      "designation": "HR Manager",
+      "companyName": "TechVision",
+      "about": "I am leading the talent acquisition at TechVision to build future-ready teams.",
+      "tagline": "Hiring passionate software engineers",
+      "gender": "Female",
+      "email": "anjali@techvision.com",
+      "contactNumber": "9123456789",
+      "location": "Hyderabad",
+      "workExperience": "5 years"
+    },
+    "companyOverview": {
+      "title": "TechVision – Innovating Tomorrow",
+      "description": "TechVision is a product-based startup building cutting-edge AI-powered tools for global clients. We emphasize innovation, collaboration, and impact-driven development.",
+      "table": [
+        { "label": "Company Type", "value": "Startup" },
+        { "label": "Company Location", "value": "Hyderabad" },
+        { "label": "Company Size", "value": "50-100 employees" },
+        { "label": "Company Stage", "value": "Series A" },
+        { "label": "Funding Details", "value": "Backed by ABC Ventures" }
+      ]
+    },
+    "otherRecruiters": [
+      { "id": "1244888751", "name": "Raj Patel", "designation": "Tech Lead", "company": "TechVision" }
+    ],
+    "actions": [
+      "Reset password",
+      "Jobs",
+      "Verify"
+    ]
+  }
+]

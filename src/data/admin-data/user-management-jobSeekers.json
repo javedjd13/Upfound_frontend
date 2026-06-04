@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "name": "Dhruvatheertha",
+    "profileImage":"../assets/user.png",
+    "gender": "Female",
+    "experience": "Fresher",
+    "location": "Mumbai",
+    "lookingFor": "As a UI/UX Designer Festival, I'm looking for a role that allows me to apply my design skills and knowledge to create user-centered and visually appealing digital experiences. I'm seeing the collaboration with one of architect teams, team from industry experts, and certificates to projects that drive innovation and growth. I'm eager to grow and develop my skills in a dynamic and supportive environment.",
+    "primaryInterests": ["Photography", "Reading", "Philosophy"],
+    "skills": ["User Research", "Wireframing", "Visual Design", "Usability Testing", "Figma", "Adobe XD"],
+    "portfolioLink": "https://www.bateraca.net/Dhruvatheertha",
+    "workExperience": "Fresher",
+    "education": "Bachelor of Computer Application | Achieving Institute Of Graduate Studies | Bengaluru City University",
+    "additionalCertificates": "Professional UI/UX Certification Course | Design Boot Bengaluru",
+    "resume": "Dhuvatheertharesume.pdf",
+    "contact": {
+      "phone": "+91 987654321",
+      "email": "Dhuvatheertha231@gmail.com"
+    },
+    "appliedJobRoles": ["UX Designer", "UI/UX Designer"],
+    "aiFitScore": 85,
+    "openToWork": true
+  },
+  {
+    "id": 2,
+    "name": "Partick Batenan",
+    "gender": "Male",
+    "experience": "Experienced",
+    "location": "Bangalore",
+    "lookingFor": "As a UI/UX Designer Festival, I'm looking for a role that allows me to apply my design skills and knowledge to create user-centered and visually appealing digital experiences. I'm seeing the collaboration with one of architect teams, team from industry experts, and certificates to projects that drive innovation and growth. I'm eager to grow and develop my skills in a dynamic and supportive environment.",
+    "primaryInterests": ["Photography", "Reading", "Philosophy"],
+    "skills": ["User Research", "Wireframing", "Visual Design", "Usability Testing", "Figma", "Adobe XD"],
+    "portfolioLink": "https://www.bateraca.net/Dhrirtolabatenan",
+    "workExperience": "Fresher",
+    "education": "Bachelor of Computer Application | Achieving Institute Of Graduate Studies | Bengaluru City University",
+    "additionalCertificates": "Professional UI/UX Certification Course | Design Boot Bengaluru",
+    "resume": "Dhuvatheertharesume.pdf",
+    "contact": {
+      "phone": "+91 987654321",
+      "email": "Dhuvatheertha231@gmail.com"
+    },
+    "appliedJobRoles": ["UX Designer", "UI/UX Designer"],
+    "aiFitScore": 85,
+    "openToWork": true
+  }
+]
